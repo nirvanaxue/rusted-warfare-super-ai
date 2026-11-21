@@ -1,0 +1,36 @@
+{
+  "engine_fingerprint": "d497153ac4ab46bac3a790f7b89bc225e09a4469a3d2198441b3f049ca730844",
+  "build_task": ":desktop:headlessDist",
+  "runtime": "Windows x64, Oracle JDK 25.0.5, Gradle 9.8.0",
+  "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+  "full_match": {
+    "seed": 7,
+    "policies": [
+      "adaptive:3:5:650:900",
+      "boom"
+    ],
+    "winner_side": 1,
+    "ticks": 23091,
+    "start_credits": [
+      4000.0,
+      4000.0
+    ],
+    "starting_visible_enemies": [
+      0,
+      0
+    ],
+    "native_replay_verified": true
+  },
+  "resume": {
+    "workers": 4,
+    "completed_before_stop": 5,
+    "completed_at_resume_check": 69,
+    "first_result_sha256": "7DF7315953194FB42FF2021F1B69BB3AECECFAFBD9662B3DCD24D920D55A2B5A"
+  },
+  "fault_recovery": {
+    "test": "terminated isolated match JVM",
+    "before": "error",
+    "after": "valid",
+    "replay": "replays/match.replay"
+  }
+}

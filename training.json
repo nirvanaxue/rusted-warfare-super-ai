@@ -1,0 +1,15 @@
+{
+  "development": [
+    "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+    "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
+  ],
+  "holdout": [
+    "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+    "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+    "maps/skirmish/[p2]Lake (2p).tmx"
+  ],
+  "seeds": [7, 19],
+  "holdout_seeds": [137, 239, 341, 443, 547],
+  "seconds": 1500,
+  "champion": "adaptive:3:5:650:900"
+}

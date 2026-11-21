@@ -1,0 +1,22 @@
+{
+  "rwx": {
+    "repo": "KKTQawa/RWX-Agent",
+    "revision": "a3e585da8bc2e11258d2395dbf4806dcfda57df1",
+    "tree": "e65aa968eb333d1119a544d38e39660d15169109",
+    "folder": "KKTQawa-RWX-Agent-a3e585d"
+  },
+  "jdk": {
+    "folder": "jdk-25.0.5",
+    "url": "https://download.oracle.com/java/25/archive/jdk-25.0.5_windows-x64_bin.zip",
+    "sha256": "558dff0116b6df12f74ecc2405e2e666ed89faafe6065b8948cedccfe96523d3"
+  },
+  "gradle": {
+    "folder": "gradle-9.8.0",
+    "url": "https://services.gradle.org/distributions/gradle-9.8.0-bin.zip",
+    "sha256": "bafd5ce9cfaea0fbccfdc8439a1ac42fbd4cd9c89dc9a988228d8a2639a58e6c"
+  },
+  "database": {
+    "repo": "VastSky09/rusted-warfare-115-database",
+    "revision": "6fc4c3491874512ee764aae0e1cf459501bb9ac5"
+  }
+}

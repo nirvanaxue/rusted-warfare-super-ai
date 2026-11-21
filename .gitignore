@@ -1,0 +1,12 @@
+/.local/
+/runs/
+/.idea/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+*.replay
+*.rwsave
+*.zip
+*.log
+*.jar
+/.env
