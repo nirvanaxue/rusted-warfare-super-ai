@@ -1,0 +1,39 @@
+{
+  "champion": "screened:5:5:500:900",
+  "candidates": [
+    "land-muster:5:5:500:900",
+    "land-battery:5:5:500:900",
+    "land-breakthrough:5:5:500:900"
+  ],
+  "seconds": 1500,
+  "warmup_seconds": 480,
+  "development": {
+    "maps": [
+      "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "maps/skirmish/[p2]Big Island (2p).tmx",
+      "maps/skirmish/[p2]Lake (2p).tmx"
+    ],
+    "seeds": [137, 239, 341, 443, 547],
+    "control_seeds": [137, 341]
+  },
+  "holdout": {
+    "land_maps": [
+      "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "maps/skirmish/[p4]Lava Maze (4p).tmx",
+      "maps/skirmish/[p6]Valley Pass (6p).tmx"
+    ],
+    "water_maps": [
+      "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "maps/skirmish/[p4]Islands (4p).tmx",
+      "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx"
+    ],
+    "seeds": [2477, 2591, 2689, 2819],
+    "native_seeds": [2477, 2591, 2689, 2819, 2917, 3037, 3163, 3271]
+  },
+  "gate": {
+    "minimum_win_gain_fraction": 0.15,
+    "minimum_improved_land_maps": 2,
+    "minimum_recovered_historical_timeouts": 6,
+    "native_outcome_tolerance": 2
+  }
+}

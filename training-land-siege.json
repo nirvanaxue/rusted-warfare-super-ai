@@ -1,0 +1,36 @@
+{
+  "champion": "screened:5:5:500:900",
+  "candidates": [
+    "land-economy:5:5:500:900",
+    "land-siege:5:5:500:900",
+    "land-assault:5:5:500:900"
+  ],
+  "seconds": 1500,
+  "warmup_seconds": 480,
+  "development": {
+    "maps": [
+      "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "maps/skirmish/[p2]Big Island (2p).tmx"
+    ],
+    "seeds": [137, 239, 341, 443, 547],
+    "control_seeds": [137, 341]
+  },
+  "holdout": {
+    "land_maps": [
+      "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
+    ],
+    "water_maps": [
+      "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "maps/skirmish/[p4]Islands (4p).tmx",
+      "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx"
+    ],
+    "seeds": [2039, 2143, 2267, 2381]
+  },
+  "gate": {
+    "minimum_win_gain_fraction": 0.15,
+    "minimum_improved_land_maps": 2,
+    "minimum_recovered_historical_timeouts": 6
+  }
+}

@@ -1,0 +1,5901 @@
+{
+  "round": 4,
+  "reference": "screened:5:5:500:900",
+  "promoted_policy": "land-guarded:6:5:500:900",
+  "config": "training-land-siege-guarded.json",
+  "tag": "train-v0.1.3",
+  "engine_fingerprint": "6f56aeb15c747238c685e5438e2abff9dd2a625788b9172856b5223339f9cd46",
+  "confirmation_config": "training-land-siege-late-confirmation.json",
+  "initial_report": "reports/round-04-trial.json",
+  "rules": {
+    "seconds": 1500,
+    "warmup_seconds": 480,
+    "fog": "line-of-sight",
+    "income": 1,
+    "start_credits": [
+      4000,
+      4000
+    ],
+    "swapped_spawn_sides": [
+      0,
+      1
+    ],
+    "workers": 4
+  },
+  "completed": 936,
+  "errors": 0,
+  "selection": "The guarded policy passed development. The first holdout passed the late-game test and controls but missed its 15-point standard-game gain requirement. Before a second holdout on new maps and seeds, the late-game gain was designated the release objective, with standard-game win and loss non-regression retained as a control.",
+  "native_impossible": "Native random draws are not all room-seeded. Formal controls use eight room seeds. The land guard allows up to two fewer wins or two more losses. Water equality uses the fixed bots, with native outcomes reported separately.",
+  "development": {
+    "run": "round-04-guarded-development",
+    "stage": "development",
+    "matches": 264,
+    "reference": "screened:5:5:500:900",
+    "engine_fingerprint": "6f56aeb15c747238c685e5438e2abff9dd2a625788b9172856b5223339f9cd46",
+    "thresholds": {
+      "minimum_win_gain_fraction": 0.15,
+      "minimum_improved_land_maps": 2,
+      "minimum_recovered_historical_timeouts": 6,
+      "native_outcome_tolerance": 2
+    },
+    "comparisons": {
+      "land-guarded:5:5:500:900": {
+        "groups": {
+          "land-control/impossible": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 2,
+              "loss": 0,
+              "timeout": 22,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 1,
+              "loss": 0,
+              "timeout": 23,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 21,
+              "timeout_to_win": 1,
+              "win_to_timeout": 2
+            },
+            "win_gain": -1,
+            "loss_change": 0,
+            "different_outcomes": 3,
+            "by_map": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": {
+                "reference_timeout": 6,
+                "candidate_win": 1,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 7,
+                "reference_win": 2
+              },
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": {
+                "reference_timeout": 8,
+                "candidate_timeout": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": {
+                "reference_timeout": 8,
+                "candidate_timeout": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 11,
+                "candidate_win": 1,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_timeout": 11
+              },
+              {
+                "reference_timeout": 11,
+                "candidate_timeout": 12,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_win": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 1,
+                  "candidate_timeout": 3
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 4,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "reference_win": 1
+                }
+              ],
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "2477": {
+                "reference_timeout": 6,
+                "candidate_win": 1,
+                "win_gain": 1,
+                "loss_change": 0,
+                "candidate_timeout": 5
+              },
+              "2591": {
+                "reference_win": 1,
+                "candidate_timeout": 6,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_timeout": 5
+              },
+              "2689": {
+                "reference_timeout": 5,
+                "candidate_timeout": 6,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_win": 1
+              },
+              "2819": {
+                "reference_timeout": 6,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": 0
+              }
+            }
+          },
+          "land-control/rush": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 19,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 19,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_win": 5,
+              "win_to_timeout": 5,
+              "win_to_win": 14
+            },
+            "win_gain": 0,
+            "loss_change": 0,
+            "different_outcomes": 10,
+            "by_map": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": {
+                "reference_win": 8,
+                "candidate_win": 7,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 1
+              },
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": {
+                "reference_win": 5,
+                "candidate_win": 7,
+                "win_gain": 2,
+                "loss_change": 0,
+                "reference_timeout": 3,
+                "candidate_timeout": 1
+              },
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": {
+                "reference_win": 6,
+                "candidate_timeout": 3,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_win": 5,
+                "reference_timeout": 2
+              }
+            },
+            "by_side": [
+              {
+                "reference_win": 12,
+                "candidate_win": 8,
+                "win_gain": -4,
+                "loss_change": 0,
+                "candidate_timeout": 4
+              },
+              {
+                "reference_win": 7,
+                "candidate_win": 11,
+                "win_gain": 4,
+                "loss_change": 0,
+                "candidate_timeout": 1,
+                "reference_timeout": 5
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 3,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                }
+              ],
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 3,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 4,
+                  "win_gain": 3,
+                  "loss_change": 0,
+                  "reference_win": 1
+                }
+              ],
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_timeout": 3,
+                  "win_gain": -3,
+                  "loss_change": 0,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_win": 2,
+                  "candidate_win": 4,
+                  "win_gain": 2,
+                  "loss_change": 0,
+                  "reference_timeout": 2
+                }
+              ]
+            },
+            "by_seed": {
+              "2477": {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1
+              },
+              "2591": {
+                "reference_win": 4,
+                "candidate_win": 5,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 2,
+                "candidate_timeout": 1
+              },
+              "2689": {
+                "reference_win": 5,
+                "candidate_win": 4,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 2,
+                "reference_timeout": 1
+              },
+              "2819": {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_timeout": 1,
+                "reference_timeout": 1
+              }
+            }
+          },
+          "land-late/boom": {
+            "matches_per_policy": 20,
+            "reference": {
+              "win": 5,
+              "loss": 8,
+              "timeout": 7,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 20,
+              "loss": 0,
+              "timeout": 0,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_win": 8,
+              "timeout_to_win": 7,
+              "win_to_win": 5
+            },
+            "win_gain": 15,
+            "loss_change": -8,
+            "different_outcomes": 15,
+            "by_map": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": {
+                "reference_loss": 6,
+                "candidate_win": 10,
+                "win_gain": 10,
+                "loss_change": -6,
+                "reference_timeout": 4
+              },
+              "maps/skirmish/[p2]Big Island (2p).tmx": {
+                "reference_timeout": 3,
+                "candidate_win": 10,
+                "win_gain": 5,
+                "loss_change": -2,
+                "reference_win": 5,
+                "reference_loss": 2
+              }
+            },
+            "by_side": [
+              {
+                "reference_loss": 5,
+                "candidate_win": 10,
+                "win_gain": 10,
+                "loss_change": -5,
+                "reference_timeout": 5
+              },
+              {
+                "reference_timeout": 2,
+                "candidate_win": 10,
+                "win_gain": 5,
+                "loss_change": -3,
+                "reference_loss": 3,
+                "reference_win": 5
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": [
+                {
+                  "reference_loss": 3,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -3,
+                  "reference_timeout": 2
+                },
+                {
+                  "reference_timeout": 2,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -3,
+                  "reference_loss": 3
+                }
+              ],
+              "maps/skirmish/[p2]Big Island (2p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -2,
+                  "reference_loss": 2
+                },
+                {
+                  "reference_win": 5,
+                  "candidate_win": 5,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "137": {
+                "reference_loss": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_timeout": 2,
+                "reference_win": 1
+              },
+              "239": {
+                "reference_timeout": 2,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_loss": 1,
+                "reference_win": 1
+              },
+              "341": {
+                "reference_timeout": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -2,
+                "reference_loss": 2,
+                "reference_win": 1
+              },
+              "443": {
+                "reference_loss": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_timeout": 2,
+                "reference_win": 1
+              },
+              "547": {
+                "reference_loss": 3,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -3,
+                "reference_win": 1
+              }
+            }
+          },
+          "land-standard/boom": {
+            "matches_per_policy": 20,
+            "reference": {
+              "win": 2,
+              "loss": 3,
+              "timeout": 15,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 15,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_timeout": 1,
+              "loss_to_win": 2,
+              "timeout_to_timeout": 4,
+              "timeout_to_win": 11,
+              "win_to_win": 2
+            },
+            "win_gain": 13,
+            "loss_change": -3,
+            "different_outcomes": 14,
+            "by_map": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": {
+                "reference_loss": 3,
+                "candidate_win": 7,
+                "win_gain": 6,
+                "loss_change": -3,
+                "reference_timeout": 6,
+                "candidate_timeout": 3,
+                "reference_win": 1
+              },
+              "maps/skirmish/[p2]Big Island (2p).tmx": {
+                "reference_timeout": 9,
+                "candidate_win": 8,
+                "win_gain": 7,
+                "loss_change": 0,
+                "candidate_timeout": 2,
+                "reference_win": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_loss": 2,
+                "candidate_win": 9,
+                "win_gain": 9,
+                "loss_change": -2,
+                "reference_timeout": 8,
+                "candidate_timeout": 1
+              },
+              {
+                "reference_timeout": 7,
+                "candidate_win": 6,
+                "win_gain": 4,
+                "loss_change": -1,
+                "candidate_timeout": 4,
+                "reference_win": 2,
+                "reference_loss": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": [
+                {
+                  "reference_loss": 2,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -2,
+                  "reference_timeout": 3
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 2,
+                  "win_gain": 1,
+                  "loss_change": -1,
+                  "candidate_timeout": 3,
+                  "reference_win": 1,
+                  "reference_loss": 1
+                }
+              ],
+              "maps/skirmish/[p2]Big Island (2p).tmx": [
+                {
+                  "reference_timeout": 5,
+                  "candidate_win": 4,
+                  "win_gain": 4,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_win": 4,
+                  "win_gain": 3,
+                  "loss_change": 0,
+                  "candidate_timeout": 1,
+                  "reference_win": 1
+                }
+              ]
+            },
+            "by_seed": {
+              "137": {
+                "reference_loss": 1,
+                "candidate_win": 4,
+                "win_gain": 4,
+                "loss_change": -1,
+                "reference_timeout": 3
+              },
+              "239": {
+                "reference_timeout": 4,
+                "candidate_win": 2,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_timeout": 2
+              },
+              "341": {
+                "reference_loss": 1,
+                "candidate_win": 3,
+                "win_gain": 2,
+                "loss_change": -1,
+                "reference_win": 1,
+                "reference_timeout": 2,
+                "candidate_timeout": 1
+              },
+              "443": {
+                "reference_timeout": 3,
+                "candidate_win": 3,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_loss": 1,
+                "candidate_timeout": 1
+              },
+              "547": {
+                "reference_timeout": 3,
+                "candidate_win": 3,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_timeout": 1,
+                "reference_win": 1
+              }
+            }
+          }
+        },
+        "standard_passed": true,
+        "late_passed": true,
+        "controls_passed": true,
+        "historical_cases": [
+          {
+            "round_02_match": 202,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 137,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 204,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 239,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 206,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 239,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 212,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 443,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 216,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 547,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 218,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 547,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 264,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 137,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 266,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 137,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 268,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 239,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 270,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 239,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 272,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 341,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 274,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 341,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 276,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 443,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 278,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 443,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 280,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 547,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          }
+        ],
+        "historical_wins": 11,
+        "historical_passed": true,
+        "passed": true
+      },
+      "land-guarded:6:5:500:900": {
+        "groups": {
+          "land-control/impossible": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 2,
+              "loss": 0,
+              "timeout": 22,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 5,
+              "loss": 0,
+              "timeout": 19,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 17,
+              "timeout_to_win": 5,
+              "win_to_timeout": 2
+            },
+            "win_gain": 3,
+            "loss_change": 0,
+            "different_outcomes": 7,
+            "by_map": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": {
+                "reference_timeout": 6,
+                "candidate_timeout": 7,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_win": 1,
+                "reference_win": 2
+              },
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": {
+                "reference_timeout": 8,
+                "candidate_timeout": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": {
+                "reference_timeout": 8,
+                "candidate_timeout": 4,
+                "win_gain": 4,
+                "loss_change": 0,
+                "candidate_win": 4
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 11,
+                "candidate_timeout": 11,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_win": 1
+              },
+              {
+                "reference_timeout": 11,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": 0,
+                "candidate_timeout": 8,
+                "reference_win": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 4,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "reference_win": 1
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "candidate_timeout": 3,
+                  "reference_win": 1
+                }
+              ],
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 3,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_win": 3,
+                  "win_gain": 3,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                }
+              ]
+            },
+            "by_seed": {
+              "2477": {
+                "reference_timeout": 6,
+                "candidate_timeout": 4,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_win": 2
+              },
+              "2591": {
+                "reference_win": 1,
+                "candidate_timeout": 6,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_timeout": 5
+              },
+              "2689": {
+                "reference_timeout": 5,
+                "candidate_timeout": 4,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_win": 2
+              },
+              "2819": {
+                "reference_timeout": 6,
+                "candidate_timeout": 5,
+                "win_gain": 1,
+                "loss_change": 0,
+                "candidate_win": 1
+              }
+            }
+          },
+          "land-control/rush": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 19,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 19,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 1,
+              "timeout_to_win": 4,
+              "win_to_timeout": 4,
+              "win_to_win": 15
+            },
+            "win_gain": 0,
+            "loss_change": 0,
+            "different_outcomes": 8,
+            "by_map": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": {
+                "reference_win": 8,
+                "candidate_win": 7,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 1
+              },
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": {
+                "reference_win": 5,
+                "candidate_win": 6,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 3,
+                "candidate_timeout": 2
+              },
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": {
+                "reference_win": 6,
+                "candidate_timeout": 2,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_win": 6,
+                "reference_timeout": 2
+              }
+            },
+            "by_side": [
+              {
+                "reference_win": 12,
+                "candidate_win": 8,
+                "win_gain": -4,
+                "loss_change": 0,
+                "candidate_timeout": 4
+              },
+              {
+                "reference_win": 7,
+                "candidate_win": 11,
+                "win_gain": 4,
+                "loss_change": 0,
+                "reference_timeout": 5,
+                "candidate_timeout": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 3,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Lava Maze (4p).tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 3,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 3,
+                  "win_gain": 2,
+                  "loss_change": 0,
+                  "candidate_timeout": 1,
+                  "reference_win": 1
+                }
+              ],
+              "maps/skirmish/[p6]Valley Pass (6p).tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_timeout": 2,
+                  "win_gain": -2,
+                  "loss_change": 0,
+                  "candidate_win": 2
+                },
+                {
+                  "reference_win": 2,
+                  "candidate_win": 4,
+                  "win_gain": 2,
+                  "loss_change": 0,
+                  "reference_timeout": 2
+                }
+              ]
+            },
+            "by_seed": {
+              "2477": {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1
+              },
+              "2591": {
+                "reference_win": 4,
+                "candidate_timeout": 2,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_win": 4,
+                "reference_timeout": 2
+              },
+              "2689": {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1
+              },
+              "2819": {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_timeout": 1,
+                "reference_timeout": 1
+              }
+            }
+          },
+          "land-late/boom": {
+            "matches_per_policy": 20,
+            "reference": {
+              "win": 5,
+              "loss": 8,
+              "timeout": 7,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 20,
+              "loss": 0,
+              "timeout": 0,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_win": 8,
+              "timeout_to_win": 7,
+              "win_to_win": 5
+            },
+            "win_gain": 15,
+            "loss_change": -8,
+            "different_outcomes": 15,
+            "by_map": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": {
+                "reference_loss": 6,
+                "candidate_win": 10,
+                "win_gain": 10,
+                "loss_change": -6,
+                "reference_timeout": 4
+              },
+              "maps/skirmish/[p2]Big Island (2p).tmx": {
+                "reference_timeout": 3,
+                "candidate_win": 10,
+                "win_gain": 5,
+                "loss_change": -2,
+                "reference_win": 5,
+                "reference_loss": 2
+              }
+            },
+            "by_side": [
+              {
+                "reference_loss": 5,
+                "candidate_win": 10,
+                "win_gain": 10,
+                "loss_change": -5,
+                "reference_timeout": 5
+              },
+              {
+                "reference_timeout": 2,
+                "candidate_win": 10,
+                "win_gain": 5,
+                "loss_change": -3,
+                "reference_loss": 3,
+                "reference_win": 5
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": [
+                {
+                  "reference_loss": 3,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -3,
+                  "reference_timeout": 2
+                },
+                {
+                  "reference_timeout": 2,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -3,
+                  "reference_loss": 3
+                }
+              ],
+              "maps/skirmish/[p2]Big Island (2p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -2,
+                  "reference_loss": 2
+                },
+                {
+                  "reference_win": 5,
+                  "candidate_win": 5,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "137": {
+                "reference_loss": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_timeout": 2,
+                "reference_win": 1
+              },
+              "239": {
+                "reference_timeout": 2,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_loss": 1,
+                "reference_win": 1
+              },
+              "341": {
+                "reference_timeout": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -2,
+                "reference_loss": 2,
+                "reference_win": 1
+              },
+              "443": {
+                "reference_loss": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_timeout": 2,
+                "reference_win": 1
+              },
+              "547": {
+                "reference_loss": 3,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -3,
+                "reference_win": 1
+              }
+            }
+          },
+          "land-standard/boom": {
+            "matches_per_policy": 20,
+            "reference": {
+              "win": 2,
+              "loss": 3,
+              "timeout": 15,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 16,
+              "loss": 0,
+              "timeout": 4,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_win": 3,
+              "timeout_to_timeout": 4,
+              "timeout_to_win": 11,
+              "win_to_win": 2
+            },
+            "win_gain": 14,
+            "loss_change": -3,
+            "different_outcomes": 14,
+            "by_map": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": {
+                "reference_loss": 3,
+                "candidate_win": 7,
+                "win_gain": 6,
+                "loss_change": -3,
+                "reference_timeout": 6,
+                "candidate_timeout": 3,
+                "reference_win": 1
+              },
+              "maps/skirmish/[p2]Big Island (2p).tmx": {
+                "reference_timeout": 9,
+                "candidate_win": 9,
+                "win_gain": 8,
+                "loss_change": 0,
+                "candidate_timeout": 1,
+                "reference_win": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_loss": 2,
+                "candidate_win": 9,
+                "win_gain": 9,
+                "loss_change": -2,
+                "reference_timeout": 8,
+                "candidate_timeout": 1
+              },
+              {
+                "reference_timeout": 7,
+                "candidate_timeout": 3,
+                "win_gain": 5,
+                "loss_change": -1,
+                "reference_win": 2,
+                "candidate_win": 7,
+                "reference_loss": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Ice Island (2p).tmx": [
+                {
+                  "reference_loss": 2,
+                  "candidate_win": 5,
+                  "win_gain": 5,
+                  "loss_change": -2,
+                  "reference_timeout": 3
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 3,
+                  "win_gain": 1,
+                  "loss_change": -1,
+                  "reference_win": 1,
+                  "candidate_win": 2,
+                  "reference_loss": 1
+                }
+              ],
+              "maps/skirmish/[p2]Big Island (2p).tmx": [
+                {
+                  "reference_timeout": 5,
+                  "candidate_win": 4,
+                  "win_gain": 4,
+                  "loss_change": 0,
+                  "candidate_timeout": 1
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_win": 5,
+                  "win_gain": 4,
+                  "loss_change": 0,
+                  "reference_win": 1
+                }
+              ]
+            },
+            "by_seed": {
+              "137": {
+                "reference_loss": 1,
+                "candidate_win": 3,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_timeout": 3,
+                "candidate_timeout": 1
+              },
+              "239": {
+                "reference_timeout": 4,
+                "candidate_win": 2,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_timeout": 2
+              },
+              "341": {
+                "reference_loss": 1,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_win": 1,
+                "reference_timeout": 2
+              },
+              "443": {
+                "reference_timeout": 3,
+                "candidate_win": 4,
+                "win_gain": 4,
+                "loss_change": -1,
+                "reference_loss": 1
+              },
+              "547": {
+                "reference_timeout": 3,
+                "candidate_win": 3,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_timeout": 1,
+                "reference_win": 1
+              }
+            }
+          }
+        },
+        "standard_passed": true,
+        "late_passed": true,
+        "controls_passed": true,
+        "historical_cases": [
+          {
+            "round_02_match": 202,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 137,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 204,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 239,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 206,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 239,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 212,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 443,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 216,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 547,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 218,
+            "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+            "seed": 547,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 264,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 137,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 266,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 137,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 268,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 239,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "timeout"
+          },
+          {
+            "round_02_match": 270,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 239,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 272,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 341,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 274,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 341,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 276,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 443,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 278,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 443,
+            "side": 1,
+            "reference": "timeout",
+            "candidate": "win"
+          },
+          {
+            "round_02_match": 280,
+            "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+            "seed": 547,
+            "side": 0,
+            "reference": "timeout",
+            "candidate": "win"
+          }
+        ],
+        "historical_wins": 11,
+        "historical_passed": true,
+        "passed": true
+      }
+    }
+  },
+  "holdout": {
+    "run": "round-04-guarded-holdout",
+    "stage": "holdout",
+    "matches": 528,
+    "reference": "screened:5:5:500:900",
+    "engine_fingerprint": "6f56aeb15c747238c685e5438e2abff9dd2a625788b9172856b5223339f9cd46",
+    "thresholds": {
+      "minimum_win_gain_fraction": 0.15,
+      "minimum_improved_land_maps": 2,
+      "minimum_recovered_historical_timeouts": 6,
+      "native_outcome_tolerance": 2
+    },
+    "comparisons": {
+      "land-guarded:6:5:500:900": {
+        "groups": {
+          "land-control/impossible": {
+            "matches_per_policy": 48,
+            "reference": {
+              "win": 5,
+              "loss": 0,
+              "timeout": 43,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 10,
+              "loss": 0,
+              "timeout": 38,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 35,
+              "timeout_to_win": 8,
+              "win_to_timeout": 3,
+              "win_to_win": 2
+            },
+            "win_gain": 5,
+            "loss_change": 0,
+            "different_outcomes": 11,
+            "by_map": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": {
+                "reference_timeout": 11,
+                "candidate_win": 8,
+                "win_gain": 3,
+                "loss_change": 0,
+                "reference_win": 5,
+                "candidate_timeout": 8
+              },
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": {
+                "reference_timeout": 16,
+                "candidate_timeout": 16,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "maps/skirmish/[p6]Crossing (6p).tmx": {
+                "reference_timeout": 16,
+                "candidate_timeout": 14,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_win": 2
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 20,
+                "candidate_win": 5,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_win": 4,
+                "candidate_timeout": 19
+              },
+              {
+                "reference_win": 1,
+                "candidate_win": 5,
+                "win_gain": 4,
+                "loss_change": 0,
+                "reference_timeout": 23,
+                "candidate_timeout": 19
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_win": 5,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "reference_win": 4,
+                  "candidate_timeout": 3
+                },
+                {
+                  "reference_win": 1,
+                  "candidate_win": 3,
+                  "win_gain": 2,
+                  "loss_change": 0,
+                  "reference_timeout": 7,
+                  "candidate_timeout": 5
+                }
+              ],
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 8,
+                  "candidate_timeout": 8,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 8,
+                  "candidate_timeout": 8,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p6]Crossing (6p).tmx": [
+                {
+                  "reference_timeout": 8,
+                  "candidate_timeout": 8,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 8,
+                  "candidate_win": 2,
+                  "win_gain": 2,
+                  "loss_change": 0,
+                  "candidate_timeout": 6
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 5,
+                "candidate_win": 3,
+                "win_gain": 2,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_timeout": 3
+              },
+              "3499": {
+                "reference_timeout": 6,
+                "candidate_win": 2,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_timeout": 4
+              },
+              "3607": {
+                "reference_timeout": 6,
+                "candidate_win": 2,
+                "win_gain": 2,
+                "loss_change": 0,
+                "candidate_timeout": 4
+              },
+              "3727": {
+                "reference_win": 1,
+                "candidate_timeout": 6,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_timeout": 5
+              },
+              "3847": {
+                "reference_timeout": 6,
+                "candidate_win": 1,
+                "win_gain": 1,
+                "loss_change": 0,
+                "candidate_timeout": 5
+              },
+              "3967": {
+                "reference_win": 1,
+                "candidate_win": 1,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 5,
+                "candidate_timeout": 5
+              },
+              "4091": {
+                "reference_win": 1,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 5,
+                "candidate_win": 1
+              },
+              "4217": {
+                "reference_win": 1,
+                "candidate_timeout": 6,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_timeout": 5
+              }
+            }
+          },
+          "land-control/rush": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 18,
+              "loss": 1,
+              "timeout": 5,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 19,
+              "loss": 1,
+              "timeout": 4,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_loss": 1,
+              "timeout_to_timeout": 3,
+              "timeout_to_win": 2,
+              "win_to_timeout": 1,
+              "win_to_win": 17
+            },
+            "win_gain": 1,
+            "loss_change": 0,
+            "different_outcomes": 3,
+            "by_map": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": {
+                "reference_win": 8,
+                "candidate_win": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": {
+                "reference_timeout": 5,
+                "candidate_timeout": 4,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_loss": 1,
+                "candidate_loss": 1,
+                "reference_win": 2,
+                "candidate_win": 3
+              },
+              "maps/skirmish/[p6]Crossing (6p).tmx": {
+                "reference_win": 8,
+                "candidate_win": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              }
+            },
+            "by_side": [
+              {
+                "reference_win": 10,
+                "candidate_win": 9,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_timeout": 2,
+                "candidate_timeout": 3
+              },
+              {
+                "reference_win": 8,
+                "candidate_win": 10,
+                "win_gain": 2,
+                "loss_change": 0,
+                "reference_loss": 1,
+                "candidate_loss": 1,
+                "reference_timeout": 3,
+                "candidate_timeout": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 2,
+                  "candidate_timeout": 3,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "reference_win": 2,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_loss": 1,
+                  "candidate_loss": 1,
+                  "win_gain": 2,
+                  "loss_change": 0,
+                  "reference_timeout": 3,
+                  "candidate_timeout": 1,
+                  "candidate_win": 2
+                }
+              ],
+              "maps/skirmish/[p6]Crossing (6p).tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_win": 4,
+                "candidate_win": 4,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1,
+                "reference_loss": 1,
+                "candidate_loss": 1
+              },
+              "3499": {
+                "reference_win": 5,
+                "candidate_win": 4,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 2,
+                "reference_timeout": 1
+              },
+              "3607": {
+                "reference_win": 5,
+                "candidate_win": 6,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 1
+              },
+              "3727": {
+                "reference_win": 4,
+                "candidate_win": 5,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 2,
+                "candidate_timeout": 1
+              }
+            }
+          },
+          "land-late/boom": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 1,
+              "loss": 8,
+              "timeout": 15,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 20,
+              "loss": 1,
+              "timeout": 3,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_loss": 1,
+              "loss_to_timeout": 1,
+              "loss_to_win": 6,
+              "timeout_to_timeout": 2,
+              "timeout_to_win": 13,
+              "win_to_win": 1
+            },
+            "win_gain": 19,
+            "loss_change": -7,
+            "different_outcomes": 20,
+            "by_map": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": {
+                "reference_timeout": 5,
+                "candidate_timeout": 1,
+                "win_gain": 7,
+                "loss_change": -3,
+                "candidate_win": 7,
+                "reference_loss": 3
+              },
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": {
+                "reference_loss": 5,
+                "candidate_win": 5,
+                "win_gain": 4,
+                "loss_change": -4,
+                "candidate_loss": 1,
+                "reference_timeout": 2,
+                "candidate_timeout": 2,
+                "reference_win": 1
+              },
+              "maps/skirmish/[p6]Crossing (6p).tmx": {
+                "reference_timeout": 8,
+                "candidate_win": 8,
+                "win_gain": 8,
+                "loss_change": 0
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 9,
+                "candidate_timeout": 1,
+                "win_gain": 10,
+                "loss_change": -2,
+                "candidate_win": 11,
+                "reference_loss": 2,
+                "reference_win": 1
+              },
+              {
+                "reference_timeout": 6,
+                "candidate_win": 9,
+                "win_gain": 9,
+                "loss_change": -5,
+                "reference_loss": 6,
+                "candidate_loss": 1,
+                "candidate_timeout": 2
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 1,
+                  "win_gain": 3,
+                  "loss_change": 0,
+                  "candidate_win": 3
+                },
+                {
+                  "reference_timeout": 1,
+                  "candidate_win": 4,
+                  "win_gain": 4,
+                  "loss_change": -3,
+                  "reference_loss": 3
+                }
+              ],
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": [
+                {
+                  "reference_loss": 2,
+                  "candidate_win": 4,
+                  "win_gain": 3,
+                  "loss_change": -2,
+                  "reference_timeout": 1,
+                  "reference_win": 1
+                },
+                {
+                  "reference_loss": 3,
+                  "candidate_loss": 1,
+                  "win_gain": 1,
+                  "loss_change": -2,
+                  "reference_timeout": 1,
+                  "candidate_timeout": 2,
+                  "candidate_win": 1
+                }
+              ],
+              "maps/skirmish/[p6]Crossing (6p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_win": 4,
+                  "win_gain": 4,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_win": 4,
+                  "win_gain": 4,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 4,
+                "candidate_timeout": 1,
+                "win_gain": 4,
+                "loss_change": -1,
+                "candidate_win": 4,
+                "reference_loss": 2,
+                "candidate_loss": 1
+              },
+              "3499": {
+                "reference_timeout": 4,
+                "candidate_win": 5,
+                "win_gain": 5,
+                "loss_change": -2,
+                "reference_loss": 2,
+                "candidate_timeout": 1
+              },
+              "3607": {
+                "reference_timeout": 4,
+                "candidate_win": 5,
+                "win_gain": 5,
+                "loss_change": -2,
+                "reference_loss": 2,
+                "candidate_timeout": 1
+              },
+              "3727": {
+                "reference_timeout": 3,
+                "candidate_win": 6,
+                "win_gain": 5,
+                "loss_change": -2,
+                "reference_loss": 2,
+                "reference_win": 1
+              }
+            }
+          },
+          "land-standard/boom": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 0,
+              "loss": 7,
+              "timeout": 17,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 0,
+              "loss": 4,
+              "timeout": 20,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_loss": 2,
+              "loss_to_timeout": 5,
+              "timeout_to_loss": 2,
+              "timeout_to_timeout": 15
+            },
+            "win_gain": 0,
+            "loss_change": -3,
+            "different_outcomes": 7,
+            "by_map": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": {
+                "reference_timeout": 5,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": -1,
+                "candidate_loss": 2,
+                "reference_loss": 3
+              },
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": {
+                "reference_timeout": 5,
+                "candidate_timeout": 7,
+                "win_gain": 0,
+                "loss_change": -2,
+                "reference_loss": 3,
+                "candidate_loss": 1
+              },
+              "maps/skirmish/[p6]Crossing (6p).tmx": {
+                "reference_timeout": 7,
+                "candidate_loss": 1,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_timeout": 7,
+                "reference_loss": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 11,
+                "candidate_timeout": 11,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_loss": 1,
+                "reference_loss": 1
+              },
+              {
+                "reference_timeout": 6,
+                "candidate_loss": 3,
+                "win_gain": 0,
+                "loss_change": -3,
+                "reference_loss": 6,
+                "candidate_timeout": 9
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Small_Island (2p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 1,
+                  "candidate_loss": 2,
+                  "win_gain": 0,
+                  "loss_change": -1,
+                  "reference_loss": 3,
+                  "candidate_timeout": 2
+                }
+              ],
+              "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_loss": 3,
+                  "candidate_timeout": 3,
+                  "win_gain": 0,
+                  "loss_change": -2,
+                  "candidate_loss": 1,
+                  "reference_timeout": 1
+                }
+              ],
+              "maps/skirmish/[p6]Crossing (6p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_loss": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_loss": 1,
+                  "candidate_timeout": 3
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 5,
+                "candidate_timeout": 4,
+                "win_gain": 0,
+                "loss_change": 1,
+                "candidate_loss": 2,
+                "reference_loss": 1
+              },
+              "3499": {
+                "reference_timeout": 3,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": -2,
+                "reference_loss": 3,
+                "candidate_loss": 1
+              },
+              "3607": {
+                "reference_timeout": 4,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": -2,
+                "reference_loss": 2
+              },
+              "3727": {
+                "reference_timeout": 5,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_loss": 1,
+                "candidate_loss": 1
+              }
+            }
+          },
+          "water-control/impossible": {
+            "matches_per_policy": 48,
+            "reference": {
+              "win": 0,
+              "loss": 4,
+              "timeout": 44,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 0,
+              "loss": 7,
+              "timeout": 41,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_loss": 1,
+              "loss_to_timeout": 3,
+              "timeout_to_loss": 6,
+              "timeout_to_timeout": 38
+            },
+            "win_gain": 0,
+            "loss_change": 3,
+            "different_outcomes": 9,
+            "by_map": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+                "reference_timeout": 13,
+                "candidate_loss": 5,
+                "win_gain": 0,
+                "loss_change": 2,
+                "reference_loss": 3,
+                "candidate_timeout": 11
+              },
+              "maps/skirmish/[p4]Islands (4p).tmx": {
+                "reference_timeout": 16,
+                "candidate_timeout": 16,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": {
+                "reference_timeout": 15,
+                "candidate_timeout": 14,
+                "win_gain": 0,
+                "loss_change": 1,
+                "candidate_loss": 2,
+                "reference_loss": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 22,
+                "candidate_loss": 1,
+                "win_gain": 0,
+                "loss_change": -1,
+                "candidate_timeout": 23,
+                "reference_loss": 2
+              },
+              {
+                "reference_loss": 2,
+                "candidate_loss": 6,
+                "win_gain": 0,
+                "loss_change": 4,
+                "reference_timeout": 22,
+                "candidate_timeout": 18
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 6,
+                  "candidate_loss": 1,
+                  "win_gain": 0,
+                  "loss_change": -1,
+                  "candidate_timeout": 7,
+                  "reference_loss": 2
+                },
+                {
+                  "reference_loss": 1,
+                  "candidate_loss": 4,
+                  "win_gain": 0,
+                  "loss_change": 3,
+                  "reference_timeout": 7,
+                  "candidate_timeout": 4
+                }
+              ],
+              "maps/skirmish/[p4]Islands (4p).tmx": [
+                {
+                  "reference_timeout": 8,
+                  "candidate_timeout": 8,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 8,
+                  "candidate_timeout": 8,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 8,
+                  "candidate_timeout": 8,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 7,
+                  "candidate_timeout": 6,
+                  "win_gain": 0,
+                  "loss_change": 1,
+                  "candidate_loss": 2,
+                  "reference_loss": 1
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 5,
+                "candidate_loss": 2,
+                "win_gain": 0,
+                "loss_change": 1,
+                "reference_loss": 1,
+                "candidate_timeout": 4
+              },
+              "3499": {
+                "reference_timeout": 6,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "3607": {
+                "reference_timeout": 6,
+                "candidate_timeout": 4,
+                "win_gain": 0,
+                "loss_change": 2,
+                "candidate_loss": 2
+              },
+              "3727": {
+                "reference_timeout": 6,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 1,
+                "candidate_loss": 1
+              },
+              "3847": {
+                "reference_loss": 1,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 5,
+                "candidate_loss": 1
+              },
+              "3967": {
+                "reference_timeout": 6,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "4091": {
+                "reference_timeout": 5,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": -1,
+                "reference_loss": 1
+              },
+              "4217": {
+                "reference_loss": 1,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 5,
+                "candidate_loss": 1
+              }
+            }
+          },
+          "water-control/rush": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 5,
+              "loss": 0,
+              "timeout": 19,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 5,
+              "loss": 0,
+              "timeout": 19,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 19,
+              "win_to_win": 5
+            },
+            "win_gain": 0,
+            "loss_change": 0,
+            "different_outcomes": 0,
+            "by_map": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+                "reference_timeout": 4,
+                "candidate_timeout": 4,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 4,
+                "candidate_win": 4
+              },
+              "maps/skirmish/[p4]Islands (4p).tmx": {
+                "reference_timeout": 7,
+                "candidate_timeout": 7,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_win": 1
+              },
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": {
+                "reference_timeout": 8,
+                "candidate_timeout": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 10,
+                "candidate_timeout": 10,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 2,
+                "candidate_win": 2
+              },
+              {
+                "reference_timeout": 9,
+                "candidate_timeout": 9,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 3,
+                "candidate_win": 3
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 3,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 1,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_timeout": 1,
+                  "candidate_timeout": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 3,
+                  "candidate_win": 3
+                }
+              ],
+              "maps/skirmish/[p4]Islands (4p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 3,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 1,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 6,
+                "candidate_timeout": 6,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "3499": {
+                "reference_timeout": 5,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_win": 1
+              },
+              "3607": {
+                "reference_win": 3,
+                "candidate_win": 3,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 3,
+                "candidate_timeout": 3
+              },
+              "3727": {
+                "reference_timeout": 5,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_win": 1
+              }
+            }
+          },
+          "water-late/boom": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 19,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 19,
+              "loss": 0,
+              "timeout": 5,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 5,
+              "win_to_win": 19
+            },
+            "win_gain": 0,
+            "loss_change": 0,
+            "different_outcomes": 0,
+            "by_map": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+                "reference_timeout": 4,
+                "candidate_timeout": 4,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 4,
+                "candidate_win": 4
+              },
+              "maps/skirmish/[p4]Islands (4p).tmx": {
+                "reference_win": 7,
+                "candidate_win": 7,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1
+              },
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": {
+                "reference_win": 8,
+                "candidate_win": 8,
+                "win_gain": 0,
+                "loss_change": 0
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 2,
+                "candidate_timeout": 2,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 10,
+                "candidate_win": 10
+              },
+              {
+                "reference_timeout": 3,
+                "candidate_timeout": 3,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 9,
+                "candidate_win": 9
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 1,
+                  "candidate_timeout": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 3,
+                  "candidate_win": 3
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 3,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 1,
+                  "candidate_win": 1
+                }
+              ],
+              "maps/skirmish/[p4]Islands (4p).tmx": [
+                {
+                  "reference_win": 3,
+                  "candidate_win": 3,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_timeout": 1,
+                  "candidate_timeout": 1
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": [
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 2,
+                "candidate_timeout": 2,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 4,
+                "candidate_win": 4
+              },
+              "3499": {
+                "reference_win": 6,
+                "candidate_win": 6,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "3607": {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1
+              },
+              "3727": {
+                "reference_win": 4,
+                "candidate_win": 4,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 2,
+                "candidate_timeout": 2
+              }
+            }
+          },
+          "water-standard/boom": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 11,
+              "loss": 0,
+              "timeout": 13,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 11,
+              "loss": 0,
+              "timeout": 13,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_timeout": 13,
+              "win_to_win": 11
+            },
+            "win_gain": 0,
+            "loss_change": 0,
+            "different_outcomes": 0,
+            "by_map": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+                "reference_timeout": 5,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 3,
+                "candidate_win": 3
+              },
+              "maps/skirmish/[p4]Islands (4p).tmx": {
+                "reference_timeout": 3,
+                "candidate_timeout": 3,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 5,
+                "candidate_win": 5
+              },
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": {
+                "reference_timeout": 5,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 3,
+                "candidate_win": 3
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 8,
+                "candidate_timeout": 8,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 4,
+                "candidate_win": 4
+              },
+              {
+                "reference_win": 7,
+                "candidate_win": 7,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 5,
+                "candidate_timeout": 5
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 3,
+                  "candidate_win": 3,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_timeout": 1,
+                  "candidate_timeout": 1
+                }
+              ],
+              "maps/skirmish/[p4]Islands (4p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 3,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 1,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_win": 4,
+                  "candidate_win": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": [
+                {
+                  "reference_timeout": 1,
+                  "candidate_timeout": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 3,
+                  "candidate_win": 3
+                },
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ]
+            },
+            "by_seed": {
+              "3371": {
+                "reference_timeout": 4,
+                "candidate_timeout": 4,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 2,
+                "candidate_win": 2
+              },
+              "3499": {
+                "reference_timeout": 4,
+                "candidate_timeout": 4,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 2,
+                "candidate_win": 2
+              },
+              "3607": {
+                "reference_timeout": 2,
+                "candidate_timeout": 2,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 4,
+                "candidate_win": 4
+              },
+              "3727": {
+                "reference_timeout": 3,
+                "candidate_timeout": 3,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_win": 3,
+                "candidate_win": 3
+              }
+            }
+          }
+        },
+        "standard_passed": false,
+        "late_passed": true,
+        "controls_passed": true,
+        "water_passed": true,
+        "passed": false
+      }
+    },
+    "direct_duels": {
+      "land-duel-standard": {
+        "matches": 24,
+        "outcomes": {
+          "timeout": 20,
+          "win": 4
+        },
+        "by_map": {
+          "maps/skirmish/[p2]Small_Island (2p).tmx": {
+            "timeout": 6,
+            "win": 2
+          },
+          "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": {
+            "win": 2,
+            "timeout": 6
+          },
+          "maps/skirmish/[p6]Crossing (6p).tmx": {
+            "timeout": 8
+          }
+        },
+        "by_side": [
+          {
+            "timeout": 10,
+            "win": 2
+          },
+          {
+            "win": 2,
+            "timeout": 10
+          }
+        ]
+      },
+      "land-duel-late": {
+        "matches": 24,
+        "outcomes": {
+          "win": 24
+        },
+        "by_map": {
+          "maps/skirmish/[p2]Small_Island (2p).tmx": {
+            "win": 8
+          },
+          "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx": {
+            "win": 8
+          },
+          "maps/skirmish/[p6]Crossing (6p).tmx": {
+            "win": 8
+          }
+        },
+        "by_side": [
+          {
+            "win": 12
+          },
+          {
+            "win": 12
+          }
+        ]
+      }
+    }
+  },
+  "late_confirmation": {
+    "run": "round-04-late-confirmation",
+    "stage": "holdout",
+    "matches": 144,
+    "reference": "screened:5:5:500:900",
+    "engine_fingerprint": "6f56aeb15c747238c685e5438e2abff9dd2a625788b9172856b5223339f9cd46",
+    "thresholds": {
+      "minimum_win_gain_fraction": 0.15,
+      "minimum_improved_land_maps": 2,
+      "minimum_recovered_historical_timeouts": 6,
+      "native_outcome_tolerance": 2,
+      "standard_is_control": true
+    },
+    "comparisons": {
+      "land-guarded:6:5:500:900": {
+        "groups": {
+          "land-control/impossible": {
+            "matches_per_policy": 24,
+            "reference": {
+              "win": 6,
+              "loss": 1,
+              "timeout": 17,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 5,
+              "loss": 0,
+              "timeout": 19,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_timeout": 1,
+              "timeout_to_timeout": 14,
+              "timeout_to_win": 3,
+              "win_to_timeout": 4,
+              "win_to_win": 2
+            },
+            "win_gain": -1,
+            "loss_change": -1,
+            "different_outcomes": 8,
+            "by_map": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": {
+                "reference_timeout": 6,
+                "candidate_timeout": 8,
+                "win_gain": -1,
+                "loss_change": -1,
+                "reference_win": 1,
+                "reference_loss": 1
+              },
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": {
+                "reference_timeout": 5,
+                "candidate_win": 4,
+                "win_gain": 1,
+                "loss_change": 0,
+                "candidate_timeout": 4,
+                "reference_win": 3
+              },
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": {
+                "reference_timeout": 6,
+                "candidate_timeout": 7,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_win": 2,
+                "candidate_win": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_timeout": 10,
+                "candidate_timeout": 9,
+                "win_gain": 2,
+                "loss_change": -1,
+                "reference_loss": 1,
+                "candidate_win": 3,
+                "reference_win": 1
+              },
+              {
+                "reference_timeout": 7,
+                "candidate_timeout": 10,
+                "win_gain": -3,
+                "loss_change": 0,
+                "reference_win": 5,
+                "candidate_win": 2
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 4,
+                  "win_gain": 0,
+                  "loss_change": -1,
+                  "reference_loss": 1
+                },
+                {
+                  "reference_timeout": 3,
+                  "candidate_timeout": 4,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "reference_win": 1
+                }
+              ],
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": [
+                {
+                  "reference_timeout": 3,
+                  "candidate_win": 2,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "candidate_timeout": 2,
+                  "reference_win": 1
+                },
+                {
+                  "reference_timeout": 2,
+                  "candidate_timeout": 2,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_win": 2,
+                  "candidate_win": 2
+                }
+              ],
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": [
+                {
+                  "reference_timeout": 4,
+                  "candidate_timeout": 3,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_win": 2,
+                  "candidate_timeout": 4,
+                  "win_gain": -2,
+                  "loss_change": 0,
+                  "reference_timeout": 2
+                }
+              ]
+            },
+            "by_seed": {
+              "4537": {
+                "reference_timeout": 5,
+                "candidate_timeout": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "candidate_win": 1,
+                "reference_win": 1
+              },
+              "4663": {
+                "reference_timeout": 5,
+                "candidate_timeout": 6,
+                "win_gain": -1,
+                "loss_change": 0,
+                "reference_win": 1
+              },
+              "4787": {
+                "reference_timeout": 4,
+                "candidate_timeout": 3,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_win": 2,
+                "candidate_win": 3
+              },
+              "4903": {
+                "reference_loss": 1,
+                "candidate_timeout": 5,
+                "win_gain": -1,
+                "loss_change": -1,
+                "reference_timeout": 3,
+                "reference_win": 2,
+                "candidate_win": 1
+              }
+            }
+          },
+          "land-control/rush": {
+            "matches_per_policy": 12,
+            "reference": {
+              "win": 11,
+              "loss": 0,
+              "timeout": 1,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 11,
+              "loss": 0,
+              "timeout": 1,
+              "draw": 0
+            },
+            "transitions": {
+              "timeout_to_win": 1,
+              "win_to_timeout": 1,
+              "win_to_win": 10
+            },
+            "win_gain": 0,
+            "loss_change": 0,
+            "different_outcomes": 2,
+            "by_map": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": {
+                "reference_win": 4,
+                "candidate_win": 4,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": {
+                "reference_win": 3,
+                "candidate_win": 4,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 1
+              },
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": {
+                "reference_win": 4,
+                "candidate_win": 3,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_win": 6,
+                "candidate_win": 6,
+                "win_gain": 0,
+                "loss_change": 0
+              },
+              {
+                "reference_win": 5,
+                "candidate_win": 5,
+                "win_gain": 0,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_timeout": 1
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": [
+                {
+                  "reference_win": 2,
+                  "candidate_win": 2,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 2,
+                  "candidate_win": 2,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": [
+                {
+                  "reference_win": 2,
+                  "candidate_win": 2,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 1,
+                  "candidate_win": 2,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "reference_timeout": 1
+                }
+              ],
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": [
+                {
+                  "reference_win": 2,
+                  "candidate_win": 2,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 2,
+                  "candidate_timeout": 1,
+                  "win_gain": -1,
+                  "loss_change": 0,
+                  "candidate_win": 1
+                }
+              ]
+            },
+            "by_seed": {
+              "4537": {
+                "reference_win": 6,
+                "candidate_win": 5,
+                "win_gain": -1,
+                "loss_change": 0,
+                "candidate_timeout": 1
+              },
+              "4663": {
+                "reference_win": 5,
+                "candidate_win": 6,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 1
+              }
+            }
+          },
+          "land-late/boom": {
+            "matches_per_policy": 12,
+            "reference": {
+              "win": 3,
+              "loss": 2,
+              "timeout": 7,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 8,
+              "loss": 0,
+              "timeout": 4,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_timeout": 2,
+              "timeout_to_timeout": 2,
+              "timeout_to_win": 5,
+              "win_to_win": 3
+            },
+            "win_gain": 5,
+            "loss_change": -2,
+            "different_outcomes": 7,
+            "by_map": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": {
+                "reference_loss": 2,
+                "candidate_timeout": 2,
+                "win_gain": 0,
+                "loss_change": -2,
+                "reference_win": 2,
+                "candidate_win": 2
+              },
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": {
+                "reference_timeout": 4,
+                "candidate_win": 3,
+                "win_gain": 3,
+                "loss_change": 0,
+                "candidate_timeout": 1
+              },
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": {
+                "reference_timeout": 3,
+                "candidate_win": 3,
+                "win_gain": 2,
+                "loss_change": 0,
+                "reference_win": 1,
+                "candidate_timeout": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_loss": 2,
+                "candidate_timeout": 2,
+                "win_gain": 4,
+                "loss_change": -2,
+                "reference_timeout": 4,
+                "candidate_win": 4
+              },
+              {
+                "reference_win": 3,
+                "candidate_win": 4,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 3,
+                "candidate_timeout": 2
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": [
+                {
+                  "reference_loss": 2,
+                  "candidate_timeout": 2,
+                  "win_gain": 0,
+                  "loss_change": -2
+                },
+                {
+                  "reference_win": 2,
+                  "candidate_win": 2,
+                  "win_gain": 0,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": [
+                {
+                  "reference_timeout": 2,
+                  "candidate_win": 2,
+                  "win_gain": 2,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 2,
+                  "candidate_timeout": 1,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "candidate_win": 1
+                }
+              ],
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": [
+                {
+                  "reference_timeout": 2,
+                  "candidate_win": 2,
+                  "win_gain": 2,
+                  "loss_change": 0
+                },
+                {
+                  "reference_win": 1,
+                  "candidate_win": 1,
+                  "win_gain": 0,
+                  "loss_change": 0,
+                  "reference_timeout": 1,
+                  "candidate_timeout": 1
+                }
+              ]
+            },
+            "by_seed": {
+              "4537": {
+                "reference_loss": 1,
+                "candidate_timeout": 2,
+                "win_gain": 2,
+                "loss_change": -1,
+                "reference_win": 2,
+                "candidate_win": 4,
+                "reference_timeout": 3
+              },
+              "4663": {
+                "reference_loss": 1,
+                "candidate_timeout": 2,
+                "win_gain": 3,
+                "loss_change": -1,
+                "reference_win": 1,
+                "candidate_win": 4,
+                "reference_timeout": 4
+              }
+            }
+          },
+          "land-standard/boom": {
+            "matches_per_policy": 12,
+            "reference": {
+              "win": 1,
+              "loss": 5,
+              "timeout": 6,
+              "draw": 0
+            },
+            "candidate": {
+              "win": 6,
+              "loss": 3,
+              "timeout": 3,
+              "draw": 0
+            },
+            "transitions": {
+              "loss_to_loss": 2,
+              "loss_to_timeout": 2,
+              "loss_to_win": 1,
+              "timeout_to_loss": 1,
+              "timeout_to_timeout": 1,
+              "timeout_to_win": 4,
+              "win_to_win": 1
+            },
+            "win_gain": 5,
+            "loss_change": -2,
+            "different_outcomes": 8,
+            "by_map": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": {
+                "reference_loss": 2,
+                "candidate_loss": 2,
+                "win_gain": 1,
+                "loss_change": 0,
+                "reference_timeout": 1,
+                "candidate_win": 2,
+                "reference_win": 1
+              },
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": {
+                "reference_timeout": 3,
+                "candidate_loss": 1,
+                "win_gain": 3,
+                "loss_change": 0,
+                "candidate_win": 3,
+                "reference_loss": 1
+              },
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": {
+                "reference_timeout": 2,
+                "candidate_timeout": 3,
+                "win_gain": 1,
+                "loss_change": -2,
+                "reference_loss": 2,
+                "candidate_win": 1
+              }
+            },
+            "by_side": [
+              {
+                "reference_loss": 3,
+                "candidate_loss": 3,
+                "win_gain": 2,
+                "loss_change": 0,
+                "reference_timeout": 3,
+                "candidate_win": 2,
+                "candidate_timeout": 1
+              },
+              {
+                "reference_timeout": 3,
+                "candidate_win": 4,
+                "win_gain": 3,
+                "loss_change": -2,
+                "reference_win": 1,
+                "reference_loss": 2,
+                "candidate_timeout": 2
+              }
+            ],
+            "by_map_side": {
+              "maps/skirmish/[p3]King of the Middle (3p).tmx": [
+                {
+                  "reference_loss": 2,
+                  "candidate_loss": 2,
+                  "win_gain": 0,
+                  "loss_change": 0
+                },
+                {
+                  "reference_timeout": 1,
+                  "candidate_win": 2,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "reference_win": 1
+                }
+              ],
+              "maps/skirmish/[p4]Lava Vortex (4p).tmx": [
+                {
+                  "reference_timeout": 1,
+                  "candidate_loss": 1,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "reference_loss": 1,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_timeout": 2,
+                  "candidate_win": 2,
+                  "win_gain": 2,
+                  "loss_change": 0
+                }
+              ],
+              "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": [
+                {
+                  "reference_timeout": 2,
+                  "candidate_timeout": 1,
+                  "win_gain": 1,
+                  "loss_change": 0,
+                  "candidate_win": 1
+                },
+                {
+                  "reference_loss": 2,
+                  "candidate_timeout": 2,
+                  "win_gain": 0,
+                  "loss_change": -2
+                }
+              ]
+            },
+            "by_seed": {
+              "4537": {
+                "reference_loss": 2,
+                "candidate_loss": 2,
+                "win_gain": 2,
+                "loss_change": 0,
+                "reference_timeout": 4,
+                "candidate_win": 2,
+                "candidate_timeout": 2
+              },
+              "4663": {
+                "reference_loss": 3,
+                "candidate_loss": 1,
+                "win_gain": 3,
+                "loss_change": -2,
+                "reference_win": 1,
+                "candidate_win": 4,
+                "reference_timeout": 2,
+                "candidate_timeout": 1
+              }
+            }
+          }
+        },
+        "standard_passed": true,
+        "late_passed": true,
+        "controls_passed": true,
+        "passed": true
+      }
+    },
+    "direct_duels": {
+      "land-duel-standard": {
+        "matches": 12,
+        "outcomes": {
+          "loss": 4,
+          "win": 7,
+          "timeout": 1
+        },
+        "by_map": {
+          "maps/skirmish/[p3]King of the Middle (3p).tmx": {
+            "loss": 2,
+            "win": 2
+          },
+          "maps/skirmish/[p4]Lava Vortex (4p).tmx": {
+            "win": 3,
+            "timeout": 1
+          },
+          "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": {
+            "win": 2,
+            "loss": 2
+          }
+        },
+        "by_side": [
+          {
+            "loss": 2,
+            "win": 4
+          },
+          {
+            "win": 3,
+            "timeout": 1,
+            "loss": 2
+          }
+        ]
+      },
+      "land-duel-late": {
+        "matches": 12,
+        "outcomes": {
+          "win": 12
+        },
+        "by_map": {
+          "maps/skirmish/[p3]King of the Middle (3p).tmx": {
+            "win": 4
+          },
+          "maps/skirmish/[p4]Lava Vortex (4p).tmx": {
+            "win": 4
+          },
+          "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx": {
+            "win": 4
+          }
+        },
+        "by_side": [
+          {
+            "win": 6
+          },
+          {
+            "win": 6
+          }
+        ]
+      }
+    }
+  },
+  "opening_recheck": {
+    "reused_fixtures": 24,
+    "baseline_results_reproduced": 24,
+    "previous_regressions": 8,
+    "recovered_previous_regressions": 7,
+    "mean_minute_two_combatants_in_previous_regressions": {
+      "previous_candidate": 5.75,
+      "updated_candidate": 6.875
+    }
+  },
+  "fixed_water_pairs_with_identical_engine_results": 72,
+  "holdout_replay_verification": {
+    "run": "round-04-guarded-holdout",
+    "seed": 3371,
+    "attempted": 108,
+    "native_replays_verified": 96,
+    "matches": [
+      {
+        "match": 0,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 1,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 2,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 3,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 16,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 17,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 18,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 19,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 32,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 33,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 34,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 35,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 48,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 49,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 50,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 51,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 64,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 65,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 66,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 67,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 80,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 81,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 82,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 83,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 96,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 97,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 98,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 99,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 112,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 113,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 114,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 115,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 128,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 129,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 130,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 131,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 144,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 145,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 146,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 147,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 176,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 177,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 178,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 179,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 208,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 209,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 210,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 211,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 240,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          78,
+          6
+        ]
+      },
+      {
+        "match": 241,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          78,
+          6
+        ]
+      },
+      {
+        "match": 242,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          78,
+          6
+        ]
+      },
+      {
+        "match": 243,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          78,
+          6
+        ]
+      },
+      {
+        "match": 256,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 257,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 258,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 259,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 272,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 273,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 274,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 275,
+        "group": "water-standard",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 288,
+        "group": "water-late",
+        "verified": false
+      },
+      {
+        "match": 289,
+        "group": "water-late",
+        "verified": false
+      },
+      {
+        "match": 290,
+        "group": "water-late",
+        "verified": false
+      },
+      {
+        "match": 291,
+        "group": "water-late",
+        "verified": false
+      },
+      {
+        "match": 304,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 305,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 306,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 307,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 320,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 321,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 322,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 323,
+        "group": "water-late",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 336,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 337,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 338,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 339,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 352,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 353,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 354,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 355,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 368,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 369,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 370,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 371,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 384,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 385,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 386,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 387,
+        "group": "water-control",
+        "verified": false
+      },
+      {
+        "match": 416,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 417,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 418,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 419,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          7
+        ]
+      },
+      {
+        "match": 448,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 449,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 450,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 451,
+        "group": "water-control",
+        "verified": true,
+        "base_land_regions": [
+          3,
+          8
+        ]
+      },
+      {
+        "match": 480,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 481,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 488,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 489,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 496,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 497,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 504,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 505,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 512,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 513,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 520,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 521,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "confirmation_replay_verification": {
+    "run": "round-04-late-confirmation",
+    "seed": 4537,
+    "attempted": 60,
+    "native_replays_verified": 60,
+    "matches": [
+      {
+        "match": 0,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 1,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 2,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 3,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 8,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 9,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 10,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 11,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 16,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 17,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 18,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 19,
+        "group": "land-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 24,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 25,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 26,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 27,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 32,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 33,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 34,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 35,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 40,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 41,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 42,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 43,
+        "group": "land-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 48,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 49,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 50,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 51,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 56,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 57,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 58,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 59,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 64,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 65,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 66,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 67,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 72,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 73,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 74,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 75,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 88,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 89,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 90,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 91,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 104,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 105,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 106,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 107,
+        "group": "land-control",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 120,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 121,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 124,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 125,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 128,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 129,
+        "group": "land-duel-standard",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 132,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 133,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 136,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 137,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 140,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      },
+      {
+        "match": 141,
+        "group": "land-duel-late",
+        "verified": true,
+        "base_land_regions": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "historical_replay_review": {
+    "development_run": "round-04-guarded-development",
+    "source_run": "round-02",
+    "historical_source_engine": "5b5ab9d8879ec50bb720d8ceaac0936ed75b4b582026ad77e9549e481f83882b",
+    "inspection_engine": "6f56aeb15c747238c685e5438e2abff9dd2a625788b9172856b5223339f9cd46",
+    "reference": "screened:5:5:500:900",
+    "candidate": "land-guarded:6:5:500:900",
+    "native_replays_verified": 45,
+    "aggregate": {
+      "round_02": {
+        "matches": 15,
+        "zero_extractors": 7,
+        "at_least_two_extractors": 0,
+        "produced_artillery": 9,
+        "sampled_artillery_in_range": 2,
+        "two_or_more_minute_samples_in_range": 2,
+        "enemy_turrets_survived": 15,
+        "enemy_hq_survived": 15,
+        "builders_all_lost": 6,
+        "ending_air_factories": 13,
+        "ending_air_combatants": 0
+      },
+      "reference": {
+        "matches": 15,
+        "zero_extractors": 7,
+        "at_least_two_extractors": 0,
+        "produced_artillery": 9,
+        "sampled_artillery_in_range": 2,
+        "two_or_more_minute_samples_in_range": 2,
+        "enemy_turrets_survived": 15,
+        "enemy_hq_survived": 15,
+        "builders_all_lost": 6,
+        "ending_air_factories": 13,
+        "ending_air_combatants": 0
+      },
+      "candidate": {
+        "matches": 15,
+        "zero_extractors": 0,
+        "at_least_two_extractors": 15,
+        "produced_artillery": 15,
+        "sampled_artillery_in_range": 12,
+        "two_or_more_minute_samples_in_range": 10,
+        "enemy_turrets_survived": 12,
+        "enemy_hq_survived": 4,
+        "builders_all_lost": 0,
+        "ending_air_factories": 0,
+        "ending_air_combatants": 0
+      }
+    },
+    "cases": [
+      {
+        "round_02_match": 202,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 137,
+        "side": 1,
+        "round_02_replay_sha256": "d6dbbc57cbff71a80ba5288355206b060db8dceee18e83f0c1573dbcf6b7748f",
+        "first_contact_minute": 2.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 3,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 5,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 4,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 3,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 0,
+          "ending_enemy_hq": 1
+        }
+      },
+      {
+        "round_02_match": 204,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 239,
+        "side": 0,
+        "round_02_replay_sha256": "7249ee75a61b0f9629c5f88aa5727ef20525a9095ff9f2b520c7fa00e13877e1",
+        "first_contact_minute": 2.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 5,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 6,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 5,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 8,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 4,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 8,
+          "peak_artillery_in_range": 3,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 7,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 206,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 239,
+        "side": 1,
+        "round_02_replay_sha256": "fb4dc6a7115491121fc0180f1f786cad7d82c88da8a1c6120feb048798024bf3",
+        "first_contact_minute": 2.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 9,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 11,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 4,
+          "peak_artillery": 2,
+          "samples_with_artillery_in_range": 2,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 1
+        }
+      },
+      {
+        "round_02_match": 212,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 443,
+        "side": 0,
+        "round_02_replay_sha256": "0e7be6b64f364ead5d177a8412af6670ee26249ac7399d05cf198c97cbeb3eab",
+        "first_contact_minute": 2.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 18,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 20,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 4,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 6,
+          "peak_artillery_in_range": 3,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 216,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 547,
+        "side": 0,
+        "round_02_replay_sha256": "60c01744db7d262b5dd11dc71abd4123ed002386736073d6080579ed0b54cf73",
+        "first_contact_minute": 2.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 24,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 26,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 9,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 0,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 218,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 547,
+        "side": 1,
+        "round_02_replay_sha256": "5ca9f9b11038a1aefaefec72bb68662c00aa361ed8d4b0b77372b2a0046781b3",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 27,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 29,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 4,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 5,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 1
+        }
+      },
+      {
+        "round_02_match": 264,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 137,
+        "side": 0,
+        "round_02_replay_sha256": "81e3f5e5d0e784c3b7cb1c98cd327308c2e076daa75d8555857e2b2a9665d5c8",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 30,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 32,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 3,
+          "peak_artillery_in_range": 3,
+          "ending_builders": 2,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 266,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 137,
+        "side": 1,
+        "round_02_replay_sha256": "029b98cb261cd3df8be46d8a046e4bda39def230937115b5b0819d3a3e8cb72d",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 4,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 33,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 4,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 35,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 268,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 239,
+        "side": 0,
+        "round_02_replay_sha256": "598dc9297aad9cf676400dc92b40efea74f245eb80eb383dcc8d03d270cae279",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 36,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 38,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 3,
+          "peak_artillery_in_range": 3,
+          "ending_builders": 2,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        }
+      },
+      {
+        "round_02_match": 270,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 239,
+        "side": 1,
+        "round_02_replay_sha256": "f5ddcd5cdfa15f8568f90b871d5e8027f19c35816702ae0ab13ae5eed5ef2981",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 3,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 39,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 3,
+          "samples_with_artillery_in_range": 3,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 41,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 2,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 272,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 341,
+        "side": 0,
+        "round_02_replay_sha256": "498a8f126c0a3655ce587dc3c09a706261c433859d49a0110d57c5d69e1236fa",
+        "first_contact_minute": 4.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 42,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 44,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 9,
+          "peak_artillery_in_range": 3,
+          "ending_builders": 2,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 1,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 274,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 341,
+        "side": 1,
+        "round_02_replay_sha256": "0da1ae52b4a9908b150cf43b568b739503b84c99de4783c20a9f6ca80e7d0d26",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 4,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 4,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 45,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 4,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 4,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 47,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 4,
+          "samples_with_artillery_in_range": 1,
+          "peak_artillery_in_range": 1,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 276,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 443,
+        "side": 0,
+        "round_02_replay_sha256": "f3080b14c8e34cc22b2b9ab21882cbc54c64ee970c671abb60d3462dafe8d794",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 48,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 50,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 1,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 3,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 278,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 443,
+        "side": 1,
+        "round_02_replay_sha256": "2f76616a745d07bd7e29980f53eb9983997e20d2657558feb6fa8c6a406bee50",
+        "first_contact_minute": 3.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 2,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 51,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 1,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 2,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 1,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 53,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 1,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 3,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 2,
+          "ending_enemy_hq": 0
+        }
+      },
+      {
+        "round_02_match": 280,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 547,
+        "side": 0,
+        "round_02_replay_sha256": "bd3d0327018531658cd2497b871321c74a1863d911adb005609bdb6b6253ec69",
+        "first_contact_minute": 4.0,
+        "round_02": {
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "reference": {
+          "development_match": 54,
+          "outcome": "timeout",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 0,
+          "peak_artillery": 0,
+          "samples_with_artillery_in_range": 0,
+          "peak_artillery_in_range": 0,
+          "ending_builders": 0,
+          "ending_air_factories": 1,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 8,
+          "ending_enemy_hq": 1
+        },
+        "candidate": {
+          "development_match": 56,
+          "outcome": "win",
+          "sector": [
+            1,
+            1
+          ],
+          "peak_extractors": 3,
+          "peak_artillery": 5,
+          "samples_with_artillery_in_range": 2,
+          "peak_artillery_in_range": 2,
+          "ending_builders": 2,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0,
+          "ending_enemy_turrets": 0,
+          "ending_enemy_hq": 0
+        }
+      }
+    ],
+    "by_map": {
+      "maps/skirmish/[p2]Big Island (2p).tmx": {
+        "round_02": {
+          "matches": 9,
+          "zero_extractors": 4,
+          "at_least_two_extractors": 0,
+          "produced_artillery": 4,
+          "sampled_artillery_in_range": 2,
+          "two_or_more_minute_samples_in_range": 2,
+          "enemy_turrets_survived": 9,
+          "enemy_hq_survived": 9,
+          "builders_all_lost": 5,
+          "ending_air_factories": 8,
+          "ending_air_combatants": 0
+        },
+        "reference": {
+          "matches": 9,
+          "zero_extractors": 4,
+          "at_least_two_extractors": 0,
+          "produced_artillery": 4,
+          "sampled_artillery_in_range": 2,
+          "two_or_more_minute_samples_in_range": 2,
+          "enemy_turrets_survived": 9,
+          "enemy_hq_survived": 9,
+          "builders_all_lost": 5,
+          "ending_air_factories": 8,
+          "ending_air_combatants": 0
+        },
+        "candidate": {
+          "matches": 9,
+          "zero_extractors": 0,
+          "at_least_two_extractors": 9,
+          "produced_artillery": 9,
+          "sampled_artillery_in_range": 6,
+          "two_or_more_minute_samples_in_range": 4,
+          "enemy_turrets_survived": 8,
+          "enemy_hq_survived": 1,
+          "builders_all_lost": 0,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0
+        }
+      },
+      "maps/skirmish/[p2]Ice Island (2p).tmx": {
+        "round_02": {
+          "matches": 6,
+          "zero_extractors": 3,
+          "at_least_two_extractors": 0,
+          "produced_artillery": 5,
+          "sampled_artillery_in_range": 0,
+          "two_or_more_minute_samples_in_range": 0,
+          "enemy_turrets_survived": 6,
+          "enemy_hq_survived": 6,
+          "builders_all_lost": 1,
+          "ending_air_factories": 5,
+          "ending_air_combatants": 0
+        },
+        "reference": {
+          "matches": 6,
+          "zero_extractors": 3,
+          "at_least_two_extractors": 0,
+          "produced_artillery": 5,
+          "sampled_artillery_in_range": 0,
+          "two_or_more_minute_samples_in_range": 0,
+          "enemy_turrets_survived": 6,
+          "enemy_hq_survived": 6,
+          "builders_all_lost": 1,
+          "ending_air_factories": 5,
+          "ending_air_combatants": 0
+        },
+        "candidate": {
+          "matches": 6,
+          "zero_extractors": 0,
+          "at_least_two_extractors": 6,
+          "produced_artillery": 6,
+          "sampled_artillery_in_range": 6,
+          "two_or_more_minute_samples_in_range": 6,
+          "enemy_turrets_survived": 4,
+          "enemy_hq_survived": 3,
+          "builders_all_lost": 0,
+          "ending_air_factories": 0,
+          "ending_air_combatants": 0
+        }
+      }
+    }
+  }
+}

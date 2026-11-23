@@ -1,6 +1,6 @@
 {
-  "policy": "screened:5:5:500:900",
-  "training_run": "round-03-screened",
-  "tag": "train-v0.1.2",
-  "report": "reports/round-03.json"
+  "policy": "land-guarded:6:5:500:900",
+  "training_run": "round-04-late-confirmation",
+  "tag": "train-v0.1.3",
+  "report": "reports/round-04.json"
 }

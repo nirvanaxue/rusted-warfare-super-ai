@@ -1,0 +1,36 @@
+{
+  "champion": "screened:5:5:500:900",
+  "candidates": ["land-guarded:6:5:500:900"],
+  "seconds": 1500,
+  "warmup_seconds": 480,
+  "development": {
+    "maps": [
+      "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "maps/skirmish/[p2]Big Island (2p).tmx"
+    ],
+    "seeds": [137, 239, 341, 443, 547],
+    "control_maps": [
+      "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "maps/skirmish/[p4]Lava Maze (4p).tmx",
+      "maps/skirmish/[p6]Valley Pass (6p).tmx"
+    ],
+    "control_seeds": [2477, 2591, 2689, 2819]
+  },
+  "holdout": {
+    "land_maps": [
+      "maps/skirmish/[p3]King of the Middle (3p).tmx",
+      "maps/skirmish/[p4]Lava Vortex (4p).tmx",
+      "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx"
+    ],
+    "water_maps": [],
+    "seeds": [4537, 4663],
+    "native_seeds": [4537, 4663, 4787, 4903]
+  },
+  "gate": {
+    "minimum_win_gain_fraction": 0.15,
+    "minimum_improved_land_maps": 2,
+    "minimum_recovered_historical_timeouts": 6,
+    "native_outcome_tolerance": 2,
+    "standard_is_control": true
+  }
+}

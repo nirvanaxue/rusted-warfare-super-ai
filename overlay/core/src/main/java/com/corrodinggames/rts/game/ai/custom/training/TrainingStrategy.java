@@ -30,8 +30,12 @@ public final class TrainingStrategy implements AiStrategy {
     private static final float POOL_RADIUS = 36f;
     private static final float EXPLORED_RADIUS = 200f;
     private static final int EXPLORE_INTERVAL = 840;
+    private static final int OPENING_DEFENSE_TICKS = 10800;
 
-    private enum Mode { ADAPTIVE, COHESIVE, SIEGE, SCREENED, RUSH, BOOM }
+    private enum Mode {
+        ADAPTIVE, COHESIVE, SIEGE, SCREENED, LAND_ECONOMY, LAND_SIEGE, LAND_ASSAULT,
+        LAND_MUSTER, LAND_BATTERY, LAND_BREAKTHROUGH, LAND_GUARDED, RUSH, BOOM
+    }
 
     private record Profile(Mode mode, int attackSize, int expansion, int reserve, int siege) {
         static Profile parse(String text) {
@@ -53,6 +57,13 @@ public final class TrainingStrategy implements AiStrategy {
                 case "cohesive" -> Mode.COHESIVE;
                 case "siege" -> Mode.SIEGE;
                 case "screened" -> Mode.SCREENED;
+                case "land-economy" -> Mode.LAND_ECONOMY;
+                case "land-siege" -> Mode.LAND_SIEGE;
+                case "land-assault" -> Mode.LAND_ASSAULT;
+                case "land-muster" -> Mode.LAND_MUSTER;
+                case "land-battery" -> Mode.LAND_BATTERY;
+                case "land-breakthrough" -> Mode.LAND_BREAKTHROUGH;
+                case "land-guarded" -> Mode.LAND_GUARDED;
                 default -> throw new IllegalArgumentException("Unknown training policy: " + text);
             };
             return new Profile(mode, values[0], values[1], values[2], values[3]);
@@ -83,6 +94,11 @@ public final class TrainingStrategy implements AiStrategy {
     private int airRallyExpires;
     private int lastEnemySight;
     private int lastEnemyAir;
+    private long siegeTargetId = -1;
+    private PointF siegeTargetPosition;
+    private int siegeTargetTick;
+    private int lastFortifiedTick;
+    private boolean launchedLandAttack;
 
     public static AiDefinition definition() {
         return AiDefinition.custom(CODE, ID, "Super AI (training)", "超级 AI（训练）", TrainingStrategy::new);
@@ -136,6 +152,9 @@ public final class TrainingStrategy implements AiStrategy {
                     GameViewUtils.b(point.x, point.y, UnitMovementType.LAND) == homeLandGroup).count();
             islandOpening = homeLandGroup > 0 && pools.size() >= 2 && connectedPools * 2 <= pools.size()
                     && connected * 3 < inland * 2;
+            if (islandOpening && (improvesLandEconomy() || improvesLandSiege())) {
+                profile = new Profile(Mode.SCREENED, profile.attackSize, profile.expansion, profile.reserve, profile.siege);
+            }
             System.out.printf("RWAI_SIEGE team=%d island_opening=%s connected_pools=%d/%d land_marks=%d/%d%n",
                     team, islandOpening, connectedPools, pools.size(), connected, inland);
         }
@@ -163,6 +182,7 @@ public final class TrainingStrategy implements AiStrategy {
         List<BaseUnit> visible = context.visibleEnemies();
         boolean fortified = visible.stream().filter(unit -> unit.r().isBuildingUnit() && unit.canAttack()).count() >= 2;
         boolean airThreat = visible.stream().anyMatch(unit -> unit.r().o() == UnitMovementType.AIR);
+        boolean landEconomy = improvesLandEconomy() && !islandOpening;
         if (usesSiege()) {
             if (islandOpening) {
                 islandEconomy(context, own, visible, extractors);
@@ -171,15 +191,25 @@ public final class TrainingStrategy implements AiStrategy {
             if (profile.mode == Mode.SIEGE && context.tick() >= 6000
                     && siegeSupply(context, own, visible, army, fortified)) return;
         }
+        boolean landSiege = improvesLandSiege() && !islandOpening && hasLandSiegeTarget(context.tick());
+        boolean guardedOpening = profile.mode == Mode.LAND_GUARDED && context.tick() < OPENING_DEFENSE_TICKS;
+        float threatRadius = guardedOpening ? 590f : 440f;
+        boolean homeThreat = (landEconomy || landSiege) && visible.stream().anyMatch(enemy ->
+                enemy.canAttack() && distance(enemy.posX, enemy.posY, home.x, home.y) < threatRadius);
+        if (landEconomy && factories > 0 && !homeThreat
+                && landExpansion(context, own, visible, extractors, army)) return;
+        if (landSiege && supplyLandArtillery(context, own, army, homeThreat)) return;
 
+        float turretBuilderDistance = (mustersLandForce() || guardedOpening) && homeThreat ? 340f : 180f;
         for (OrderableUnit unit : own) {
             if (!unit.r().l() || !unit.canExecuteMovementCommands() || unit.getCurrentWaypoint() != null) continue;
             if (factories == 0 && buildNear(context, unit, UnitTypeEnum.landFactory, 78f)) return;
             if (usesSquads() && context.tick() > 2400
                     && count(own, AiUnits.turretT1()) < 1
-                    && distance(unit.posX, unit.posY, home.x, home.y) < 180f
+                    && distance(unit.posX, unit.posY, home.x, home.y) < turretBuilderDistance
                     && buildNear(context, unit, AiUnits.turretT1(), 100f)) return;
-            if (extractors < profile.expansion && capturePool(context, unit, own, visible, army >= 2)) return;
+            if (!landEconomy && extractors < profile.expansion
+                    && capturePool(context, unit, own, visible, army >= 2)) return;
             if (profile.mode == Mode.BOOM && context.tick() > 2000
                     && count(own, AiUnits.turretT1()) < Math.min(8, 2 + context.tick() / 3000)
                     && buildNear(context, unit, AiUnits.turretT1(), 130f)) return;
@@ -188,10 +218,11 @@ public final class TrainingStrategy implements AiStrategy {
             int desiredFactories = 1 + extractors / 2;
             if (factories < desiredFactories && context.credits() > 850 + profile.reserve
                     && buildNear(context, unit, UnitTypeEnum.landFactory, 140f)) return;
-            if (airFactories == 0 && context.tick() > 3600 && context.credits() > 1900 + profile.reserve
+            if ((!landEconomy || airThreat) && airFactories == 0
+                    && context.tick() > 3600 && context.credits() > 1900 + profile.reserve
                     && (fortified || extractors >= 3 || context.tick() > 10000)
                     && buildNear(context, unit, UnitTypeEnum.airFactory, 165f)) return;
-            if (usesSquads() && airFactories == 0 && context.tick() > 5000
+            if (!landEconomy && usesSquads() && airFactories == 0 && context.tick() > 5000
                     && (fortified || !hasLandAccess(context, unit)) && context.credits() > 1050
                     && buildNear(context, unit, UnitTypeEnum.airFactory, 140f)) return;
             if (usesSquads() && extractors >= 2 && army >= 8
@@ -205,7 +236,7 @@ public final class TrainingStrategy implements AiStrategy {
             if (builders < Math.min(5, 1 + extractors / 2) && (army > 1 || builders == 0)
                     && queue(context, UnitTypeEnum.builder, unit)) return;
             if (unit.r() == UnitTypeEnum.landFactory) {
-                if (fortified && army >= profile.attackSize && context.credits() >= profile.siege
+                if (!landSiege && fortified && army >= profile.attackSize && context.credits() >= profile.siege
                         && queue(context, AiUnits.resolve("c_artillery", "artillery"), unit)) return;
                 if (army >= 7 && context.credits() > 2400 + profile.reserve
                         && context.orders().tryUpgrade(unit, null)) {
@@ -236,7 +267,34 @@ public final class TrainingStrategy implements AiStrategy {
     }
 
     private boolean usesSiege() {
-        return profile.mode == Mode.SIEGE || profile.mode == Mode.SCREENED;
+        return profile.mode == Mode.SIEGE || profile.mode == Mode.SCREENED || improvesLandEconomy() || improvesLandSiege();
+    }
+
+    private boolean improvesLandEconomy() {
+        return profile.mode == Mode.LAND_ECONOMY || profile.mode == Mode.LAND_ASSAULT
+                || mustersLandForce() || usesSelectiveLandSiege();
+    }
+
+    private boolean improvesLandSiege() {
+        return profile.mode == Mode.LAND_SIEGE || profile.mode == Mode.LAND_ASSAULT || usesSelectiveLandSiege();
+    }
+
+    private boolean mustersLandForce() {
+        return profile.mode == Mode.LAND_MUSTER || profile.mode == Mode.LAND_BREAKTHROUGH;
+    }
+
+    private boolean usesSelectiveLandSiege() {
+        return profile.mode == Mode.LAND_BATTERY || profile.mode == Mode.LAND_BREAKTHROUGH
+                || profile.mode == Mode.LAND_GUARDED;
+    }
+
+    private boolean hasLandSiegeTarget(int tick) {
+        return !usesSelectiveLandSiege() || lastFortifiedTick > 0 && tick - lastFortifiedTick < 3600;
+    }
+
+    private static boolean isLandDefense(BaseUnit unit) {
+        return unit.r().isBuildingUnit() && unit.r() != UnitTypeEnum.commandCenter && unit.canAttack()
+                && unit instanceof OrderableUnit defense && defense.canAttackSurfaceUnits();
     }
 
     private void islandEconomy(AiContext context, List<OrderableUnit> own, List<BaseUnit> visible, int mines) {
@@ -340,6 +398,85 @@ public final class TrainingStrategy implements AiStrategy {
         return contacts.values().stream().anyMatch(Contact::structure);
     }
 
+    private boolean landExpansion(AiContext context, List<OrderableUnit> own, List<BaseUnit> visible,
+                                  int extractors, int army) {
+        UnitType extractor = AiUnits.extractorT1();
+        if (extractor == null) return false;
+        // Build commands spend their credits when the builder reaches the site.
+        // Leave enough in the bank for the foundation while the builder travels.
+        boolean pending = own.stream().anyMatch(unit -> {
+            var waypoint = unit.getCurrentWaypoint();
+            return waypoint != null && waypoint.getCommandType() == UnitCommandType.build
+                    && waypoint.getBuildUnitType() == extractor;
+        });
+        if (pending) return extractors < 2 || context.credits() < extractor.c() + profile.reserve;
+
+        float expansionRadius = army >= 7 ? 1160f : army >= 3 ? 835f : 440f;
+        int desiredMines = Math.min(profile.expansion, army >= 7 ? 4 : army >= 3 ? 3 : 1);
+        // Keep the first income source, then field its screen before adding more mines.
+        if (profile.mode == Mode.LAND_GUARDED && context.tick() < OPENING_DEFENSE_TICKS
+                && army < profile.attackSize + 2) {
+            desiredMines = Math.min(desiredMines, 1);
+        }
+        if (extractors < desiredMines) {
+            List<PointF> sites = pools.stream()
+                    .filter(pool -> distance(pool.x, pool.y, home.x, home.y) <= expansionRadius)
+                    .filter(pool -> own.stream().noneMatch(unit -> isExtractor(unit) && atPool(unit, pool)))
+                    .filter(pool -> visible.stream().noneMatch(enemy ->
+                            distance(pool.x, pool.y, enemy.posX, enemy.posY) < (enemy.canAttack() ? 315f : 100f)))
+                    .filter(pool -> context.canPlaceBuilding(extractor, pool.x, pool.y))
+                    .sorted(Comparator.comparingDouble(pool -> distance(pool.x, pool.y, home.x, home.y)))
+                    .toList();
+            for (OrderableUnit builder : own) {
+                if (!builder.r().l() || !builder.canExecuteMovementCommands() || builder.getCurrentWaypoint() != null
+                        || builder.findActionForUnitType(extractor, true) == null) continue;
+                for (PointF site : sites) {
+                    float reach = Math.min(54f, builder.f(extractor) * 0.8f);
+                    if (!context.canReach(builder, site.x, site.y)
+                            && !context.canReach(builder, site.x + reach, site.y)
+                            && !context.canReach(builder, site.x - reach, site.y)
+                            && !context.canReach(builder, site.x, site.y + reach)
+                            && !context.canReach(builder, site.x, site.y - reach)) continue;
+                    if (context.credits() < extractor.c()) return extractors == 0 || army >= 5;
+                    if (context.orders().tryBuildBuilding(extractor, site.x, site.y, builder)) {
+                        economyOrders++;
+                        return true;
+                    }
+                }
+            }
+        }
+
+        if (army >= 5 && context.tick() >= 5400) {
+            UnitType upgraded = AiUnits.extractorT2();
+            for (OrderableUnit mine : own) {
+                if (mine.r() == extractor && upgraded != null && idleFactory(mine)
+                        && distance(mine.posX, mine.posY, home.x, home.y) < 840f
+                        && context.orders().tryUpgrade(mine, upgraded)) {
+                    economyOrders++;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean supplyLandArtillery(AiContext context, List<OrderableUnit> own, int army, boolean homeThreat) {
+        if (context.tick() < 7200 || army < 5 || homeThreat && army < 10) return false;
+        if (context.tick() < 13200 && context.tick() >= peaceTicks && !hasScoutedStructure()) return false;
+        UnitType artillery = AiUnits.resolve("c_artillery", "artillery");
+        if (artillery == null) return false;
+        int guns = count(own, artillery);
+        int escorts = army - guns;
+        if (escorts < 5 || guns >= Math.min(5, 1 + (escorts - 5) / 4)) return false;
+        for (OrderableUnit factory : own) {
+            if (factory.r() != UnitTypeEnum.landFactory || !idleFactory(factory)
+                    || factory.getUnitAction(artillery) == null) continue;
+            if (queue(context, artillery, factory)) return true;
+            if (context.credits() < artillery.c()) return true;
+        }
+        return false;
+    }
+
     private boolean siegeSupply(AiContext context, List<OrderableUnit> own, List<BaseUnit> visible,
                                 int army, boolean fortified) {
         boolean threatened = visible.stream().anyMatch(enemy ->
@@ -396,6 +533,10 @@ public final class TrainingStrategy implements AiStrategy {
                 lastEnemyAir = tick;
             }
         }
+        if (usesSelectiveLandSiege() && !islandOpening
+                && visible.stream().filter(TrainingStrategy::isLandDefense).limit(2).count() == 2) {
+            lastFortifiedTick = tick;
+        }
         if (tick >= reportAt) {
             reportAt += 3600;
             System.out.printf("RWAI_TEAM tick=%d team=%d units=%d fighters=%d mines=%d visible=%d observed=%d orders=%d%n",
@@ -418,6 +559,8 @@ public final class TrainingStrategy implements AiStrategy {
             directSiege(context, army, visible, tick);
             return;
         }
+        if (improvesLandSiege() && tick >= peaceTicks && hasLandSiegeTarget(tick)
+                && directLandSiege(context, army, visible, tick)) return;
         if (usesSquads() && tick >= peaceTicks) {
             directSquad(context, army, visible, tick);
             return;
@@ -487,6 +630,93 @@ public final class TrainingStrategy implements AiStrategy {
                 march(context, escort, new PointF(lead.posX, lead.posY));
             }
         }
+    }
+
+    private boolean directLandSiege(AiContext context, List<OrderableUnit> army, List<BaseUnit> visible, int tick) {
+        UnitType artillery = AiUnits.resolve("c_artillery", "artillery");
+        List<OrderableUnit> battery = army.stream().filter(unit -> unit.r() == artillery).toList();
+        if (battery.isEmpty() || army.size() - battery.size() < 2) return false;
+        List<OrderableUnit> defenses = visible.stream().filter(OrderableUnit.class::isInstance)
+                .map(OrderableUnit.class::cast).filter(enemy -> enemy.r().isBuildingUnit() && enemy.canAttack())
+                .filter(enemy -> !usesSelectiveLandSiege() || isLandDefense(enemy))
+                .toList();
+        OrderableUnit lead = battery.getFirst();
+        OrderableUnit target = defenses.stream().filter(lead::canAttackUnitType)
+                .filter(enemy -> distance(lead.posX, lead.posY, enemy.posX, enemy.posY) <= lead.m()
+                        || firingPosition(context, lead, new PointF(enemy.posX, enemy.posY), lead.m() * 0.88f,
+                        defenses) != null)
+                .min(Comparator.comparingDouble(enemy -> enemy.objectId == siegeTargetId ? 0.0 :
+                        1.0 + distance(lead.posX, lead.posY, enemy.posX, enemy.posY)))
+                .orElse(null);
+        if (target != null) {
+            siegeTargetId = target.objectId;
+            siegeTargetPosition = new PointF(target.posX, target.posY);
+            siegeTargetTick = tick;
+        } else if (siegeTargetPosition == null || tick - siegeTargetTick > 900) {
+            return false;
+        }
+
+        PointF objective = siegeTargetPosition;
+        PointF leadPosition = firingPosition(context, lead, objective, lead.m() * 0.88f, defenses);
+        if (leadPosition == null) return false;
+        for (OrderableUnit gun : battery) {
+            if (target != null && distance(gun.posX, gun.posY, objective.x, objective.y) <= gun.m() - 8f) {
+                attack(context, gun, target);
+            } else {
+                PointF position = gun == lead ? leadPosition :
+                        firingPosition(context, gun, objective, gun.m() * 0.88f, defenses);
+                if (position != null) march(context, gun, position);
+            }
+        }
+
+        List<BaseUnit> threats = visible.stream().filter(enemy -> !enemy.r().isBuildingUnit() && enemy.canAttack())
+                .filter(enemy -> distance(enemy.posX, enemy.posY, lead.posX, lead.posY) < 245f
+                        || distance(enemy.posX, enemy.posY, home.x, home.y) < 320f).toList();
+        for (OrderableUnit escort : army) {
+            if (escort.r() == artillery) continue;
+            BaseUnit threat = target(context, escort, threats, false);
+            if (threat != null && (distance(escort.posX, escort.posY, threat.posX, threat.posY) <= escort.m()
+                    || defenseExposure(threat.posX, threat.posY, defenses) == 0)) {
+                attack(context, escort, threat);
+            } else if (escort.getMovementType() == UnitMovementType.AIR && target != null
+                    && escort.canAttackUnitType(target)) {
+                attack(context, escort, target);
+            } else {
+                PointF screen = firingPosition(context, escort, objective, lead.m() * 0.76f, defenses);
+                march(context, escort, screen != null ? screen : leadPosition);
+            }
+        }
+        return true;
+    }
+
+    private PointF firingPosition(AiContext context, OrderableUnit unit, PointF objective, float range,
+                                  List<OrderableUnit> defenses) {
+        double towardHome = Math.atan2(home.y - objective.y, home.x - objective.x);
+        PointF best = null;
+        double bestScore = Double.POSITIVE_INFINITY;
+        for (int slot = 0; slot < 12; slot++) {
+            double angle = towardHome + slot * Math.PI / 6.0;
+            float x = objective.x + range * (float) Math.cos(angle);
+            float y = objective.y + range * (float) Math.sin(angle);
+            if (!context.canReach(unit, x, y)) continue;
+            double score = 1400.0 * defenseExposure(x, y, defenses)
+                    + distance(unit.posX, unit.posY, x, y) + 0.6 * distance(home.x, home.y, x, y);
+            if (score < bestScore) {
+                best = new PointF(x, y);
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    private static int defenseExposure(float x, float y, List<OrderableUnit> defenses) {
+        int exposure = 0;
+        for (OrderableUnit defense : defenses) {
+            if (defense.canAttackSurfaceUnits() && distance(x, y, defense.posX, defense.posY) <= defense.m() + 25f) {
+                exposure++;
+            }
+        }
+        return exposure;
     }
 
     private void directAir(AiContext context, List<OrderableUnit> wing, List<BaseUnit> visible, int tick) {
@@ -618,7 +848,12 @@ public final class TrainingStrategy implements AiStrategy {
 
         OrderableUnit scout = army.stream().min(Comparator.comparingDouble(
                 unit -> distance(unit.posX, unit.posY, home.x, home.y) * -1.0)).orElseThrow();
-        if (army.size() < profile.attackSize) {
+        int attackSize = profile.attackSize;
+        if (mustersLandForce() && !islandOpening && tick < 18000 && !launchedLandAttack) {
+            attackSize += 5;
+            launchedLandAttack = army.size() >= attackSize;
+        }
+        if (army.size() < attackSize) {
             if (!visible.isEmpty() && scout.currentHealth < scout.maxHealth * 0.72f) {
                 march(context, scout, home);
             } else if (scout.getCurrentWaypoint() == null && visible.isEmpty()) {

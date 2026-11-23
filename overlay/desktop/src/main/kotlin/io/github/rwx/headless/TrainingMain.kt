@@ -250,6 +250,10 @@ object TrainingMain {
             val finished = own.filter { it.buildProgress >= 1f }
             val army = finished.filterIsInstance<OrderableUnit>()
                 .filter { it.canExecuteMovementCommands() && AiUnits.isCombatUnit(it) }
+            val artillery = AiUnits.resolve("c_artillery", "artillery")
+            val rivalDefenses = units(1 - side).filter {
+                it.buildProgress >= 1f && it.r().isBuildingUnit && it.canAttack()
+            }
             val rivalBase = bases[1 - side]
             val rivalLandGroup = rivalBase?.let { (x, y) -> GameViewUtils.b(x, y, UnitMovementType.LAND) }
             val ownBase = bases[side]
@@ -262,6 +266,13 @@ object TrainingMain {
                 put("unfinished", own.size - finished.size)
                 put("strength_credits", army.sumOf { it.r().c() })
                 put("idle_combat", army.count { it.currentWaypoint == null })
+                put("artillery_in_range_of_armed_structure", army.count { gun ->
+                    gun.r() == artillery && rivalDefenses.any { target ->
+                        val dx = gun.posX - target.posX
+                        val dy = gun.posY - target.posY
+                        gun.canAttackUnitType(target) && dx * dx + dy * dy <= gun.m() * gun.m()
+                    }
+                })
                 put("units", buildJsonObject {
                     finished.groupingBy { it.r().v() }.eachCount().toSortedMap()
                         .forEach { (kind, count) -> put(kind, count) }
