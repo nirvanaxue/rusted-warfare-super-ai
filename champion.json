@@ -1,0 +1,6 @@
+{
+  "policy": "cohesive:5:5:500:900",
+  "training_run": "round-02",
+  "tag": "train-v0.1.1",
+  "report": "reports/round-02.json"
+}

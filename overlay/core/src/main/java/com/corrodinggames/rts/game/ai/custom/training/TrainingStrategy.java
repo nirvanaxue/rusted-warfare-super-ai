@@ -29,14 +29,14 @@ public final class TrainingStrategy implements AiStrategy {
     private static final float EXPLORED_RADIUS = 200f;
     private static final int EXPLORE_INTERVAL = 840;
 
-    private enum Mode { ADAPTIVE, RUSH, BOOM }
+    private enum Mode { ADAPTIVE, COHESIVE, RUSH, BOOM }
 
     private record Profile(Mode mode, int attackSize, int expansion, int reserve, int siege) {
         static Profile parse(String text) {
             if (text.equals("rush")) return new Profile(Mode.RUSH, 2, 2, 100, 1600);
             if (text.equals("boom")) return new Profile(Mode.BOOM, 13, 9, 500, 1600);
             String[] parts = text.split(":", -1);
-            if (parts.length != 5 || !parts[0].equals("adaptive")) {
+            if (parts.length != 5 || !(parts[0].equals("adaptive") || parts[0].equals("cohesive"))) {
                 throw new IllegalArgumentException("Unknown training policy: " + text);
             }
             int[] values = new int[4];
@@ -46,7 +46,8 @@ public final class TrainingStrategy implements AiStrategy {
                     throw new IllegalArgumentException("Training policy parameter out of range: " + text);
                 }
             }
-            return new Profile(Mode.ADAPTIVE, values[0], values[1], values[2], values[3]);
+            Mode mode = parts[0].equals("cohesive") ? Mode.COHESIVE : Mode.ADAPTIVE;
+            return new Profile(mode, values[0], values[1], values[2], values[3]);
         }
     }
 
@@ -66,6 +67,8 @@ public final class TrainingStrategy implements AiStrategy {
     private int peaceTicks;
     private int sightings;
     private int reportAt = 3600;
+    private PointF assembly;
+    private int assemblyExpires;
 
     public static AiDefinition definition() {
         return AiDefinition.custom(CODE, ID, "Super AI (training)", "超级 AI（训练）", TrainingStrategy::new);
@@ -130,6 +133,10 @@ public final class TrainingStrategy implements AiStrategy {
         for (OrderableUnit unit : own) {
             if (!unit.r().l() || !unit.canExecuteMovementCommands() || unit.getCurrentWaypoint() != null) continue;
             if (factories == 0 && buildNear(context, unit, UnitTypeEnum.landFactory, 78f)) return;
+            if (profile.mode == Mode.COHESIVE && context.tick() > 2400
+                    && count(own, AiUnits.turretT1()) < 1
+                    && distance(unit.posX, unit.posY, home.x, home.y) < 180f
+                    && buildNear(context, unit, AiUnits.turretT1(), 100f)) return;
             if (extractors < profile.expansion && capturePool(context, unit, own, visible, army >= 2)) return;
             if (profile.mode == Mode.BOOM && context.tick() > 2000
                     && count(own, AiUnits.turretT1()) < Math.min(8, 2 + context.tick() / 3000)
@@ -142,6 +149,12 @@ public final class TrainingStrategy implements AiStrategy {
             if (airFactories == 0 && context.tick() > 3600 && context.credits() > 1900 + profile.reserve
                     && (fortified || extractors >= 3 || context.tick() > 10000)
                     && buildNear(context, unit, UnitTypeEnum.airFactory, 165f)) return;
+            if (profile.mode == Mode.COHESIVE && airFactories == 0 && context.tick() > 5000
+                    && (fortified || !hasLandAccess(context, unit)) && context.credits() > 1050
+                    && buildNear(context, unit, UnitTypeEnum.airFactory, 140f)) return;
+            if (profile.mode == Mode.COHESIVE && extractors >= 2 && army >= 8
+                    && count(own, AiUnits.fabricatorT1()) < 2 && context.credits() > 2600 + profile.reserve
+                    && buildNear(context, unit, AiUnits.fabricatorT1(), 118f)) return;
         }
 
         // Limit one economic order per economy callback so costs reserved by
@@ -200,6 +213,10 @@ public final class TrainingStrategy implements AiStrategy {
                 explored.put(index, tick);
             }
         }
+        if (profile.mode == Mode.COHESIVE && tick >= peaceTicks) {
+            directSquad(context, army, visible, tick);
+            return;
+        }
         boolean boomDefense = profile.mode == Mode.BOOM && tick < 18000 && army.size() < profile.attackSize;
         for (OrderableUnit unit : army) {
             BaseUnit defense = target(context, unit, visible, true);
@@ -214,6 +231,86 @@ public final class TrainingStrategy implements AiStrategy {
                 combatOrders++;
             }
         }
+    }
+
+    private void directSquad(AiContext context, List<OrderableUnit> army, List<BaseUnit> visible, int tick) {
+        List<BaseUnit> intruders = visible.stream()
+                .filter(enemy -> distance(enemy.posX, enemy.posY, home.x, home.y) < 440f).toList();
+        if (!intruders.isEmpty()) {
+            for (OrderableUnit unit : army) {
+                BaseUnit defense = target(context, unit, intruders, false);
+                if (defense != null) attack(context, unit, defense);
+            }
+            return;
+        }
+
+        OrderableUnit scout = army.stream().min(Comparator.comparingDouble(
+                unit -> distance(unit.posX, unit.posY, home.x, home.y) * -1.0)).orElseThrow();
+        if (army.size() < profile.attackSize) {
+            if (!visible.isEmpty() && scout.currentHealth < scout.maxHealth * 0.72f) {
+                march(context, scout, home);
+            } else if (scout.getCurrentWaypoint() == null && visible.isEmpty()) {
+                PointF next = scoutGoal(context, scout, tick);
+                if (next != null) {
+                    context.orders().move(next.x, next.y, scout);
+                    combatOrders++;
+                }
+            }
+            for (OrderableUnit unit : army) {
+                if (unit != scout && distance(unit.posX, unit.posY, home.x, home.y) > 215f) {
+                    march(context, unit, home);
+                }
+            }
+            return;
+        }
+
+        BaseUnit front = target(context, scout, visible, false);
+        if (front == null && (assembly == null || tick >= assemblyExpires
+                || distance(scout.posX, scout.posY, assembly.x, assembly.y) < 145f)) {
+            assembly = scoutGoal(context, scout, tick);
+            assemblyExpires = tick + 950;
+        }
+        if (front == null) {
+            if (assembly != null) for (OrderableUnit unit : army) march(context, unit, assembly);
+            return;
+        }
+
+        PointF objective = new PointF(front.posX, front.posY);
+        double defenders = visible.stream().filter(BaseUnit::canAttack)
+                .filter(enemy -> distance(enemy.posX, enemy.posY, objective.x, objective.y) < 370f)
+                .mapToDouble(enemy -> enemy.r().isBuildingUnit() ? 2.4 : 1.0).sum();
+        double ready = army.stream().filter(unit -> unit.currentHealth > unit.maxHealth * 0.42f)
+                .mapToDouble(unit -> unit.r().c() >= 750 ? 1.65 : 1.0).sum();
+        boolean engage = ready > defenders * 1.2 || (tick > 27000 && ready > defenders * 0.9);
+        double frontDistance = Math.max(1.0, distance(home.x, home.y, objective.x, objective.y));
+        float margin = (float) Math.min(0.55, 360.0 / frontDistance);
+        PointF staging = new PointF(objective.x + (home.x - objective.x) * margin,
+                objective.y + (home.y - objective.y) * margin);
+
+        for (OrderableUnit unit : army) {
+            boolean air = unit.r().o() == UnitMovementType.AIR;
+            boolean artillery = AiUnits.isAnyOf(unit.r(), AiUnits.resolve("c_artillery", "artillery"));
+            if ((engage || air || artillery) && unit.canAttackUnitType(front)) {
+                attack(context, unit, front);
+            } else {
+                march(context, unit, staging);
+            }
+        }
+    }
+
+    private void march(AiContext context, OrderableUnit unit, PointF destination) {
+        var waypoint = unit.getCurrentWaypoint();
+        if (waypoint != null && waypoint.getCommandType() == UnitCommandType.attackMove
+                && distance(waypoint.getTargetX(), waypoint.getTargetY(), destination.x, destination.y) < 35f) return;
+        if (!context.canReach(unit, destination.x, destination.y)) return;
+        context.orders().attackMove(destination.x, destination.y, unit);
+        combatOrders++;
+    }
+
+    private boolean hasLandAccess(AiContext context, OrderableUnit builder) {
+        int reachable = 0;
+        for (PointF pool : pools) if (context.canReach(builder, pool.x, pool.y)) reachable++;
+        return reachable * 3 >= pools.size() * 2;
     }
 
     private void directAttack(AiContext context, OrderableUnit unit, List<BaseUnit> visible, int tick) {

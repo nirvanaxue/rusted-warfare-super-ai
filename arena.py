@@ -23,6 +23,11 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def default_policy():
+    path = ROOT / "champion.json"
+    return read(path)["policy"] if path.is_file() else BASE
+
+
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     # Match directories and the coordinator each have a single writer.
@@ -93,10 +98,16 @@ def verify_replay(directory, result):
         *launch_arguments(directory),
         "--verify-replay", replay_name, str(result["ticks"]),
     ]
-    with (directory / "replay-check.log").open("wb") as log:
+    log_path = directory / "replay-check.log"
+    with log_path.open("wb") as log:
         completed = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
                                    timeout=120, check=False)
-    return completed.returncode == 0
+    if completed.returncode != 0:
+        return False
+    report = log_path.read_text(encoding="utf-8", errors="replace")
+    return ("RWAI_REPLAY_OK" in report and "end of replay block found" in report
+            and "checksums don't match" not in report
+            and "This replay might be out of sync" not in report)
 
 
 def spec(map_name, left, right, seed, seconds, wall_seconds=600, peace_seconds=0):
@@ -135,11 +146,15 @@ def make_plan(config, duration, champion=BASE):
     fields = champion.split(":")
     attack, expansion, reserve, siege = map(int, fields[1:])
     candidates = [champion]
-    for index, adjustment in enumerate((1, 1, 250, 300)):
-        for direction in (-1, 1):
-            values = [attack, expansion, reserve, siege]
-            values[index] = max(1, values[index] + direction * adjustment)
-            candidates.append("adaptive:" + ":".join(map(str, values)))
+    if "candidates" in config:
+        candidates.extend(config["candidates"])
+    else:
+        for index, adjustment in enumerate((1, 1, 250, 300)):
+            for direction in (-1, 1):
+                values = [attack, expansion, reserve, siege]
+                values[index] = max(1, values[index] + direction * adjustment)
+                candidates.append(fields[0] + ":" + ":".join(map(str, values)))
+    candidates = list(dict.fromkeys(candidates))
     jobs = []
     # Candidate and champion see the exact same schedule. Interleave them so an
     # interruption can still leave complete paired observations.
@@ -174,8 +189,17 @@ def summarize(directory, plan):
         else:
             group["timeouts" if result["outcome"] == "timeout" else "draws"] += 1
     rows = [{"split": k[0], "policy": k[1], "opponent": k[2], **v} for k, v in sorted(results.items())]
-    return {"completed": sum(row["matches"] for row in rows), "scheduled": len(plan["jobs"]),
-            "errors": errors, "rows": rows, "selected": plan.get("selected")}
+    completed = sum(row["matches"] for row in rows)
+    deployable = plan["champion"]
+    selected = plan.get("selected")
+    if selected and selected != deployable and completed == len(plan["jobs"]):
+        # Holdout performance is a release gate only. Its results never feed the search.
+        pairs = [(results[("holdout", selected, opponent)], results[("holdout", deployable, opponent)])
+                 for opponent in OPPONENTS]
+        if all(new["matches"] == old["matches"] > 0 and new["wins"] >= old["wins"] for new, old in pairs):
+            deployable = selected
+    return {"completed": completed, "scheduled": len(plan["jobs"]), "errors": errors, "rows": rows,
+            "selected": selected, "deployable": deployable}
 
 
 def select_policy(directory, plan):
@@ -204,21 +228,22 @@ def select_policy(directory, plan):
 
 def queue_holdout(plan):
     plan["selected"] = plan["selected"] if plan.get("selected") else plan["champion"]
+    policies = list(dict.fromkeys((plan["selected"], plan["champion"])))
     for name in plan["holdout"]:
         for opponent in OPPONENTS:
             for seed in plan["holdout_seeds"]:
                 for side in (0, 1):
-                    candidate = plan["selected"]
-                    sides = (candidate, opponent) if side == 0 else (opponent, candidate)
-                    plan["jobs"].append({"candidate": candidate, "opponent": opponent, "side": side,
-                                         "split": "holdout", "match": spec(name, *sides, seed, plan["seconds"])})
+                    for candidate in policies:
+                        sides = (candidate, opponent) if side == 0 else (opponent, candidate)
+                        plan["jobs"].append({"candidate": candidate, "opponent": opponent, "side": side,
+                                             "split": "holdout", "match": spec(name, *sides, seed, plan["seconds"])})
         for side in (0, 1):
-            candidate = plan["selected"]
-            sides = (candidate, "boom") if side == 0 else ("boom", candidate)
-            peace_seconds = min(480, plan["seconds"] // 3)
-            plan["jobs"].append({"candidate": candidate, "opponent": "boom", "side": side, "split": "late-game",
-                                 "match": spec(name, *sides, plan["holdout_seeds"][0],
-                                               plan["seconds"], peace_seconds=peace_seconds)})
+            for candidate in policies:
+                sides = (candidate, "boom") if side == 0 else ("boom", candidate)
+                peace_seconds = min(480, plan["seconds"] // 3)
+                plan["jobs"].append({"candidate": candidate, "opponent": "boom", "side": side, "split": "late-game",
+                                     "match": spec(name, *sides, plan["holdout_seeds"][0],
+                                                   plan["seconds"], peace_seconds=peace_seconds)})
 
 
 @contextmanager
@@ -273,8 +298,9 @@ def train(directory, config_path, workers, hours, resume):
         else:
             if plan_file.exists():
                 raise RuntimeError("This run already exists. Use resume or a new --run name.")
-            config = read(config_path)
-            plan = make_plan(config, hours * 3600, config.get("champion", BASE))
+            config = read(config_path or ROOT / "training.json")
+            champion = config.get("champion", BASE) if config_path else default_policy()
+            plan = make_plan(config, hours * 3600, champion)
         (directory / "stop.request").unlink(missing_ok=True)
         started = time.monotonic()
         deadline = started + (hours * 3600 if resume else plan["budget"])
@@ -302,7 +328,7 @@ def main():
     check.add_argument("--seconds", type=int, default=120)
     match = sub.add_parser("match")
     match.add_argument("--map", required=True)
-    match.add_argument("--left", default=BASE)
+    match.add_argument("--left", default=default_policy())
     match.add_argument("--right", default="impossible")
     match.add_argument("--seed", type=int, default=7)
     match.add_argument("--seconds", type=int, default=1200)
@@ -311,11 +337,14 @@ def main():
     for name in ("train", "resume"):
         command = sub.add_parser(name)
         command.add_argument("--run", required=True)
-        command.add_argument("--config", type=Path, default=ROOT / "training.json")
+        command.add_argument("--config", type=Path)
         command.add_argument("--workers", type=int, choices=range(1, 9), default=4)
         command.add_argument("--hours", type=float, default=8)
     for name in ("status", "stop"):
         sub.add_parser(name).add_argument("--run", required=True)
+    replay = sub.add_parser("verify-replay")
+    replay.add_argument("--run", required=True)
+    replay.add_argument("--match", type=int, help="Match index within a batch")
     options = parser.parse_args()
     run_name = getattr(options, "run", None) or f"{options.command}-{time.time_ns()}"
     if not run_name or any(not (c.isascii() and (c.isalnum() or c in "-_")) for c in run_name):
@@ -332,13 +361,25 @@ def main():
             parser.error("unknown training run")
         (directory / "stop.request").touch()
         result = {"state": "stop requested"}
+    elif options.command == "verify-replay":
+        match_index = options.match
+        if match_index is not None:
+            if match_index < 0:
+                parser.error("--match requires a non-negative match index")
+            directory = job(directory, match_index)
+        recorded = read(directory / "result.json")
+        if recorded["status"] != "valid":
+            parser.error("The match has no valid recorded result")
+        success = verify_replay(directory, recorded)
+        result = {"status": "valid" if success else "error", "replay": recorded["replay"],
+                  "replay_verified": success}
     else:
         with coordinator_lock(directory):
             if (directory / "match.json").exists():
                 parser.error("match run exists. Use a different --run name.")
             if options.command == "check":
                 result = run_match(spec(read(ROOT / "training.json")["development"][0],
-                                        BASE, "rush", 7, options.seconds), directory)
+                                        default_policy(), "rush", 7, options.seconds), directory)
                 if result["status"] == "valid":
                     result["replay_verified"] = verify_replay(directory, result)
                     if not result["replay_verified"]:

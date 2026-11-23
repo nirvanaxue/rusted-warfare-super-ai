@@ -1,0 +1,634 @@
+{
+  "run": "round-02",
+  "engine_fingerprint": "5b5ab9d8879ec50bb720d8ceaac0936ed75b4b582026ad77e9549e481f83882b",
+  "verification_engine_fingerprint": "515dba688fc505e1873520d9c786d607c39522178cdc866ad56d9333b058f3a2",
+  "verification_note": "Rebuilt after changing the replay-check stepping loop. The match code and profiles were unchanged.",
+  "training_config": "training-cohesive.json",
+  "simulation_seconds": 1500,
+  "version_before": "adaptive:3:5:650:900",
+  "median_match_wall_seconds": 6.61,
+  "match_counts": {
+    "development": 96,
+    "holdout": 180,
+    "late-game": 12
+  },
+  "completed": 288,
+  "scheduled": 288,
+  "errors": 0,
+  "rows": [
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 4,
+      "losses": 4
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 2,
+      "losses": 4
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 1
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 8,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:7:6:500:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 2
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:7:6:500:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 7,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:7:6:500:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 8,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:9:5:750:1100",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 2,
+      "losses": 5
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:9:5:750:1100",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 7,
+      "losses": 1
+    },
+    {
+      "split": "development",
+      "policy": "cohesive:9:5:750:1100",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 8,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 0
+    },
+    {
+      "split": "holdout",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "matches": 30,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 15,
+      "losses": 15
+    },
+    {
+      "split": "holdout",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "matches": 30,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 26,
+      "losses": 3
+    },
+    {
+      "split": "holdout",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "matches": 30,
+      "wins": 5,
+      "draws": 0,
+      "timeouts": 24,
+      "losses": 1
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 30,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 25,
+      "losses": 3
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "matches": 30,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 24,
+      "losses": 4
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "matches": 30,
+      "wins": 18,
+      "draws": 0,
+      "timeouts": 12,
+      "losses": 0
+    },
+    {
+      "split": "late-game",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "matches": 6,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 2,
+      "losses": 3
+    },
+    {
+      "split": "late-game",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 6,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 4,
+      "losses": 1
+    }
+  ],
+  "selected": "cohesive:5:5:500:900",
+  "deployable": "cohesive:5:5:500:900",
+  "holdout_by_map": [
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 2
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 4
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 6
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 7
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 3
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "outcome": "loss",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 5
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 4
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 8
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 2
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 3
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 6
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 9
+    }
+  ],
+  "late_game_cases": [
+    {
+      "match": "match-0156",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "candidate": "cohesive:5:5:500:900",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        75,
+        74
+      ]
+    },
+    {
+      "match": "match-0157",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "candidate": "adaptive:3:5:650:900",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        76,
+        74
+      ]
+    },
+    {
+      "match": "match-0158",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "candidate": "cohesive:5:5:500:900",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        75,
+        74
+      ]
+    },
+    {
+      "match": "match-0159",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "candidate": "adaptive:3:5:650:900",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        75,
+        74
+      ]
+    },
+    {
+      "match": "match-0220",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "candidate": "cohesive:5:5:500:900",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        53,
+        50
+      ]
+    },
+    {
+      "match": "match-0221",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "candidate": "adaptive:3:5:650:900",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        47,
+        50
+      ]
+    },
+    {
+      "match": "match-0222",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "candidate": "cohesive:5:5:500:900",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        54,
+        54
+      ]
+    },
+    {
+      "match": "match-0223",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "candidate": "adaptive:3:5:650:900",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        54,
+        54
+      ]
+    },
+    {
+      "match": "match-0284",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "candidate": "cohesive:5:5:500:900",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        43,
+        50
+      ]
+    },
+    {
+      "match": "match-0285",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "candidate": "adaptive:3:5:650:900",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        47,
+        50
+      ]
+    },
+    {
+      "match": "match-0286",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "candidate": "cohesive:5:5:500:900",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "win",
+      "units_at_eight_minutes": [
+        41,
+        54
+      ]
+    },
+    {
+      "match": "match-0287",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "candidate": "adaptive:3:5:650:900",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "win",
+      "units_at_eight_minutes": [
+        41,
+        54
+      ]
+    }
+  ],
+  "verified_replays": [
+    {
+      "case": "runs/round-01/match-0246",
+      "replay": "replays/match.replay",
+      "sha256": "1d9e09925d3c460d4f8ff74030283067774126fa54ba3015432beab27814c4ae",
+      "ticks": 57269,
+      "native_end_marker_verified": true,
+      "matching_checksum_messages": 266
+    },
+    {
+      "case": "runs/round-02/match-0041",
+      "replay": "replays/match.replay",
+      "sha256": "36b914d425620f281d83d266214c3fe335b2a9846d884a3f133920652844fa68",
+      "ticks": 80556,
+      "native_end_marker_verified": true,
+      "matching_checksum_messages": 800
+    },
+    {
+      "case": "runs/cohesive-smoke",
+      "replay": "replays/match.replay",
+      "sha256": "8a659fac26ca3d711f7c8dbe6ced4a5aa838aa8ee4f3209c342f76db05682a2b",
+      "ticks": 90000,
+      "native_end_marker_verified": true,
+      "matching_checksum_messages": 736
+    }
+  ]
+}

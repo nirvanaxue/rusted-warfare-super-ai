@@ -190,12 +190,17 @@ object TrainingMain {
         check(engine.replayEngine.loadReplay(filename)) { "Native replay reader rejected $filename" }
         engine.isStopped = false
         engine.isPaused = false
-        repeat(expectedTick + 120) {
-            if (!engine.replayEngine.isReplaying || engine.currentTick >= expectedTick) return@repeat
+        var remainingSteps = expectedTick * 4 + 3600
+        // A render-loop step need not advance the simulation by one tick.
+        // Step beyond the recorded stop tick so playback can consume its end block.
+        while (engine.replayEngine.isReplaying && engine.currentTick < expectedTick + 2) {
+            check(remainingSteps-- > 0) {
+                "Replay did not reach its end marker near tick $expectedTick"
+            }
             session.step()
         }
-        check(engine.currentTick >= expectedTick - 1) {
-            "Replay stopped at ${engine.currentTick} before recorded tick $expectedTick"
+        check(engine.currentTick in (expectedTick - 1)..(expectedTick + 60)) {
+            "Replay stopped at ${engine.currentTick}, expected tick $expectedTick"
         }
         check(engine.replayEngine.lastCommandTick >= 0) { "Replay contained no applied commands" }
         println("RWAI_REPLAY_OK tick=${engine.currentTick} command_tick=${engine.replayEngine.lastCommandTick}")
