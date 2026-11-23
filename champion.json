@@ -1,6 +1,6 @@
 {
-  "policy": "cohesive:5:5:500:900",
-  "training_run": "round-02",
-  "tag": "train-v0.1.1",
-  "report": "reports/round-02.json"
+  "policy": "screened:5:5:500:900",
+  "training_run": "round-03-screened",
+  "tag": "train-v0.1.2",
+  "report": "reports/round-03.json"
 }

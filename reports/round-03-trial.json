@@ -1,0 +1,594 @@
+{
+  "run": "round-03",
+  "config": "training-siege.json",
+  "engine_fingerprint": "4e433f13978e9ca6d12eca3c62edcdd036c9cd287688bbb71fe9e935014652b1",
+  "completed": 328,
+  "scheduled": 328,
+  "errors": 0,
+  "rows": [
+    {
+      "split": "development",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 9,
+      "losses": 2
+    },
+    {
+      "split": "development",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 7,
+      "losses": 2
+    },
+    {
+      "split": "development",
+      "policy": "siege:7:6:700:1100",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 4
+    },
+    {
+      "split": "development-late",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 7,
+      "losses": 3
+    },
+    {
+      "split": "development-late",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 3
+    },
+    {
+      "split": "development-late",
+      "policy": "siege:7:6:700:1100",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 4
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 27,
+      "losses": 4
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "matches": 32,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 30,
+      "losses": 2
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "matches": 32,
+      "wins": 14,
+      "draws": 0,
+      "timeouts": 18,
+      "losses": 0
+    },
+    {
+      "split": "holdout",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 4,
+      "draws": 0,
+      "timeouts": 21,
+      "losses": 7
+    },
+    {
+      "split": "holdout",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "matches": 32,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 18,
+      "losses": 14
+    },
+    {
+      "split": "holdout",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "matches": 32,
+      "wins": 9,
+      "draws": 0,
+      "timeouts": 23,
+      "losses": 0
+    },
+    {
+      "split": "late-game",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 29,
+      "losses": 3
+    },
+    {
+      "split": "late-game",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 17,
+      "draws": 0,
+      "timeouts": 8,
+      "losses": 7
+    }
+  ],
+  "selected": "siege:5:5:500:900",
+  "deployable": "cohesive:5:5:500:900",
+  "focus_gate": {
+    "passed": false,
+    "regression_ok": false,
+    "thresholds": {
+      "warmup_seconds": 480,
+      "win_gain_fraction": 0.15,
+      "improved_maps": 2
+    },
+    "comparisons": {
+      "holdout": {
+        "matches_per_policy": 32,
+        "win_gain": 3,
+        "loss_change": 3,
+        "wins_by_map_delta": {
+          "maps/skirmish/[p4]Islands (4p).tmx": 4,
+          "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": 0,
+          "maps/skirmish/[p2]Two_cold_sides (2p).tmx": -1,
+          "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx": 0
+        },
+        "wins_by_side_delta": [
+          -1,
+          4
+        ],
+        "win_gain_fraction": 0.09375,
+        "improved_maps": 1,
+        "passed": false
+      },
+      "late-game": {
+        "matches_per_policy": 32,
+        "win_gain": 17,
+        "loss_change": 4,
+        "wins_by_map_delta": {
+          "maps/skirmish/[p4]Islands (4p).tmx": 8,
+          "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": 8,
+          "maps/skirmish/[p2]Two_cold_sides (2p).tmx": 1,
+          "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx": 0
+        },
+        "wins_by_side_delta": [
+          9,
+          8
+        ],
+        "win_gain_fraction": 0.53125,
+        "improved_maps": 3,
+        "passed": false
+      }
+    }
+  },
+  "heldout_by_map": [
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 1
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 7
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 3
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 5
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 6
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 2
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 3
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 2
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 6
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 2
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 6
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 7
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 1
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 4
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 7
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 1
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 5
+    },
+    {
+      "split": "holdout",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 3
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 3
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 5
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 3
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 5
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 4
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 3
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 8
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "split": "late-game",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "siege:5:5:500:900",
+      "opponent": "boom",
+      "outcome": "win",
+      "count": 8
+    }
+  ],
+  "promoted": false
+}

@@ -1,7 +1,7 @@
 """Run the RWX training arena locally. Python 3.12+, standard library only."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 import hashlib
@@ -92,13 +92,13 @@ def run_match(spec, directory):
     return result
 
 
-def verify_replay(directory, result):
+def verify_replay(directory, result, *, inspect=False):
     replay_name = Path(result["replay"]).name
     command = [
         *launch_arguments(directory),
-        "--verify-replay", replay_name, str(result["ticks"]),
+        "--inspect-replay" if inspect else "--verify-replay", replay_name, str(result["ticks"]),
     ]
-    log_path = directory / "replay-check.log"
+    log_path = directory / ("replay-inspection.log" if inspect else "replay-check.log")
     with log_path.open("wb") as log:
         completed = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
                                    timeout=120, check=False)
@@ -143,6 +143,14 @@ def make_plan(config, duration, champion=BASE):
         raise ValueError("Development and holdout maps must be disjoint")
     if config["holdout"] and not config["holdout_seeds"]:
         raise ValueError("Holdout maps require at least one seed")
+    focus = config.get("boom_focus")
+    if focus and (not 0 < focus["warmup_seconds"] < config["seconds"]
+                  or not 0 < focus["win_gain_fraction"] <= 1
+                  or not 2 <= focus["improved_maps"] <= len(config["holdout"])
+                  or len(config["holdout_seeds"]) < 2
+                  or focus.get("control_loss_tolerance", 0) < 0
+                  or set(config["seeds"]) & set(config["holdout_seeds"])):
+        raise ValueError("Boom-focused validation needs a warm-up, independent seeds, and multiple holdout maps")
     fields = champion.split(":")
     attack, expansion, reserve, siege = map(int, fields[1:])
     candidates = [champion]
@@ -158,17 +166,21 @@ def make_plan(config, duration, champion=BASE):
     jobs = []
     # Candidate and champion see the exact same schedule. Interleave them so an
     # interruption can still leave complete paired observations.
-    fixtures = [(name, opponent, seed, side)
-                for name in config["development"] for opponent in OPPONENTS
-                for seed in config["seeds"] for side in (0, 1)]
-    for name, opponent, seed, side in fixtures:
-        for candidate in candidates:
-            sides = (candidate, opponent) if side == 0 else (opponent, candidate)
-            jobs.append({"candidate": candidate, "opponent": opponent, "side": side, "split": "development",
-                         "match": spec(name, *sides, seed, config["seconds"])})
+    suites = [("development", opponent, 0) for opponent in OPPONENTS]
+    if focus:
+        suites = [("development", "boom", 0),
+                  ("development-late", "boom", focus["warmup_seconds"])]
+    for name in config["development"]:
+        for split, opponent, peace in suites:
+            for seed in config["seeds"]:
+                for side in (0, 1):
+                    for candidate in candidates:
+                        sides = (candidate, opponent) if side == 0 else (opponent, candidate)
+                        jobs.append({"candidate": candidate, "opponent": opponent, "side": side, "split": split,
+                                     "match": spec(name, *sides, seed, config["seconds"], peace_seconds=peace)})
     return {"jobs": jobs, "holdout": config["holdout"], "holdout_seeds": config["holdout_seeds"],
             "seconds": config["seconds"], "budget": duration,
-            "champion": champion, "fingerprint": engine_fingerprint()}
+            "champion": champion, "fingerprint": engine_fingerprint(), "boom_focus": focus}
 
 
 def summarize(directory, plan):
@@ -192,17 +204,90 @@ def summarize(directory, plan):
     completed = sum(row["matches"] for row in rows)
     deployable = plan["champion"]
     selected = plan.get("selected")
+    gate = None
     if selected and selected != deployable and completed == len(plan["jobs"]):
         # Holdout performance is a release gate only. Its results never feed the search.
         pairs = [(results[("holdout", selected, opponent)], results[("holdout", deployable, opponent)])
                  for opponent in OPPONENTS]
-        if all(new["matches"] == old["matches"] > 0 and new["wins"] >= old["wins"] for new, old in pairs):
+        regression_ok = all(new["matches"] == old["matches"] > 0 and new["wins"] >= old["wins"]
+                            for new, old in pairs)
+        if plan.get("boom_focus"):
+            tolerance = plan["boom_focus"].get("control_loss_tolerance")
+            if tolerance is not None:
+                regression_ok = regression_ok and all(
+                    new["losses"] <= old["losses"] + tolerance
+                    for opponent, (new, old) in zip(OPPONENTS, pairs) if opponent != "boom"
+                )
+            gate = focused_holdout(directory, plan, selected, regression_ok)
+        if regression_ok and (gate is None or gate["passed"]):
             deployable = selected
     return {"completed": completed, "scheduled": len(plan["jobs"]), "errors": errors, "rows": rows,
-            "selected": selected, "deployable": deployable}
+            "selected": selected, "deployable": deployable, "focus_gate": gate}
+
+
+def boom_outcomes(directory, plan, splits):
+    scores = defaultdict(dict)
+    for index, item in enumerate(plan["jobs"]):
+        if item["split"] not in splits or item["opponent"] != "boom" or not valid(directory, index):
+            continue
+        result = read(job(directory, index) / "result.json")
+        fixture = (item["match"]["map"], item["match"]["seed"], item["side"])
+        group = scores[(item["split"], item["candidate"])]
+        if fixture in group:
+            raise ValueError(f"Duplicate fixture: {fixture} in {item['split']}")
+        group[fixture] = (1 if result["winner"] == item["side"] else -1) if result["outcome"] == "win" else 0
+    return scores
+
+
+def paired_boom_margin(candidate, reference):
+    if not reference or candidate.keys() != reference.keys():
+        return None
+    by_map, by_side = Counter(), Counter()
+    for fixture, old in reference.items():
+        gain = int(candidate[fixture] == 1) - int(old == 1)
+        by_map[fixture[0]] += gain
+        by_side[fixture[2]] += gain
+    return {"matches_per_policy": len(reference), "win_gain": sum(by_map.values()),
+            "loss_change": sum(value == -1 for value in candidate.values()) - sum(
+                value == -1 for value in reference.values()),
+            "wins_by_map_delta": dict(by_map), "wins_by_side_delta": [by_side[side] for side in (0, 1)]}
+
+
+def focused_holdout(directory, plan, selected, regression_ok):
+    focus = plan["boom_focus"]
+    splits = ("holdout", "late-game")
+    scores = boom_outcomes(directory, plan, splits)
+    comparisons = {}
+    for split in splits:
+        margin = paired_boom_margin(scores[(split, selected)], scores[(split, plan["champion"])])
+        if margin is None:
+            comparisons[split] = {"passed": False, "reason": "missing paired results"}
+            continue
+        fraction = margin["win_gain"] / margin["matches_per_policy"]
+        improved_maps = sum(gain > 0 for gain in margin["wins_by_map_delta"].values())
+        passed = (fraction >= focus["win_gain_fraction"] and margin["loss_change"] <= 0
+                  and improved_maps >= focus["improved_maps"] and min(margin["wins_by_side_delta"]) > 0)
+        comparisons[split] = {**margin, "win_gain_fraction": fraction,
+                              "improved_maps": improved_maps, "passed": passed}
+    return {"passed": regression_ok and all(row["passed"] for row in comparisons.values()),
+            "regression_ok": regression_ok, "thresholds": focus, "comparisons": comparisons}
 
 
 def select_policy(directory, plan):
+    if plan.get("boom_focus"):
+        splits = ("development", "development-late")
+        scores = boom_outcomes(directory, plan, splits)
+        champion = plan["champion"]
+        changes = []
+        for candidate in {item["candidate"] for item in plan["jobs"]} - {champion}:
+            margins = [paired_boom_margin(scores[(split, candidate)], scores[(split, champion)])
+                       for split in splits]
+            if any(margin is None or margin["win_gain"] <= 0 for margin in margins):
+                continue
+            gains = [margin["win_gain"] for margin in margins]
+            losses = sum(margin["loss_change"] for margin in margins)
+            changes.append((min(gains), sum(gains), -losses, candidate))
+        return max(changes)[-1] if changes else champion
     scores = defaultdict(dict)
     for index, item in enumerate(plan["jobs"]):
         if item["split"] != "development" or not valid(directory, index):
@@ -229,6 +314,9 @@ def select_policy(directory, plan):
 def queue_holdout(plan):
     plan["selected"] = plan["selected"] if plan.get("selected") else plan["champion"]
     policies = list(dict.fromkeys((plan["selected"], plan["champion"])))
+    focus = plan.get("boom_focus")
+    late_seeds = plan["holdout_seeds"] if focus else plan["holdout_seeds"][:1]
+    peace_seconds = focus["warmup_seconds"] if focus else min(480, plan["seconds"] // 3)
     for name in plan["holdout"]:
         for opponent in OPPONENTS:
             for seed in plan["holdout_seeds"]:
@@ -237,13 +325,12 @@ def queue_holdout(plan):
                         sides = (candidate, opponent) if side == 0 else (opponent, candidate)
                         plan["jobs"].append({"candidate": candidate, "opponent": opponent, "side": side,
                                              "split": "holdout", "match": spec(name, *sides, seed, plan["seconds"])})
-        for side in (0, 1):
-            for candidate in policies:
-                sides = (candidate, "boom") if side == 0 else ("boom", candidate)
-                peace_seconds = min(480, plan["seconds"] // 3)
-                plan["jobs"].append({"candidate": candidate, "opponent": "boom", "side": side, "split": "late-game",
-                                     "match": spec(name, *sides, plan["holdout_seeds"][0],
-                                                   plan["seconds"], peace_seconds=peace_seconds)})
+        for seed in late_seeds:
+            for side in (0, 1):
+                for candidate in policies:
+                    sides = (candidate, "boom") if side == 0 else ("boom", candidate)
+                    plan["jobs"].append({"candidate": candidate, "opponent": "boom", "side": side, "split": "late-game",
+                                         "match": spec(name, *sides, seed, plan["seconds"], peace_seconds=peace_seconds)})
 
 
 @contextmanager

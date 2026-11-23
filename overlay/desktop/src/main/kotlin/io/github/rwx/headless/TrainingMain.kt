@@ -3,8 +3,14 @@ package io.github.rwx.headless
 import com.corrodinggames.rts.game.PlayerTeam
 import com.corrodinggames.rts.game.ai.AIController
 import com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy
+import com.corrodinggames.rts.game.ai.custom.util.AiUnits
 import com.corrodinggames.rts.game.ai.strategy.AiContext
+import com.corrodinggames.rts.game.units.BaseUnit
+import com.corrodinggames.rts.game.units.OrderableUnit
+import com.corrodinggames.rts.game.units.UnitMovementType
+import com.corrodinggames.rts.game.units.UnitTypeEnum
 import com.corrodinggames.rts.gameFramework.GameEngine
+import com.corrodinggames.rts.gameFramework.utility.GameViewUtils
 import io.github.rwx.PlatformStorage
 import io.github.rwx.app.AppOptions
 import io.github.rwx.di.coreModule
@@ -14,6 +20,7 @@ import io.github.rwx.render.frame.GameViewport
 import io.github.rwx.ui.BattleRoomUiBridge
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.put
 import org.koin.core.context.GlobalContext
 import org.koin.dsl.module
@@ -36,11 +43,12 @@ object TrainingMain {
                 LocaleSettings.initialize()
                 koin.get<HeadlessGameSession>().use { session ->
                     val engine = session.preload(viewport)
-                    if (args.firstOrNull() == "--verify-replay") {
-                        require(args.size == 3) { "Expected --verify-replay filename expected ticks" }
-                        verifyReplay(session, engine, args[1], args[2].toInt())
-                    } else {
-                        runMatch(session, engine, args)
+                    when (args.firstOrNull()) {
+                        "--verify-replay", "--inspect-replay" -> {
+                            require(args.size == 3) { "Expected replay filename and expected ticks" }
+                            verifyReplay(session, engine, args[1], args[2].toInt(), args[0] == "--inspect-replay")
+                        }
+                        else -> runMatch(session, engine, args)
                     }
                 }
             } finally {
@@ -185,11 +193,16 @@ object TrainingMain {
     private fun defeated(team: PlayerTeam): Boolean =
         team.isTeamWipedOut || team.isTeamDefeatedTech || team.isTeamDefeated
 
-    private fun verifyReplay(session: HeadlessGameSession, engine: GameEngine, filename: String, expectedTick: Int) {
+    private fun verifyReplay(
+        session: HeadlessGameSession, engine: GameEngine, filename: String, expectedTick: Int, inspect: Boolean
+    ) {
         require(filename == File(filename).name && filename.endsWith(".replay"))
         check(engine.replayEngine.loadReplay(filename)) { "Native replay reader rejected $filename" }
         engine.isStopped = false
         engine.isPaused = false
+        val audit = if (inspect) ReplayAudit() else null
+        audit?.sample(engine.currentTick)
+        var sampleTick = 3600
         var remainingSteps = expectedTick * 4 + 3600
         // A render-loop step need not advance the simulation by one tick.
         // Step beyond the recorded stop tick so playback can consume its end block.
@@ -198,11 +211,80 @@ object TrainingMain {
                 "Replay did not reach its end marker near tick $expectedTick"
             }
             session.step()
+            if (audit != null && engine.currentTick >= sampleTick) {
+                audit.sample(engine.currentTick)
+                sampleTick += 3600
+            }
         }
         check(engine.currentTick in (expectedTick - 1)..(expectedTick + 60)) {
             "Replay stopped at ${engine.currentTick}, expected tick $expectedTick"
         }
         check(engine.replayEngine.lastCommandTick >= 0) { "Replay contained no applied commands" }
+        if (audit != null) {
+            audit.sample(engine.currentTick)
+            File(System.getProperty("launch.dir"), "replay-state.json").writeText(audit.encode())
+        }
         println("RWAI_REPLAY_OK tick=${engine.currentTick} command_tick=${engine.replayEngine.lastCommandTick}")
+    }
+
+    /** Both sides are visible here because this runs only on a completed replay. */
+    private class ReplayAudit {
+        private val snapshots = mutableListOf<JsonObject>()
+        private val bases = (0..1).map { side ->
+            units(side).firstOrNull { it.r() == UnitTypeEnum.commandCenter }
+        }.map { base -> base?.let { Pair(it.posX, it.posY) } }
+
+        fun sample(tick: Int) {
+            snapshots += buildJsonObject {
+                put("tick", tick)
+                put("teams", buildJsonArray {
+                    for (side in 0..1) add(team(side))
+                })
+            }
+        }
+
+        fun encode(): String = buildJsonArray { snapshots.forEach { add(it) } }.toString()
+
+        private fun team(side: Int): JsonObject {
+            val own = units(side)
+            val finished = own.filter { it.buildProgress >= 1f }
+            val army = finished.filterIsInstance<OrderableUnit>()
+                .filter { it.canExecuteMovementCommands() && AiUnits.isCombatUnit(it) }
+            val rivalBase = bases[1 - side]
+            val rivalLandGroup = rivalBase?.let { (x, y) -> GameViewUtils.b(x, y, UnitMovementType.LAND) }
+            val ownBase = bases[side]
+            val ownLandGroup = ownBase?.let { (x, y) -> GameViewUtils.b(x, y, UnitMovementType.LAND) }
+            val opponent = PlayerTeam.k(side)
+            return buildJsonObject {
+                put("side", side)
+                put("credits", opponent?.credits ?: 0.0)
+                put("buildings", finished.count { it.r().isBuildingUnit })
+                put("unfinished", own.size - finished.size)
+                put("strength_credits", army.sumOf { it.r().c() })
+                put("idle_combat", army.count { it.currentWaypoint == null })
+                put("units", buildJsonObject {
+                    finished.groupingBy { it.r().v() }.eachCount().toSortedMap()
+                        .forEach { (kind, count) -> put(kind, count) }
+                })
+                put("army_by_movement", buildJsonObject {
+                    army.groupingBy { it.movementType.name }.eachCount().toSortedMap()
+                        .forEach { (mode, count) -> put(mode, count) }
+                })
+                ownLandGroup?.let { put("base_land_group", it.toInt()) }
+                rivalLandGroup?.let { put("opponent_base_land_group", it.toInt()) }
+                if (rivalBase != null) {
+                    val (x, y) = rivalBase
+                    put("fighters_within_450_of_enemy_base", army.count {
+                        val dx = it.posX - x
+                        val dy = it.posY - y
+                        dx * dx + dy * dy <= 450f * 450f
+                    })
+                }
+            }
+        }
+
+        private fun units(side: Int) = BaseUnit.getGlobalUnitList().filter {
+            !it.isDead && it.team?.teamId == side
+        }
     }
 }

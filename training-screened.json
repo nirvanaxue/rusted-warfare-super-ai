@@ -1,0 +1,26 @@
+{
+  "development": [
+    "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "maps/skirmish/[p2]Ice Island (2p).tmx",
+    "maps/skirmish/[p2]Big Island (2p).tmx"
+  ],
+  "holdout": [
+    "maps/skirmish/[p4]Islands (4p).tmx",
+    "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+    "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+    "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
+  ],
+  "seeds": [137, 341],
+  "holdout_seeds": [1613, 1719, 1823, 1929],
+  "seconds": 1500,
+  "champion": "cohesive:5:5:500:900",
+  "candidates": [
+    "screened:5:5:500:900"
+  ],
+  "boom_focus": {
+    "warmup_seconds": 480,
+    "win_gain_fraction": 0.15,
+    "improved_maps": 2,
+    "control_loss_tolerance": 2
+  }
+}

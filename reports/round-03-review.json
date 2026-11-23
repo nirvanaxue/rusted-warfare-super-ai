@@ -1,0 +1,2579 @@
+{
+  "run": "round-02",
+  "source_engine": "5b5ab9d8879ec50bb720d8ceaac0936ed75b4b582026ad77e9549e481f83882b",
+  "policy": "cohesive:5:5:500:900",
+  "opponent": "boom",
+  "matches": 25,
+  "by_map": {
+    "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+      "reviewed": 10,
+      "verified_replays": 10,
+      "no_contact_samples": 10,
+      "different_land_regions": 10,
+      "air_factories_at_end": 0,
+      "air_fighters_at_end": 0,
+      "enemy_hq_at_end": 10,
+      "enemy_turrets_at_end": [
+        0,
+        2
+      ],
+      "most_own_extractors": [
+        2,
+        2
+      ]
+    },
+    "maps/skirmish/[p2]Ice Island (2p).tmx": {
+      "reviewed": 6,
+      "verified_replays": 6,
+      "no_contact_samples": 0,
+      "different_land_regions": 0,
+      "air_factories_at_end": 5,
+      "air_fighters_at_end": 0,
+      "enemy_hq_at_end": 6,
+      "enemy_turrets_at_end": [
+        1,
+        5
+      ],
+      "most_own_extractors": [
+        0,
+        1
+      ]
+    },
+    "maps/skirmish/[p2]Big Island (2p).tmx": {
+      "reviewed": 9,
+      "verified_replays": 9,
+      "no_contact_samples": 0,
+      "different_land_regions": 0,
+      "air_factories_at_end": 8,
+      "air_fighters_at_end": 0,
+      "enemy_hq_at_end": 9,
+      "enemy_turrets_at_end": [
+        2,
+        8
+      ],
+      "most_own_extractors": [
+        0,
+        1
+      ]
+    }
+  },
+  "cases": [
+    {
+      "match": 136,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 137,
+      "side": 0,
+      "replay_sha256": "f246bdf2bf573e501d905d6748cd78b6fdb4d394c58aa7656f50191d148ddb2c",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        75,
+        74
+      ],
+      "peak_units": [
+        223,
+        223
+      ],
+      "end_units": [
+        223,
+        223
+      ],
+      "end_credits": [
+        284.0,
+        68.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 217,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 1
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 78,
+        "opponent_base_land_group": 6,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 284.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75950,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 217,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 217
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 68.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 214,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 3,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 138,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 137,
+      "side": 1,
+      "replay_sha256": "b214a08d30b9fbd0eea3db5b688381553194f7000b5631042df5f97f83ad672c",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        75,
+        74
+      ],
+      "peak_units": [
+        223,
+        223
+      ],
+      "end_units": [
+        223,
+        223
+      ],
+      "end_credits": [
+        284.0,
+        68.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 216,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 2
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 6,
+        "opponent_base_land_group": 78,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 68.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 3,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 284.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75950,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 217,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 217
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 140,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 239,
+      "side": 0,
+      "replay_sha256": "e1d396b1b592bb6d30837bbf6d48eae9ae86263a9546b18a2ddcd39747f69a29",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        72,
+        73
+      ],
+      "peak_units": [
+        221,
+        222
+      ],
+      "end_units": [
+        221,
+        222
+      ],
+      "end_credits": [
+        160.0,
+        110.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 215,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 0
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 78,
+        "opponent_base_land_group": 6,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 160.0,
+          "buildings": 9,
+          "unfinished": 0,
+          "strength_credits": 75250,
+          "idle_combat": 214,
+          "units": {
+            "builder": 3,
+            "c_tank": 215,
+            "c_turret_t1": 3,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 215
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 110.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 142,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 239,
+      "side": 1,
+      "replay_sha256": "95a0861f87da966319137e89c81b37ed3d9e375eb6cf4d3e802f8eba1e670cd3",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        75
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        260.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 217,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 4
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 6,
+        "opponent_base_land_group": 78,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 260.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75950,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 217,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 217
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 214,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 144,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 341,
+      "side": 0,
+      "replay_sha256": "7f44176bd3310ac4c8a70874c544a81f50009b3f702fd133a8e2ccd6b3b280ac",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        74
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        44.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 216,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 0
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 78,
+        "opponent_base_land_group": 6,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 44.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 3,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 146,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 341,
+      "side": 1,
+      "replay_sha256": "85f2dede9f4444355744ce31f2bf0ba19ee3dfcb8b9b554ee85a33f2bfd66e82",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        74
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        44.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 216,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 5
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 6,
+        "opponent_base_land_group": 78,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 44.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 214,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 3,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 148,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 443,
+      "side": 0,
+      "replay_sha256": "9e417b9aee3602ef69a6aea03acae920ad33f361d474b193727de27510a686db",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        74
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        60.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 216,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 0
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 78,
+        "opponent_base_land_group": 6,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 60.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 3,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 150,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 443,
+      "side": 1,
+      "replay_sha256": "a278710cbeee265055dc0a4b6853d8049ae77f1ba9f5e0145761748011527cd1",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        74
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        60.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 216,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 5567
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 6,
+        "opponent_base_land_group": 78,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 60.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 69,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 3,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 152,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 547,
+      "side": 0,
+      "replay_sha256": "8fa47af197678a87f0ec38c7a682958f11475bf2d8d8aa30fbb069409ec881f2",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        74
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        228.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 216,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 0
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 78,
+        "opponent_base_land_group": 6,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 228.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75950,
+          "idle_combat": 217,
+          "units": {
+            "builder": 3,
+            "c_tank": 217,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 217
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 154,
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "seed": 547,
+      "side": 1,
+      "replay_sha256": "4c5b8326647d0d02a4ba63f5f0766f457b01aad3c2ed83df0faa709ca81ff4b4",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        74,
+        74
+      ],
+      "peak_units": [
+        222,
+        223
+      ],
+      "end_units": [
+        222,
+        223
+      ],
+      "end_credits": [
+        310.0,
+        228.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": null,
+      "opponent_contact_sample_tick": null,
+      "most_extractors": 2,
+      "last_sample": {
+        "tick": 90000,
+        "army": 217,
+        "mines": 2,
+        "visible": 0,
+        "contact_samples": 0,
+        "orders": 3
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 2,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 3,
+          "commandCenter": 1,
+          "hovercraft": 2,
+          "seaFactory": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 6,
+        "opponent_base_land_group": 78,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 228.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 75950,
+          "idle_combat": 216,
+          "units": {
+            "builder": 3,
+            "c_tank": 217,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 217
+          },
+          "base_land_group": 6,
+          "opponent_base_land_group": 78,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 310.0,
+          "buildings": 8,
+          "unfinished": 0,
+          "strength_credits": 75600,
+          "idle_combat": 215,
+          "units": {
+            "builder": 3,
+            "c_tank": 216,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "extractorT1": 2,
+            "hovercraft": 2,
+            "landFactory": 2,
+            "seaFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 216
+          },
+          "base_land_group": 78,
+          "opponent_base_land_group": 6,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 202,
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "seed": 137,
+      "side": 1,
+      "replay_sha256": "d6dbbc57cbff71a80ba5288355206b060db8dceee18e83f0c1573dbcf6b7748f",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        11,
+        12
+      ],
+      "peak_units": [
+        15,
+        15
+      ],
+      "end_units": [
+        4,
+        7
+      ],
+      "end_credits": [
+        78.0,
+        628.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 7200,
+      "opponent_contact_sample_tick": 7200,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 5,
+        "mines": 1,
+        "visible": 4,
+        "contact_samples": 581,
+        "orders": 2876
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 628.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 2300,
+          "idle_combat": 1,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_artillery": 1,
+            "c_tank": 4,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 5
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 1
+        },
+        {
+          "side": 0,
+          "credits": 78.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 1050,
+          "idle_combat": 2,
+          "units": {
+            "c_tank": 3,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 3
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 8
+    },
+    {
+      "match": 204,
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "seed": 239,
+      "side": 0,
+      "replay_sha256": "7249ee75a61b0f9629c5f88aa5727ef20525a9095ff9f2b520c7fa00e13877e1",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        2,
+        6
+      ],
+      "peak_units": [
+        15,
+        18
+      ],
+      "end_units": [
+        12,
+        9
+      ],
+      "end_credits": [
+        100.0,
+        14.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 7200,
+      "opponent_contact_sample_tick": 7200,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 11,
+        "mines": 0,
+        "visible": 8,
+        "contact_samples": 495,
+        "orders": 1903
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 100.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 3850,
+          "idle_combat": 2,
+          "units": {
+            "airFactory": 1,
+            "c_tank": 11,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 11
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 9
+        },
+        {
+          "side": 1,
+          "credits": 14.0,
+          "buildings": 7,
+          "unfinished": 0,
+          "strength_credits": 2450,
+          "idle_combat": 3,
+          "units": {
+            "builder": 1,
+            "c_tank": 7,
+            "c_turret_t1": 5,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 7
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 9
+    },
+    {
+      "match": 206,
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "seed": 239,
+      "side": 1,
+      "replay_sha256": "fb4dc6a7115491121fc0180f1f786cad7d82c88da8a1c6120feb048798024bf3",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        9,
+        9
+      ],
+      "peak_units": [
+        19,
+        18
+      ],
+      "end_units": [
+        4,
+        6
+      ],
+      "end_credits": [
+        286.0,
+        226.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 7200,
+      "opponent_contact_sample_tick": 7200,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 4,
+        "mines": 1,
+        "visible": 0,
+        "contact_samples": 606,
+        "orders": 2997
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 226.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 1400,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_tank": 4,
+            "commandCenter": 1,
+            "extractorT1": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 4
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 286.0,
+          "buildings": 3,
+          "unfinished": 0,
+          "strength_credits": 700,
+          "idle_combat": 1,
+          "units": {
+            "builder": 2,
+            "c_tank": 2,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 2
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 11
+    },
+    {
+      "match": 212,
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "seed": 443,
+      "side": 0,
+      "replay_sha256": "0e7be6b64f364ead5d177a8412af6670ee26249ac7399d05cf198c97cbeb3eab",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        7,
+        7
+      ],
+      "peak_units": [
+        12,
+        17
+      ],
+      "end_units": [
+        9,
+        2
+      ],
+      "end_credits": [
+        100.0,
+        116.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 7200,
+      "opponent_contact_sample_tick": 7200,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 7,
+        "mines": 0,
+        "visible": 2,
+        "contact_samples": 637,
+        "orders": 2273
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 100.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 2450,
+          "idle_combat": 7,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_tank": 7,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 7
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 5
+        },
+        {
+          "side": 1,
+          "credits": 116.0,
+          "buildings": 3,
+          "unfinished": 0,
+          "strength_credits": 350,
+          "idle_combat": 1,
+          "units": {
+            "c_tank": 1,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 1
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 5
+    },
+    {
+      "match": 216,
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "seed": 547,
+      "side": 0,
+      "replay_sha256": "60c01744db7d262b5dd11dc71abd4123ed002386736073d6080579ed0b54cf73",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        9,
+        9
+      ],
+      "peak_units": [
+        14,
+        15
+      ],
+      "end_units": [
+        7,
+        3
+      ],
+      "end_credits": [
+        100.0,
+        318.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 7200,
+      "opponent_contact_sample_tick": 7200,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 5,
+        "mines": 0,
+        "visible": 1,
+        "contact_samples": 514,
+        "orders": 2500
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 100.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 1750,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_tank": 5,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 5
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 1
+        },
+        {
+          "side": 1,
+          "credits": 318.0,
+          "buildings": 5,
+          "unfinished": 0,
+          "strength_credits": 700,
+          "idle_combat": 1,
+          "units": {
+            "builder": 1,
+            "c_tank": 2,
+            "c_turret_t1": 3,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 2
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 8
+    },
+    {
+      "match": 218,
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "seed": 547,
+      "side": 1,
+      "replay_sha256": "5ca9f9b11038a1aefaefec72bb68662c00aa361ed8d4b0b77372b2a0046781b3",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        13,
+        6
+      ],
+      "peak_units": [
+        19,
+        16
+      ],
+      "end_units": [
+        10,
+        7
+      ],
+      "end_credits": [
+        142.0,
+        118.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 5,
+        "mines": 0,
+        "visible": 0,
+        "contact_samples": 438,
+        "orders": 1299
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 118.0,
+          "buildings": 3,
+          "unfinished": 0,
+          "strength_credits": 1750,
+          "idle_combat": 0,
+          "units": {
+            "builder": 1,
+            "c_tank": 5,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 5
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 142.0,
+          "buildings": 5,
+          "unfinished": 0,
+          "strength_credits": 3150,
+          "idle_combat": 2,
+          "units": {
+            "c_tank": 9,
+            "c_turret_t1": 3,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 9
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 264,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 137,
+      "side": 0,
+      "replay_sha256": "81e3f5e5d0e784c3b7cb1c98cd327308c2e076daa75d8555857e2b2a9665d5c8",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        9,
+        14
+      ],
+      "peak_units": [
+        20,
+        31
+      ],
+      "end_units": [
+        5,
+        10
+      ],
+      "end_credits": [
+        200.0,
+        1104.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 4,
+        "mines": 0,
+        "visible": 0,
+        "contact_samples": 495,
+        "orders": 1591
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 200.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 1400,
+          "idle_combat": 1,
+          "units": {
+            "airFactory": 1,
+            "c_tank": 4,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 4
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 1104.0,
+          "buildings": 12,
+          "unfinished": 0,
+          "strength_credits": 6500,
+          "idle_combat": 6,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_artillery": 1,
+            "c_turret_t1": 8,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "heavyTank": 7,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 8
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 5
+    },
+    {
+      "match": 266,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 137,
+      "side": 1,
+      "replay_sha256": "029b98cb261cd3df8be46d8a046e4bda39def230937115b5b0819d3a3e8cb72d",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        10,
+        5
+      ],
+      "peak_units": [
+        24,
+        18
+      ],
+      "end_units": [
+        20,
+        2
+      ],
+      "end_credits": [
+        150.0,
+        248.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 1,
+        "mines": 0,
+        "visible": 7,
+        "contact_samples": 484,
+        "orders": 1399
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 248.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 350,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_tank": 1,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 1
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 150.0,
+          "buildings": 6,
+          "unfinished": 0,
+          "strength_credits": 6300,
+          "idle_combat": 12,
+          "units": {
+            "builder": 1,
+            "c_tank": 18,
+            "c_turret_t1": 4,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 18
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 7
+        }
+      ],
+      "max_fighters_near_opponent_base": 0
+    },
+    {
+      "match": 268,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 239,
+      "side": 0,
+      "replay_sha256": "598dc9297aad9cf676400dc92b40efea74f245eb80eb383dcc8d03d270cae279",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        14,
+        8
+      ],
+      "peak_units": [
+        33,
+        29
+      ],
+      "end_units": [
+        4,
+        23
+      ],
+      "end_credits": [
+        286.0,
+        1004.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 4,
+        "mines": 0,
+        "visible": 0,
+        "contact_samples": 580,
+        "orders": 4219
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 286.0,
+          "buildings": 3,
+          "unfinished": 0,
+          "strength_credits": 1400,
+          "idle_combat": 1,
+          "units": {
+            "c_tank": 4,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 4
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 1004.0,
+          "buildings": 13,
+          "unfinished": 0,
+          "strength_credits": 7550,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 2,
+            "builder": 2,
+            "c_artillery": 1,
+            "c_tank": 19,
+            "c_turret_t1": 8,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 20
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 4
+    },
+    {
+      "match": 270,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 239,
+      "side": 1,
+      "replay_sha256": "f5ddcd5cdfa15f8568f90b871d5e8027f19c35816702ae0ab13ae5eed5ef2981",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        9,
+        5
+      ],
+      "peak_units": [
+        18,
+        27
+      ],
+      "end_units": [
+        1,
+        13
+      ],
+      "end_credits": [
+        150.0,
+        704.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 11,
+        "mines": 1,
+        "visible": 5,
+        "contact_samples": 506,
+        "orders": 3587
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 704.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 4400,
+          "idle_combat": 9,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_artillery": 1,
+            "c_tank": 10,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 11
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 2
+        },
+        {
+          "side": 0,
+          "credits": 150.0,
+          "buildings": 5,
+          "unfinished": 0,
+          "strength_credits": 0,
+          "idle_combat": 0,
+          "units": {
+            "c_turret_t1": 3,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {},
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 5
+    },
+    {
+      "match": 272,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 341,
+      "side": 0,
+      "replay_sha256": "498a8f126c0a3655ce587dc3c09a706261c433859d49a0110d57c5d69e1236fa",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        25,
+        6
+      ],
+      "peak_units": [
+        29,
+        26
+      ],
+      "end_units": [
+        2,
+        12
+      ],
+      "end_credits": [
+        300.0,
+        1354.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 14400,
+      "opponent_contact_sample_tick": 14400,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 2,
+        "mines": 0,
+        "visible": 0,
+        "contact_samples": 465,
+        "orders": 2824
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 300.0,
+          "buildings": 3,
+          "unfinished": 0,
+          "strength_credits": 700,
+          "idle_combat": 2,
+          "units": {
+            "airFactory": 1,
+            "c_tank": 2,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 2
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 1354.0,
+          "buildings": 12,
+          "unfinished": 0,
+          "strength_credits": 3850,
+          "idle_combat": 3,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_tank": 11,
+            "c_turret_t1": 8,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 11
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 13
+    },
+    {
+      "match": 274,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 341,
+      "side": 1,
+      "replay_sha256": "0da1ae52b4a9908b150cf43b568b739503b84c99de4783c20a9f6ca80e7d0d26",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        6,
+        14
+      ],
+      "peak_units": [
+        20,
+        37
+      ],
+      "end_units": [
+        3,
+        13
+      ],
+      "end_credits": [
+        112.0,
+        604.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 11,
+        "mines": 1,
+        "visible": 0,
+        "contact_samples": 512,
+        "orders": 4797
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 604.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 4950,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_artillery": 2,
+            "c_tank": 9,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 11
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 112.0,
+          "buildings": 6,
+          "unfinished": 0,
+          "strength_credits": 700,
+          "idle_combat": 0,
+          "units": {
+            "c_tank": 2,
+            "c_turret_t1": 4,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 2
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 4
+    },
+    {
+      "match": 276,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 443,
+      "side": 0,
+      "replay_sha256": "f3080b14c8e34cc22b2b9ab21882cbc54c64ee970c671abb60d3462dafe8d794",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        10,
+        14
+      ],
+      "peak_units": [
+        19,
+        28
+      ],
+      "end_units": [
+        5,
+        20
+      ],
+      "end_credits": [
+        300.0,
+        2454.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 5,
+        "mines": 0,
+        "visible": 4,
+        "contact_samples": 532,
+        "orders": 1476
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 300.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 1750,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "c_tank": 5,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 5
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 2454.0,
+          "buildings": 12,
+          "unfinished": 0,
+          "strength_credits": 6850,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_artillery": 1,
+            "c_tank": 17,
+            "c_turret_t1": 8,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 18
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 2
+    },
+    {
+      "match": 278,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 443,
+      "side": 1,
+      "replay_sha256": "2f76616a745d07bd7e29980f53eb9983997e20d2657558feb6fa8c6a406bee50",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        6,
+        17
+      ],
+      "peak_units": [
+        18,
+        34
+      ],
+      "end_units": [
+        12,
+        34
+      ],
+      "end_credits": [
+        150.0,
+        1354.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 10800,
+      "opponent_contact_sample_tick": 10800,
+      "most_extractors": 1,
+      "last_sample": {
+        "tick": 90000,
+        "army": 32,
+        "mines": 1,
+        "visible": 0,
+        "contact_samples": 448,
+        "orders": 4238
+      },
+      "replay_start": {
+        "side": 1,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 1,
+          "credits": 1354.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 12300,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "builder": 1,
+            "c_artillery": 2,
+            "c_tank": 30,
+            "commandCenter": 1,
+            "extractorT2": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 32
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 0,
+          "credits": 150.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 3850,
+          "idle_combat": 5,
+          "units": {
+            "c_tank": 11,
+            "c_turret_t1": 2,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 11
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 4
+    },
+    {
+      "match": 280,
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "seed": 547,
+      "side": 0,
+      "replay_sha256": "bd3d0327018531658cd2497b871321c74a1863d911adb005609bdb6b6253ec69",
+      "native_replay_verified": true,
+      "minute_eight_units": [
+        33,
+        6
+      ],
+      "peak_units": [
+        40,
+        24
+      ],
+      "end_units": [
+        3,
+        15
+      ],
+      "end_credits": [
+        300.0,
+        232.0
+      ],
+      "ticks": 90000,
+      "first_contact_sample_tick": 14400,
+      "opponent_contact_sample_tick": 14400,
+      "most_extractors": 0,
+      "last_sample": {
+        "tick": 90000,
+        "army": 3,
+        "mines": 0,
+        "visible": 3,
+        "contact_samples": 484,
+        "orders": 3793
+      },
+      "replay_start": {
+        "side": 0,
+        "credits": 4000.0,
+        "buildings": 1,
+        "unfinished": 0,
+        "strength_credits": 0,
+        "idle_combat": 0,
+        "units": {
+          "builder": 1,
+          "commandCenter": 1
+        },
+        "army_by_movement": {},
+        "base_land_group": 1,
+        "opponent_base_land_group": 1,
+        "fighters_within_450_of_enemy_base": 0
+      },
+      "replay_end": [
+        {
+          "side": 0,
+          "credits": 300.0,
+          "buildings": 4,
+          "unfinished": 0,
+          "strength_credits": 1050,
+          "idle_combat": 0,
+          "units": {
+            "airFactory": 1,
+            "c_tank": 3,
+            "c_turret_t1": 1,
+            "commandCenter": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 3
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        },
+        {
+          "side": 1,
+          "credits": 232.0,
+          "buildings": 11,
+          "unfinished": 0,
+          "strength_credits": 4550,
+          "idle_combat": 0,
+          "units": {
+            "builder": 1,
+            "c_tank": 13,
+            "c_turret_t1": 8,
+            "commandCenter": 1,
+            "extractorT1": 1,
+            "landFactory": 1
+          },
+          "army_by_movement": {
+            "LAND": 13
+          },
+          "base_land_group": 1,
+          "opponent_base_land_group": 1,
+          "fighters_within_450_of_enemy_base": 0
+        }
+      ],
+      "max_fighters_near_opponent_base": 3
+    }
+  ],
+  "evidence_notes": [
+    "The offline replay snapshot has both sides. Live policy observations still use team fog.",
+    "The sampled replay unit roster counts completed alive objects. It is distinct from the engine match counter.",
+    "For the connected maps the retained defenses, lack of air units and limited resource production are observed. The strategy changes are tested separately."
+  ]
+}

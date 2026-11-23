@@ -4,9 +4,17 @@
 
 ## 当前默认策略
 
-`train-v0.1.1` 使用 `cohesive:5:5:500:900`。在第二轮的同一份留出赛程上，旧版胜 6/90，编队版胜 22/90。最明显的提升是对快攻从 5/30 到 18/30。对龟缩爆兵仍只有 2/30，另有 25 局超时。两轮共 600 局。 [第一轮结果](reports/round-01.json) · [第二轮结果](reports/round-02.json)
+`train-v0.1.2` 使用 `screened:5:5:500:900`。陆路受限时优先发展对地空军，发现敌机后预留拦截机和防空预算。四张评估图使用四个新种子并互换出生侧。普通龟缩爆兵从 0/32 胜到 8/32，先发展八分钟的攻坚场景从 3/32 胜到 19/32，两个场景的败局均持平。胜场净增来自《Islands》和《Depth charges》，陆路连通的两张图对龟缩爆兵的胜场持平。 [第三轮结果](reports/round-03.json)
 
-`match` 和默认配置的 `train` 使用 `champion.json` 记录的策略。用 `train --config training-cohesive.json` 可重跑第二轮的固定候选和赛程。
+第二轮的 25 局超时均通过原生回放校验。按历史赛程重跑后，《Beach landing》原来的 10 局超时转成 5 胜、5 超时。《Ice Island》和《Big Island》的 15 局仍在时限内无法分出胜负。 [超时复盘](reports/round-03-review.json) · [第三轮首版试验](reports/round-03-trial.json) · [第二轮结果](reports/round-02.json) · [第一轮结果](reports/round-01.json)
+
+`match` 和默认配置的 `train` 使用 `champion.json` 记录的策略。用下列命令重跑第三轮修正版的固定对照。
+
+```powershell
+uv run --python 3.12 --offline python arena.py train --config training-screened.json --run round-03-repeat --workers 4 --hours 8
+```
+
+本机保有第二轮原始对局时，可用 `uv run --python 3.12 --offline python audit_timeouts.py` 重放 25 局，输出逐分钟采样到 `runs/round-03-review/`。
 
 ## 安装和控制
 
@@ -36,7 +44,7 @@ uv run --python 3.12 --offline python arena.py verify-replay --run first --match
 ## 对局口径
 
 - 1v1，双向换出生侧。双方收入 1.0、原生视线迷雾、相同初始资金与单位设置。候选仅使用本队单位、可见敌军、侦察记忆和地图资源点。策略通过原生命令队列建造、生产、移动及攻击。
-- 固定对手为同收入 Impossible、快攻和龟缩爆兵。开发赛程挑出总胜场增加、对三个对手分别无回退的候选。候选在留出地图上与旧版跑同一份赛程，各对手胜场均无回退才晋级。超时单独统计。留出地图结果只用于验收。
+- 固定对手为同收入 Impossible、快攻和龟缩爆兵。常规训练要求候选在开发赛程总胜场增加，并在开发和评估赛程均通过逐对手胜场回归。龟缩爆兵专题要求普通和后期两个场景各至少提高 15 个百分点的胜率、至少两张图和两个出生侧有净增胜场、败局持平或减少，还需通过快攻和 Impossible 回归。评估赛程用同一组配对规则验收。超时单独统计。
 - 后期场景先让双方按正常收入发展八分钟，再开放主动进攻。结果记录第八分钟的双方单位数，便于区分成熟防线与早期崩盘。
 - [VastSky09 1.15 资料库](https://github.com/VastSky09/rusted-warfare-115-database/commit/6fc4c3491874512ee764aae0e1cf459501bb9ac5) 为 T1 坦克、火炮、采集器和科技链提供静态核对。指令是否可用及资源是否够用由游戏动作接口实时验证。Steam 工坊 [harder AI](https://steamcommunity.com/sharedfiles/filedetails/?id=3459364672) 供行为研究，采用该模组的对局应使用独立赛程。
 

@@ -1,0 +1,1314 @@
+{
+  "run": "round-03-screened",
+  "training_config": "training-screened.json",
+  "engine_fingerprint": "afb8c03402946402d9114c5cac2b61a4166cfaef76b4079d9f6af490fc3a9413",
+  "version_before": "cohesive:5:5:500:900",
+  "rules": {
+    "simulation_seconds": 1500,
+    "fog": "line-of-sight",
+    "income": 1,
+    "initial_credits_per_side": 4000,
+    "starting_units_by_map": {
+      "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": [
+        5,
+        5
+      ],
+      "maps/skirmish/[p2]Big Island (2p).tmx": [
+        1,
+        1
+      ],
+      "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx": [
+        1,
+        1
+      ],
+      "maps/skirmish/[p2]Ice Island (2p).tmx": [
+        1,
+        1
+      ],
+      "maps/skirmish/[p2]Two_cold_sides (2p).tmx": [
+        1,
+        1
+      ],
+      "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": [
+        1,
+        1
+      ],
+      "maps/skirmish/[p4]Islands (4p).tmx": [
+        1,
+        1
+      ]
+    },
+    "late_game_peace_seconds": 480,
+    "sides": [
+      0,
+      1
+    ]
+  },
+  "schedule": {
+    "development_maps": [
+      "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "maps/skirmish/[p2]Big Island (2p).tmx"
+    ],
+    "development_seeds": [
+      137,
+      341
+    ],
+    "evaluation_maps": [
+      "maps/skirmish/[p4]Islands (4p).tmx",
+      "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
+    ],
+    "evaluation_seeds": [
+      1613,
+      1719,
+      1823,
+      1929
+    ],
+    "match_counts": {
+      "development": 24,
+      "development-late": 24,
+      "holdout": 192,
+      "late-game": 64
+    },
+    "evaluation_note": "The evaluation seeds were fresh. Its maps were shared with the earlier trial."
+  },
+  "median_match_wall_seconds": 6.12,
+  "completed": 304,
+  "scheduled": 304,
+  "errors": 0,
+  "rows": [
+    {
+      "split": "development",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 9,
+      "losses": 2
+    },
+    {
+      "split": "development",
+      "policy": "screened:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 4,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 2
+    },
+    {
+      "split": "development-late",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 7,
+      "losses": 3
+    },
+    {
+      "split": "development-late",
+      "policy": "screened:5:5:500:900",
+      "opponent": "boom",
+      "matches": 12,
+      "wins": 5,
+      "draws": 0,
+      "timeouts": 4,
+      "losses": 3
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 29,
+      "losses": 3
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "impossible",
+      "matches": 32,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 31,
+      "losses": 1
+    },
+    {
+      "split": "holdout",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "rush",
+      "matches": 32,
+      "wins": 16,
+      "draws": 0,
+      "timeouts": 16,
+      "losses": 0
+    },
+    {
+      "split": "holdout",
+      "policy": "screened:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 8,
+      "draws": 0,
+      "timeouts": 21,
+      "losses": 3
+    },
+    {
+      "split": "holdout",
+      "policy": "screened:5:5:500:900",
+      "opponent": "impossible",
+      "matches": 32,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 29,
+      "losses": 1
+    },
+    {
+      "split": "holdout",
+      "policy": "screened:5:5:500:900",
+      "opponent": "rush",
+      "matches": 32,
+      "wins": 16,
+      "draws": 0,
+      "timeouts": 16,
+      "losses": 0
+    },
+    {
+      "split": "late-game",
+      "policy": "cohesive:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 24,
+      "losses": 5
+    },
+    {
+      "split": "late-game",
+      "policy": "screened:5:5:500:900",
+      "opponent": "boom",
+      "matches": 32,
+      "wins": 19,
+      "draws": 0,
+      "timeouts": 8,
+      "losses": 5
+    }
+  ],
+  "selected": "screened:5:5:500:900",
+  "deployable": "screened:5:5:500:900",
+  "focus_gate": {
+    "passed": true,
+    "regression_ok": true,
+    "thresholds": {
+      "warmup_seconds": 480,
+      "win_gain_fraction": 0.15,
+      "improved_maps": 2,
+      "control_loss_tolerance": 2
+    },
+    "comparisons": {
+      "holdout": {
+        "matches_per_policy": 32,
+        "win_gain": 8,
+        "loss_change": 0,
+        "wins_by_map_delta": {
+          "maps/skirmish/[p4]Islands (4p).tmx": 6,
+          "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": 2,
+          "maps/skirmish/[p2]Two_cold_sides (2p).tmx": 0,
+          "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx": 0
+        },
+        "wins_by_side_delta": [
+          3,
+          5
+        ],
+        "win_gain_fraction": 0.25,
+        "improved_maps": 2,
+        "passed": true
+      },
+      "late-game": {
+        "matches_per_policy": 32,
+        "win_gain": 16,
+        "loss_change": 0,
+        "wins_by_map_delta": {
+          "maps/skirmish/[p4]Islands (4p).tmx": 8,
+          "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": 8,
+          "maps/skirmish/[p2]Two_cold_sides (2p).tmx": 0,
+          "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx": 0
+        },
+        "wins_by_side_delta": [
+          8,
+          8
+        ],
+        "win_gain_fraction": 0.5,
+        "improved_maps": 2,
+        "passed": true
+      }
+    }
+  },
+  "rows_by_map": [
+    {
+      "split": "development",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 4,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 4
+    },
+    {
+      "split": "development",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 4,
+      "wins": 3,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 1
+    },
+    {
+      "split": "development",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 4,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 4
+    },
+    {
+      "split": "development",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 4,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 4
+    },
+    {
+      "split": "development",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 4,
+      "wins": 1,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 1
+    },
+    {
+      "split": "development",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 4,
+      "wins": 1,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 1
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 4,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 4
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 4,
+      "wins": 3,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 1
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 4,
+      "wins": 2,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 1
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 4,
+      "wins": 2,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 1
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 4,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 2
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 4,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 2
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 6
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 6
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 7
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 7
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 6
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 6,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 2
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 6
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 7
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 7
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 6
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 6
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 2,
+      "losses": 4,
+      "draws": 0,
+      "timeouts": 2
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 2,
+      "losses": 4,
+      "draws": 0,
+      "timeouts": 2
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "cohesive:5:5:500:900",
+      "matches": 8,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 8
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "policy": "screened:5:5:500:900",
+      "matches": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0
+    }
+  ],
+  "paired_outcome_changes": [
+    {
+      "split": "development",
+      "opponent": "boom",
+      "fixtures": 12,
+      "changes": {
+        "loss_to_loss": 2,
+        "timeout_to_timeout": 6,
+        "timeout_to_win": 3,
+        "win_to_win": 1
+      }
+    },
+    {
+      "split": "development-late",
+      "opponent": "boom",
+      "fixtures": 12,
+      "changes": {
+        "loss_to_loss": 3,
+        "timeout_to_timeout": 4,
+        "timeout_to_win": 3,
+        "win_to_win": 2
+      }
+    },
+    {
+      "split": "holdout",
+      "opponent": "boom",
+      "fixtures": 32,
+      "changes": {
+        "loss_to_loss": 3,
+        "timeout_to_timeout": 21,
+        "timeout_to_win": 8
+      }
+    },
+    {
+      "split": "holdout",
+      "opponent": "impossible",
+      "fixtures": 32,
+      "changes": {
+        "loss_to_timeout": 1,
+        "timeout_to_loss": 1,
+        "timeout_to_timeout": 28,
+        "timeout_to_win": 2
+      }
+    },
+    {
+      "split": "holdout",
+      "opponent": "rush",
+      "fixtures": 32,
+      "changes": {
+        "timeout_to_timeout": 16,
+        "win_to_win": 16
+      }
+    },
+    {
+      "split": "late-game",
+      "opponent": "boom",
+      "fixtures": 32,
+      "changes": {
+        "loss_to_loss": 5,
+        "timeout_to_timeout": 8,
+        "timeout_to_win": 16,
+        "win_to_win": 3
+      }
+    }
+  ],
+  "late_opponent_units_at_eight_minutes": [
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "candidate_policy": "cohesive:5:5:500:900",
+      "minimum": 50,
+      "median": 50.0,
+      "maximum": 50,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "candidate_policy": "screened:5:5:500:900",
+      "minimum": 50,
+      "median": 50.0,
+      "maximum": 50,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "candidate_policy": "cohesive:5:5:500:900",
+      "minimum": 41,
+      "median": 50.0,
+      "maximum": 53,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "candidate_policy": "screened:5:5:500:900",
+      "minimum": 41,
+      "median": 50.0,
+      "maximum": 53,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "candidate_policy": "cohesive:5:5:500:900",
+      "minimum": 50,
+      "median": 50.0,
+      "maximum": 50,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "candidate_policy": "screened:5:5:500:900",
+      "minimum": 50,
+      "median": 50.0,
+      "maximum": 50,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "candidate_policy": "cohesive:5:5:500:900",
+      "minimum": 50,
+      "median": 50.0,
+      "maximum": 50,
+      "count_includes_buildings_and_noncombat_units": true
+    },
+    {
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "candidate_policy": "screened:5:5:500:900",
+      "minimum": 50,
+      "median": 50.0,
+      "maximum": 50,
+      "count_includes_buildings_and_noncombat_units": true
+    }
+  ],
+  "earlier_trial": {
+    "path": "reports/round-03-trial.json",
+    "completed": 328
+  },
+  "timeout_review": {
+    "path": "reports/round-03-review.json",
+    "replays_verified": 25
+  },
+  "historical_recheck": {
+    "policy": "screened:5:5:500:900",
+    "engine_fingerprint": "afb8c03402946402d9114c5cac2b61a4166cfaef76b4079d9f6af490fc3a9413",
+    "cases": [
+      {
+        "source_match": 136,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 137,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "win",
+        "ticks": 57291
+      },
+      {
+        "source_match": 138,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 137,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "win",
+        "ticks": 80203
+      },
+      {
+        "source_match": 140,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 239,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 142,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 239,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 144,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 341,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 146,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 341,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "win",
+        "ticks": 45454
+      },
+      {
+        "source_match": 148,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 443,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 150,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 443,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 152,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 547,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "win",
+        "ticks": 49943
+      },
+      {
+        "source_match": 154,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "seed": 547,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "win",
+        "ticks": 88112
+      },
+      {
+        "source_match": 202,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 137,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 204,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 239,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 206,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 239,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 212,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 443,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 216,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 547,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 218,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "seed": 547,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 264,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 137,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 266,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 137,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 268,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 239,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 270,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 239,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 272,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 341,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 274,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 341,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 276,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 443,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 278,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 443,
+        "side": 1,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "source_match": 280,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "seed": 547,
+        "side": 0,
+        "old_outcome": "timeout",
+        "new_outcome": "timeout",
+        "ticks": 90000
+      }
+    ],
+    "by_map": {
+      "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+        "win": 5,
+        "timeout": 5
+      },
+      "maps/skirmish/[p2]Ice Island (2p).tmx": {
+        "timeout": 6
+      },
+      "maps/skirmish/[p2]Big Island (2p).tmx": {
+        "timeout": 9
+      }
+    },
+    "scope": "Repeated diagnosis on previously seen fixtures",
+    "run": "round-03-recheck"
+  },
+  "head_to_head": {
+    "candidate": "screened:5:5:500:900",
+    "reference": "cohesive:5:5:500:900",
+    "engine_fingerprint": "afb8c03402946402d9114c5cac2b61a4166cfaef76b4079d9f6af490fc3a9413",
+    "total": 16,
+    "score": {
+      "0": {
+        "timeout": 8
+      },
+      "480": {
+        "win": 5,
+        "loss": 1,
+        "timeout": 2
+      }
+    },
+    "matches": [
+      {
+        "match": 0,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 1,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 2,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "win",
+        "ticks": 34994
+      },
+      {
+        "match": 3,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "win",
+        "ticks": 36038
+      },
+      {
+        "match": 4,
+        "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 5,
+        "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 6,
+        "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "win",
+        "ticks": 31287
+      },
+      {
+        "match": 7,
+        "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "win",
+        "ticks": 31847
+      },
+      {
+        "match": 8,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 9,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 10,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "win",
+        "ticks": 34928
+      },
+      {
+        "match": 11,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "loss",
+        "ticks": 34928
+      },
+      {
+        "match": 12,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 13,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 0,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 14,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "side": 0,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "timeout",
+        "ticks": 90000
+      },
+      {
+        "match": 15,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "side": 1,
+        "seed": 2081,
+        "peace_seconds": 480,
+        "outcome": "timeout",
+        "ticks": 90000
+      }
+    ],
+    "scope": "Supplemental direct comparison, seed 2081",
+    "run": "round-03-head-to-head",
+    "release_gate": false
+  },
+  "verified_replays": [
+    {
+      "run": "round-03-screened",
+      "match": 96,
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "side": 0,
+      "seed": 1613,
+      "ticks": 32244,
+      "native_replay_verified": true,
+      "sha256": "a7853ef954f0e55229886ed3a78e2a4978e6e4ddf567e5bd6190aee4a3b32224",
+      "checksums_ok": 212
+    },
+    {
+      "run": "round-03-screened",
+      "match": 160,
+      "map": "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx",
+      "side": 0,
+      "seed": 1613,
+      "ticks": 31419,
+      "native_replay_verified": true,
+      "sha256": "3201315962c609a68c8f907ed289bf99d71c9d6fe1db4895daf6a1e1dc159899",
+      "checksums_ok": 197
+    }
+  ],
+  "promoted": true,
+  "tag": "train-v0.1.2"
+}
