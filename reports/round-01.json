@@ -1,0 +1,499 @@
+{
+  "run": "round-01",
+  "engine_fingerprint": "d497153ac4ab46bac3a790f7b89bc225e09a4469a3d2198441b3f049ca730844",
+  "training_config": "training.json",
+  "simulation_seconds": 1500,
+  "development_matches": 216,
+  "holdout_matches": 90,
+  "late_game_matches": 6,
+  "median_match_wall_seconds": 4.36,
+  "completed": 312,
+  "scheduled": 312,
+  "errors": 0,
+  "rows": [
+    {
+      "split": "development",
+      "policy": "adaptive:2:5:650:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:2:5:650:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 3
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:2:5:650:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 2,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:4:650:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:4:650:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 3
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:4:650:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:400:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:400:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 4,
+      "losses": 4
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:400:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:1200",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:1200",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 6,
+      "losses": 2
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:1200",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:600",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:600",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 3
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:600",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 4,
+      "losses": 4
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:900:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:900:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 7,
+      "losses": 1
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:5:900:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:6:650:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:6:650:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 3,
+      "losses": 5
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:3:6:650:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:4:5:650:900",
+      "opponent": "boom",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "losses": 8
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:4:5:650:900",
+      "opponent": "impossible",
+      "matches": 8,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 4,
+      "losses": 4
+    },
+    {
+      "split": "development",
+      "policy": "adaptive:4:5:650:900",
+      "opponent": "rush",
+      "matches": 8,
+      "wins": 3,
+      "draws": 0,
+      "timeouts": 5,
+      "losses": 0
+    },
+    {
+      "split": "holdout",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "matches": 30,
+      "wins": 0,
+      "draws": 0,
+      "timeouts": 9,
+      "losses": 21
+    },
+    {
+      "split": "holdout",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "impossible",
+      "matches": 30,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 28,
+      "losses": 1
+    },
+    {
+      "split": "holdout",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "rush",
+      "matches": 30,
+      "wins": 5,
+      "draws": 0,
+      "timeouts": 24,
+      "losses": 1
+    },
+    {
+      "split": "late-game",
+      "policy": "adaptive:3:5:650:900",
+      "opponent": "boom",
+      "matches": 6,
+      "wins": 1,
+      "draws": 0,
+      "timeouts": 2,
+      "losses": 3
+    }
+  ],
+  "selected": "adaptive:3:5:650:900",
+  "deployable": "adaptive:3:5:650:900",
+  "holdout_by_map": [
+    {
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 5
+    },
+    {
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 5
+    },
+    {
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 9
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 10
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "opponent": "rush",
+      "outcome": "loss",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 7
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 2
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "boom",
+      "outcome": "loss",
+      "count": 7
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "boom",
+      "outcome": "timeout",
+      "count": 3
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "impossible",
+      "outcome": "loss",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "impossible",
+      "outcome": "timeout",
+      "count": 8
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "impossible",
+      "outcome": "win",
+      "count": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "rush",
+      "outcome": "timeout",
+      "count": 7
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "opponent": "rush",
+      "outcome": "win",
+      "count": 3
+    }
+  ],
+  "late_game_cases": [
+    {
+      "match": "match-0246",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "win",
+      "units_at_eight_minutes": [
+        54,
+        41
+      ]
+    },
+    {
+      "match": "match-0247",
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        50,
+        47
+      ]
+    },
+    {
+      "match": "match-0278",
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        54,
+        50
+      ]
+    },
+    {
+      "match": "match-0279",
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        50,
+        54
+      ]
+    },
+    {
+      "match": "match-0310",
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "candidate_side": 0,
+      "seed": 137,
+      "outcome": "timeout",
+      "units_at_eight_minutes": [
+        54,
+        50
+      ]
+    },
+    {
+      "match": "match-0311",
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "candidate_side": 1,
+      "seed": 137,
+      "outcome": "loss",
+      "units_at_eight_minutes": [
+        50,
+        54
+      ]
+    }
+  ]
+}
