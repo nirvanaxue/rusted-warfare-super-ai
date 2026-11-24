@@ -3,13 +3,16 @@ package io.github.rwx.headless
 import com.corrodinggames.rts.game.PlayerTeam
 import com.corrodinggames.rts.game.ai.AIController
 import com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy
+import com.corrodinggames.rts.game.ai.custom.util.AiMapGraph
 import com.corrodinggames.rts.game.ai.custom.util.AiUnits
 import com.corrodinggames.rts.game.ai.strategy.AiContext
 import com.corrodinggames.rts.game.units.BaseUnit
 import com.corrodinggames.rts.game.units.OrderableUnit
+import com.corrodinggames.rts.game.units.UnitCommandType
 import com.corrodinggames.rts.game.units.UnitMovementType
 import com.corrodinggames.rts.game.units.UnitTypeEnum
 import com.corrodinggames.rts.gameFramework.GameEngine
+import com.corrodinggames.rts.gameFramework.GameStatistics
 import com.corrodinggames.rts.gameFramework.utility.GameViewUtils
 import io.github.rwx.PlatformStorage
 import io.github.rwx.app.AppOptions
@@ -44,9 +47,9 @@ object TrainingMain {
                 koin.get<HeadlessGameSession>().use { session ->
                     val engine = session.preload(viewport)
                     when (args.firstOrNull()) {
-                        "--verify-replay", "--inspect-replay" -> {
+                        "--verify-replay", "--inspect-replay", "--trace-replay", "--audit-air-replay", "--audit-siege-replay", "--audit-mine-sight", "--audit-approach-replay" -> {
                             require(args.size == 3) { "Expected replay filename and expected ticks" }
-                            verifyReplay(session, engine, args[1], args[2].toInt(), args[0] == "--inspect-replay")
+                            verifyReplay(session, engine, args[1], args[2].toInt(), args[0])
                         }
                         else -> runMatch(session, engine, args)
                     }
@@ -62,7 +65,7 @@ object TrainingMain {
     }
 
     private fun runMatch(session: HeadlessGameSession, engine: GameEngine, args: Array<String>) {
-        require(args.size == 6) { "Expected map, two policies, seed, duration and peace period" }
+        require(args.size == 6 || args.size == 7) { "Expected map, policies, seed, duration, peace period and optional role fixture" }
         val (map, left, right, seedText, secondsText) = args
         require(map.startsWith("maps/skirmish/") && map.endsWith(".tmx") && ".." !in map) {
             "Only built-in skirmish maps are accepted"
@@ -70,8 +73,12 @@ object TrainingMain {
         val seed = seedText.toInt()
         val seconds = secondsText.toInt()
         val peaceSeconds = args[5].toInt()
+        val income = System.getProperty("rwai.roomIncome", "1").toFloat()
+        require(income in 0.1f..100f) { "Invalid room income multiplier" }
+        val roleFixture = args.getOrNull(6)
         require(seed in 1..1_000_000_000 && seconds in 1..7_200)
         require(peaceSeconds in 0 until seconds)
+        require(roleFixture == null || peaceSeconds == 0)
         System.setProperty("rwai.policy.0", left)
         System.setProperty("rwai.policy.1", right)
         System.setProperty("rwai.seed", seedText)
@@ -94,7 +101,7 @@ object TrainingMain {
         network.roomSettings.apply {
             fogMode = 2
             revealedMap = false
-            incomeMultiplier = 1f
+            incomeMultiplier = income
             startingCredits = 0 // Upstream room code for 4,000 credits.
             startingUnits = 1
             randomSeed = seed
@@ -111,7 +118,10 @@ object TrainingMain {
             "Map, fog, or seed did not initialize as requested"
         }
         check(teams.all { it.getTeamUnitCountInt() > 0 }) { "Both sides need starting units on this map" }
-        check(teams.all { it.spectatorEnergyFactor == 1f }) { "Training requires equal income for both teams" }
+        check(teams.all { it.spectatorEnergyFactor == 1f } && network.roomSettings.incomeMultiplier == income) {
+            "Both teams must use the requested room income"
+        }
+        if (roleFixture != null) RoleFixture.prepare(roleFixture, engine, teams[0], teams[1])
         // The caller-driven upstream headless backend advertises itself as a
         // dedicated server and skips local auto-recording. Open the same native
         // writer here while the world is still at tick zero.
@@ -175,8 +185,9 @@ object TrainingMain {
             put("starting_visible_enemies", intArray(startingVisibleEnemies))
             put("end_credits", moneyArray(endingCredits))
             put("fog", "line-of-sight")
-            put("income", 1)
+            if (income == 1f) put("income", 1) else put("income", income)
             put("peace_seconds", peaceSeconds)
+            roleFixture?.let { put("role_fixture", it) }
         }
         File(directory, "engine.json").writeText(result.toString())
         println("RWAI_RESULT " + result)
@@ -194,27 +205,52 @@ object TrainingMain {
         team.isTeamWipedOut || team.isTeamDefeatedTech || team.isTeamDefeated
 
     private fun verifyReplay(
-        session: HeadlessGameSession, engine: GameEngine, filename: String, expectedTick: Int, inspect: Boolean
+        session: HeadlessGameSession, engine: GameEngine, filename: String, expectedTick: Int,
+        mode: String
     ) {
         require(filename == File(filename).name && filename.endsWith(".replay"))
         check(engine.replayEngine.loadReplay(filename)) { "Native replay reader rejected $filename" }
         engine.isStopped = false
         engine.isPaused = false
-        val audit = if (inspect) ReplayAudit() else null
+        val trace = mode == "--trace-replay"
+        val audit = if (trace || mode == "--inspect-replay") ReplayAudit(trace) else null
+        val airAudit = if (mode == "--audit-air-replay") AirTimingAudit() else null
+        val siegeAudit = if (mode == "--audit-siege-replay") SiegeReplayAudit(engine) else null
+        val mineAudit = if (mode == "--audit-mine-sight") MineVisionAudit(engine, expectedTick) else null
+        val approachAudit = if (mode == "--audit-approach-replay") ApproachReplayAudit(engine) else null
+        val interval = when {
+            approachAudit != null -> ApproachReplayAudit.SAMPLE_INTERVAL
+            siegeAudit != null -> SiegeReplayAudit.SAMPLE_INTERVAL
+            airAudit != null -> AirTimingAudit.SAMPLE_INTERVAL
+            trace -> 600
+            else -> 3600
+        }
         audit?.sample(engine.currentTick)
-        var sampleTick = 3600
+        airAudit?.sample(engine.currentTick)
+        siegeAudit?.sample(engine.currentTick)
+        mineAudit?.sample(engine.currentTick)
+        approachAudit?.sample(engine.currentTick)
+        var sampleTick = interval
         var remainingSteps = expectedTick * 4 + 3600
         // A render-loop step need not advance the simulation by one tick.
         // Step beyond the recorded stop tick so playback can consume its end block.
-        while (engine.replayEngine.isReplaying && engine.currentTick < expectedTick + 2) {
-            check(remainingSteps-- > 0) {
-                "Replay did not reach its end marker near tick $expectedTick"
+        siegeAudit?.let { GameStatistics.f.addObserver(it) }
+        try {
+            while (engine.replayEngine.isReplaying && engine.currentTick < expectedTick + 2) {
+                check(remainingSteps-- > 0) { "Replay did not reach its end marker near tick $expectedTick" }
+                session.step()
+                siegeAudit?.projectiles(engine.currentTick)
+                mineAudit?.sample(engine.currentTick)
+                if ((audit != null || airAudit != null || siegeAudit != null || approachAudit != null) && engine.currentTick >= sampleTick) {
+                    audit?.sample(engine.currentTick)
+                    airAudit?.sample(engine.currentTick)
+                    siegeAudit?.sample(engine.currentTick)
+                    approachAudit?.sample(engine.currentTick)
+                    sampleTick += interval
+                }
             }
-            session.step()
-            if (audit != null && engine.currentTick >= sampleTick) {
-                audit.sample(engine.currentTick)
-                sampleTick += 3600
-            }
+        } finally {
+            siegeAudit?.let { GameStatistics.f.removeObserver(it) }
         }
         check(engine.currentTick in (expectedTick - 1)..(expectedTick + 60)) {
             "Replay stopped at ${engine.currentTick}, expected tick $expectedTick"
@@ -222,13 +258,29 @@ object TrainingMain {
         check(engine.replayEngine.lastCommandTick >= 0) { "Replay contained no applied commands" }
         if (audit != null) {
             audit.sample(engine.currentTick)
-            File(System.getProperty("launch.dir"), "replay-state.json").writeText(audit.encode())
+            val file = if (trace) "replay-trace.json" else "replay-state.json"
+            File(System.getProperty("launch.dir"), file).writeText(audit.encode())
+        }
+        if (airAudit != null) {
+            airAudit.sample(minOf(engine.currentTick, expectedTick))
+            File(System.getProperty("launch.dir"), "replay-air.json").writeText(airAudit.encode())
+        }
+        if (siegeAudit != null) {
+            siegeAudit.sample(engine.currentTick)
+            File(System.getProperty("launch.dir"), "replay-siege.json").writeText(siegeAudit.encode())
+        }
+        if (mineAudit != null) {
+            File(System.getProperty("launch.dir"), "replay-mine-sight.json").writeText(mineAudit.encode())
+        }
+        if (approachAudit != null) {
+            approachAudit.sample(engine.currentTick)
+            File(System.getProperty("launch.dir"), "replay-approach.json").writeText(approachAudit.encode())
         }
         println("RWAI_REPLAY_OK tick=${engine.currentTick} command_tick=${engine.replayEngine.lastCommandTick}")
     }
 
     /** Both sides are visible here because this runs only on a completed replay. */
-    private class ReplayAudit {
+    private class ReplayAudit(private val trace: Boolean) {
         private val snapshots = mutableListOf<JsonObject>()
         private val bases = (0..1).map { side ->
             units(side).firstOrNull { it.r() == UnitTypeEnum.commandCenter }
@@ -251,7 +303,8 @@ object TrainingMain {
             val army = finished.filterIsInstance<OrderableUnit>()
                 .filter { it.canExecuteMovementCommands() && AiUnits.isCombatUnit(it) }
             val artillery = AiUnits.resolve("c_artillery", "artillery")
-            val rivalDefenses = units(1 - side).filter {
+            val rival = units(1 - side)
+            val rivalDefenses = rival.filter {
                 it.buildProgress >= 1f && it.r().isBuildingUnit && it.canAttack()
             }
             val rivalBase = bases[1 - side]
@@ -266,6 +319,84 @@ object TrainingMain {
                 put("unfinished", own.size - finished.size)
                 put("strength_credits", army.sumOf { it.r().c() })
                 put("idle_combat", army.count { it.currentWaypoint == null })
+                put("visible_enemy_units", rival.count { opponent != null && it.d(opponent) && !it.t() })
+                if (trace) {
+                    ownBase?.let { (x, y) -> put("base_x", x); put("base_y", y) }
+                    put("worker_trace", buildJsonArray {
+                        val map = GameEngine.getInstance().tileMap
+                        val routeContext = (opponent as? AIController)?.let(::AiContext)
+                        for (worker in finished.filterIsInstance<OrderableUnit>().filter { it.r().l() && it.canExecuteMovementCommands() }) {
+                            add(buildJsonObject {
+                                put("id", worker.objectId)
+                                put("x", worker.posX)
+                                put("y", worker.posY)
+                                worker.currentWaypoint?.let { put("order", it.commandType.name) }
+                                if (routeContext != null) put("reachable_mine_centers", map.unitObjects.count { tile ->
+                                    val origin = map.tileToWorldPoint(tile)
+                                    routeContext.canReach(worker, origin.x + map.halfTileWorldSizeX, origin.y + map.halfTileWorldSizeY)
+                                })
+                            })
+                        }
+                    })
+                    put("resource_sites", buildJsonArray {
+                        for (unit in own.filter { it.r() == UnitTypeEnum.extractor || it.r().p() }) add(buildJsonObject {
+                            put("id", unit.objectId)
+                            put("type", unit.r().v())
+                            put("x", unit.posX)
+                            put("y", unit.posY)
+                            put("hp", unit.currentHealth)
+                            put("build_progress", unit.buildProgress)
+                        })
+                    })
+                    put("transports", buildJsonArray {
+                        for (unit in finished.filterIsInstance<OrderableUnit>().filter { it.canTransportUnits() }) {
+                            add(buildJsonObject {
+                                put("id", unit.objectId)
+                                put("type", unit.r().v())
+                                put("x", unit.posX)
+                                put("y", unit.posY)
+                                put("cargo", buildJsonArray {
+                                    for (item in unit.getTransportedUnitList()) {
+                                        if (item is BaseUnit) add(kotlinx.serialization.json.JsonPrimitive(item.objectId))
+                                    }
+                                })
+                            })
+                        }
+                    })
+                    put("army_trace", buildJsonArray {
+                        for (unit in army) add(buildJsonObject {
+                            put("id", unit.objectId)
+                            put("type", unit.r().v())
+                            put("x", unit.posX)
+                            put("y", unit.posY)
+                            put("hp", unit.currentHealth)
+                            put("max_hp", unit.maxHealth)
+                            unit.attackTarget?.let { target ->
+                                if (!target.isDead && opponent != null && target.d(opponent) && !target.t()) {
+                                    put("visible_combat_target", target.objectId)
+                                }
+                            }
+                            unit.currentWaypoint?.let { order ->
+                                put("order", order.commandType.name)
+                                put("target_x", order.targetX)
+                                put("target_y", order.targetY)
+                                order.targetUnit?.let { target ->
+                                    put("target_id", target.objectId)
+                                    put("target_visible", !target.isDead && opponent != null && target.d(opponent) && !target.t())
+                                }
+                            }
+                        })
+                    })
+                }
+                put("army_orders", buildJsonObject {
+                    army.groupingBy { it.currentWaypoint?.commandType?.name ?: "idle" }
+                        .eachCount().toSortedMap().forEach { (order, count) -> put(order, count) }
+                })
+                put("movement_orders_outside_static_region", army.count { unit ->
+                    val order = unit.currentWaypoint
+                    order != null && (order.commandType == UnitCommandType.move || order.commandType == UnitCommandType.attackMove)
+                        && !AiMapGraph.sameRegion(unit.posX, unit.posY, order.targetX, order.targetY, unit.movementType)
+                })
                 put("artillery_in_range_of_armed_structure", army.count { gun ->
                     gun.r() == artillery && rivalDefenses.any { target ->
                         val dx = gun.posX - target.posX

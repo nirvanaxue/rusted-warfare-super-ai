@@ -1,0 +1,1921 @@
+{
+  "policy": "land-guarded:6:5:500:900",
+  "inspection_engine": "6f56aeb15c747238c685e5438e2abff9dd2a625788b9172856b5223339f9cd46",
+  "by_split": {
+    "land-standard": {
+      "matches": 23,
+      "replays_verified": 23,
+      "no_contact": 0,
+      "no_sampled_fighter_near_enemy_hq": 0,
+      "any_sampled_artillery_in_range": 16
+    },
+    "land-duel-standard": {
+      "matches": 21,
+      "replays_verified": 21,
+      "no_contact": 0,
+      "no_sampled_fighter_near_enemy_hq": 3,
+      "any_sampled_artillery_in_range": 1
+    }
+  },
+  "cases": [
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 1,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3371,
+      "side": 0,
+      "sha256": "15928678a4a27ae04dfdf168d7629e9657413697baf4358276e7a963f0c7b24b",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 11,
+      "peak_mines": 3,
+      "end_fighters": 6,
+      "end_observations": 928,
+      "end_orders": 1937,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 8,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 7,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 5,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3499,
+      "side": 0,
+      "sha256": "58f57cfbb03d7c765f05042dd4e7108fa5e0a9a081c63e1d0376030896f1d12c",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 23,
+      "minutes_with_army": 24,
+      "peak_fighters": 10,
+      "peak_mines": 3,
+      "end_fighters": 5,
+      "end_observations": 868,
+      "end_orders": 1708,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 4,
+      "terminal_idle_fighters": 2,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 2,
+        "landFactory": 3
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 7,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3499,
+      "side": 1,
+      "sha256": "ee91c998778a8ae78b4d4ef7ae3c2a05fb5ba67c851dabd10fe7b843f320a5f0",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 18,
+      "minutes_with_army": 25,
+      "peak_fighters": 8,
+      "peak_mines": 3,
+      "end_fighters": 8,
+      "end_observations": 826,
+      "end_orders": 1912,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_artillery": 1,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 4,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "heavyTank": 5,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 9,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3607,
+      "side": 0,
+      "sha256": "26dc360713fcb5dd276a52feed713996db3880b66921a7de0479b18ca82b31f8",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 20,
+      "minutes_with_army": 25,
+      "peak_fighters": 10,
+      "peak_mines": 3,
+      "end_fighters": 4,
+      "end_observations": 884,
+      "end_orders": 1956,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 1,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 4,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 11,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3607,
+      "side": 1,
+      "sha256": "3c66417a30ebccfd88e890083238c40842429f4effada8e2670f3a77625782f5",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 16,
+      "minutes_with_army": 24,
+      "peak_fighters": 9,
+      "peak_mines": 3,
+      "end_fighters": 0,
+      "end_observations": 820,
+      "end_orders": 1881,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 8,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "heavyTank": 5,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 13,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3727,
+      "side": 0,
+      "sha256": "0bc34698e0ef701baf468d320f60827f3d77b57d6e8a900df9c21a89eeb9e742",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 19,
+      "minutes_with_army": 25,
+      "peak_fighters": 11,
+      "peak_mines": 3,
+      "end_fighters": 9,
+      "end_observations": 838,
+      "end_orders": 2038,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 2,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_artillery": 1,
+        "c_tank": 8,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 2,
+        "landFactory": 3
+      },
+      "terminal_enemy_units": {
+        "c_tank": 1,
+        "c_turret_t1": 8,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 17,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3371,
+      "side": 0,
+      "sha256": "edd09bd99ed6a3462019d732615808d3f2e88f000c3a367d6827e3ea3f0066da",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 10800,
+      "minutes_with_visible_enemy": 17,
+      "minutes_with_army": 23,
+      "peak_fighters": 20,
+      "peak_mines": 2,
+      "end_fighters": 14,
+      "end_observations": 654,
+      "end_orders": 2410,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 2,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 14,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT3": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 5,
+        "c_turret_t1": 4,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 19,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3371,
+      "side": 1,
+      "sha256": "69fe8572af7fbc15041ad155f2dd0f7976a9c5be51edf300935c117b396dd563",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 11,
+      "minutes_with_army": 24,
+      "peak_fighters": 18,
+      "peak_mines": 2,
+      "end_fighters": 7,
+      "end_observations": 587,
+      "end_orders": 1929,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 1,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 1,
+      "terminal_own_units": {
+        "builder": 1,
+        "c_tank": 7,
+        "c_turret_t1": 2,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      },
+      "terminal_enemy_units": {
+        "c_tank": 22,
+        "c_turret_t1": 3,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 21,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3499,
+      "side": 0,
+      "sha256": "55b41172ce2a32e698bee730dda18d6edeadc2ba37156aab4baa051df51c69fc",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 10800,
+      "minutes_with_visible_enemy": 18,
+      "minutes_with_army": 25,
+      "peak_fighters": 18,
+      "peak_mines": 2,
+      "end_fighters": 8,
+      "end_observations": 719,
+      "end_orders": 2447,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 8,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 1,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_artillery": 1,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_turret_t1": 4,
+        "commandCenter": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 25,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3607,
+      "side": 0,
+      "sha256": "e2ee411f7c8e30a067c9db0055b7b337adf489079c33e95e30dec53457d73990",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 10800,
+      "minutes_with_visible_enemy": 11,
+      "minutes_with_army": 24,
+      "peak_fighters": 21,
+      "peak_mines": 2,
+      "end_fighters": 13,
+      "end_observations": 542,
+      "end_orders": 2020,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 13,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 1,
+        "c_tank": 13,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      },
+      "terminal_enemy_units": {
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 27,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3607,
+      "side": 1,
+      "sha256": "3fd874887ceb6463db32d4b55efb7b738419cc9b768f5b1d70328186764abcec",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 17,
+      "minutes_with_army": 25,
+      "peak_fighters": 17,
+      "peak_mines": 2,
+      "end_fighters": 11,
+      "end_observations": 673,
+      "end_orders": 2724,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_artillery": 1,
+        "c_tank": 10,
+        "c_turret_t1": 2,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 8,
+        "c_turret_t1": 4,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 29,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3727,
+      "side": 0,
+      "sha256": "5d8ad160fb53ac03884290c9f65ca9442226338f56208e07c1a9e2eb9a9386d5",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 10800,
+      "minutes_with_visible_enemy": 18,
+      "minutes_with_army": 25,
+      "peak_fighters": 12,
+      "peak_mines": 2,
+      "end_fighters": 10,
+      "end_observations": 786,
+      "end_orders": 2220,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 4,
+      "minutes_with_artillery_in_range": 3,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 9,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 4,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 31,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3727,
+      "side": 1,
+      "sha256": "47f873dd55419b769f8f144ebabf9ff109f92b64000d0516c8de1366c7862df1",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 14,
+      "minutes_with_army": 25,
+      "peak_fighters": 15,
+      "peak_mines": 2,
+      "end_fighters": 3,
+      "end_observations": 571,
+      "end_orders": 1828,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 1,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 3,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "landFactory": 1
+      },
+      "terminal_enemy_units": {
+        "c_tank": 14,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 35,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3371,
+      "side": 1,
+      "sha256": "0531f0de2026011c65b610b67ba8537cf3eb5f6b3ffc6584cf786d4894ac43c3",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 12,
+      "peak_mines": 4,
+      "end_fighters": 11,
+      "end_observations": 913,
+      "end_orders": 2745,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 10,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 37,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3499,
+      "side": 0,
+      "sha256": "5adec4ec4c469075c9be32597de4ac6a46a5eaa3cfd107b68fb968056d2bbf2c",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 18,
+      "minutes_with_army": 25,
+      "peak_fighters": 12,
+      "peak_mines": 4,
+      "end_fighters": 9,
+      "end_observations": 856,
+      "end_orders": 2270,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 8,
+      "minutes_with_artillery_in_range": 3,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 8,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "heavyTank": 2,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 39,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3499,
+      "side": 1,
+      "sha256": "7acb8fb1e496ebb2b30683f7b074f7d8e5cc5e37fa2b6f8723adafb365fb65e2",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 22,
+      "minutes_with_army": 25,
+      "peak_fighters": 13,
+      "peak_mines": 4,
+      "end_fighters": 13,
+      "end_observations": 902,
+      "end_orders": 1783,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 5,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 2,
+        "c_tank": 11,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 41,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3607,
+      "side": 0,
+      "sha256": "31af829aabcc3709ff70fd82f37152c5d70d22b20104ba03a0ec9e0930352321",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 12,
+      "peak_mines": 4,
+      "end_fighters": 7,
+      "end_observations": 921,
+      "end_orders": 2179,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 2,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 7,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 43,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3607,
+      "side": 1,
+      "sha256": "04cd3f35e77c27092a8eeada47c5a5734ac76f6e86584c5e3cd05f58406a06b6",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 17,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 4,
+      "end_fighters": 7,
+      "end_observations": 822,
+      "end_orders": 2733,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 3,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 3
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 45,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3727,
+      "side": 0,
+      "sha256": "3bc0c45c2d0cb4323d418d49451244885cee25151be8821761957ed2bb16b2c0",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 19,
+      "minutes_with_army": 25,
+      "peak_fighters": 17,
+      "peak_mines": 4,
+      "end_fighters": 13,
+      "end_observations": 855,
+      "end_orders": 2727,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 9,
+      "minutes_with_artillery_in_range": 4,
+      "terminal_idle_fighters": 2,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 3,
+        "c_tank": 11,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "c_turret_t1": 8,
+        "extractorT2": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 47,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3727,
+      "side": 1,
+      "sha256": "a5e5298b4aac2973b8eb3dec3eb49c4897cc0d96c84ced8f9680f981e90840f0",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 19,
+      "minutes_with_army": 25,
+      "peak_fighters": 18,
+      "peak_mines": 4,
+      "end_fighters": 8,
+      "end_observations": 915,
+      "end_orders": 2769,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 10,
+      "minutes_with_artillery_in_range": 6,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 480,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3371,
+      "side": 0,
+      "sha256": "0e77a7504faf29b98e89940a3b69ef4c4252e9e585e00923f262bdfe9f813fad",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 9,
+      "peak_mines": 3,
+      "end_fighters": 6,
+      "end_observations": 893,
+      "end_orders": 2251,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 3,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 6,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 482,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3499,
+      "side": 0,
+      "sha256": "bb0fc7ac43ea376f4202785872a1a75e2552a9836290b33b1a8e836576228c88",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 18,
+      "minutes_with_army": 25,
+      "peak_fighters": 10,
+      "peak_mines": 3,
+      "end_fighters": 9,
+      "end_observations": 866,
+      "end_orders": 2043,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 9,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 483,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3499,
+      "side": 1,
+      "sha256": "0f52d7bcd2e328ed25338595e9f612cc1554969ce36baefc75f30435ec07c071",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 18,
+      "minutes_with_army": 25,
+      "peak_fighters": 6,
+      "peak_mines": 2,
+      "end_fighters": 1,
+      "end_observations": 796,
+      "end_orders": 640,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 0,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_artillery": 2,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 484,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3607,
+      "side": 0,
+      "sha256": "ad4cb2dc3f879f592f193907ee4040dce2502db11899feb9e95e0fffed5433b0",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 12,
+      "minutes_with_army": 25,
+      "peak_fighters": 10,
+      "peak_mines": 3,
+      "end_fighters": 6,
+      "end_observations": 719,
+      "end_orders": 2097,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 6,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "c_turret_t1": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 486,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3727,
+      "side": 0,
+      "sha256": "dbceb568c8e91fb455c08ce2460e47b4f428d118106a8cb031cc492fc422d964",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 17,
+      "minutes_with_army": 25,
+      "peak_fighters": 11,
+      "peak_mines": 3,
+      "end_fighters": 7,
+      "end_observations": 841,
+      "end_orders": 1802,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 5,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 6,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "c_turret_t1": 1,
+        "commandCenter": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 487,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "seed": 3727,
+      "side": 1,
+      "sha256": "ecd947837b27ac826bf47bd9eadebd57fce8854476a2be90daa1258642171852",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 20,
+      "minutes_with_army": 23,
+      "peak_fighters": 9,
+      "peak_mines": 3,
+      "end_fighters": 5,
+      "end_observations": 774,
+      "end_orders": 1317,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 2,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 2,
+        "c_tank": 2,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 489,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3371,
+      "side": 1,
+      "sha256": "8c6868fda100126bfea01997a4d0d8daec352727ea1fc2852bec4b91457fa0b5",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 13,
+      "minutes_with_army": 23,
+      "peak_fighters": 10,
+      "peak_mines": 2,
+      "end_fighters": 7,
+      "end_observations": 608,
+      "end_orders": 1437,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 0,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 1,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 9,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 490,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3499,
+      "side": 0,
+      "sha256": "d1d0beb3f9bfa20c9cae1d3ce168a7a970fd82f6c880de14a92c61e124a6eb15",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 20,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 2,
+      "end_fighters": 8,
+      "end_observations": 903,
+      "end_orders": 2253,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 3,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 8,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_turret_t1": 1,
+        "commandCenter": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 491,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3499,
+      "side": 1,
+      "sha256": "0333e68223934af2bce43c0b36e7a6f26b5afb53e8950703c96296a7e189a3a6",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 14,
+      "minutes_with_army": 25,
+      "peak_fighters": 12,
+      "peak_mines": 2,
+      "end_fighters": 9,
+      "end_observations": 633,
+      "end_orders": 1657,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 1,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 9,
+        "c_turret_t1": 2,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 36,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 493,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3607,
+      "side": 1,
+      "sha256": "a3791f8e9d34380b80f194a939bc85c4ed640b510808d90d5a49f16ca70bc485",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 15,
+      "minutes_with_army": 25,
+      "peak_fighters": 18,
+      "peak_mines": 2,
+      "end_fighters": 12,
+      "end_observations": 600,
+      "end_orders": 2681,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 12,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "c_tank": 72,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 494,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3727,
+      "side": 0,
+      "sha256": "f79615daae256a2fa55fe2b63d1a31bdbeb541985c216d352fb7370c4ec2cabc",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 22,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 2,
+      "end_fighters": 9,
+      "end_observations": 927,
+      "end_orders": 2432,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 9,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 495,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "seed": 3727,
+      "side": 1,
+      "sha256": "8a8c76540d1065aa389b4354ccb2f4ac9e484daa254a46c0d9e2a9ac20b545cf",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 16,
+      "minutes_with_army": 25,
+      "peak_fighters": 21,
+      "peak_mines": 2,
+      "end_fighters": 10,
+      "end_observations": 646,
+      "end_orders": 2866,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 1,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 10,
+        "c_turret_t1": 2,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "c_tank": 31,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 496,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3371,
+      "side": 0,
+      "sha256": "dab1e1f5bebe0fdf1a02a0a5e3b95131aa356a8f7d9e651e1a02cd4891567026",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 22,
+      "minutes_with_army": 25,
+      "peak_fighters": 15,
+      "peak_mines": 4,
+      "end_fighters": 12,
+      "end_observations": 970,
+      "end_orders": 3497,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 8,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 12,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 497,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3371,
+      "side": 1,
+      "sha256": "529607d9c6146c20a07f92d0bb9a800a54f9f1e8938d9ce31fb576971bc8a103",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 13,
+      "peak_mines": 4,
+      "end_fighters": 8,
+      "end_observations": 940,
+      "end_orders": 3244,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 8,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 498,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3499,
+      "side": 0,
+      "sha256": "97613b7a9c76185a2a37b31e397971bb4c49da313dff4c6329ee48ee0c885b7f",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 22,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 4,
+      "end_fighters": 12,
+      "end_observations": 937,
+      "end_orders": 3169,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 12,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 2,
+        "c_tank": 2,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 499,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3499,
+      "side": 1,
+      "sha256": "3bd063eca9d3259f2e5ade7007501f1e42d24f2b3a73b089fdd0419b36fa075a",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 13,
+      "peak_mines": 4,
+      "end_fighters": 8,
+      "end_observations": 937,
+      "end_orders": 3222,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 8,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 1,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 500,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3607,
+      "side": 0,
+      "sha256": "eafd5f39a265ec16e41aa4fc78db6cbeb38ca1187481dabb553661670e9c1f98",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 24,
+      "minutes_with_army": 25,
+      "peak_fighters": 13,
+      "peak_mines": 4,
+      "end_fighters": 10,
+      "end_observations": 994,
+      "end_orders": 2711,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 7,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 8,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_artillery": 1,
+        "c_tank": 9,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 501,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3607,
+      "side": 1,
+      "sha256": "69bddf02eccb98f73398781c2a1d03fb653f70965af865879415a77655b8c4a2",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 23,
+      "minutes_with_army": 25,
+      "peak_fighters": 19,
+      "peak_mines": 4,
+      "end_fighters": 11,
+      "end_observations": 977,
+      "end_orders": 3253,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 11,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 12,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "builder": 1,
+        "c_tank": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 502,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3727,
+      "side": 0,
+      "sha256": "3e3a82e82c97b8dac0e98c7f0f2d69da192fbf7b1f664af4923c131d9644af96",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 23,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 4,
+      "end_fighters": 10,
+      "end_observations": 970,
+      "end_orders": 3004,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 10,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 3,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 2,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-guarded-holdout",
+      "match": 503,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "seed": 3727,
+      "side": 1,
+      "sha256": "8fd1c902cd0f675145762f818be84d01f339869cccae531f98c46d3d7eaa325f",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 3600,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 11,
+      "peak_mines": 4,
+      "end_fighters": 7,
+      "end_observations": 913,
+      "end_orders": 2566,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 5,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 4,
+        "c_tank": 7,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 2,
+        "landFactory": 3
+      },
+      "terminal_enemy_units": {
+        "airFactory": 2,
+        "builder": 1,
+        "c_tank": 3,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-late-confirmation",
+      "match": 17,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx",
+      "seed": 4537,
+      "side": 0,
+      "sha256": "cfc982b10cc592f1c044a294165a46e75c83d4d95f90428813822fcf8e92f6fd",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 10800,
+      "minutes_with_visible_enemy": 15,
+      "minutes_with_army": 25,
+      "peak_fighters": 20,
+      "peak_mines": 3,
+      "end_fighters": 6,
+      "end_observations": 769,
+      "end_orders": 2456,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 12,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_artillery": 1,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 2,
+        "extractorT2": 1,
+        "landFactory": 3
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 3,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "heavyTank": 2,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-late-confirmation",
+      "match": 19,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx",
+      "seed": 4537,
+      "side": 1,
+      "sha256": "2d349cf113e5b79757cb1bc6ac9ad68e8f275e94fc46d6139b34bece7b260b68",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 21,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 2,
+      "end_fighters": 8,
+      "end_observations": 832,
+      "end_orders": 3450,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 6,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "builder": 3,
+        "c_tank": 8,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT1": 1,
+        "extractorT2": 1,
+        "landFactory": 2
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 4,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT3": 1,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-late-confirmation",
+      "match": 23,
+      "split": "land-standard",
+      "map": "maps/skirmish/[p8]Large Ice Outcrop (8p).tmx",
+      "seed": 4663,
+      "side": 1,
+      "sha256": "093f3165b9b0047e1fa1b8d9066aa8e8eccf4b4a16ee238d052b9fcad22ceaf4",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 10800,
+      "minutes_with_visible_enemy": 15,
+      "minutes_with_army": 25,
+      "peak_fighters": 14,
+      "peak_mines": 2,
+      "end_fighters": 5,
+      "end_observations": 727,
+      "end_orders": 3189,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 8,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 2,
+      "terminal_own_units": {
+        "builder": 2,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_tank": 9,
+        "c_turret_t1": 8,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "heavyTank": 8,
+        "landFactory": 1
+      }
+    },
+    {
+      "run": "round-04-late-confirmation",
+      "match": 127,
+      "split": "land-duel-standard",
+      "map": "maps/skirmish/[p4]Lava Vortex (4p).tmx",
+      "seed": 4663,
+      "side": 1,
+      "sha256": "0a6427416a04a7d9e2413d6f8657b8fcef75a41f5f807eef993f77d8655580db",
+      "native_replay_verified": true,
+      "first_contact_sample_tick": 7200,
+      "minutes_with_visible_enemy": 12,
+      "minutes_with_army": 23,
+      "peak_fighters": 8,
+      "peak_mines": 2,
+      "end_fighters": 1,
+      "end_observations": 601,
+      "end_orders": 376,
+      "base_land_groups": [
+        1,
+        1
+      ],
+      "peak_fighters_near_enemy_hq": 0,
+      "minutes_with_artillery_in_range": 0,
+      "terminal_idle_fighters": 0,
+      "terminal_own_units": {
+        "c_tank": 1,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "landFactory": 1
+      },
+      "terminal_enemy_units": {
+        "airFactory": 1,
+        "builder": 1,
+        "c_artillery": 2,
+        "c_tank": 5,
+        "c_turret_t1": 1,
+        "commandCenter": 1,
+        "extractorT2": 1,
+        "landFactory": 1
+      }
+    }
+  ],
+  "opening_findings": {
+    "boom_timeouts": 23,
+    "contact_by_minute_three": 23,
+    "enemy_gun_structure_survived": 23,
+    "enemy_hq_survived": 21,
+    "median_artillery_in_range_samples": 1,
+    "median_orders": 2220,
+    "interpretation": "Contacts and forward presence were established. The recordings point to sustaining pressure and converting it into a finish, with grouped ingress and target continuity to be tested separately from artillery supply."
+  },
+  "route_checks": {
+    "run": "round-04-guarded-holdout",
+    "inspection_engine": "577809f12f5af9e7e271acdbbd31016e018e24b32b96d2fdf388222ce9cbd7e3",
+    "samples": [
+      {
+        "match": 1,
+        "side": 0,
+        "samples": 27,
+        "sampled_orders_outside_static_region": 0,
+        "final_orders": {
+          "attack": 5,
+          "attackMove": 1
+        }
+      },
+      {
+        "match": 17,
+        "side": 0,
+        "samples": 27,
+        "sampled_orders_outside_static_region": 0,
+        "final_orders": {
+          "attack": 13,
+          "move": 1
+        }
+      },
+      {
+        "match": 35,
+        "side": 1,
+        "samples": 27,
+        "sampled_orders_outside_static_region": 0,
+        "final_orders": {
+          "attackMove": 10,
+          "move": 1
+        }
+      },
+      {
+        "match": 496,
+        "side": 0,
+        "samples": 27,
+        "sampled_orders_outside_static_region": 0,
+        "final_orders": {
+          "attack": 12
+        }
+      }
+    ],
+    "interpretation": "The sampled move and attack-move waypoints stay in the unit movement region. Static connectivity does not measure arrival, local obstructions, visibility, or group cohesion."
+  }
+}

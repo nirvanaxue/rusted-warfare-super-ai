@@ -1,0 +1,1407 @@
+{
+  "round": 5,
+  "previous_default": {
+    "policy": "land-guarded:6:5:500:900",
+    "training_run": "round-04-late-confirmation",
+    "tag": "train-v0.1.3",
+    "report": "reports/round-04.json"
+  },
+  "default": {
+    "policy": "land-mech-room:6:5:500:900",
+    "training_run": "round-05-mech-room-check",
+    "tag": "train-v0.1.4",
+    "report": "reports/round-05-mech-advance.json"
+  },
+  "release_scope": {
+    "2.5": "land-player-mech-advance:6:5:500:900",
+    "other_income": "land-guarded:6:5:500:900",
+    "opening_peace_seconds": 0,
+    "land_connected_tested": true
+  },
+  "previous_replay_observation": {
+    "match": 5,
+    "side": 0,
+    "policy": "land-player-mech:6:5:500:900",
+    "opponent": "boom",
+    "verified": true,
+    "sampling_interval": 60,
+    "terrain": [
+      {
+        "side": 0,
+        "movement": "LAND",
+        "reachable_tiles_within_450_of_enemy_hq": 1110,
+        "shortest_path_tiles": 142,
+        "first_arrival_x": 1770.0,
+        "first_arrival_y": 750.0
+      },
+      {
+        "side": 0,
+        "movement": "OVER_CLIFF",
+        "reachable_tiles_within_450_of_enemy_hq": 1133,
+        "shortest_path_tiles": 142,
+        "first_arrival_x": 1770.0,
+        "first_arrival_y": 750.0
+      }
+    ],
+    "samples": 1352,
+    "first_hq_sight": null,
+    "first_tower_sight": 52440,
+    "with_hq_visible": 0,
+    "with_tower_visible": 16,
+    "with_fighters_in_range_of_visible_tower": 0,
+    "with_fighters_explicitly_ordered_to_tower": 0,
+    "closest_fighter_to_enemy_hq": 534.4635,
+    "max_fighters_in_range_of_visible_tower": 0,
+    "comparable_air_cover_group": 0,
+    "max_comparable_air_cover_near_lead": 0,
+    "trace": "runs/approach-trace-round-05-player-mech-holdout/match-0005/replay-approach.json",
+    "scout_events": {
+      "SCOUT": 19,
+      "SCOUT_FIRST_SIGHT": 5
+    },
+    "selected_objective_types": {
+      "c_tank": 17,
+      "heavyTank": 17,
+      "extractorT3_overclocked": 1,
+      "c_turret_t1": 1
+    }
+  },
+  "updated_replay_observation": {
+    "match": 8,
+    "verified": true,
+    "side": 0,
+    "seed": 15101,
+    "first_hq_visible": 18780,
+    "first_tower_visible": 18360,
+    "first_within_450": 18360,
+    "max_within_450": 3,
+    "first_unit_in_range_of_visible_tower": 19980,
+    "with_unit_in_range_of_visible_tower": 28,
+    "max_ground_aa": 0,
+    "max_ground_aa_near_lead": 0,
+    "focus_towers": [
+      {
+        "target": 36,
+        "first_focus_tick": 22967,
+        "destroyed_tick": 23112,
+        "damage_events_in_10s": 13
+      },
+      {
+        "target": 46,
+        "first_focus_tick": 23483,
+        "destroyed_tick": 23579,
+        "damage_events_in_10s": 13
+      },
+      {
+        "target": 31,
+        "first_focus_tick": 23695,
+        "destroyed_tick": 23894,
+        "damage_events_in_10s": 13
+      }
+    ],
+    "replay_approach": "runs/approach-trace-round-05-mech-advance-probe/match-0008/replay-approach.json",
+    "native_siege": "runs/siege-trace-round-05-mech-advance-probe/match-0008/replay-siege.json"
+  },
+  "escort_cases": {
+    "previous": [
+      {
+        "match": 15,
+        "side": 0,
+        "policy": "land-player-mech:6:5:500:900",
+        "opponent": "delayed-air-raid",
+        "verified": true,
+        "sampling_interval": 60,
+        "terrain": [
+          {
+            "side": 0,
+            "movement": "LAND",
+            "reachable_tiles_within_450_of_enemy_hq": 1110,
+            "shortest_path_tiles": 142,
+            "first_arrival_x": 1770.0,
+            "first_arrival_y": 750.0
+          },
+          {
+            "side": 0,
+            "movement": "OVER_CLIFF",
+            "reachable_tiles_within_450_of_enemy_hq": 1133,
+            "shortest_path_tiles": 142,
+            "first_arrival_x": 1770.0,
+            "first_arrival_y": 750.0
+          }
+        ],
+        "samples": 491,
+        "first_hq_sight": 27240,
+        "first_tower_sight": null,
+        "with_hq_visible": 31,
+        "with_tower_visible": 0,
+        "with_fighters_in_range_of_visible_tower": 0,
+        "with_fighters_explicitly_ordered_to_tower": 0,
+        "closest_fighter_to_enemy_hq": 117.17667,
+        "max_fighters_in_range_of_visible_tower": 0,
+        "comparable_air_cover_group": 3,
+        "max_comparable_air_cover_near_lead": 3,
+        "trace": "runs/approach-trace-round-05-player-mech-holdout/match-0015/replay-approach.json",
+        "scout_events": {
+          "SCOUT": 7,
+          "SCOUT_FIRST_SIGHT": 4
+        },
+        "selected_objective_types": {
+          "c_tank": 7,
+          "airFactory": 2,
+          "extractorT3_overclocked": 1,
+          "landFactory": 2,
+          "extractorT1": 1,
+          "builder": 1,
+          "commandCenter": 1
+        }
+      },
+      {
+        "match": 17,
+        "side": 1,
+        "policy": "land-player-mech:6:5:500:900",
+        "opponent": "delayed-air-raid",
+        "verified": true,
+        "sampling_interval": 60,
+        "terrain": [
+          {
+            "side": 1,
+            "movement": "LAND",
+            "reachable_tiles_within_450_of_enemy_hq": 1233,
+            "shortest_path_tiles": 273,
+            "first_arrival_x": 750.0,
+            "first_arrival_y": 1430.0
+          },
+          {
+            "side": 1,
+            "movement": "OVER_CLIFF",
+            "reachable_tiles_within_450_of_enemy_hq": 1252,
+            "shortest_path_tiles": 273,
+            "first_arrival_x": 750.0,
+            "first_arrival_y": 1430.0
+          }
+        ],
+        "samples": 649,
+        "first_hq_sight": 37680,
+        "first_tower_sight": null,
+        "with_hq_visible": 15,
+        "with_tower_visible": 0,
+        "with_fighters_in_range_of_visible_tower": 0,
+        "with_fighters_explicitly_ordered_to_tower": 0,
+        "closest_fighter_to_enemy_hq": 39.109398,
+        "max_fighters_in_range_of_visible_tower": 0,
+        "comparable_air_cover_group": 3,
+        "max_comparable_air_cover_near_lead": 3,
+        "trace": "runs/approach-trace-round-05-player-mech-holdout/match-0017/replay-approach.json",
+        "scout_events": {
+          "SCOUT": 16,
+          "SCOUT_FIRST_SIGHT": 3
+        },
+        "selected_objective_types": {
+          "c_tank": 10,
+          "heavyTank": 2,
+          "extractorT3_overclocked": 1,
+          "landFactory": 1,
+          "commandCenter": 1,
+          "airFactory": 1
+        }
+      }
+    ],
+    "advance": [
+      {
+        "match": 20,
+        "verified": true,
+        "side": 0,
+        "seed": 15101,
+        "first_hq_visible": 23760,
+        "first_tower_visible": null,
+        "first_within_450": 23700,
+        "max_within_450": 6,
+        "first_unit_in_range_of_visible_tower": null,
+        "with_unit_in_range_of_visible_tower": 0,
+        "max_ground_aa": 4,
+        "max_ground_aa_near_lead": 3,
+        "focus_towers": [],
+        "replay_approach": "runs/approach-trace-round-05-mech-advance-probe/match-0020/replay-approach.json",
+        "native_siege": "runs/siege-trace-round-05-mech-advance-probe/match-0020/replay-siege.json"
+      },
+      {
+        "match": 23,
+        "verified": true,
+        "side": 1,
+        "seed": 15101,
+        "first_hq_visible": 20340,
+        "first_tower_visible": null,
+        "first_within_450": 20040,
+        "max_within_450": 6,
+        "first_unit_in_range_of_visible_tower": null,
+        "with_unit_in_range_of_visible_tower": 0,
+        "max_ground_aa": 3,
+        "max_ground_aa_near_lead": 2,
+        "focus_towers": [],
+        "replay_approach": "runs/approach-trace-round-05-mech-advance-probe/match-0023/replay-approach.json",
+        "native_siege": "runs/siege-trace-round-05-mech-advance-probe/match-0023/replay-siege.json"
+      }
+    ]
+  },
+  "independent_2_5_maps": [
+    "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx",
+    "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx",
+    "maps/skirmish/[p4]Magma Island (4p).tmx"
+  ],
+  "ordinary_seeds": [
+    16111,
+    16217,
+    16319,
+    16433
+  ],
+  "direct_seeds": [
+    16111,
+    16217,
+    16319
+  ],
+  "independent_comparisons_2_5": {
+    "land-standard/boom": {
+      "matches_per_policy": 24,
+      "reference": {
+        "win": 20,
+        "loss": 4,
+        "timeout": 0,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 24,
+        "loss": 0,
+        "timeout": 0,
+        "draw": 0
+      },
+      "transitions": {
+        "loss_to_win": 4,
+        "win_to_win": 20
+      },
+      "win_gain": 4,
+      "loss_change": -4,
+      "different_outcomes": 4,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_loss": 4,
+          "candidate_win": 8,
+          "win_gain": 4,
+          "loss_change": -4,
+          "reference_win": 4
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_win": 8,
+          "candidate_win": 8,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 8,
+          "candidate_win": 8,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      },
+      "by_side": [
+        {
+          "reference_loss": 4,
+          "candidate_win": 12,
+          "win_gain": 4,
+          "loss_change": -4,
+          "reference_win": 8
+        },
+        {
+          "reference_win": 12,
+          "candidate_win": 12,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_loss": 4,
+            "candidate_win": 4,
+            "win_gain": 4,
+            "loss_change": -4
+          },
+          {
+            "reference_win": 4,
+            "candidate_win": 4,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_win": 4,
+            "candidate_win": 4,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 4,
+            "candidate_win": 4,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 4,
+            "candidate_win": 4,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 4,
+            "candidate_win": 4,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "16111": {
+          "reference_loss": 1,
+          "candidate_win": 6,
+          "win_gain": 1,
+          "loss_change": -1,
+          "reference_win": 5
+        },
+        "16217": {
+          "reference_loss": 1,
+          "candidate_win": 6,
+          "win_gain": 1,
+          "loss_change": -1,
+          "reference_win": 5
+        },
+        "16319": {
+          "reference_loss": 1,
+          "candidate_win": 6,
+          "win_gain": 1,
+          "loss_change": -1,
+          "reference_win": 5
+        },
+        "16433": {
+          "reference_loss": 1,
+          "candidate_win": 6,
+          "win_gain": 1,
+          "loss_change": -1,
+          "reference_win": 5
+        }
+      }
+    },
+    "land-variety/delayed-air-raid": {
+      "matches_per_policy": 6,
+      "reference": {
+        "win": 6,
+        "loss": 0,
+        "timeout": 0,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 6,
+        "loss": 0,
+        "timeout": 0,
+        "draw": 0
+      },
+      "transitions": {
+        "win_to_win": 6
+      },
+      "win_gain": 0,
+      "loss_change": 0,
+      "different_outcomes": 0,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      },
+      "by_side": [
+        {
+          "reference_win": 3,
+          "candidate_win": 3,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        {
+          "reference_win": 3,
+          "candidate_win": 3,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "16217": {
+          "reference_win": 6,
+          "candidate_win": 6,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      }
+    },
+    "land-variety/ground-rush": {
+      "matches_per_policy": 6,
+      "reference": {
+        "win": 6,
+        "loss": 0,
+        "timeout": 0,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 6,
+        "loss": 0,
+        "timeout": 0,
+        "draw": 0
+      },
+      "transitions": {
+        "win_to_win": 6
+      },
+      "win_gain": 0,
+      "loss_change": 0,
+      "different_outcomes": 0,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      },
+      "by_side": [
+        {
+          "reference_win": 3,
+          "candidate_win": 3,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        {
+          "reference_win": 3,
+          "candidate_win": 3,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "16217": {
+          "reference_win": 6,
+          "candidate_win": 6,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      }
+    },
+    "land-variety/land-assault:5:5:500:900": {
+      "matches_per_policy": 6,
+      "reference": {
+        "win": 4,
+        "loss": 2,
+        "timeout": 0,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 5,
+        "loss": 0,
+        "timeout": 1,
+        "draw": 0
+      },
+      "transitions": {
+        "loss_to_win": 2,
+        "win_to_timeout": 1,
+        "win_to_win": 3
+      },
+      "win_gain": 1,
+      "loss_change": -2,
+      "different_outcomes": 3,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_loss": 1,
+          "candidate_win": 2,
+          "win_gain": 1,
+          "loss_change": -1,
+          "reference_win": 1
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_loss": 1,
+          "candidate_win": 2,
+          "win_gain": 1,
+          "loss_change": -1,
+          "reference_win": 1
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 2,
+          "candidate_win": 1,
+          "win_gain": -1,
+          "loss_change": 0,
+          "candidate_timeout": 1
+        }
+      },
+      "by_side": [
+        {
+          "reference_loss": 2,
+          "candidate_win": 3,
+          "win_gain": 2,
+          "loss_change": -2,
+          "reference_win": 1
+        },
+        {
+          "reference_win": 3,
+          "candidate_win": 2,
+          "win_gain": -1,
+          "loss_change": 0,
+          "candidate_timeout": 1
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_loss": 1,
+            "candidate_win": 1,
+            "win_gain": 1,
+            "loss_change": -1
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_loss": 1,
+            "candidate_win": 1,
+            "win_gain": 1,
+            "loss_change": -1
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_timeout": 1,
+            "win_gain": -1,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "16217": {
+          "reference_loss": 2,
+          "candidate_win": 5,
+          "win_gain": 1,
+          "loss_change": -2,
+          "reference_win": 4,
+          "candidate_timeout": 1
+        }
+      }
+    }
+  },
+  "direct_duels": {
+    "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+      "win": 6
+    },
+    "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+      "win": 6
+    },
+    "maps/skirmish/[p4]Magma Island (4p).tmx": {
+      "win": 6
+    }
+  },
+  "direct_outcomes_by_side": [
+    {
+      "win": 9
+    },
+    {
+      "win": 9
+    }
+  ],
+  "older_mech_opponent": {
+    "matches_per_policy": 12,
+    "reference": {
+      "win": 0,
+      "loss": 12,
+      "timeout": 0,
+      "draw": 0
+    },
+    "candidate": {
+      "win": 8,
+      "loss": 4,
+      "timeout": 0,
+      "draw": 0
+    },
+    "transitions": {
+      "loss_to_loss": 4,
+      "loss_to_win": 8
+    },
+    "win_gain": 8,
+    "loss_change": -8,
+    "different_outcomes": 8,
+    "by_map": {
+      "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+        "reference_loss": 4,
+        "candidate_loss": 2,
+        "win_gain": 2,
+        "loss_change": -2,
+        "candidate_win": 2
+      },
+      "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+        "reference_loss": 4,
+        "candidate_win": 2,
+        "win_gain": 2,
+        "loss_change": -2,
+        "candidate_loss": 2
+      },
+      "maps/skirmish/[p4]Magma Island (4p).tmx": {
+        "reference_loss": 4,
+        "candidate_win": 4,
+        "win_gain": 4,
+        "loss_change": -4
+      }
+    },
+    "by_side": [
+      {
+        "reference_loss": 6,
+        "candidate_loss": 2,
+        "win_gain": 4,
+        "loss_change": -4,
+        "candidate_win": 4
+      },
+      {
+        "reference_loss": 6,
+        "candidate_win": 4,
+        "win_gain": 4,
+        "loss_change": -4,
+        "candidate_loss": 2
+      }
+    ],
+    "by_map_side": {
+      "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+        {
+          "reference_loss": 2,
+          "candidate_loss": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        {
+          "reference_loss": 2,
+          "candidate_win": 2,
+          "win_gain": 2,
+          "loss_change": -2
+        }
+      ],
+      "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+        {
+          "reference_loss": 2,
+          "candidate_win": 2,
+          "win_gain": 2,
+          "loss_change": -2
+        },
+        {
+          "reference_loss": 2,
+          "candidate_loss": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      ],
+      "maps/skirmish/[p4]Magma Island (4p).tmx": [
+        {
+          "reference_loss": 2,
+          "candidate_win": 2,
+          "win_gain": 2,
+          "loss_change": -2
+        },
+        {
+          "reference_loss": 2,
+          "candidate_win": 2,
+          "win_gain": 2,
+          "loss_change": -2
+        }
+      ]
+    },
+    "by_seed": {
+      "17107": {
+        "reference_loss": 6,
+        "candidate_loss": 2,
+        "win_gain": 4,
+        "loss_change": -4,
+        "candidate_win": 4
+      },
+      "17209": {
+        "reference_loss": 6,
+        "candidate_loss": 2,
+        "win_gain": 4,
+        "loss_change": -4,
+        "candidate_win": 4
+      }
+    }
+  },
+  "older_mech_seeds": [
+    17107,
+    17209
+  ],
+  "unrestricted_1x_comparisons": {
+    "land-control/ground-rush": {
+      "matches_per_policy": 6,
+      "reference": {
+        "win": 3,
+        "loss": 0,
+        "timeout": 3,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 2,
+        "loss": 2,
+        "timeout": 2,
+        "draw": 0
+      },
+      "transitions": {
+        "timeout_to_timeout": 2,
+        "timeout_to_win": 1,
+        "win_to_loss": 2,
+        "win_to_win": 1
+      },
+      "win_gain": -1,
+      "loss_change": 2,
+      "different_outcomes": 3,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_timeout": 1,
+          "candidate_win": 2,
+          "win_gain": 1,
+          "loss_change": 0,
+          "reference_win": 1
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_timeout": 1,
+          "candidate_timeout": 1,
+          "win_gain": -1,
+          "loss_change": 1,
+          "reference_win": 1,
+          "candidate_loss": 1
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 1,
+          "candidate_loss": 1,
+          "win_gain": -1,
+          "loss_change": 1,
+          "reference_timeout": 1,
+          "candidate_timeout": 1
+        }
+      },
+      "by_side": [
+        {
+          "reference_timeout": 2,
+          "candidate_win": 1,
+          "win_gain": 0,
+          "loss_change": 1,
+          "candidate_timeout": 1,
+          "reference_win": 1,
+          "candidate_loss": 1
+        },
+        {
+          "reference_win": 2,
+          "candidate_win": 1,
+          "win_gain": -1,
+          "loss_change": 1,
+          "candidate_loss": 1,
+          "reference_timeout": 1,
+          "candidate_timeout": 1
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_timeout": 1,
+            "candidate_win": 1,
+            "win_gain": 1,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_loss": 1,
+            "win_gain": -1,
+            "loss_change": 1
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 1,
+            "candidate_loss": 1,
+            "win_gain": -1,
+            "loss_change": 1
+          },
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "17431": {
+          "reference_timeout": 3,
+          "candidate_win": 2,
+          "win_gain": -1,
+          "loss_change": 2,
+          "reference_win": 3,
+          "candidate_timeout": 2,
+          "candidate_loss": 2
+        }
+      }
+    },
+    "land-control/rush": {
+      "matches_per_policy": 6,
+      "reference": {
+        "win": 3,
+        "loss": 0,
+        "timeout": 3,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 1,
+        "loss": 2,
+        "timeout": 3,
+        "draw": 0
+      },
+      "transitions": {
+        "timeout_to_timeout": 2,
+        "timeout_to_win": 1,
+        "win_to_loss": 2,
+        "win_to_timeout": 1
+      },
+      "win_gain": -2,
+      "loss_change": 2,
+      "different_outcomes": 4,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_timeout": 1,
+          "candidate_win": 1,
+          "win_gain": 0,
+          "loss_change": 0,
+          "reference_win": 1,
+          "candidate_timeout": 1
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_timeout": 1,
+          "candidate_timeout": 1,
+          "win_gain": -1,
+          "loss_change": 1,
+          "reference_win": 1,
+          "candidate_loss": 1
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 1,
+          "candidate_loss": 1,
+          "win_gain": -1,
+          "loss_change": 1,
+          "reference_timeout": 1,
+          "candidate_timeout": 1
+        }
+      },
+      "by_side": [
+        {
+          "reference_timeout": 2,
+          "candidate_win": 1,
+          "win_gain": 0,
+          "loss_change": 1,
+          "candidate_timeout": 1,
+          "reference_win": 1,
+          "candidate_loss": 1
+        },
+        {
+          "reference_win": 2,
+          "candidate_timeout": 2,
+          "win_gain": -2,
+          "loss_change": 1,
+          "candidate_loss": 1,
+          "reference_timeout": 1
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_timeout": 1,
+            "candidate_win": 1,
+            "win_gain": 1,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_timeout": 1,
+            "win_gain": -1,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_loss": 1,
+            "win_gain": -1,
+            "loss_change": 1
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 1,
+            "candidate_loss": 1,
+            "win_gain": -1,
+            "loss_change": 1
+          },
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "17431": {
+          "reference_timeout": 3,
+          "candidate_win": 1,
+          "win_gain": -2,
+          "loss_change": 2,
+          "reference_win": 3,
+          "candidate_timeout": 3,
+          "candidate_loss": 2
+        }
+      }
+    },
+    "land-standard/boom": {
+      "matches_per_policy": 12,
+      "reference": {
+        "win": 4,
+        "loss": 4,
+        "timeout": 4,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 7,
+        "loss": 5,
+        "timeout": 0,
+        "draw": 0
+      },
+      "transitions": {
+        "loss_to_loss": 2,
+        "loss_to_win": 2,
+        "timeout_to_loss": 1,
+        "timeout_to_win": 3,
+        "win_to_loss": 2,
+        "win_to_win": 2
+      },
+      "win_gain": 3,
+      "loss_change": 1,
+      "different_outcomes": 8,
+      "by_map": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": {
+          "reference_loss": 2,
+          "candidate_win": 4,
+          "win_gain": 4,
+          "loss_change": -2,
+          "reference_timeout": 2
+        },
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": {
+          "reference_win": 3,
+          "candidate_loss": 2,
+          "win_gain": -1,
+          "loss_change": 1,
+          "candidate_win": 2,
+          "reference_loss": 1
+        },
+        "maps/skirmish/[p4]Magma Island (4p).tmx": {
+          "reference_win": 1,
+          "candidate_loss": 3,
+          "win_gain": 0,
+          "loss_change": 2,
+          "reference_timeout": 2,
+          "candidate_win": 1,
+          "reference_loss": 1
+        }
+      },
+      "by_side": [
+        {
+          "reference_loss": 4,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0,
+          "reference_win": 2,
+          "candidate_loss": 4
+        },
+        {
+          "reference_timeout": 4,
+          "candidate_win": 5,
+          "win_gain": 3,
+          "loss_change": 1,
+          "reference_win": 2,
+          "candidate_loss": 1
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p3]Hercules_(2vs1p) [by_uber].tmx": [
+          {
+            "reference_loss": 2,
+            "candidate_win": 2,
+            "win_gain": 2,
+            "loss_change": -2
+          },
+          {
+            "reference_timeout": 2,
+            "candidate_win": 2,
+            "win_gain": 2,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx": [
+          {
+            "reference_win": 1,
+            "candidate_loss": 2,
+            "win_gain": -1,
+            "loss_change": 1,
+            "reference_loss": 1
+          },
+          {
+            "reference_win": 2,
+            "candidate_win": 2,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Magma Island (4p).tmx": [
+          {
+            "reference_win": 1,
+            "candidate_loss": 2,
+            "win_gain": -1,
+            "loss_change": 1,
+            "reference_loss": 1
+          },
+          {
+            "reference_timeout": 2,
+            "candidate_win": 1,
+            "win_gain": 1,
+            "loss_change": 1,
+            "candidate_loss": 1
+          }
+        ]
+      },
+      "by_seed": {
+        "17317": {
+          "reference_loss": 1,
+          "candidate_win": 4,
+          "win_gain": 1,
+          "loss_change": 1,
+          "reference_timeout": 2,
+          "reference_win": 3,
+          "candidate_loss": 2
+        },
+        "17431": {
+          "reference_loss": 3,
+          "candidate_win": 3,
+          "win_gain": 2,
+          "loss_change": 0,
+          "reference_timeout": 2,
+          "candidate_loss": 3,
+          "reference_win": 1
+        }
+      }
+    },
+    "water-standard/boom": {
+      "matches_per_policy": 6,
+      "reference": {
+        "win": 2,
+        "loss": 0,
+        "timeout": 4,
+        "draw": 0
+      },
+      "candidate": {
+        "win": 2,
+        "loss": 0,
+        "timeout": 4,
+        "draw": 0
+      },
+      "transitions": {
+        "timeout_to_timeout": 4,
+        "win_to_win": 2
+      },
+      "win_gain": 0,
+      "loss_change": 0,
+      "different_outcomes": 0,
+      "by_map": {
+        "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": {
+          "reference_timeout": 2,
+          "candidate_timeout": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        },
+        "maps/skirmish/[p4]Islands (4p).tmx": {
+          "reference_timeout": 2,
+          "candidate_timeout": 2,
+          "win_gain": 0,
+          "loss_change": 0
+        }
+      },
+      "by_side": [
+        {
+          "reference_win": 1,
+          "candidate_win": 1,
+          "win_gain": 0,
+          "loss_change": 0,
+          "reference_timeout": 2,
+          "candidate_timeout": 2
+        },
+        {
+          "reference_win": 1,
+          "candidate_win": 1,
+          "win_gain": 0,
+          "loss_change": 0,
+          "reference_timeout": 2,
+          "candidate_timeout": 2
+        }
+      ],
+      "by_map_side": {
+        "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx": [
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_win": 1,
+            "candidate_win": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Depth charges (4p) [by hxyy].tmx": [
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ],
+        "maps/skirmish/[p4]Islands (4p).tmx": [
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          },
+          {
+            "reference_timeout": 1,
+            "candidate_timeout": 1,
+            "win_gain": 0,
+            "loss_change": 0
+          }
+        ]
+      },
+      "by_seed": {
+        "17317": {
+          "reference_win": 2,
+          "candidate_win": 2,
+          "win_gain": 0,
+          "loss_change": 0,
+          "reference_timeout": 4,
+          "candidate_timeout": 4
+        }
+      }
+    }
+  },
+  "unrestricted_1x_controls_passed": false,
+  "room_check": {
+    "engine_fingerprint": "eab409532c7f56ab5fd98e6b3c3f4c125a9c0995a785dcd2d7ec4c4d89becebd",
+    "samples": 90,
+    "exact_results": 90,
+    "native_verified": 90,
+    "one_income_quick_pairs": 12,
+    "one_income_water_exact_pairs": 6
+  },
+  "native_replays_verified": 490,
+  "new_valid_matches": 490,
+  "new_execution_errors": 0,
+  "promotion_passed": true,
+  "assessment": "The 2.5 release is supported by both-side direct wins on all three new maps, no extra ordinary losses, and wins against the earlier mech policy across all three maps and both sides. The historical ordinary-only conversion flag is false. Its common boom gains occurred on one map and the reference had no timeouts. One-income behavior was selected and reproduced exactly instead of deploying the unrestricted change at that income.",
+  "next_check": "Investigate the extra one-income rush losses before extending the advance policy to one-income rooms. On the validated 2.5 branch test humans and unfamiliar counters, especially shifts between ground and air on a different route.",
+  "local_evidence": {
+    "probe": "runs/round-05-mech-advance-probe/mech-advance-report.json",
+    "development": "runs/round-05-mech-advance-development/player-mech-report.json",
+    "first_1x_controls": "runs/round-05-mech-advance-controls/player-mech-report.json",
+    "holdout": "runs/round-05-mech-advance-holdout/player-mech-report.json",
+    "final_holdout": "runs/round-05-mech-advance-final-holdout/player-mech-report.json",
+    "cross_income": "runs/round-05-mech-advance-release-check/player-mech-report.json",
+    "room": "runs/round-05-mech-room-check/room-report.json"
+  },
+  "default_entry_checks": {
+    "2.5": {
+      "run": "round-05-mech-default-25-check",
+      "native_verified": true,
+      "original_stall_fixture_exact": true,
+      "win_tick": 26634
+    },
+    "1.0": {
+      "run": "check-1795490188911555100",
+      "native_verified": true,
+      "selected": "LAND_GUARDED"
+    }
+  }
+}

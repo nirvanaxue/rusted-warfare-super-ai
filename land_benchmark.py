@@ -58,10 +58,10 @@ def make_plan(config, stage, candidate):
     }
 
 
-def run(directory, config, stage, candidate, workers, hours):
+def run(directory, config, stage, candidate, workers, hours, plan_builder=make_plan):
     with arena.coordinator_lock(directory):
         plan_file = directory / "plan.json"
-        plan = make_plan(config, stage, candidate)
+        plan = plan_builder(config, stage, candidate)
         if plan_file.exists() and arena.read(plan_file) != plan:
             raise ValueError("This run is bound to a different schedule or engine build")
         arena.write(plan_file, plan)
@@ -89,7 +89,7 @@ def read_outcomes(directory, plan):
         side = item["side"]
         if (result["status"] != "valid" or arena.read(path / "match.json") != match
                 or any(result[key] != match[key] for key in ("map", "seed", "peace_seconds"))
-                or (result["fog"], result["income"], result["start_credits"]) != ("line-of-sight", 1, [4000, 4000])
+                or (result["fog"], result["income"], result["start_credits"]) != ("line-of-sight", match.get("income", 1), [4000, 4000])
                 or result["outcome"] == "timeout" and result["ticks"] != match["seconds"] * 60
                 or result["outcome"] == "win" and result.get("winner") not in (0, 1)
                 or not (path / result["replay"]).is_file()):

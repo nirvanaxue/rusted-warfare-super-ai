@@ -1,6 +1,6 @@
 {
-  "policy": "land-guarded:6:5:500:900",
-  "training_run": "round-04-late-confirmation",
-  "tag": "train-v0.1.3",
-  "report": "reports/round-04.json"
+  "policy": "land-mech-room:6:5:500:900",
+  "training_run": "round-05-mech-room-check",
+  "tag": "train-v0.1.4",
+  "report": "reports/round-05-mech-advance.json"
 }

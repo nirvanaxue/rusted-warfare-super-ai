@@ -47,13 +47,14 @@ def paths():
     return sdk, libraries
 
 
-def launch_arguments(directory):
+def launch_arguments(directory, *, income=1):
     sdk, libraries = paths()
     source = libraries.parents[3]
     return [
         str(sdk), "-Xms128m", "-Xmx768m", "-Dfile.encoding=UTF-8",
         "-Djava.awt.headless=true", f"-Dlaunch.dir={directory}",
         f"-Drwx.assetsDir={source / 'assets'}",
+        f"-Drwai.roomIncome={income}",
         "-cp", str(libraries / "*"), "io.github.rwx.headless.TrainingMain",
     ]
 
@@ -64,10 +65,12 @@ def run_match(spec, directory):
     engine_result = directory / "engine.json"
     engine_result.unlink(missing_ok=True)
     command = [
-        *launch_arguments(directory),
+        *launch_arguments(directory, income=spec.get("income", 1)),
         spec["map"], *spec["policies"], str(spec["seed"]), str(spec["seconds"]),
         str(spec.get("peace_seconds", 0)),
     ]
+    if "role_fixture" in spec:
+        command.append(spec["role_fixture"])
     started = time.monotonic()
     status = "error"
     try:
@@ -92,13 +95,25 @@ def run_match(spec, directory):
     return result
 
 
-def verify_replay(directory, result, *, inspect=False):
+def verify_replay(directory, result, *, inspect=False, trace=False, audit_air=False, audit_siege=False, audit_approach=False):
     replay_name = Path(result["replay"]).name
+    if audit_approach:
+        mode, log_name = "--audit-approach-replay", "replay-approach.log"
+    elif audit_siege:
+        mode, log_name = "--audit-siege-replay", "replay-siege.log"
+    elif audit_air:
+        mode, log_name = "--audit-air-replay", "replay-air.log"
+    elif trace:
+        mode, log_name = "--trace-replay", "replay-trace.log"
+    elif inspect:
+        mode, log_name = "--inspect-replay", "replay-inspection.log"
+    else:
+        mode, log_name = "--verify-replay", "replay-check.log"
     command = [
         *launch_arguments(directory),
-        "--inspect-replay" if inspect else "--verify-replay", replay_name, str(result["ticks"]),
+        mode, replay_name, str(result["ticks"]),
     ]
-    log_path = directory / ("replay-inspection.log" if inspect else "replay-check.log")
+    log_path = directory / log_name
     with log_path.open("wb") as log:
         completed = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
                                    timeout=120, check=False)
@@ -110,9 +125,12 @@ def verify_replay(directory, result, *, inspect=False):
             and "This replay might be out of sync" not in report)
 
 
-def spec(map_name, left, right, seed, seconds, wall_seconds=600, peace_seconds=0):
-    return {"map": map_name, "policies": [left, right], "seed": seed,
-            "seconds": seconds, "wall_seconds": wall_seconds, "peace_seconds": peace_seconds}
+def spec(map_name, left, right, seed, seconds, wall_seconds=600, peace_seconds=0, *, income=1):
+    match = {"map": map_name, "policies": [left, right], "seed": seed,
+             "seconds": seconds, "wall_seconds": wall_seconds, "peace_seconds": peace_seconds}
+    if income != 1:
+        match["income"] = income
+    return match
 
 
 def job(directory, index):
@@ -420,6 +438,7 @@ def main():
     match.add_argument("--seed", type=int, default=7)
     match.add_argument("--seconds", type=int, default=1200)
     match.add_argument("--peace-seconds", type=int, default=0)
+    match.add_argument("--income", type=float, default=1.0, help="Native room income multiplier for both sides")
     match.add_argument("--run", default=None)
     for name in ("train", "resume"):
         command = sub.add_parser(name)
@@ -432,12 +451,18 @@ def main():
     replay = sub.add_parser("verify-replay")
     replay.add_argument("--run", required=True)
     replay.add_argument("--match", type=int, help="Match index within a batch")
+    replay_modes = replay.add_mutually_exclusive_group()
+    replay_modes.add_argument("--air-timing", action="store_true", help="Audit opening air milestones from the replay")
+    replay_modes.add_argument("--siege-timing", action="store_true", help="Audit artillery, vision and cannon HP from the replay")
+    replay_modes.add_argument("--approach-timing", action="store_true", help="Audit sight, movement groups and tower range from the replay")
     options = parser.parse_args()
     run_name = getattr(options, "run", None) or f"{options.command}-{time.time_ns()}"
     if not run_name or any(not (c.isascii() and (c.isalnum() or c in "-_")) for c in run_name):
         parser.error("--run must contain only ASCII letters, numbers, dashes or underscores")
     if getattr(options, "seconds", 1) <= 0 or getattr(options, "hours", 1) <= 0:
         parser.error("duration must be positive")
+    if options.command == "match" and not 0.1 <= options.income <= 100:
+        parser.error("--income must be between 0.1 and 100")
     directory = RUNS / run_name
     if options.command in ("train", "resume"):
         result = train(directory, options.config, options.workers, options.hours, options.command == "resume")
@@ -457,7 +482,8 @@ def main():
         recorded = read(directory / "result.json")
         if recorded["status"] != "valid":
             parser.error("The match has no valid recorded result")
-        success = verify_replay(directory, recorded)
+        success = verify_replay(directory, recorded, audit_air=options.air_timing, audit_siege=options.siege_timing,
+                                audit_approach=options.approach_timing)
         result = {"status": "valid" if success else "error", "replay": recorded["replay"],
                   "replay_verified": success}
     else:
@@ -476,7 +502,7 @@ def main():
                     write(directory / "result.json", result)
             else:
                 result = run_match(spec(options.map, options.left, options.right, options.seed, options.seconds,
-                                        peace_seconds=options.peace_seconds), directory)
+                                        peace_seconds=options.peace_seconds, income=options.income), directory)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(result.get("status") == "error")
 
