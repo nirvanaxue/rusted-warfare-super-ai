@@ -57,7 +57,14 @@ def paths():
 def launch_arguments(directory, *, income=1):
     sdk, libraries = paths()
     source = libraries.parents[3]
-    isolated_home = [f"-Duser.home={directory}", f"-Djava.io.tmpdir={directory}"] if sys.platform == "linux" else []
+    isolated_home = []
+    if sys.platform == "linux":
+        native_cache = ROOT / ".local" / "skiko-native-cache"
+        native_cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+        # Skiko locks its content-addressed native extraction. Share only that
+        # cache, not game preferences, saves, temporary files or replay data.
+        isolated_home = [f"-Duser.home={directory}", f"-Djava.io.tmpdir={directory}",
+                         f"-Dskiko.data.path={native_cache}"]
     return [
         str(sdk), "-Xms128m", "-Xmx768m", "-Dfile.encoding=UTF-8",
         "-Djava.awt.headless=true", f"-Dlaunch.dir={directory}", *isolated_home,

@@ -63,6 +63,8 @@ python3 -B arena.py status --run linux-baseline
 
 Linux 与 Windows 复用同一个引擎提交、策略覆盖层、赛程、结果格式和原生回放入口。Linux JDK 的发布包与 SHA-256 见 `environment-linux.json`。缓存准备后可用 `python3 -B bootstrap_linux.py --offline` 重建。短训练仍使用原计划，时间预算用完后可用 `resume` 继续。Linux 对局结果用独立运行名保存在 `runs/`。
 
+Linux 对局仅共享 `.local/skiko-native-cache/` 中的原生运行时库缓存，偏好、临时文件、存档和回放仍逐局隔离。保留缓存可避免反复解压原生库。
+
 ## 对局口径
 
 - 1v1，双向换出生侧。双方收入相同，赛程按一倍或 2.5 倍设定。采用原生视线迷雾、相同初始资金与单位设置。候选仅使用本队单位、可见敌军、侦察记忆和地图资源点。策略通过原生命令队列建造、生产、移动及攻击。
