@@ -1,0 +1,885 @@
+{
+  "description": "Linux cloud paired runs of experimental 2.5x policies, with non-2.5x controls. Repeated fixtures are not independent evidence.",
+  "baseline": "land-mech-room:6:5:500:900",
+  "native_verified_comparison_games": 604,
+  "matched_pairs": 302,
+  "policy_variants": 13,
+  "diagnostic_repeat_games_separate": 26,
+  "rounds": [
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-claimretry-room:6:5:500:900",
+      "engine_fingerprint": "9448814dad09e28d0af83efee00517247e7586604b1be82a398c9ee57427a621",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 2,
+      "run_label": "cloud-mech-claimretry-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-claimretry-room:6:5:500:900",
+      "engine_fingerprint": "9448814dad09e28d0af83efee00517247e7586604b1be82a398c9ee57427a621",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 11,
+      "run_label": "cloud-mech-claimretry-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 2,
+          "loss_to_win": 2,
+          "win_to_loss": 2,
+          "win_to_win": 6
+        }
+      }
+    },
+    {
+      "stage": "mine-transfer",
+      "candidate": "land-mech-claimretry-room:6:5:500:900",
+      "engine_fingerprint": "9448814dad09e28d0af83efee00517247e7586604b1be82a398c9ee57427a621",
+      "scheduled": 32,
+      "verified_replays": 32,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 6,
+      "run_label": "cloud-mech-claimretry-transfer",
+      "paired": {
+        "matches_per_policy": 16,
+        "reference": {
+          "win": 10,
+          "loss": 5,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 10,
+          "loss": 5,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 5,
+          "timeout_to_timeout": 1,
+          "win_to_win": 10
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-counter-room:6:5:500:900",
+      "engine_fingerprint": "db08e828ab2942f7dd538e5b11791578ca867396d3bd573046a9b06261e59053",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-counter-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-counter-room:6:5:500:900",
+      "engine_fingerprint": "db08e828ab2942f7dd538e5b11791578ca867396d3bd573046a9b06261e59053",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 2,
+      "run_label": "cloud-mech-counter-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-income-room:6:5:500:900",
+      "engine_fingerprint": "abe44c74eab91e6e98cd79b3995b3c7a085515b5565efd89891a9cdcce03f5eb",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-income-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-income-room:6:5:500:900",
+      "engine_fingerprint": "abe44c74eab91e6e98cd79b3995b3c7a085515b5565efd89891a9cdcce03f5eb",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-income-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-pair-room:6:5:500:900",
+      "engine_fingerprint": "166adef1eea80a1152458fab0c1b71cc3476cc6c188d3b48f381cf7a636e1bbb",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-pair-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-pair-room:6:5:500:900",
+      "engine_fingerprint": "166adef1eea80a1152458fab0c1b71cc3476cc6c188d3b48f381cf7a636e1bbb",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 2,
+      "run_label": "cloud-mech-pair-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-precounter-room:6:5:500:900",
+      "engine_fingerprint": "b8367a3a445470a6f555a92c84976280f52e30fccb4d0adf3a99ed564976a313",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-precounter-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-precounter-room:6:5:500:900",
+      "engine_fingerprint": "b8367a3a445470a6f555a92c84976280f52e30fccb4d0adf3a99ed564976a313",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 2,
+      "run_label": "cloud-mech-precounter-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-rebuild-room:6:5:500:900",
+      "engine_fingerprint": "5629bb0d6591d3235a05f4db2534b4076ac320c3492cb3e85de2cb0a4a15aaa9",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-rebuild-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "recovery",
+      "candidate": "land-mech-rebuild-room:6:5:500:900",
+      "engine_fingerprint": "5629bb0d6591d3235a05f4db2534b4076ac320c3492cb3e85de2cb0a4a15aaa9",
+      "scheduled": 20,
+      "verified_replays": 20,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 1,
+      "run_label": "cloud-mech-rebuild-recovery",
+      "paired": {
+        "matches_per_policy": 10,
+        "reference": {
+          "win": 6,
+          "loss": 3,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 6,
+          "loss": 3,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 3,
+          "timeout_to_timeout": 1,
+          "win_to_win": 6
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-rebuild-room:6:5:500:900",
+      "engine_fingerprint": "5629bb0d6591d3235a05f4db2534b4076ac320c3492cb3e85de2cb0a4a15aaa9",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 1,
+      "run_label": "cloud-mech-rebuild-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-rebuild-t1-room:6:5:500:900",
+      "engine_fingerprint": "07ae8b650935add071577e51a56a5bcf12bc3c2912200c6b2085d685fe1be0af",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-rebuildt1-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "recovery",
+      "candidate": "land-mech-rebuild-t1-room:6:5:500:900",
+      "engine_fingerprint": "07ae8b650935add071577e51a56a5bcf12bc3c2912200c6b2085d685fe1be0af",
+      "scheduled": 20,
+      "verified_replays": 20,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 1,
+      "run_label": "cloud-mech-rebuildt1-recovery",
+      "paired": {
+        "matches_per_policy": 10,
+        "reference": {
+          "win": 6,
+          "loss": 3,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 6,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 3,
+          "timeout_to_loss": 1,
+          "win_to_win": 6
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-rebuild-t1-room:6:5:500:900",
+      "engine_fingerprint": "07ae8b650935add071577e51a56a5bcf12bc3c2912200c6b2085d685fe1be0af",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 1,
+      "run_label": "cloud-mech-rebuildt1-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-regroup-room:6:5:500:900",
+      "engine_fingerprint": "f786f316522537c6c917de357e6309d38065386f5a4de4f810cd823831c985f1",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-regroup-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-regroup-room:6:5:500:900",
+      "engine_fingerprint": "f786f316522537c6c917de357e6309d38065386f5a4de4f810cd823831c985f1",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 6,
+      "run_label": "cloud-mech-regroup-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "development",
+      "engine_fingerprint": "4681cbe8898d9751504ff4a9406b80a2a7ef8ed4834512a2ca27276e69ead711",
+      "scheduled": 12,
+      "verified_replays": 12,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 4,
+      "run_label": "cloud-mech-relay-dev",
+      "candidate": "land-mech-relay-room:6:5:500:900",
+      "paired": {
+        "matches_per_policy": 6,
+        "reference": {
+          "win": 5,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 5,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 5
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "engine_fingerprint": "4681cbe8898d9751504ff4a9406b80a2a7ef8ed4834512a2ca27276e69ead711",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 5,
+      "run_label": "cloud-mech-relay-holdout",
+      "candidate": "land-mech-relay-room:6:5:500:900",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "engine_fingerprint": "4681cbe8898d9751504ff4a9406b80a2a7ef8ed4834512a2ca27276e69ead711",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 7,
+      "run_label": "cloud-mech-relay-stress",
+      "candidate": "land-mech-relay-room:6:5:500:900",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-repath-room:6:5:500:900",
+      "engine_fingerprint": "6710957311af378585f8e63c26c6f995f888abdb65dff3bf4fd9ea37ea95585a",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 4,
+      "run_label": "cloud-mech-repath-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-repath-room:6:5:500:900",
+      "engine_fingerprint": "6710957311af378585f8e63c26c6f995f888abdb65dff3bf4fd9ea37ea95585a",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 4,
+      "run_label": "cloud-mech-repath-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-rotate-room:6:5:500:900",
+      "engine_fingerprint": "3be5b7834028dcd2000f4a218f5642c0056a6acac352f398e2a612ca2588ef08",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 3,
+      "run_label": "cloud-mech-rotate-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-rotate-room:6:5:500:900",
+      "engine_fingerprint": "3be5b7834028dcd2000f4a218f5642c0056a6acac352f398e2a612ca2588ef08",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 7,
+      "run_label": "cloud-mech-rotate-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-screenfire-room:6:5:500:900",
+      "engine_fingerprint": "8007a67930ff954ee2d1ceb566c10d34feae9b8ff4d13b1b1efed7ce5c943e69",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-screenfire-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-screenfire-room:6:5:500:900",
+      "engine_fingerprint": "8007a67930ff954ee2d1ceb566c10d34feae9b8ff4d13b1b1efed7ce5c943e69",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 3,
+      "run_label": "cloud-mech-screenfire-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    },
+    {
+      "stage": "holdout",
+      "candidate": "land-mech-shelter-room:6:5:500:900",
+      "engine_fingerprint": "0a6f35512d2b16b9f809c9f80e97b5f68b334184549563802178173cf64c438d",
+      "scheduled": 16,
+      "verified_replays": 16,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 0,
+      "run_label": "cloud-mech-shelter-holdout",
+      "paired": {
+        "matches_per_policy": 8,
+        "reference": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 7,
+          "loss": 0,
+          "timeout": 1,
+          "draw": 0
+        },
+        "transitions": {
+          "timeout_to_timeout": 1,
+          "win_to_win": 7
+        }
+      }
+    },
+    {
+      "stage": "stress",
+      "candidate": "land-mech-shelter-room:6:5:500:900",
+      "engine_fingerprint": "0a6f35512d2b16b9f809c9f80e97b5f68b334184549563802178173cf64c438d",
+      "scheduled": 24,
+      "verified_replays": 24,
+      "invalid_or_unverified": 0,
+      "triggered_matches": 2,
+      "run_label": "cloud-mech-shelter-stress",
+      "paired": {
+        "matches_per_policy": 12,
+        "reference": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "candidate": {
+          "win": 8,
+          "loss": 4,
+          "timeout": 0,
+          "draw": 0
+        },
+        "transitions": {
+          "loss_to_loss": 4,
+          "win_to_win": 8
+        }
+      }
+    }
+  ]
+}
