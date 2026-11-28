@@ -76,8 +76,8 @@ object TrainingMain {
         val income = System.getProperty("rwai.roomIncome", "1").toFloat()
         require(income in 0.1f..100f) { "Invalid room income multiplier" }
         val roleFixture = args.getOrNull(6)
-        require(seed in 1..1_000_000_000 && seconds in 1..7_200)
-        require(peaceSeconds in 0 until seconds)
+        require(seed in 1..1_000_000_000 && seconds in 0..7_200)
+        require(if (seconds == 0) peaceSeconds == 0 else peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
         System.setProperty("rwai.policy.0", left)
         System.setProperty("rwai.policy.1", right)
@@ -138,8 +138,8 @@ object TrainingMain {
         val peaks = startUnits.toMutableList()
         var teamAtMinuteEight: List<Int>? = null
         var idle = 0
-        val deadline = seconds * 60
-        while (engine.currentTick < deadline && teams.none { defeated(it) || it.isTeamVictory }) {
+        val deadline = if (seconds == 0) null else seconds * 60
+        while ((deadline == null || engine.currentTick < deadline) && teams.none { defeated(it) || it.isTeamVictory }) {
             val previous = engine.currentTick
             session.step()
             idle = if (engine.currentTick == previous) idle + 1 else 0
@@ -162,7 +162,8 @@ object TrainingMain {
         val outcome = when {
             winner != null -> "win"
             teams.all(::defeated) -> "draw"
-            else -> "timeout"
+            deadline != null && engine.currentTick >= deadline -> "timeout"
+            else -> error("Match ended without a native verdict")
         }
         val ticks = engine.currentTick
         val endingUnits = teams.map { it.getTeamUnitCountInt() }
@@ -187,6 +188,7 @@ object TrainingMain {
             put("fog", "line-of-sight")
             if (income == 1f) put("income", 1) else put("income", income)
             put("peace_seconds", peaceSeconds)
+            if (deadline == null) put("termination", "native")
             roleFixture?.let { put("role_fixture", it) }
         }
         File(directory, "engine.json").writeText(result.toString())
@@ -325,12 +327,18 @@ object TrainingMain {
                     put("worker_trace", buildJsonArray {
                         val map = GameEngine.getInstance().tileMap
                         val routeContext = (opponent as? AIController)?.let(::AiContext)
-                        for (worker in finished.filterIsInstance<OrderableUnit>().filter { it.r().l() && it.canExecuteMovementCommands() }) {
+                        for (worker in finished.filterIsInstance<OrderableUnit>().filter {
+                            (it.r().l() || it.r().v() == "mechEngineer") && it.canExecuteMovementCommands()
+                        }) {
                             add(buildJsonObject {
                                 put("id", worker.objectId)
+                                put("type", worker.r().v())
                                 put("x", worker.posX)
                                 put("y", worker.posY)
-                                worker.currentWaypoint?.let { put("order", it.commandType.name) }
+                                worker.currentWaypoint?.let {
+                                    put("order", it.commandType.name)
+                                    it.targetUnit?.let { target -> put("target_id", target.objectId) }
+                                }
                                 if (routeContext != null) put("reachable_mine_centers", map.unitObjects.count { tile ->
                                     val origin = map.tileToWorldPoint(tile)
                                     routeContext.canReach(worker, origin.x + map.halfTileWorldSizeX, origin.y + map.halfTileWorldSizeY)

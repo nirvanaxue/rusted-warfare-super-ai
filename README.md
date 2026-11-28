@@ -77,3 +77,31 @@ Linux 对局仅共享 `.local/skiko-native-cache/` 中的原生运行时库缓�
 项目配置、源码、报告和许可随 Git 跟踪。Steam 文件、原始回放、日志、SDK、依赖和本机设置不进入远端。引擎适配遵循上游 AGPL-3.0 许可证。资料库数据归其作者并采用 CC BY 4.0。
 
 在已授权的项目账号下，`uv run --python 3.12 --offline python backup.py --tag env-v0.1` 将已提交的 Git 树备份至私有远端，并验证远端提交和标签。脚本通过已登录的 GitHub CLI 使用 Git 对象 API。
+
+### Natural-verdict comparisons
+
+`arena.py match` now defaults to no game-time limit and no match wall-clock deadline.
+It runs until the native engine declares a winner or a draw, then checks the
+native replay. Use identical maps, seeds, room settings, and swapped or matched
+starting positions when comparing policies. Ongoing matches and operator stops
+are not draws or losses. If the engine no longer advances or exits without a
+verdict, treat that as an execution error, not a game result.
+
+An explicit `--seconds` remains available for short observation windows and
+reproducing old fixtures. A result of `timeout` in those runs means only that
+there was no verdict when recording stopped. Historical `train` configurations
+remain bounded for reproducibility; do not use their timeout counts as natural
+verdicts. Use the uncapped match entry point for new verdict comparisons.
+
+### Three selectable styles
+
+- `style-air-v4`: early resource sorties plus air interception, then a missile-airship wing.
+- `style-mech-v3`: field Miniguns first; only buy repair support when multiple existing mechs actually need it.
+- `style-tank-v4`: heavy tank core, artillery or mobile anti-air as needed, and separate late scouting if terrain blocks the ground formations.
+
+These are selectable alternatives, not a change to the default champion.
+Use `python3 check_three_styles.py --run local-three-check` on the Linux arena
+to reproduce six ordinary skirmishes, with unrestricted duration and native replay verification.
+In the existing Windows duel launcher, `--style air|mech|tank` selects the corresponding profile.
+The launcher argument is covered by CLI validation; desktop end-to-end startup was not retested on Windows.
+See [operations and evidence](reports/three-styles-design.md).

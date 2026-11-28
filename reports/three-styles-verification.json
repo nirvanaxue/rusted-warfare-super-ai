@@ -1,0 +1,80 @@
+{
+  "games": [
+    {
+      "game": 0,
+      "map": "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx",
+      "seed": 43391,
+      "seat": 0,
+      "policy": "style-air-v4",
+      "opponent": "air-raid",
+      "verdict": "win",
+      "ticks": 22674,
+      "replay_verified": true
+    },
+    {
+      "game": 1,
+      "map": "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx",
+      "seed": 43391,
+      "seat": 1,
+      "policy": "style-air-v4",
+      "opponent": "air-raid",
+      "verdict": "win",
+      "ticks": 54991,
+      "replay_verified": true
+    },
+    {
+      "game": 2,
+      "map": "maps/skirmish/[p4]Desert (4p).tmx",
+      "seed": 43371,
+      "seat": 0,
+      "policy": "style-mech-v3",
+      "opponent": "land-mech-room:6:5:500:900",
+      "verdict": "win",
+      "ticks": 33410,
+      "replay_verified": true
+    },
+    {
+      "game": 3,
+      "map": "maps/skirmish/[p4]Desert (4p).tmx",
+      "seed": 43371,
+      "seat": 1,
+      "policy": "style-mech-v3",
+      "opponent": "land-mech-room:6:5:500:900",
+      "verdict": "win",
+      "ticks": 32925,
+      "replay_verified": true
+    },
+    {
+      "game": 4,
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "seed": 43381,
+      "seat": 0,
+      "policy": "style-tank-v4",
+      "opponent": "ground-rush",
+      "verdict": "win",
+      "ticks": 20122,
+      "replay_verified": true
+    },
+    {
+      "game": 5,
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "seed": 43381,
+      "seat": 1,
+      "policy": "style-tank-v4",
+      "opponent": "ground-rush",
+      "verdict": "win",
+      "ticks": 33948,
+      "replay_verified": true
+    }
+  ],
+  "scope": "Clean Linux replay reproduction, not a general win rate",
+  "independent_development": {
+    "income": 2.5,
+    "games": 24,
+    "air_v4": "4W/2L",
+    "mech_v3": "6W",
+    "tank_v4": "4W/2L",
+    "notes": "Two starts on each map; Desert vs incumbent. Baseline self-play not an independent ranking."
+  },
+  "not_finished_included_in_scores": false
+}

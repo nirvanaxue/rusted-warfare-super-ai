@@ -93,7 +93,7 @@ def run_match(spec, directory):
     engine_result.unlink(missing_ok=True)
     command = [
         *launch_arguments(directory, income=spec.get("income", 1)),
-        spec["map"], *spec["policies"], str(spec["seed"]), str(spec["seconds"]),
+        spec["map"], *spec["policies"], str(spec["seed"]), str(spec["seconds"] or 0),
         str(spec.get("peace_seconds", 0)),
     ]
     if "role_fixture" in spec:
@@ -107,13 +107,17 @@ def run_match(spec, directory):
                                        timeout=spec.get("wall_seconds", 600), check=False)
         if completed.returncode == 0 and engine_result.is_file():
             data = read(engine_result)
-            if data.get("outcome") in ("win", "draw", "timeout"):
+            outcomes = ("win", "draw") if spec["seconds"] is None else ("win", "draw", "timeout")
+            if data.get("outcome") in outcomes and (spec["seconds"] is not None
+                                                    or data.get("termination") == "native"):
                 replay = directory / data["replay"]
                 if replay.is_file() and replay.stat().st_size > 0:
                     result = {**data, "status": "valid", "wall_seconds": round(time.monotonic() - started, 2)}
                     write(directory / "result.json", result)
                     return result
         reason = f"engine code {completed.returncode}, missing or invalid result/replay"
+    except KeyboardInterrupt:
+        status, reason = "stopped", "Stopped by the operator; no outcome recorded"
     except subprocess.TimeoutExpired:
         reason = "wall-clock deadline exceeded"
     except (OSError, ValueError, KeyError) as error:
@@ -144,7 +148,8 @@ def verify_replay(directory, result, *, inspect=False, trace=False, audit_air=Fa
     log_path = directory / log_name
     with log_path.open("wb") as log:
         completed = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
-                                   env=engine_environment(directory), timeout=120, check=False)
+                                   env=engine_environment(directory),
+                                   timeout=None if result.get("termination") == "native" else 120, check=False)
     if completed.returncode != 0:
         return False
     report = log_path.read_text(encoding="utf-8", errors="replace")
@@ -154,6 +159,10 @@ def verify_replay(directory, result, *, inspect=False, trace=False, audit_air=Fa
 
 
 def spec(map_name, left, right, seed, seconds, wall_seconds=600, peace_seconds=0, *, income=1):
+    if seconds is None:
+        if peace_seconds:
+            raise ValueError("Uncapped matches must allow play from the start")
+        wall_seconds = None
     match = {"map": map_name, "policies": [left, right], "seed": seed,
              "seconds": seconds, "wall_seconds": wall_seconds, "peace_seconds": peace_seconds}
     if income != 1:
@@ -468,7 +477,7 @@ def main():
     match.add_argument("--left", default=default_policy())
     match.add_argument("--right", default="impossible")
     match.add_argument("--seed", type=int, default=7)
-    match.add_argument("--seconds", type=int, default=1200)
+    match.add_argument("--seconds", type=int, help="Optional observation window, not a natural result")
     match.add_argument("--peace-seconds", type=int, default=0)
     match.add_argument("--income", type=float, default=1.0, help="Native room income multiplier for both sides")
     match.add_argument("--run", default=None)
@@ -491,8 +500,10 @@ def main():
     run_name = getattr(options, "run", None) or f"{options.command}-{time.time_ns()}"
     if not run_name or any(not (c.isascii() and (c.isalnum() or c in "-_")) for c in run_name):
         parser.error("--run must contain only ASCII letters, numbers, dashes or underscores")
-    if getattr(options, "seconds", 1) <= 0 or getattr(options, "hours", 1) <= 0:
+    if (getattr(options, "seconds", None) is not None and options.seconds <= 0) or getattr(options, "hours", 1) <= 0:
         parser.error("duration must be positive")
+    if options.command == "match" and options.seconds is None and options.peace_seconds:
+        parser.error("--peace-seconds requires an explicit diagnostic --seconds window")
     if options.command == "match" and not 0.1 <= options.income <= 100:
         parser.error("--income must be between 0.1 and 100")
     directory = RUNS / run_name
@@ -535,8 +546,13 @@ def main():
             else:
                 result = run_match(spec(options.map, options.left, options.right, options.seed, options.seconds,
                                         peace_seconds=options.peace_seconds, income=options.income), directory)
+                if options.seconds is None and result["status"] == "valid":
+                    result["replay_verified"] = verify_replay(directory, result)
+                    if not result["replay_verified"]:
+                        result.update(status="error", reason="The native verdict replay could not be verified")
+                    write(directory / "result.json", result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(result.get("status") == "error")
+    return 130 if result.get("status") == "stopped" else int(result.get("status") == "error")
 
 
 if __name__ == "__main__":

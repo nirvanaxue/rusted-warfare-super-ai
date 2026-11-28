@@ -57,11 +57,18 @@ public final class TrainingStrategy implements AiStrategy {
         LAND_COMBINED_GROUND, LAND_COMBINED_AIR, LAND_COMBINED_DROP, LAND_COMBINED_REACTIVE,
         LAND_COMBINED_SURVEY, LAND_COMBINED_REVISIT, LAND_COMBINED_CLEANUP, LAND_COMBINED_FORT_TECH,
         LAND_COMBINED_BREACH, LAND_COMBINED_BREACH_LASER, LAND_PLAYER_MECH, LAND_PLAYER_MECH_ADVANCE, LAND_MECH_ROOM,
+        STYLE_AIR, STYLE_AIR_V4, STYLE_MECH, STYLE_MECH_V3, STYLE_TANK, STYLE_TANK_V4,
         RUSH, GROUND_RUSH, BOOM, AIR_RAID, DELAYED_AIR_RAID, AIR_FEINT
     }
 
     private record Profile(Mode mode, int attackSize, int expansion, int reserve, int siege) {
         static Profile parse(String text) {
+            if (text.equals("style-air")) return new Profile(Mode.STYLE_AIR, 5, 4, 500, 900);
+            if (text.equals("style-air-v4")) return new Profile(Mode.STYLE_AIR_V4, 5, 4, 500, 900);
+            if (text.equals("style-mech")) return new Profile(Mode.STYLE_MECH, 5, 4, 500, 900);
+            if (text.equals("style-mech-v3")) return new Profile(Mode.STYLE_MECH_V3, 5, 4, 500, 900);
+            if (text.equals("style-tank")) return new Profile(Mode.STYLE_TANK, 5, 4, 500, 900);
+            if (text.equals("style-tank-v4")) return new Profile(Mode.STYLE_TANK_V4, 5, 4, 500, 900);
             if (text.equals("rush")) return new Profile(Mode.RUSH, 2, 2, 100, 1600);
             if (text.equals("ground-rush")) return new Profile(Mode.GROUND_RUSH, 2, 2, 100, 1600);
             if (text.equals("boom")) return new Profile(Mode.BOOM, 13, 9, 500, 1600);
@@ -208,6 +215,7 @@ public final class TrainingStrategy implements AiStrategy {
     private LandNavigation navigation;
     private LandSurvey landSurvey;
     private MechPlaybook mechPlaybook;
+    private ThreeStyle style;
     private LandBreach landBreach;
     private LaserStandoff laserStandoff;
     private FieldService fieldService;
@@ -341,6 +349,19 @@ public final class TrainingStrategy implements AiStrategy {
             MechAdvance advance = profile.mode == Mode.LAND_PLAYER_MECH_ADVANCE ? new MechAdvance(home, center, landmarks) : null;
             mechPlaybook = new MechPlaybook(home, pools, center, advance);
         }
+        ThreeStyle.Line line = switch (profile.mode) {
+            case STYLE_AIR, STYLE_AIR_V4 -> ThreeStyle.Line.AIR;
+            case STYLE_MECH, STYLE_MECH_V3 -> ThreeStyle.Line.MECH;
+            case STYLE_TANK, STYLE_TANK_V4 -> ThreeStyle.Line.TANK;
+            default -> null;
+        };
+        if (line != null) {
+            boolean air = profile.mode == Mode.STYLE_AIR_V4;
+            boolean mech = profile.mode == Mode.STYLE_MECH_V3;
+            boolean tank = profile.mode == Mode.STYLE_TANK_V4;
+            style = new ThreeStyle(line, home, pools, landmarks, islandOpening, air || mech || tank,
+                    air, tank, air || mech || tank, false, false);
+        }
         if (navigatesLand()) navigation = new LandNavigation();
         if (profile.mode == Mode.LAND_FIELD_SERVICE) fieldService = new FieldService();
         if (usesForwardClaim()) forwardClaim = new ForwardClaim(profile.mode == Mode.LAND_CLAIM_ESCORT);
@@ -375,6 +396,10 @@ public final class TrainingStrategy implements AiStrategy {
     @Override
     public void onEconomy(AiContext context, float elapsedFrames) {
         List<OrderableUnit> own = context.ownUnits();
+        if (style != null) {
+            style.economy(context, own, context.visibleEnemies());
+            return;
+        }
         if (mechPlaybook != null) {
             mechPlaybook.economy(context, own, context.visibleEnemies());
             return;
@@ -613,7 +638,8 @@ public final class TrainingStrategy implements AiStrategy {
     }
 
     private boolean guardedLand() {
-        return profile.mode == Mode.LAND_GUARDED || playerMech() || routesOpening() || usesAirRelief()
+        return profile.mode == Mode.STYLE_AIR || profile.mode == Mode.STYLE_AIR_V4 || profile.mode == Mode.STYLE_MECH || profile.mode == Mode.STYLE_MECH_V3 || profile.mode == Mode.STYLE_TANK || profile.mode == Mode.STYLE_TANK_V4
+                || profile.mode == Mode.LAND_GUARDED || playerMech() || routesOpening() || usesAirRelief()
                 || usesMatchups() || preparesLand() || usesBarrage() || usesContactFire() || usesOutpost()
                 || usesSpecialists() || usesRecon() || usesFlank() || usesLocalRally() || usesMechs()
                 || profile.mode == Mode.LAND_FIELD_SERVICE || usesHoverScout()
@@ -1348,6 +1374,10 @@ public final class TrainingStrategy implements AiStrategy {
     @Override
     public void onTactics(AiContext context, float elapsedFrames) {
         List<OrderableUnit> own = context.ownUnits();
+        if (style != null) {
+            if (context.tick() >= peaceTicks) style.tactics(context, own, context.visibleEnemies());
+            return;
+        }
         List<OrderableUnit> army = own.stream().filter(TrainingStrategy::combat).toList();
         List<BaseUnit> visible = context.visibleEnemies();
         if (mechPlaybook != null && context.tick() >= peaceTicks) {

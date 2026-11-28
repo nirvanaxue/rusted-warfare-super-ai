@@ -31,7 +31,7 @@ def ask(cli, port, *args):
     return reply
 
 
-def prepare(directory, muted, income):
+def prepare(directory, muted, income, policy=None):
     sdk, libraries = arena.paths()
     cli = cli_module(libraries)
     assets = libraries.parents[3] / "assets"
@@ -46,7 +46,7 @@ def prepare(directory, muted, income):
         encoding="utf-8",
     )
     port_file = directory / "rwx.port"
-    policy = arena.default_policy()
+    policy = policy or arena.default_policy()
     command = [
         str(sdk), "-Xms128m", "-Xmx2g", "-Dfile.encoding=UTF-8",
         "--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow",
@@ -142,6 +142,8 @@ def main():
     parser.add_argument("command", choices=("start", "status", "verify"))
     parser.add_argument("--run", default=datetime.now().strftime("duel-%Y%m%d-%H%M%S"))
     parser.add_argument("--income", type=float, default=1.0)
+    parser.add_argument("--style", choices=("air","mech","tank"),
+                        help="Optional three-style opponent (default champion stays unchanged)")
     parser.add_argument("--smoke", action="store_true", help="Start the desktop with sounds muted")
     parser.add_argument("--replay")
     args = parser.parse_args()
@@ -151,7 +153,7 @@ def main():
     if args.command == "start":
         if not 0.1 <= args.income <= 100 or args.income != round(args.income, 1):
             parser.error("Income must be 0.1–100 with at most one decimal digit")
-        prepare(directory, args.smoke, args.income)
+        prepare(directory, args.smoke, args.income, {"air":"style-air-v4","mech":"style-mech-v3","tank":"style-tank-v4"}.get(args.style))
         return 0
     if args.command == "verify":
         if not args.replay:
