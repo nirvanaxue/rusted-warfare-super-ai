@@ -21,3 +21,18 @@
 - 目前首先完成 `portfolio-escort-transfer`（Interlocked Large / Enclosed Island，2111、两倍率、空气/快攻/原版行为，48局）。其 JAR 指纹与当时实际装入的 overlay 已通过[独立核对](../reports/rebuild/portfolio-escort-transfer-build.json)，不能把以后增加的海岛代码当成这个冻结评测的一部分。
 - 接着才构建 `arena-portfolio-island`，跑 `island-supply-dev`（Shore to Shore / Isle Ring，1×、2243/2297、对 rush 换位，16局，裁判打开进程观察）。归档 [独立矿位预算](ISLAND-SUPPLY.md) 的实际矿井完工数与相同条件终局，不因看到了新工人订单而称成功。用 `arena_expansion_report.py` 生成已完成矿井的指标。
 - 如岸边矿位方案不起效，先区分「从未找到现有工人能走的矿」「有路线但命令失败」「矿成了但仍然接敌困难」。成本较高的悬浮工程师与舰/机运输只作后续假设，尚未跑实测。项目截止前只推进有明确可验证目标的工作。
+
+## 水图机制已复现，最后换强对手
+
+公开地形普查仅选中一张未用图 Random Islands。[过水工人的 8 局](../reports/rebuild/island-bridge-transfer-summary.md)均已结束或标明未判定：两档收入、双方座位下，新策略四局真实胜利，四个配对都多建了矿，控制四局无裁定。结论仅限这个对手与相应拓扑。
+
+云电脑重置后以 `portfolio-escort-transfer-r1` 重启护航独立对照：不换冻结地图，改用各对手和地图轮换的队列。阶段快照只保留当时已记录的局，不重造丢失的回放，也不把未知当输。该批完成后，或在中断、无法继续后，最有价值的下一组是[矿业研究中锁定的对手压力测试](ISLAND-SUPPLY.md)：
+
+```sh
+python arena_duel.py --config training-island-bridge-pressure.json --run island-bridge-pressure \
+  --candidate arena-portfolio-island --candidate arena-portfolio-island-bridge \
+  --opponent impossible --income 1 --seed 2511 --seed 2531 --workers 4 \
+  --wall-seconds 125 --balanced-prefix --progress-audit --deadline 2026-12-04T10:00:00Z
+```
+
+每局双方收入倍率相同。这里用的是已经打过的两张岛图，仅改变对手和种子，不称全新地图。到了指定时点停止新试验，以已核验记录为准。
