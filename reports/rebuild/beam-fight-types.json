@@ -1,0 +1,594 @@
+[
+  {
+    "match": 10,
+    "challenger_side": 0,
+    "observations": [
+      {
+        "tick": 0,
+        "teams": [
+          {
+            "units": {},
+            "credits": 4000.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          },
+          {
+            "units": {},
+            "credits": 4000.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 3600,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 4
+            },
+            "credits": 1330.0,
+            "idle_combat": 0,
+            "power": 1800,
+            "visible_foes": 0
+          },
+          {
+            "units": {},
+            "credits": 2190.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 7200,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 18
+            },
+            "credits": 2420.0,
+            "idle_combat": 1,
+            "power": 8100,
+            "visible_foes": 1
+          },
+          {
+            "units": {
+              "mechMinigun": 1
+            },
+            "credits": 2040.0,
+            "idle_combat": 0,
+            "power": 5000,
+            "visible_foes": 4
+          }
+        ]
+      },
+      {
+        "tick": 10800,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 10
+            },
+            "credits": 2270.0,
+            "idle_combat": 5,
+            "power": 4500,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 2
+            },
+            "credits": 880.0,
+            "idle_combat": 0,
+            "power": 10000,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 14400,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 7
+            },
+            "credits": 470.0,
+            "idle_combat": 0,
+            "power": 3150,
+            "visible_foes": 1
+          },
+          {
+            "units": {
+              "mechMinigun": 2
+            },
+            "credits": 2030.0,
+            "idle_combat": 1,
+            "power": 10000,
+            "visible_foes": 6
+          }
+        ]
+      },
+      {
+        "tick": 18000,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 3
+            },
+            "credits": 570.0,
+            "idle_combat": 0,
+            "power": 1350,
+            "visible_foes": 1
+          },
+          {
+            "units": {
+              "mechMinigun": 3
+            },
+            "credits": 4300.0,
+            "idle_combat": 0,
+            "power": 15000,
+            "visible_foes": 6
+          }
+        ]
+      },
+      {
+        "tick": 21600,
+        "teams": [
+          {
+            "units": {},
+            "credits": 3110.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 3
+          },
+          {
+            "units": {
+              "mechMinigun": 4
+            },
+            "credits": 1000.0,
+            "idle_combat": 1,
+            "power": 20000,
+            "visible_foes": 4
+          }
+        ]
+      },
+      {
+        "tick": 23555,
+        "teams": [
+          {
+            "units": {},
+            "credits": 2073.75,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 4
+          },
+          {
+            "units": {
+              "mechMinigun": 5
+            },
+            "credits": 4773.75,
+            "idle_combat": 4,
+            "power": 25000,
+            "visible_foes": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "match": 14,
+    "challenger_side": 0,
+    "observations": [
+      {
+        "tick": 0,
+        "teams": [
+          {
+            "units": {},
+            "credits": 4000.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          },
+          {
+            "units": {},
+            "credits": 4000.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 3600,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 4
+            },
+            "credits": 2030.0,
+            "idle_combat": 4,
+            "power": 1800,
+            "visible_foes": 0
+          },
+          {
+            "units": {},
+            "credits": 3030.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 7200,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 18
+            },
+            "credits": 2410.0,
+            "idle_combat": 0,
+            "power": 8100,
+            "visible_foes": 0
+          },
+          {
+            "units": {},
+            "credits": 3500.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 10800,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 26
+            },
+            "credits": 1860.0,
+            "idle_combat": 0,
+            "power": 11700,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 1
+            },
+            "credits": 1360.0,
+            "idle_combat": 0,
+            "power": 5000,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 14400,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 37
+            },
+            "credits": 2760.0,
+            "idle_combat": 1,
+            "power": 16650,
+            "visible_foes": 3
+          },
+          {
+            "units": {
+              "mechMinigun": 2
+            },
+            "credits": 4530.0,
+            "idle_combat": 0,
+            "power": 10000,
+            "visible_foes": 16
+          }
+        ]
+      },
+      {
+        "tick": 18000,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 38
+            },
+            "credits": 710.0,
+            "idle_combat": 0,
+            "power": 17100,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 1
+            },
+            "credits": 3820.0,
+            "idle_combat": 0,
+            "power": 5000,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 21600,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 52
+            },
+            "credits": 260.0,
+            "idle_combat": 0,
+            "power": 23400,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 2
+            },
+            "credits": 620.0,
+            "idle_combat": 0,
+            "power": 10000,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 25200,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 45
+            },
+            "credits": 260.0,
+            "idle_combat": 1,
+            "power": 20250,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 1
+            },
+            "credits": 3770.0,
+            "idle_combat": 0,
+            "power": 5000,
+            "visible_foes": 2
+          }
+        ]
+      },
+      {
+        "tick": 28800,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 51
+            },
+            "credits": 260.0,
+            "idle_combat": 1,
+            "power": 22950,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 2
+            },
+            "credits": 2180.0,
+            "idle_combat": 0,
+            "power": 10000,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 32400,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 42
+            },
+            "credits": 260.0,
+            "idle_combat": 1,
+            "power": 18900,
+            "visible_foes": 0
+          },
+          {
+            "units": {},
+            "credits": 6200.0,
+            "idle_combat": 0,
+            "power": 0,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 36000,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 16
+            },
+            "credits": 260.0,
+            "idle_combat": 0,
+            "power": 7200,
+            "visible_foes": 4
+          },
+          {
+            "units": {
+              "mechMinigun": 1,
+              "mechGun": 1
+            },
+            "credits": 12747.5,
+            "idle_combat": 0,
+            "power": 5600,
+            "visible_foes": 3
+          }
+        ]
+      },
+      {
+        "tick": 39600,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 27
+            },
+            "credits": 260.0,
+            "idle_combat": 1,
+            "power": 12150,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 2,
+              "mechGun": 1
+            },
+            "credits": 1267.5,
+            "idle_combat": 0,
+            "power": 10600,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 43200,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 21
+            },
+            "credits": 260.0,
+            "idle_combat": 1,
+            "power": 9450,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 2
+            },
+            "credits": 3142.5,
+            "idle_combat": 0,
+            "power": 10000,
+            "visible_foes": 0
+          }
+        ]
+      },
+      {
+        "tick": 46800,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 3
+            },
+            "credits": 260.0,
+            "idle_combat": 1,
+            "power": 1350,
+            "visible_foes": 1
+          },
+          {
+            "units": {
+              "mechMinigun": 3
+            },
+            "credits": 6012.5,
+            "idle_combat": 0,
+            "power": 15000,
+            "visible_foes": 5
+          }
+        ]
+      },
+      {
+        "tick": 50400,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 3
+            },
+            "credits": 260.0,
+            "idle_combat": 0,
+            "power": 1350,
+            "visible_foes": 2
+          },
+          {
+            "units": {
+              "mechMinigun": 3
+            },
+            "credits": 1492.5,
+            "idle_combat": 1,
+            "power": 15000,
+            "visible_foes": 2
+          }
+        ]
+      },
+      {
+        "tick": 54000,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 2
+            },
+            "credits": 46.25,
+            "idle_combat": 1,
+            "power": 900,
+            "visible_foes": 0
+          },
+          {
+            "units": {
+              "mechMinigun": 7
+            },
+            "credits": 4962.5,
+            "idle_combat": 0,
+            "power": 35000,
+            "visible_foes": 3
+          }
+        ]
+      },
+      {
+        "tick": 57600,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 1
+            },
+            "credits": 46.25,
+            "idle_combat": 0,
+            "power": 450,
+            "visible_foes": 5
+          },
+          {
+            "units": {
+              "mechMinigun": 12
+            },
+            "credits": 4712.5,
+            "idle_combat": 2,
+            "power": 60000,
+            "visible_foes": 5
+          }
+        ]
+      },
+      {
+        "tick": 58337,
+        "teams": [
+          {
+            "units": {
+              "hoverTank": 1
+            },
+            "credits": 586.25,
+            "idle_combat": 0,
+            "power": 450,
+            "visible_foes": 6
+          },
+          {
+            "units": {
+              "mechMinigun": 13
+            },
+            "credits": 4712.5,
+            "idle_combat": 1,
+            "power": 65000,
+            "visible_foes": 2
+          }
+        ]
+      }
+    ]
+  }
+]

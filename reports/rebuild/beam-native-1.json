@@ -1,0 +1,1025 @@
+{
+  "head": "84e5fe9da8ac1cd3eed1044ec4dca3c3550272ef",
+  "engine": "4a44d1f77a7278de4b294c88a55b86ed6aa15801541cc98dc8ffe667ef6fd8e5",
+  "split": "development",
+  "summary": [
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+loss": 2,
+        "loss+win": 1,
+        "win+win": 1
+      },
+      "win": 3,
+      "loss": 5,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+loss": 4
+      },
+      "win": 0,
+      "loss": 8,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-beam",
+          "arena-cohort"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 91071,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          18,
+          25
+        ],
+        "end_units": [
+          0,
+          13
+        ],
+        "minute_eight_units": [
+          16,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          7487.0,
+          155.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.11
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "0ff308733f29dfa9aca6a4a714dfe8cc54a88f100fc5f9bcfdee7af2d14563ce",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 97177,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          19
+        ],
+        "end_units": [
+          20,
+          0
+        ],
+        "minute_eight_units": [
+          14,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          384.5,
+          185.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.59
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "f4aca681276884dfe8a10c4f532d85f93b4fbbd21dd361838f4d51b22514fcee",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-beam",
+          "arena-cohort"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 49679,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          49,
+          50
+        ],
+        "end_units": [
+          48,
+          0
+        ],
+        "minute_eight_units": [
+          31,
+          47
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          948.75,
+          247.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.16
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "034575e3aafae6da04841cd87536f7901bc6fe3372d40e76439312b3accb6e24",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 21628,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          14,
+          43
+        ],
+        "end_units": [
+          0,
+          43
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          14066.25,
+          42.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.83
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "264fd5ac3bb05885ff441e9456d026395deb30278637112594b5e461b4a037d1",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-beam",
+          "arena-cohort"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 68148,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          35,
+          16
+        ],
+        "end_units": [
+          27,
+          7
+        ],
+        "minute_eight_units": [
+          12,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          265.0,
+          250.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.01
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "b0428290487a6fb1bc41951828b5b0b87019dee3f29c8c9429b3c9f98897a06b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-cohort",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 74682,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          29,
+          18
+        ],
+        "end_units": [
+          26,
+          6
+        ],
+        "minute_eight_units": [
+          16,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          226.0,
+          235.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.17
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "6756c3e7d0a823d2091bb9aeabeaf1fb370c4f0be865cbdbbc0b3e5fc32e043e",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-beam",
+          "arena-cohort"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 53407,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          47,
+          63
+        ],
+        "end_units": [
+          13,
+          63
+        ],
+        "minute_eight_units": [
+          47,
+          46
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          743.75,
+          35.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.28
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "c56a6679461176c070465265088dc8beb79b9aa776c7e6a4e71b848c78e22dd8",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "arena-cohort",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-cohort",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 32079,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          58,
+          36
+        ],
+        "end_units": [
+          36,
+          0
+        ],
+        "minute_eight_units": [
+          57,
+          18
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          98.75,
+          2152.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.22
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3a3e70e872fa59aebd6be048189066566c16645f66f5b36f8902b1fddf6aca9f",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-beam",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 35774,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          14,
+          18
+        ],
+        "end_units": [
+          0,
+          16
+        ],
+        "minute_eight_units": [
+          2,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3328.0,
+          282.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.61
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "466e6638e914299bda78dc0251958a7d1ebcbb4630d3f578e5687b28136834dd",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 33740,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          32,
+          18
+        ],
+        "end_units": [
+          24,
+          0
+        ],
+        "minute_eight_units": [
+          22,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          421.0,
+          666.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.47
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "c2cf14e599b4b8226a4c7b674cadc298ad0598a0f21de7adbd1192b304b952ab",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-beam",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 23553,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          28,
+          12
+        ],
+        "end_units": [
+          0,
+          12
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2073.75,
+          4773.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.27
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "9397578d4cade388b11c1af52f45035feafcfa84e03cf06ad7541e9a1e1611aa",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 30374,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          12,
+          30
+        ],
+        "end_units": [
+          12,
+          0
+        ],
+        "minute_eight_units": [
+          11,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4996.25,
+          1876.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.7
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "de66b87fd8f3877cd763cbb0c270247ee25654857d2d0cd2061883fec82bce7b",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-beam",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 35147,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          23
+        ],
+        "end_units": [
+          0,
+          23
+        ],
+        "minute_eight_units": [
+          2,
+          14
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2521.0,
+          25.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.87
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "e2ea9b2482c90582b61902ef6d771615b70b26f4de1195d3ddb9ed3f958e9c68",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 20474,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          13
+        ],
+        "end_units": [
+          19,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          135.5,
+          793.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.01
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "85ff72b466374a0b532b3870d863c6152851022b770902f650bd5d834595d1c4",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-beam",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 58335,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          61,
+          20
+        ],
+        "end_units": [
+          1,
+          20
+        ],
+        "minute_eight_units": [
+          55,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          586.25,
+          4712.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.75
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "e55973ad6dd8bf3ef7f074370a7bdd4ce800767f4d41dfe583cee67c2a54cf97",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-beam",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-beam"
+        ],
+        "seed": 11,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 11,
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 37535,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          13,
+          41
+        ],
+        "end_units": [
+          13,
+          0
+        ],
+        "minute_eight_units": [
+          7,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3851.25,
+          11270.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.49
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "d1c39f8b4425fdd59d9ef0fd30d8cce8ab68eef758cfca0d83cc2c854de9cc96",
+      "label": "loss"
+    }
+  ]
+}

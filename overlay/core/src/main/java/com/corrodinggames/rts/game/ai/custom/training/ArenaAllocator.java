@@ -18,17 +18,18 @@ public final class ArenaAllocator implements AiStrategy {
             UnitTypeEnum.gunShip);
     private static final double[] ANGLES = {0, 1, 2, 3, 4, 5, 6, 7};
     private record Bid(double utility, int credits, OrderableUnit executor, RunnableOrder command) {}
+    private record Role(UnitType type, double demand) {}
     @FunctionalInterface private interface RunnableOrder { boolean issue(); }
 
     private float hx, hy;
     private List<PointF> deposits = List.of();
     private ArenaCohort cohort;
-    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam;
+    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -41,7 +42,9 @@ public final class ArenaAllocator implements AiStrategy {
         String mode = System.getProperty("rwai.policy." + c.team().teamId, "arena-allocator");
         drill = mode.endsWith("-drill");
         investor = mode.equals("arena-investor");
-        beam = mode.equals("arena-beam");
+        mix = mode.equals("arena-mix");
+        resolved = mode.equals("arena-resolved") || mix;
+        beam = mode.equals("arena-beam") || resolved;
         maintenance = mode.equals("arena-maintain");
         recovery = mode.equals("arena-rebuild") || maintenance;
         focus = !mode.equals("arena-no-focus");
@@ -139,8 +142,10 @@ public final class ArenaAllocator implements AiStrategy {
                 .mapToDouble(u->u.getCreditIncomeRate()*60/com.corrodinggames.rts.game.PlayerTeam.resourceIncomeRatePeriod).sum();
         boolean hasBuilder=own.stream().anyMatch(u->u.r().l() && u.buildProgress>=1);
         int mineSeconds=17+(int)Math.ceil(route/Math.max(.35,builder==null ? 1 : builder.getMoveSpeed())/60);
+        UnitType openingTank=resolved ? AiUnits.resolve("c_tank","tank") : UnitTypeEnum.tank;
+        if(openingTank==null) openingTank=UnitTypeEnum.tank;
         var input = new ArenaOpeningSearch.View(c.credits(), mines, factories.size(), army, multiplier,
-                baseIncome, threat, extractor.c(), UnitTypeEnum.landFactory.c(), UnitTypeEnum.tank.c(),
+                baseIncome, threat, extractor.c(), UnitTypeEnum.landFactory.c(), openingTank.c(),
                 mineSeconds, point!=null, hasBuilder, builder!=null && count(own,UnitTypeEnum.landFactory)==factories.size(),
                 factory!=null);
         var decision=ArenaOpeningSearch.solve(input);
@@ -148,7 +153,7 @@ public final class ArenaAllocator implements AiStrategy {
         boolean ok=switch(action) {
             case MINE -> builder!=null && point!=null && c.orders().tryBuildBuilding(extractor,point.x,point.y,builder);
             case FACTORY -> builder!=null && near(c,builder,UnitTypeEnum.landFactory);
-            case TANK -> factory!=null && c.orders().tryProduceUnit(UnitTypeEnum.tank,factory);
+            case TANK -> factory!=null && c.orders().tryProduceUnit(openingTank,factory);
             // WAIT is meaningful with less cash than these executable actions.
             // Don't idle with cash and no reachable observed mine.
             case WAIT -> point!=null && factories.size()>0 && c.credits()<extractor.c();
@@ -161,6 +166,43 @@ public final class ArenaAllocator implements AiStrategy {
                         decision.tanks(),decision.cash());
         }
         return ok;
+    }
+
+    /** Choose requested roles by unmet resource value, using the engine's actual action set. */
+    private static void mixedProduction(AiContext c, List<OrderableUnit> own, List<BaseUnit> enemies,
+                                        OrderableUnit factory, List<Bid> bids, double pressure) {
+        double armor=0, flying=0, staticThreat=0;
+        for(var u:enemies) if(u.canAttack()) {
+            if(u.r().o()==UnitMovementType.AIR) flying+=u.r().c();
+            else if(u.r().isBuildingUnit()) staticThreat+=u.r().c();
+            else armor+=Math.max(0,u.r().c()-600);
+        }
+        var options=List.of(
+                new Role(AiUnits.resolve("c_tank","tank"), 1.04 + Math.min(.7,pressure/80)),
+                new Role(AiUnits.resolve("c_artillery","artillery"), .88 + Math.min(1.8,(armor+staticThreat)/4600)),
+                new Role(UnitTypeEnum.hoverTank, .76),
+                new Role(AiUnits.resolve("c_heavyTank","heavyTank"), .8 + Math.min(.8,armor/4300)),
+                new Role(AiUnits.resolve("c_laserTank","laserTank"), .36 + Math.min(.9,armor/5500)),
+                new Role(AiUnits.resolve("c_heavyHoverTank","heavyHoverTank"), .43 + Math.min(.8,flying/4200))
+        );
+        for(var role:options) {
+            var t=role.type();
+            if(t==null || factory.getUnitAction(t)==null) continue;
+            // Count both current and in-production units so two factories
+            // needn't independently overbuy the same missing role.
+            double invested=AiUnits.count(own,t)*Math.max(200,t.c());
+            double utility=76+pressure+38*role.demand()/(1+invested/950) - Math.log1p(t.c()/450.)*5;
+            bids.add(new Bid(utility,t.c(),factory,()-> {
+                if(!c.orders().tryProduceUnit(t,factory)) return false;
+                System.out.printf("RWAI_MIX team=%d tick=%d factory=%d requested=%s cost=%d%n",
+                        c.team().teamId,c.tick(),factory.objectId,t.v(),t.c());
+                return true;
+            }));
+        }
+        if(c.credits()>2250+5*pressure && !enemies.isEmpty()) {
+            bids.add(new Bid(94+Math.min(18,armor/420),2000,factory,
+                    () -> c.orders().tryUpgrade(factory,null)));
+        }
     }
 
     @Override public void onEconomy(AiContext c, float frames) {
@@ -265,6 +307,10 @@ public final class ArenaAllocator implements AiStrategy {
                     bids.add(new Bid(builders == 0 ? 200 : 90 - pressure / 2, UnitTypeEnum.builder.c(), u,
                             () -> c.orders().tryProduceUnit(UnitTypeEnum.builder, u)));
                 }
+                if (mix && !flying) {
+                    mixedProduction(c, own, visible, u, bids, pressure);
+                    continue;
+                }
                 for (var t : flying ? AIR : GROUND) {
                     double v = 57 + pressure + switch (t) {
                         case tank, helicopter -> 15;
@@ -274,7 +320,14 @@ public final class ArenaAllocator implements AiStrategy {
                         case gunShip -> hostileAir == 0 ? 19 : -6;
                         default -> 0;
                     };
-                    bids.add(new Bid(v, t.c(), u, () -> c.orders().tryProduceUnit(t, u)));
+                    UnitType requested = resolved ? switch(t) {
+                        case tank -> AiUnits.resolve("c_tank","tank");
+                        case artillery -> AiUnits.resolve("c_artillery","artillery");
+                        case heavyTank -> AiUnits.resolve("c_heavyTank","heavyTank");
+                        default -> t;
+                    } : t;
+                    if(requested != null)
+                        bids.add(new Bid(v, requested.c(), u, () -> c.orders().tryProduceUnit(requested, u)));
                 }
             }
             if (u.r().p() && c.credits() > 1800 + pressure * 14) {
