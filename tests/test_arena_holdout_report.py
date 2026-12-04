@@ -11,3 +11,15 @@ class PairedReporting(unittest.TestCase):
         self.assertIsNone(row["complete_pair_score"])
         self.assertEqual(row["all_matches_worst_case"],.5)
         self.assertEqual(row["all_matches_best_case"],1.0)
+
+    def test_separate_income_aggregate_cannot_be_overwritten_by_map_cells(self):
+        def row(i,m,s,label=None):
+            return {"challenger":"a","opponent":"b","side":s,
+                    "spec":{"map":m,"income":i,"seed":7}, "label":label}
+        rows = [row(i,m,s, "win" if i == 1 else "loss")
+                for m in ("East","West") for i in (1,2.5) for s in (0,1)]
+        report_rows = report(rows,rows)
+        self.assertEqual(report_rows[0]["complete_pair_score"], .5)
+        group = next(r for r in report_rows if r["map"] is None and r["income"]==1)
+        self.assertEqual(group["complete_pair_score"],1.)
+        self.assertEqual(group["planned_pairs"],2)

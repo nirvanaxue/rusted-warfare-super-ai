@@ -92,3 +92,10 @@ python3 arena_duel.py --run layout-a --candidate arena-allocator \
 ```
 
 不填 `--seconds` 时只等游戏自然判决；进程到 `--wall-seconds` 会终止并记录为无效，不算输赢。Seed、地图、倍率成对换边，记录逐局原生回放与 SHA-256。开发阶段不能使用 holdout 地图调参；保留超时、失联、回放校验失败及负结果。见 [进度和实测](docs/PROGRESS.md)。
+
+### 真人练习（不改默认冠军）
+有桌面显示且已按仓库说明构建后，可尝试：
+`python play_local.py start --run practice-resolved --income 1.0 --policy arena-resolved`。
+命令只搭一个本地练习房，使用独立数据目录；**请在房间里自己开始对局**。
+省略 `--policy` 仍是历史冠军。不开公网房、不碰 Steam 安装。
+当前只验证了命令参数映射和默认选择，Linux/Windows GUI 实机入口未验收。

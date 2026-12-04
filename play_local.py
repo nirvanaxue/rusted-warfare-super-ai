@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime
 import importlib.util
+import os
 from pathlib import Path
 import re
 import shutil
@@ -14,6 +15,23 @@ import arena
 
 MAP = "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
 RUN_ROOT = arena.RUNS / "human"
+ARENA_POLICIES = frozenset({"arena-allocator", "arena-no-focus", "arena-fixed-economy",
+    "arena-cohort", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam",
+    "arena-mix", "arena-resolved"})
+
+
+def difficulty_for(policy):
+    if policy in ARENA_POLICIES:
+        return 91
+    if policy.startswith("arena-"):
+        raise ValueError("Unknown or diagnostic-only arena policy")
+    return 90
+
+
+def process_options():
+    return {"creationflags": subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {
+        "start_new_session": True,
+    }
 
 
 def cli_module(libraries):
@@ -31,7 +49,7 @@ def ask(cli, port, *args):
     return reply
 
 
-def prepare(directory, muted, income):
+def prepare(directory, muted, income, policy=None):
     sdk, libraries = arena.paths()
     cli = cli_module(libraries)
     assets = libraries.parents[3] / "assets"
@@ -46,7 +64,8 @@ def prepare(directory, muted, income):
         encoding="utf-8",
     )
     port_file = directory / "rwx.port"
-    policy = arena.default_policy()
+    policy = policy or arena.default_policy()
+    difficulty = str(difficulty_for(policy))
     command = [
         str(sdk), "-Xms128m", "-Xmx2g", "-Dfile.encoding=UTF-8",
         "--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow",
@@ -58,9 +77,9 @@ def prepare(directory, muted, income):
     with (directory / "desktop.log").open("wb") as output:
         process = subprocess.Popen(command, cwd=directory, stdin=subprocess.DEVNULL,
                                    stdout=output, stderr=subprocess.STDOUT,
-                                   creationflags=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP)
+                                   **process_options())
     manifest = {"run": name, "pid": process.pid, "map": MAP, "policy": policy,
-                "human_side": 0, "ai_side": 1, "engine_fingerprint": arena.engine_fingerprint(),
+                "human_side": 0, "ai_side": 1, "ai_difficulty": int(difficulty), "engine_fingerprint": arena.engine_fingerprint(),
                 "state": "starting"}
     arena.write(directory / "play.json", manifest)
     for _ in range(120):
@@ -82,8 +101,8 @@ def prepare(directory, muted, income):
     ask(cli, port, "rwx-battleroom-select-map", "--name", MAP)
     ask(cli, port, "rwx-battleroom-settings", "--income", f"{income:.1f}", "--credits", "default",
         "--fog", "los", "--revealedMap", "false", "--startUnits", "1", "--noNukes", "false",
-        "--sharedControl", "false", "--aiDifficulty", "90")
-    ask(cli, port, "rwx-battleroom-add-ai", "--difficulty", "90")
+        "--sharedControl", "false", "--aiDifficulty", difficulty)
+    ask(cli, port, "rwx-battleroom-add-ai", "--difficulty", difficulty)
     ask(cli, port, "rwx-battleroom-set-player", "--player", "2", "--switch", "B")
     room = ask(cli, port, "rwx-battleroom-show", "--player", "--currentMap", "--settings")
     replay = ask(cli, port, "rwx-game-replay-status")
@@ -144,6 +163,8 @@ def main():
     parser.add_argument("--income", type=float, default=1.0)
     parser.add_argument("--smoke", action="store_true", help="Start the desktop with sounds muted")
     parser.add_argument("--replay")
+    parser.add_argument("--policy", choices=sorted(ARENA_POLICIES),
+                        help="Optional experimental opponent; omit for the frozen champion")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run):
         parser.error("Use a filename-safe run name")
@@ -151,7 +172,7 @@ def main():
     if args.command == "start":
         if not 0.1 <= args.income <= 100 or args.income != round(args.income, 1):
             parser.error("Income must be 0.1–100 with at most one decimal digit")
-        prepare(directory, args.smoke, args.income)
+        prepare(directory, args.smoke, args.income, args.policy)
         return 0
     if args.command == "verify":
         if not args.replay:

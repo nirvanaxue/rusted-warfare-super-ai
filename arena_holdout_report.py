@@ -32,6 +32,8 @@ def report(rows, plan):
     by = defaultdict(list)
     for (agent, opp, map_path, income, seed), block in blocks.items():
         by[(agent, opp, None, None)].append(block)
+        by[(agent, opp, map_path, None)].append(block)
+        by[(agent, opp, None, income)].append(block)
         by[(agent, opp, map_path, income)].append(block)
     out = []
     for (a, o, m, i), bs in by.items():
