@@ -1,0 +1,186 @@
+{
+  "noncompetitive": true,
+  "engine": "c2d01cd56fdf63dc8c5e07395f1f6f915cde2392c023b288994f269b0045c15c",
+  "rows": [
+    {
+      "fixture_only": true,
+      "cohort_side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort-drill",
+          "arena-allocator-drill"
+        ],
+        "seed": 7,
+        "seconds": 45,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "cohort-contact"
+      },
+      "result": {
+        "seed": 7,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "timeout",
+        "ticks": 2700,
+        "replay": "replays/match.replay",
+        "start_units": [
+          9,
+          9
+        ],
+        "peak_units": [
+          9,
+          9
+        ],
+        "end_units": [
+          3,
+          1
+        ],
+        "start_credits": [
+          0.0,
+          0.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1215.0,
+          1215.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "role_fixture": "cohort-contact",
+        "status": "valid",
+        "wall_seconds": 2.19
+      },
+      "verified_replay": true,
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": null,
+          "peak_completed_mines_sampled": 0,
+          "peak_fighting_unit_value_sampled": 5000,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 5000
+            },
+            {
+              "tick": 2702,
+              "completed_mines": 0,
+              "fighting_unit_value": 1800
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": null,
+          "peak_completed_mines_sampled": 0,
+          "peak_fighting_unit_value_sampled": 5000,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 5000
+            },
+            {
+              "tick": 2702,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fixture_only": true,
+      "cohort_side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-allocator-drill",
+          "arena-cohort-drill"
+        ],
+        "seed": 7,
+        "seconds": 45,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "cohort-contact"
+      },
+      "result": {
+        "seed": 7,
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "outcome": "timeout",
+        "ticks": 2700,
+        "replay": "replays/match.replay",
+        "start_units": [
+          9,
+          9
+        ],
+        "peak_units": [
+          9,
+          9
+        ],
+        "end_units": [
+          5,
+          1
+        ],
+        "start_credits": [
+          0.0,
+          0.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1215.0,
+          1215.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "role_fixture": "cohort-contact",
+        "status": "valid",
+        "wall_seconds": 2.04
+      },
+      "verified_replay": true,
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": null,
+          "peak_completed_mines_sampled": 0,
+          "peak_fighting_unit_value_sampled": 5000,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 5000
+            },
+            {
+              "tick": 2702,
+              "completed_mines": 0,
+              "fighting_unit_value": 3600
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": null,
+          "peak_completed_mines_sampled": 0,
+          "peak_fighting_unit_value_sampled": 5000,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 5000
+            },
+            {
+              "tick": 2702,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

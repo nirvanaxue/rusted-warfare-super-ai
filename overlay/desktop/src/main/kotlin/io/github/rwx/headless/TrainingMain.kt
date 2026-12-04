@@ -76,9 +76,16 @@ object TrainingMain {
         val income = System.getProperty("rwai.roomIncome", "1").toFloat()
         require(income in 0.1f..100f) { "Invalid room income multiplier" }
         val roleFixture = args.getOrNull(6)
-        require(seed in 1..1_000_000_000 && seconds in 1..7_200)
-        require(peaceSeconds in 0 until seconds)
+        require(seed in 1..1_000_000_000 && seconds in 0..7_200)
+        require(if (seconds == 0) peaceSeconds == 0 else peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
+        if (roleFixture == "cohort-contact") {
+            require(seconds in 1..90 && setOf(left, right) == setOf("arena-cohort-drill", "arena-allocator-drill")) {
+                "Contact fixture is diagnostic-only and requires the two frozen drill policies"
+            }
+        } else {
+            require(!left.endsWith("-drill") && !right.endsWith("-drill"))
+        }
         System.setProperty("rwai.policy.0", left)
         System.setProperty("rwai.policy.1", right)
         System.setProperty("rwai.seed", seedText)
@@ -138,8 +145,8 @@ object TrainingMain {
         val peaks = startUnits.toMutableList()
         var teamAtMinuteEight: List<Int>? = null
         var idle = 0
-        val deadline = seconds * 60
-        while (engine.currentTick < deadline && teams.none { defeated(it) || it.isTeamVictory }) {
+        val deadline = if (seconds == 0) null else seconds * 60
+        while ((deadline == null || engine.currentTick < deadline) && teams.none { defeated(it) || it.isTeamVictory }) {
             val previous = engine.currentTick
             session.step()
             idle = if (engine.currentTick == previous) idle + 1 else 0
@@ -162,7 +169,8 @@ object TrainingMain {
         val outcome = when {
             winner != null -> "win"
             teams.all(::defeated) -> "draw"
-            else -> "timeout"
+            deadline != null && engine.currentTick >= deadline -> "timeout"
+            else -> error("Match ended without a native verdict")
         }
         val ticks = engine.currentTick
         val endingUnits = teams.map { it.getTeamUnitCountInt() }
@@ -187,6 +195,7 @@ object TrainingMain {
             put("fog", "line-of-sight")
             if (income == 1f) put("income", 1) else put("income", income)
             put("peace_seconds", peaceSeconds)
+            if (deadline == null) put("termination", "native")
             roleFixture?.let { put("role_fixture", it) }
         }
         File(directory, "engine.json").writeText(result.toString())

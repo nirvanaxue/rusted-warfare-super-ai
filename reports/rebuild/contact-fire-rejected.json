@@ -1,0 +1,50 @@
+{
+  "noncompetitive": true,
+  "engine": "c2d01cd56fdf63dc8c5e07395f1f6f915cde2392c023b288994f269b0045c15c",
+  "rows": [
+    {
+      "fixture_only": true,
+      "cohort_side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-cohort-drill",
+          "arena-allocator-drill"
+        ],
+        "seed": 7,
+        "seconds": 45,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "cohort-contact"
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 1.78
+      },
+      "verified_replay": false
+    },
+    {
+      "fixture_only": true,
+      "cohort_side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-allocator-drill",
+          "arena-cohort-drill"
+        ],
+        "seed": 7,
+        "seconds": 45,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "cohort-contact"
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 1.83
+      },
+      "verified_replay": false
+    }
+  ]
+}

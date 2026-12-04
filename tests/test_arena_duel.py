@@ -1,5 +1,5 @@
 import unittest
-from arena_duel import classify, pairs, summarize
+from arena_duel import check_engine_contract, classify, pairs, summarize
 
 
 class Duels(unittest.TestCase):
@@ -12,6 +12,16 @@ class Duels(unittest.TestCase):
             self.assertEqual(a["spec"]["policies"], list(reversed(b["spec"]["policies"])))
             for k in ("map", "seed", "wall_seconds", "seconds"):
                 self.assertEqual(a["spec"][k], b["spec"][k])
+
+    def test_diagnostic_and_hidden_partisan_modifications_are_invalid(self):
+        spec = {"seed": 7, "map": "a", "income": 2.5, "seconds": None}
+        result = {"status": "valid", "seed": 7, "map": "a", "income": 2.5,
+                  "fog": "line-of-sight", "peace_seconds": 0, "termination": "native",
+                  "start_credits": [4000, 4000]}
+        self.assertTrue(check_engine_contract(spec, result))
+        for change in ({"role_fixture": "cohort-contact"}, {"start_credits": [4000, 4001]},
+                       {"fog": "off"}, {"income": 2}, {"peace_seconds": 5}):
+            self.assertFalse(check_engine_contract(spec, {**result, **change}))
 
     def test_outcomes_are_not_imputed(self):
         for raw, valid, expected in [

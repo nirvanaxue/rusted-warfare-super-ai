@@ -1,0 +1,223 @@
+{
+  "head": "da8c995fef8204896d7a12b91a7d805bcfaa11be",
+  "engine": "c2d01cd56fdf63dc8c5e07395f1f6f915cde2392c023b288994f269b0045c15c",
+  "split": "development",
+  "summary": [
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 0,
+      "win": 0,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 8
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.33
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-cohort"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.41
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.28
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-cohort"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.46
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-cohort",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 1.94
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-cohort"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.05
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-cohort",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-cohort",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-cohort"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "engine code 1, missing or invalid result/replay",
+        "wall_seconds": 2.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    }
+  ]
+}

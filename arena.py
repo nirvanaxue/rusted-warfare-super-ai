@@ -93,7 +93,7 @@ def run_match(spec, directory):
     engine_result.unlink(missing_ok=True)
     command = [
         *launch_arguments(directory, income=spec.get("income", 1)),
-        spec["map"], *spec["policies"], str(spec["seed"]), str(spec["seconds"]),
+        spec["map"], *spec["policies"], str(spec["seed"]), str(spec["seconds"] if spec["seconds"] is not None else 0),
         str(spec.get("peace_seconds", 0)),
     ]
     if "role_fixture" in spec:
@@ -107,7 +107,9 @@ def run_match(spec, directory):
                                        timeout=spec.get("wall_seconds", 600), check=False)
         if completed.returncode == 0 and engine_result.is_file():
             data = read(engine_result)
-            if data.get("outcome") in ("win", "draw", "timeout"):
+            outcomes = ("win", "draw") if spec["seconds"] is None else ("win", "draw", "timeout")
+            if data.get("outcome") in outcomes and (spec["seconds"] is not None
+                                                    or data.get("termination") == "native"):
                 replay = directory / data["replay"]
                 if replay.is_file() and replay.stat().st_size > 0:
                     result = {**data, "status": "valid", "wall_seconds": round(time.monotonic() - started, 2)}

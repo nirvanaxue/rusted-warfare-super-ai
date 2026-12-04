@@ -23,12 +23,12 @@ public final class ArenaAllocator implements AiStrategy {
     private float hx, hy;
     private List<PointF> deposits = List.of();
     private ArenaCohort cohort;
-    private boolean focus, economy;
+    private boolean focus, economy, drill;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -39,6 +39,7 @@ public final class ArenaAllocator implements AiStrategy {
 
     @Override public void onStart(AiContext c, boolean restored) {
         String mode = System.getProperty("rwai.policy." + c.team().teamId, "arena-allocator");
+        drill = mode.endsWith("-drill");
         focus = !mode.equals("arena-no-focus");
         economy = !mode.equals("arena-fixed-economy");
         // AiContext.resourcePools returns approach anchors, not construction
@@ -54,7 +55,7 @@ public final class ArenaAllocator implements AiStrategy {
         var home = own.stream().filter(u -> u.r() == UnitTypeEnum.commandCenter).findFirst()
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
-        if (mode.equals("arena-cohort")) cohort = new ArenaCohort(hx, hy);
+        if (mode.startsWith("arena-cohort")) cohort = new ArenaCohort(hx, hy);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -109,7 +110,7 @@ public final class ArenaAllocator implements AiStrategy {
     }
 
     @Override public void onEconomy(AiContext c, float frames) {
-        if (c.tick() < nextSpend) return;
+        if (drill || c.tick() < nextSpend) return;
         var own = c.ownUnits();
         var visible = c.visibleEnemies();
         var bids = new ArrayList<Bid>();

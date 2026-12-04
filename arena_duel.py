@@ -6,6 +6,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -38,11 +39,29 @@ def classify(result, challenger_side, replay_ok):
     return "invalid"
 
 
+def check_engine_contract(spec, result):
+    """Verify actual runtime settings instead of trusting only requested settings."""
+    if result.get("status") != "valid":
+        return False
+    credits = result.get("start_credits")
+    if not isinstance(credits, list) or len(credits) != 2 or credits[0] != credits[1]:
+        return False
+    try:
+        return (result.get("seed") == spec["seed"] and result.get("map") == spec["map"]
+                and result.get("fog") == "line-of-sight" and result.get("peace_seconds") == 0
+                and result.get("role_fixture") is None
+                and math.isclose(float(result["income"]), spec.get("income", 1), rel_tol=1e-6)
+                and (spec["seconds"] is not None or result.get("termination") == "native"))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def execute(directory, entry):
     spec = entry["spec"]
     result = arena.run_match(spec, directory)
     verified = False
     digest = None
+    contract = check_engine_contract(spec, result)
     if result["status"] == "valid":
         try:
             verified = arena.verify_replay(directory, result)
@@ -50,8 +69,8 @@ def execute(directory, entry):
                 digest = hashlib.file_digest(raw, "sha256").hexdigest()
         except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
             result["replay_error"] = str(exc)
-    return {**entry, "result": result, "verified_replay": verified,
-            "replay_sha256": digest, "label": classify(result, entry["side"], verified)}
+    return {**entry, "result": result, "verified_replay": verified, "engine_contract": contract,
+            "replay_sha256": digest, "label": classify(result, entry["side"], verified and contract)}
 
 
 def summarize(rows):

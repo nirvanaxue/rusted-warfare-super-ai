@@ -15,6 +15,10 @@ import kotlin.math.hypot
 /** Explicit, noncompetitive unit tests with the normal native combat and command loop. */
 internal object RoleFixture {
     fun prepare(name: String, engine: GameEngine, friendly: PlayerTeam, rival: PlayerTeam) {
+        if (name == "cohort-contact") {
+            symmetricContact(engine, friendly, rival)
+            return
+        }
         require(name in setOf("minigun", "flame", "air-wing", "fortress-drop")) { "Unknown native role fixture" }
         val home = commandCenter(friendly)
         val enemy = commandCenter(rival)
@@ -59,6 +63,38 @@ internal object RoleFixture {
                 }.minByOrNull { hypot(it.x - home.posX, it.y - home.posY) } ?: error("Missing a usable landing fixture")
                 spawn(engine, checkNotNull(AiUnits.extractorT1()), rival, minePoint)
                 spawn(engine, scout, friendly, PointF(minePoint.x - dx * 110f, minePoint.y - dy * 110f))
+            }
+        }
+    }
+
+    /**
+     * Adjacent cohorts meet in one known open region. No off-map moves.
+     * Match results from this setup are diagnostic, not ladder outcomes.
+     */
+    private fun symmetricContact(engine: GameEngine, friendly: PlayerTeam, rival: PlayerTeam) {
+        val map = engine.tileMap
+        val halfX = map.getWorldWidth() / 2f
+        val halfY = map.getWorldHeight() / 2f
+        val land = UnitMovementType.LAND
+        val offsets = listOf(0f, 80f, -80f, 160f, -160f, 240f, -240f, 320f, -320f, 400f, -400f)
+        val columns = listOf(-258f, -212f, 212f, 258f)
+        val rows = listOf(-84f, -28f, 28f, 84f)
+        val center = offsets.flatMap { x -> offsets.map { y -> PointF(halfX + x, halfY + y) } }
+            .sortedBy { hypot(it.x - halfX, it.y - halfY) }
+            .firstOrNull { p ->
+                val g = GameViewUtils.b(p.x, p.y, land)
+                g > 0 && (columns + listOf(-120f, 0f, 120f)).all { col ->
+                    rows.all { row -> GameViewUtils.b(p.x + col, p.y + row, land) == g }
+                }
+            } ?: error("Fixture cannot find a connected flat contact zone")
+        friendly.credits = 0.0
+        rival.credits = 0.0
+        val teams = listOf(friendly, rival)
+        for ((side, team) in teams.withIndex()) {
+            val sign = if (side == 0) -1f else 1f
+            for (i in rows.indices) {
+                spawn(engine, UnitTypeEnum.tank, team, PointF(center.x + sign * 212f, center.y + rows[i]))
+                spawn(engine, UnitTypeEnum.artillery, team, PointF(center.x + sign * 258f, center.y + rows[i]))
             }
         }
     }
