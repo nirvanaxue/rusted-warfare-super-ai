@@ -27,6 +27,9 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaRecon recon;
     private ArenaTempo tempo;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
+    private boolean antiAirBuilding, antiAirFlight;
+    private int airThreatUntil;
+    private int airPressure;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
     private OrderableUnit supplyWorker;
@@ -36,7 +39,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -51,7 +54,9 @@ public final class ArenaAllocator implements AiStrategy {
         investor = mode.equals("arena-investor");
         mix = mode.equals("arena-mix");
         supply = mode.equals("arena-supply");
-        resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo") || mode.equals("arena-amphibious");
+        antiAirBuilding = mode.equals("arena-flak");
+        antiAirFlight = mode.equals("arena-intercept");
+        resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo") || mode.equals("arena-amphibious") || antiAirFlight || antiAirBuilding;
         beam = mode.equals("arena-beam") || resolved;
         maintenance = mode.equals("arena-maintain");
         recovery = mode.equals("arena-rebuild") || maintenance;
@@ -73,7 +78,7 @@ public final class ArenaAllocator implements AiStrategy {
         if (mode.startsWith("arena-cohort") || investor || recovery || beam) cohort = new ArenaCohort(hx, hy);
         if (mode.equals("arena-recon") || mode.equals("arena-tempo")) recon=new ArenaRecon(hx,hy);
         if (mode.equals("arena-tempo")) tempo=new ArenaTempo(hx,hy);
-        if (mode.equals("arena-amphibious")) {
+        if (mode.equals("arena-amphibious") || antiAirFlight || antiAirBuilding) {
             var at = own.stream().filter(u->u.r().l()).findFirst().orElse(home);
             if(at!=null)hoverAccess=ArenaMobility.preferHover(at.posX,at.posY,deposits,c.team().teamId);
         }
@@ -282,6 +287,20 @@ public final class ArenaAllocator implements AiStrategy {
         long mines = own.stream().filter(u -> u.r().p()).count();
         long builders = own.stream().filter(u -> u.r().l()).count();
         long hostileAir = visible.stream().filter(e -> e.canAttack() && e.r().o() == UnitMovementType.AIR).count();
+        if (antiAirBuilding || antiAirFlight) {
+            int groundAttackers = (int) visible.stream().filter(e -> e.r().o()==UnitMovementType.AIR
+                    && e instanceof OrderableUnit u && u.canAttackSurfaceUnits() && u.canAttack()).count();
+            if(groundAttackers>0) {
+                airThreatUntil=c.tick()+4500;
+                airPressure=Math.max(groundAttackers, airPressure);
+            } else if(c.tick()>=airThreatUntil) {
+                airPressure=0;
+            }
+        }
+        boolean airAlert = (antiAirFlight || antiAirBuilding) && c.tick()<airThreatUntil && airPressure>0;
+        UnitType interceptor = antiAirFlight ? AiUnits.resolve("c_interceptor","interceptor") : null;
+        UnitType battery = antiAirBuilding ? AiUnits.antiAirTurret() : null;
+
         long hostileStatic = visible.stream().filter(e -> e.canAttack() && e.r().isBuildingUnit()).count();
         long homePressure = visible.stream().filter(e -> e.canAttack()
                 && dist(e.posX, e.posY, hx, hy) < 520).count();
@@ -301,7 +320,7 @@ public final class ArenaAllocator implements AiStrategy {
         UnitType extractor = AiUnits.extractorT1();
         // Read the published room setting, not the opponent's economy.
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
-        if (beam && c.tick() < 9000 && extractor != null &&
+        if (beam && !airAlert && c.tick() < 9000 && extractor != null &&
                 openingOrder(c, own, visible, extractor, incomeMultiplier, pressure > 0)) return;
         if (supply && c.tick()>=9000 && forwardSupply(c,own,visible,extractor)) return;
         double earmark = 0;
@@ -322,6 +341,24 @@ public final class ArenaAllocator implements AiStrategy {
                         && target.currentHealth >= target.maxHealth - 1);
             }
             if (u.r().l() && freeBuilder && u != supplyWorker) {
+                if(airAlert && dist(u.posX,u.posY,hx,hy)<460) {
+                    if(antiAirFlight && air==0) {
+                        bids.add(new Bid(220,UnitTypeEnum.airFactory.c(),u,()->{
+                            if(!near(c,u,UnitTypeEnum.airFactory)) return false;
+                            System.out.printf("RWAI_AIRGUARD team=%d tick=%d order=factory threat=%d%n",
+                                    c.team().teamId,c.tick(),airPressure);
+                            return true;
+                        }));
+                    }
+                    if(battery!=null && AiUnits.countBoth(own,battery,AiUnits.antiAirTurretT2()) < Math.min(3,1+airPressure/2)) {
+                        bids.add(new Bid(248,battery.c(),u,()->{
+                            if(!near(c,u,battery)) return false;
+                            System.out.printf("RWAI_AIRGUARD team=%d tick=%d order=flak threat=%d%n",
+                                    c.team().teamId,c.tick(),airPressure);
+                            return true;
+                        }));
+                    }
+                }
                 for (var shell : shells) {
                     double d = dist(u, shell);
                     if (u.canRepairTarget(shell) && (d < 130 || c.canReach(u, shell.posX, shell.posY))) {
@@ -372,6 +409,14 @@ public final class ArenaAllocator implements AiStrategy {
             }
             if (u.r() == UnitTypeEnum.landFactory || u.r() == UnitTypeEnum.airFactory) {
                 boolean flying = u.r() == UnitTypeEnum.airFactory;
+                if(flying && airAlert && interceptor!=null && AiUnits.count(own,interceptor)<Math.min(10,2+2*airPressure)) {
+                    bids.add(new Bid(200,interceptor.c(),u,()->{
+                        if(!c.orders().tryProduceUnit(interceptor,u)) return false;
+                        System.out.printf("RWAI_AIRGUARD team=%d tick=%d order=interceptor threat=%d%n",
+                                c.team().teamId,c.tick(),airPressure);
+                        return true;
+                    }));
+                }
                 if (!flying && builders < 2) {
                     bids.add(new Bid(builders == 0 ? 200 : 90 - pressure / 2, UnitTypeEnum.builder.c(), u,
                             () -> c.orders().tryProduceUnit(UnitTypeEnum.builder, u)));

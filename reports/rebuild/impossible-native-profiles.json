@@ -1,0 +1,3299 @@
+{
+  "source": "postgame native replay only",
+  "sample_interval_ticks": 600,
+  "profiles": [
+    {
+      "index": 0,
+      "challenger": "arena-resolved",
+      "outcome": "loss",
+      "candidate_side": 0,
+      "condition": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-resolved",
+          "impossible"
+        ],
+        "seed": 29,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      },
+      "first_visible_sample_ticks": [
+        7200,
+        7200
+      ],
+      "observations": [
+        {
+          "tick": 0,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            }
+          ]
+        },
+        {
+          "tick": 3600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 4
+              },
+              "movement_modes": {
+                "LAND": 4
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 3,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 634.0,
+              "finished_factories": 1
+            },
+            {
+              "fighting_types": {
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "HOVER": 1
+              },
+              "fighting_value": 450,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 2,
+              "credits": 54.0,
+              "finished_factories": 1
+            }
+          ]
+        },
+        {
+          "tick": 7200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 13
+              },
+              "movement_modes": {
+                "LAND": 13
+              },
+              "fighting_value": 4550,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 12,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 96.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "hoverTank": 1,
+                "scout": 1,
+                "lightGunship": 1
+              },
+              "movement_modes": {
+                "HOVER": 2,
+                "AIR": 1
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "idle": 3
+              },
+              "idle_fighters": 3,
+              "mines": 3,
+              "credits": 1544.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 10800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 14
+              },
+              "movement_modes": {
+                "LAND": 14
+              },
+              "fighting_value": 4900,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 14
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 346.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 1
+              },
+              "movement_modes": {
+                "AIR": 1
+              },
+              "fighting_value": 250,
+              "visible_opponents": 11,
+              "armed_orders": {
+                "attackMove": 1
+              },
+              "idle_fighters": 0,
+              "mines": 2,
+              "credits": 614.0,
+              "finished_factories": 1
+            }
+          ]
+        },
+        {
+          "tick": 14400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 5
+              },
+              "movement_modes": {
+                "LAND": 5
+              },
+              "fighting_value": 1750,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 5
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 246.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 5,
+                "gunShip": 1
+              },
+              "movement_modes": {
+                "AIR": 6
+              },
+              "fighting_value": 2050,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 5,
+                "move": 1
+              },
+              "idle_fighters": 5,
+              "mines": 1,
+              "credits": 1322.0,
+              "finished_factories": 1
+            }
+          ]
+        },
+        {
+          "tick": 18000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 6
+              },
+              "movement_modes": {
+                "LAND": 6
+              },
+              "fighting_value": 2100,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 146.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 5,
+                "gunShip": 1
+              },
+              "movement_modes": {
+                "AIR": 6
+              },
+              "fighting_value": 2050,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 6
+              },
+              "idle_fighters": 6,
+              "mines": 1,
+              "credits": 2422.0,
+              "finished_factories": 1
+            }
+          ]
+        },
+        {
+          "tick": 21600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 14
+              },
+              "movement_modes": {
+                "LAND": 14
+              },
+              "fighting_value": 4900,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 13,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 46.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 5,
+                "gunShip": 1
+              },
+              "movement_modes": {
+                "AIR": 6
+              },
+              "fighting_value": 2050,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 6
+              },
+              "idle_fighters": 6,
+              "mines": 1,
+              "credits": 4322.0,
+              "finished_factories": 1
+            }
+          ]
+        },
+        {
+          "tick": 25200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 3
+              },
+              "movement_modes": {
+                "LAND": 3
+              },
+              "fighting_value": 1050,
+              "visible_opponents": 7,
+              "armed_orders": {
+                "attackMove": 3
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 296.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 9,
+                "gunShip": 1,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 10,
+                "HOVER": 1
+              },
+              "fighting_value": 3500,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 4,
+                "idle": 7
+              },
+              "idle_fighters": 7,
+              "mines": 1,
+              "credits": 388.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 28800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 8
+              },
+              "movement_modes": {
+                "LAND": 8
+              },
+              "fighting_value": 2800,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 7,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 196.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 9,
+                "gunShip": 1,
+                "hoverTank": 1,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "AIR": 10,
+                "HOVER": 1,
+                "LAND": 1
+              },
+              "fighting_value": 4400,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 12
+              },
+              "idle_fighters": 12,
+              "mines": 1,
+              "credits": 1208.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 32400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 7
+              },
+              "movement_modes": {
+                "LAND": 7
+              },
+              "fighting_value": 2450,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 6,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 96.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 2,
+                "hoverTank": 1,
+                "c_helicopter": 1,
+                "scout": 1
+              },
+              "movement_modes": {
+                "AIR": 3,
+                "HOVER": 2
+              },
+              "fighting_value": 2350,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 3,
+                "idle": 2
+              },
+              "idle_fighters": 2,
+              "mines": 4,
+              "credits": 1330.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 36000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 12
+              },
+              "movement_modes": {
+                "LAND": 12
+              },
+              "fighting_value": 4200,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 12
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 346.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 2
+              },
+              "movement_modes": {
+                "AIR": 2
+              },
+              "fighting_value": 500,
+              "visible_opponents": 9,
+              "armed_orders": {
+                "attackMove": 2
+              },
+              "idle_fighters": 0,
+              "mines": 4,
+              "credits": 614.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 39600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 20
+              },
+              "movement_modes": {
+                "LAND": 20
+              },
+              "fighting_value": 7000,
+              "visible_opponents": 6,
+              "armed_orders": {
+                "attackMove": 20
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 246.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 2,
+                "c_tank": 1
+              },
+              "movement_modes": {
+                "AIR": 2,
+                "LAND": 1
+              },
+              "fighting_value": 850,
+              "visible_opponents": 12,
+              "armed_orders": {
+                "idle": 3
+              },
+              "idle_fighters": 3,
+              "mines": 6,
+              "credits": 780.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 43200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 27
+              },
+              "movement_modes": {
+                "LAND": 27
+              },
+              "fighting_value": 9450,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 26,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 146.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 2,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "AIR": 2,
+                "LAND": 1
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 24,
+              "armed_orders": {
+                "attack": 1,
+                "attackMove": 2
+              },
+              "idle_fighters": 0,
+              "mines": 4,
+              "credits": 302.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 46800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 6
+              },
+              "movement_modes": {
+                "LAND": 6
+              },
+              "fighting_value": 2100,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 5,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 46.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 5,
+                "c_helicopter": 1,
+                "c_interceptor": 2,
+                "scout": 1
+              },
+              "movement_modes": {
+                "AIR": 8,
+                "HOVER": 1
+              },
+              "fighting_value": 3850,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 4,
+                "idle": 5
+              },
+              "idle_fighters": 5,
+              "mines": 3,
+              "credits": 398.0,
+              "finished_factories": 3
+            }
+          ]
+        },
+        {
+          "tick": 50400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 6
+              },
+              "movement_modes": {
+                "LAND": 6
+              },
+              "fighting_value": 2100,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 6
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 296.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 6,
+                "c_helicopter": 1,
+                "c_interceptor": 2,
+                "gunShip": 1
+              },
+              "movement_modes": {
+                "AIR": 10
+              },
+              "fighting_value": 4200,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 8,
+                "idle": 2
+              },
+              "idle_fighters": 2,
+              "mines": 5,
+              "credits": 692.0,
+              "finished_factories": 5
+            }
+          ]
+        },
+        {
+          "tick": 54000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 11
+              },
+              "movement_modes": {
+                "LAND": 11
+              },
+              "fighting_value": 3850,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attackMove": 11
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 196.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 3,
+                "c_interceptor": 2,
+                "gunShip": 1,
+                "scout": 2
+              },
+              "movement_modes": {
+                "AIR": 6,
+                "HOVER": 2
+              },
+              "fighting_value": 4150,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 7,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 7,
+              "credits": 1460.0,
+              "finished_factories": 5
+            }
+          ]
+        },
+        {
+          "tick": 57600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 10
+              },
+              "movement_modes": {
+                "LAND": 10
+              },
+              "fighting_value": 3500,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 9,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 96.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 4,
+                "c_interceptor": 3,
+                "gunShip": 1,
+                "scout": 2,
+                "hoverTank": 1,
+                "c_helicopter": 1
+              },
+              "movement_modes": {
+                "AIR": 9,
+                "HOVER": 3
+              },
+              "fighting_value": 6150,
+              "visible_opponents": 7,
+              "armed_orders": {
+                "attackMove": 11,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 9,
+              "credits": 548.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 61200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 3
+              },
+              "movement_modes": {
+                "LAND": 3
+              },
+              "fighting_value": 1050,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 2,
+                "move": 1
+              },
+              "idle_fighters": 2,
+              "mines": 1,
+              "credits": 346.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 5,
+                "c_interceptor": 5,
+                "scout": 1,
+                "hoverTank": 1,
+                "c_helicopter": 2
+              },
+              "movement_modes": {
+                "AIR": 12,
+                "HOVER": 2
+              },
+              "fighting_value": 6800,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 1,
+                "idle": 13
+              },
+              "idle_fighters": 13,
+              "mines": 8,
+              "credits": 1832.0,
+              "finished_factories": 5
+            }
+          ]
+        },
+        {
+          "tick": 64800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 4
+              },
+              "movement_modes": {
+                "LAND": 4
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "move": 4
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 246.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 6,
+                "c_interceptor": 6,
+                "scout": 3,
+                "hoverTank": 3,
+                "c_helicopter": 5,
+                "c_artillery": 1,
+                "c_tank": 1
+              },
+              "movement_modes": {
+                "AIR": 17,
+                "HOVER": 6,
+                "LAND": 2
+              },
+              "fighting_value": 13300,
+              "visible_opponents": 4,
+              "armed_orders": {
+                "attackMove": 9,
+                "idle": 16
+              },
+              "idle_fighters": 16,
+              "mines": 8,
+              "credits": 340.0,
+              "finished_factories": 6
+            }
+          ]
+        },
+        {
+          "tick": 68400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 11
+              },
+              "movement_modes": {
+                "LAND": 11
+              },
+              "fighting_value": 3850,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 10,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 146.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 8,
+                "c_interceptor": 7,
+                "scout": 4,
+                "c_helicopter": 3,
+                "hoverTank": 3,
+                "c_tank": 3,
+                "gunShip": 1
+              },
+              "movement_modes": {
+                "AIR": 19,
+                "HOVER": 7,
+                "LAND": 3
+              },
+              "fighting_value": 14300,
+              "visible_opponents": 12,
+              "armed_orders": {
+                "attackMove": 18,
+                "idle": 11
+              },
+              "idle_fighters": 11,
+              "mines": 9,
+              "credits": 812.0,
+              "finished_factories": 6
+            }
+          ]
+        },
+        {
+          "tick": 72000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 10
+              },
+              "movement_modes": {
+                "LAND": 10
+              },
+              "fighting_value": 3500,
+              "visible_opponents": 13,
+              "armed_orders": {
+                "move": 10
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 46.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 10,
+                "c_interceptor": 8,
+                "scout": 4,
+                "c_helicopter": 4,
+                "hoverTank": 3,
+                "c_tank": 2,
+                "gunShip": 1,
+                "amphibiousJet": 1,
+                "c_artillery": 2
+              },
+              "movement_modes": {
+                "AIR": 24,
+                "HOVER": 7,
+                "LAND": 4
+              },
+              "fighting_value": 19550,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 22,
+                "idle": 13
+              },
+              "idle_fighters": 13,
+              "mines": 9,
+              "credits": 54.0,
+              "finished_factories": 6
+            }
+          ]
+        },
+        {
+          "tick": 75600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 2
+              },
+              "movement_modes": {
+                "LAND": 2
+              },
+              "fighting_value": 700,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 1,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 0,
+              "credits": 140.0,
+              "finished_factories": 1
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 6,
+                "c_interceptor": 9,
+                "scout": 6,
+                "c_helicopter": 3,
+                "amphibiousJet": 3,
+                "hoverTank": 2,
+                "c_artillery": 2
+              },
+              "movement_modes": {
+                "AIR": 21,
+                "HOVER": 8,
+                "LAND": 2
+              },
+              "fighting_value": 21900,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attack": 1,
+                "attackMove": 10,
+                "idle": 18,
+                "loadInto": 1,
+                "move": 1
+              },
+              "idle_fighters": 18,
+              "mines": 9,
+              "credits": 662.0,
+              "finished_factories": 7
+            }
+          ]
+        },
+        {
+          "tick": 79200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 4
+              },
+              "movement_modes": {
+                "LAND": 4
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 3,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 356.0,
+              "finished_factories": 1
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 5,
+                "c_interceptor": 11,
+                "scout": 5,
+                "c_helicopter": 3,
+                "amphibiousJet": 1,
+                "hoverTank": 4,
+                "gunShip": 1,
+                "c_artillery": 2,
+                "mechArtillery": 1
+              },
+              "movement_modes": {
+                "AIR": 21,
+                "HOVER": 9,
+                "LAND": 2,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 21250,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 12,
+                "idle": 21
+              },
+              "idle_fighters": 21,
+              "mines": 9,
+              "credits": 1092.0,
+              "finished_factories": 7
+            }
+          ]
+        },
+        {
+          "tick": 82800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 7
+              },
+              "movement_modes": {
+                "LAND": 7
+              },
+              "fighting_value": 2450,
+              "visible_opponents": 12,
+              "armed_orders": {
+                "attackMove": 7
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 246.0,
+              "finished_factories": 1
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 7,
+                "c_interceptor": 12,
+                "amphibiousJet": 2,
+                "scout": 6,
+                "c_helicopter": 4,
+                "hoverTank": 4,
+                "gunShip": 1,
+                "c_artillery": 2,
+                "c_tank": 3,
+                "mechArtillery": 1
+              },
+              "movement_modes": {
+                "AIR": 26,
+                "HOVER": 10,
+                "LAND": 5,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 26800,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attack": 12,
+                "attackMove": 22,
+                "idle": 8
+              },
+              "idle_fighters": 8,
+              "mines": 9,
+              "credits": 322.0,
+              "finished_factories": 7
+            }
+          ]
+        },
+        {
+          "tick": 86400,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 8,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 1186.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 8,
+                "c_interceptor": 13,
+                "hoverTank": 3,
+                "c_artillery": 1,
+                "scout": 5,
+                "amphibiousJet": 2,
+                "c_tank": 4,
+                "mechArtillery": 2,
+                "c_helicopter": 2,
+                "gunShip": 2
+              },
+              "movement_modes": {
+                "AIR": 27,
+                "HOVER": 8,
+                "LAND": 5,
+                "OVER_CLIFF": 2
+              },
+              "fighting_value": 26750,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attack": 9,
+                "attackMove": 15,
+                "idle": 18
+              },
+              "idle_fighters": 18,
+              "mines": 9,
+              "credits": 1694.0,
+              "finished_factories": 8
+            }
+          ]
+        },
+        {
+          "tick": 86981,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 7,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 1562.5,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {
+                "lightGunship": 7,
+                "c_interceptor": 13,
+                "hoverTank": 4,
+                "c_artillery": 1,
+                "scout": 6,
+                "c_tank": 4,
+                "mechArtillery": 2,
+                "c_helicopter": 2,
+                "gunShip": 2,
+                "amphibiousJet": 1,
+                "mechGun": 1
+              },
+              "movement_modes": {
+                "AIR": 25,
+                "HOVER": 10,
+                "LAND": 6,
+                "OVER_CLIFF": 2
+              },
+              "fighting_value": 26250,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 19,
+                "idle": 24
+              },
+              "idle_fighters": 24,
+              "mines": 9,
+              "credits": 1863.0,
+              "finished_factories": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "challenger": "arena-resolved",
+      "outcome": "win",
+      "candidate_side": 1,
+      "condition": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-resolved"
+        ],
+        "seed": 29,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      },
+      "first_visible_sample_ticks": [
+        7200,
+        7200
+      ],
+      "observations": [
+        {
+          "tick": 0,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            }
+          ]
+        },
+        {
+          "tick": 3600,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 2,
+              "credits": 1400.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "c_tank": 4
+              },
+              "movement_modes": {
+                "LAND": 4
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 4
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 276.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 7200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_artillery": 1,
+                "c_interceptor": 1
+              },
+              "movement_modes": {
+                "LAND": 1,
+                "AIR": 1
+              },
+              "fighting_value": 1500,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "idle": 2
+              },
+              "idle_fighters": 2,
+              "mines": 2,
+              "credits": 1184.0,
+              "finished_factories": 3
+            },
+            {
+              "fighting_types": {
+                "c_tank": 13
+              },
+              "movement_modes": {
+                "LAND": 13
+              },
+              "fighting_value": 4550,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 13
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 132.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 10800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 1
+              },
+              "movement_modes": {
+                "AIR": 1
+              },
+              "fighting_value": 600,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 590.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {
+                "c_tank": 8
+              },
+              "movement_modes": {
+                "LAND": 8
+              },
+              "fighting_value": 2800,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attackMove": 8
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 32.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 14400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 1
+              },
+              "movement_modes": {
+                "AIR": 1
+              },
+              "fighting_value": 600,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 2,
+              "credits": 350.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {
+                "c_tank": 11
+              },
+              "movement_modes": {
+                "LAND": 11
+              },
+              "fighting_value": 3850,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 10,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 282.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 18000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 1,
+                "scout": 1
+              },
+              "movement_modes": {
+                "AIR": 1,
+                "HOVER": 1
+              },
+              "fighting_value": 1300,
+              "visible_opponents": 15,
+              "armed_orders": {
+                "attackMove": 1,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 738.0,
+              "finished_factories": 1
+            },
+            {
+              "fighting_types": {
+                "c_tank": 19
+              },
+              "movement_modes": {
+                "LAND": 19
+              },
+              "fighting_value": 6650,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 17,
+                "idle": 2
+              },
+              "idle_fighters": 2,
+              "mines": 1,
+              "credits": 182.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 21600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 1,
+                "c_tank": 1
+              },
+              "movement_modes": {
+                "AIR": 1,
+                "LAND": 1
+              },
+              "fighting_value": 950,
+              "visible_opponents": 19,
+              "armed_orders": {
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 2,
+              "credits": 307.0,
+              "finished_factories": 1
+            },
+            {
+              "fighting_types": {
+                "c_tank": 22
+              },
+              "movement_modes": {
+                "LAND": 22
+              },
+              "fighting_value": 7700,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 21,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 82.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 22994,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 1
+              },
+              "movement_modes": {
+                "AIR": 1
+              },
+              "fighting_value": 600,
+              "visible_opponents": 17,
+              "armed_orders": {
+                "attackMove": 1
+              },
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 369.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {
+                "c_tank": 23
+              },
+              "movement_modes": {
+                "LAND": 23
+              },
+              "fighting_value": 8050,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 22,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 77.5,
+              "finished_factories": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "challenger": "arena-resolved",
+      "outcome": "loss",
+      "candidate_side": 0,
+      "condition": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "impossible"
+        ],
+        "seed": 29,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "first_visible_sample_ticks": [
+        9600,
+        9600
+      ],
+      "observations": [
+        {
+          "tick": 0,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            }
+          ]
+        },
+        {
+          "tick": 3600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 4
+              },
+              "movement_modes": {
+                "LAND": 4
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 4
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 2130.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "c_tank": 1,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "LAND": 1,
+                "HOVER": 1
+              },
+              "fighting_value": 800,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 3090.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 7200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 19
+              },
+              "movement_modes": {
+                "LAND": 19
+              },
+              "fighting_value": 6650,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 19
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 2490.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_tank": 1,
+                "hoverTank": 2,
+                "c_interceptor": 1,
+                "scout": 2,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "LAND": 2,
+                "HOVER": 4,
+                "AIR": 1
+              },
+              "fighting_value": 4150,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "idle": 7
+              },
+              "idle_fighters": 7,
+              "mines": 1,
+              "credits": 2240.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 9600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 32
+              },
+              "movement_modes": {
+                "LAND": 32
+              },
+              "fighting_value": 11200,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attackMove": 31,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 1640.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_tank": 2,
+                "hoverTank": 2,
+                "c_interceptor": 1,
+                "scout": 2,
+                "c_artillery": 2
+              },
+              "movement_modes": {
+                "LAND": 4,
+                "HOVER": 4,
+                "AIR": 1
+              },
+              "fighting_value": 5400,
+              "visible_opponents": 14,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 4
+              },
+              "idle_fighters": 4,
+              "mines": 1,
+              "credits": 2040.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 10800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 33
+              },
+              "movement_modes": {
+                "LAND": 33
+              },
+              "fighting_value": 11550,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 33
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 340.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 1,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "AIR": 1,
+                "LAND": 1
+              },
+              "fighting_value": 1500,
+              "visible_opponents": 21,
+              "armed_orders": {
+                "attackMove": 1,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 140.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 14400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 21,
+                "c_artillery": 3
+              },
+              "movement_modes": {
+                "LAND": 24
+              },
+              "fighting_value": 10050,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 23,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 240.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "c_artillery": 1,
+                "gunShip": 1,
+                "lightGunship": 5,
+                "scout": 2,
+                "c_tank": 2,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 8,
+                "LAND": 3,
+                "HOVER": 3
+              },
+              "fighting_value": 6700,
+              "visible_opponents": 14,
+              "armed_orders": {
+                "attackMove": 7,
+                "idle": 7
+              },
+              "idle_fighters": 7,
+              "mines": 3,
+              "credits": 10.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 18000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 25,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "LAND": 26
+              },
+              "fighting_value": 9650,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 24,
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 340.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "gunShip": 2,
+                "lightGunship": 5,
+                "c_helicopter": 1,
+                "scout": 1,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "AIR": 10,
+                "HOVER": 1,
+                "LAND": 1
+              },
+              "fighting_value": 6350,
+              "visible_opponents": 17,
+              "armed_orders": {
+                "attackMove": 7,
+                "idle": 5
+              },
+              "idle_fighters": 5,
+              "mines": 3,
+              "credits": 1460.0,
+              "finished_factories": 3
+            }
+          ]
+        },
+        {
+          "tick": 21600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 13
+              },
+              "movement_modes": {
+                "LAND": 13
+              },
+              "fighting_value": 4550,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 13
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 90.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "gunShip": 2,
+                "lightGunship": 6,
+                "c_helicopter": 1,
+                "scout": 2,
+                "c_artillery": 1,
+                "c_tank": 2,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 11,
+                "HOVER": 3,
+                "LAND": 3
+              },
+              "fighting_value": 8450,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attackMove": 13,
+                "idle": 4
+              },
+              "idle_fighters": 4,
+              "mines": 4,
+              "credits": 1400.0,
+              "finished_factories": 5
+            }
+          ]
+        },
+        {
+          "tick": 25200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 16
+              },
+              "movement_modes": {
+                "LAND": 16
+              },
+              "fighting_value": 5600,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 15,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 190.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "gunShip": 2,
+                "lightGunship": 8,
+                "c_helicopter": 2,
+                "scout": 3,
+                "c_artillery": 4,
+                "c_tank": 6,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 14,
+                "HOVER": 4,
+                "LAND": 10
+              },
+              "fighting_value": 14450,
+              "visible_opponents": 10,
+              "armed_orders": {
+                "attackMove": 17,
+                "idle": 10,
+                "move": 1
+              },
+              "idle_fighters": 10,
+              "mines": 5,
+              "credits": 2430.0,
+              "finished_factories": 5
+            }
+          ]
+        },
+        {
+          "tick": 28800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 5
+              },
+              "movement_modes": {
+                "LAND": 5
+              },
+              "fighting_value": 1750,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 4,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 290.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 3,
+                "gunShip": 2,
+                "lightGunship": 8,
+                "c_helicopter": 3,
+                "scout": 2,
+                "c_tank": 5,
+                "c_artillery": 3,
+                "hoverTank": 3
+              },
+              "movement_modes": {
+                "AIR": 16,
+                "HOVER": 5,
+                "LAND": 8
+              },
+              "fighting_value": 14700,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 15,
+                "idle": 14
+              },
+              "idle_fighters": 14,
+              "mines": 7,
+              "credits": 2400.0,
+              "finished_factories": 6
+            }
+          ]
+        },
+        {
+          "tick": 32400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 18
+              },
+              "movement_modes": {
+                "LAND": 18
+              },
+              "fighting_value": 6300,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 16,
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 390.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 4,
+                "gunShip": 2,
+                "lightGunship": 6,
+                "scout": 6,
+                "c_tank": 5,
+                "c_helicopter": 2,
+                "c_artillery": 6,
+                "hoverTank": 6,
+                "heavyInterceptor": 1,
+                "mechArtillery": 1
+              },
+              "movement_modes": {
+                "AIR": 15,
+                "HOVER": 12,
+                "LAND": 11,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 23550,
+              "visible_opponents": 20,
+              "armed_orders": {
+                "attackMove": 28,
+                "idle": 10,
+                "move": 1
+              },
+              "idle_fighters": 10,
+              "mines": 7,
+              "credits": 1360.0,
+              "finished_factories": 6
+            }
+          ]
+        },
+        {
+          "tick": 36000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 7
+              },
+              "movement_modes": {
+                "LAND": 7
+              },
+              "fighting_value": 2450,
+              "visible_opponents": 14,
+              "armed_orders": {
+                "attackMove": 7
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 140.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 4,
+                "gunShip": 2,
+                "lightGunship": 9,
+                "scout": 5,
+                "c_tank": 5,
+                "hoverTank": 5,
+                "c_artillery": 10,
+                "mechArtillery": 2,
+                "c_helicopter": 4,
+                "mechMissile": 2
+              },
+              "movement_modes": {
+                "AIR": 19,
+                "HOVER": 10,
+                "LAND": 17,
+                "OVER_CLIFF": 2
+              },
+              "fighting_value": 30150,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attackMove": 35,
+                "idle": 13
+              },
+              "idle_fighters": 13,
+              "mines": 6,
+              "credits": 840.0,
+              "finished_factories": 7
+            }
+          ]
+        },
+        {
+          "tick": 39600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 8
+              },
+              "movement_modes": {
+                "LAND": 8
+              },
+              "fighting_value": 2800,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "idle": 6,
+                "move": 2
+              },
+              "idle_fighters": 6,
+              "mines": 1,
+              "credits": 240.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 4,
+                "gunShip": 1,
+                "lightGunship": 8,
+                "scout": 11,
+                "c_tank": 6,
+                "mechArtillery": 3,
+                "c_artillery": 9,
+                "mechMissile": 3,
+                "c_helicopter": 7,
+                "hoverTank": 6,
+                "mechGun": 1
+              },
+              "movement_modes": {
+                "AIR": 20,
+                "HOVER": 17,
+                "LAND": 19,
+                "OVER_CLIFF": 3
+              },
+              "fighting_value": 38200,
+              "visible_opponents": 18,
+              "armed_orders": {
+                "attackMove": 38,
+                "idle": 21
+              },
+              "idle_fighters": 21,
+              "mines": 6,
+              "credits": 630.0,
+              "finished_factories": 7
+            }
+          ]
+        },
+        {
+          "tick": 43200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 1
+              },
+              "movement_modes": {
+                "LAND": 1
+              },
+              "fighting_value": 350,
+              "visible_opponents": 10,
+              "armed_orders": {
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 148.75,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 7,
+                "gunShip": 2,
+                "lightGunship": 4,
+                "scout": 14,
+                "c_tank": 4,
+                "mechArtillery": 3,
+                "mechMissile": 4,
+                "c_helicopter": 5,
+                "c_artillery": 9,
+                "mechGun": 1,
+                "hoverTank": 7
+              },
+              "movement_modes": {
+                "AIR": 18,
+                "HOVER": 21,
+                "LAND": 18,
+                "OVER_CLIFF": 3
+              },
+              "fighting_value": 41150,
+              "visible_opponents": 10,
+              "armed_orders": {
+                "attack": 13,
+                "attackMove": 24,
+                "idle": 23
+              },
+              "idle_fighters": 23,
+              "mines": 7,
+              "credits": 3590.0,
+              "finished_factories": 7
+            }
+          ]
+        },
+        {
+          "tick": 45786,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 628.75,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {
+                "c_interceptor": 12,
+                "gunShip": 2,
+                "lightGunship": 6,
+                "scout": 16,
+                "c_tank": 4,
+                "mechArtillery": 4,
+                "mechMissile": 4,
+                "c_helicopter": 5,
+                "c_artillery": 13,
+                "mechGun": 2,
+                "hoverTank": 8,
+                "amphibiousJet": 1
+              },
+              "movement_modes": {
+                "AIR": 26,
+                "HOVER": 24,
+                "LAND": 23,
+                "OVER_CLIFF": 4
+              },
+              "fighting_value": 54100,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 39,
+                "idle": 37,
+                "move": 1
+              },
+              "idle_fighters": 37,
+              "mines": 7,
+              "credits": 2962.5,
+              "finished_factories": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "challenger": "arena-resolved",
+      "outcome": "loss",
+      "candidate_side": 1,
+      "condition": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-resolved"
+        ],
+        "seed": 29,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "first_visible_sample_ticks": [
+        10200,
+        10200
+      ],
+      "observations": [
+        {
+          "tick": 0,
+          "sides": [
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            },
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 0,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 4000.0,
+              "finished_factories": 0
+            }
+          ]
+        },
+        {
+          "tick": 3600,
+          "sides": [
+            {
+              "fighting_types": {
+                "scout": 1,
+                "c_tank": 1,
+                "c_interceptor": 1
+              },
+              "movement_modes": {
+                "HOVER": 1,
+                "LAND": 1,
+                "AIR": 1
+              },
+              "fighting_value": 1650,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 2,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 1670.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "c_tank": 4
+              },
+              "movement_modes": {
+                "LAND": 4
+              },
+              "fighting_value": 1400,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 4
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 2090.0,
+              "finished_factories": 2
+            }
+          ]
+        },
+        {
+          "tick": 7200,
+          "sides": [
+            {
+              "fighting_types": {
+                "scout": 2,
+                "c_tank": 1,
+                "c_interceptor": 2,
+                "hoverTank": 1,
+                "c_artillery": 1
+              },
+              "movement_modes": {
+                "HOVER": 3,
+                "LAND": 2,
+                "AIR": 2
+              },
+              "fighting_value": 4300,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 1,
+                "idle": 6
+              },
+              "idle_fighters": 6,
+              "mines": 1,
+              "credits": 2270.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "c_tank": 19
+              },
+              "movement_modes": {
+                "LAND": 19
+              },
+              "fighting_value": 6650,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 19
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 2430.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 10200,
+          "sides": [
+            {
+              "fighting_types": {
+                "scout": 3,
+                "c_tank": 1,
+                "c_interceptor": 2,
+                "hoverTank": 1,
+                "c_artillery": 2
+              },
+              "movement_modes": {
+                "HOVER": 4,
+                "LAND": 3,
+                "AIR": 2
+              },
+              "fighting_value": 5900,
+              "visible_opponents": 19,
+              "armed_orders": {
+                "attackMove": 9
+              },
+              "idle_fighters": 0,
+              "mines": 2,
+              "credits": 1625.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "c_tank": 33
+              },
+              "movement_modes": {
+                "LAND": 33
+              },
+              "fighting_value": 11550,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 30,
+                "idle": 3
+              },
+              "idle_fighters": 3,
+              "mines": 1,
+              "credits": 1655.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 10800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_tank": 1,
+                "c_interceptor": 2,
+                "c_artillery": 2,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "LAND": 3,
+                "AIR": 2,
+                "HOVER": 1
+              },
+              "fighting_value": 3800,
+              "visible_opponents": 22,
+              "armed_orders": {
+                "attackMove": 3,
+                "idle": 3
+              },
+              "idle_fighters": 3,
+              "mines": 2,
+              "credits": 700.0,
+              "finished_factories": 2
+            },
+            {
+              "fighting_types": {
+                "c_tank": 33
+              },
+              "movement_modes": {
+                "LAND": 33
+              },
+              "fighting_value": 11550,
+              "visible_opponents": 14,
+              "armed_orders": {
+                "attackMove": 33
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 630.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 14400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "gunShip": 1,
+                "lightGunship": 3,
+                "c_tank": 1,
+                "scout": 1
+              },
+              "movement_modes": {
+                "AIR": 6,
+                "LAND": 1,
+                "HOVER": 1
+              },
+              "fighting_value": 3800,
+              "visible_opponents": 12,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 3
+              },
+              "idle_fighters": 3,
+              "mines": 2,
+              "credits": 600.0,
+              "finished_factories": 3
+            },
+            {
+              "fighting_types": {
+                "c_tank": 19,
+                "c_artillery": 3
+              },
+              "movement_modes": {
+                "LAND": 22
+              },
+              "fighting_value": 9350,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 21,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 180.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 18000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "gunShip": 1,
+                "lightGunship": 4,
+                "scout": 1,
+                "c_artillery": 1,
+                "hoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 7,
+                "HOVER": 2,
+                "LAND": 1
+              },
+              "fighting_value": 5050,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 5
+              },
+              "idle_fighters": 5,
+              "mines": 4,
+              "credits": 1180.0,
+              "finished_factories": 3
+            },
+            {
+              "fighting_types": {
+                "c_tank": 21
+              },
+              "movement_modes": {
+                "LAND": 21
+              },
+              "fighting_value": 7350,
+              "visible_opponents": 4,
+              "armed_orders": {
+                "attackMove": 19,
+                "idle": 2
+              },
+              "idle_fighters": 2,
+              "mines": 1,
+              "credits": 280.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 21600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 2,
+                "gunShip": 1,
+                "lightGunship": 2,
+                "scout": 2,
+                "c_artillery": 1,
+                "hoverTank": 2,
+                "c_helicopter": 1,
+                "heavyInterceptor": 1,
+                "c_tank": 1
+              },
+              "movement_modes": {
+                "AIR": 7,
+                "HOVER": 4,
+                "LAND": 2
+              },
+              "fighting_value": 7950,
+              "visible_opponents": 13,
+              "armed_orders": {
+                "attackMove": 4,
+                "idle": 9
+              },
+              "idle_fighters": 9,
+              "mines": 3,
+              "credits": 990.0,
+              "finished_factories": 4
+            },
+            {
+              "fighting_types": {
+                "c_tank": 25
+              },
+              "movement_modes": {
+                "LAND": 25
+              },
+              "fighting_value": 8750,
+              "visible_opponents": 4,
+              "armed_orders": {
+                "attackMove": 24,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 380.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 25200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 3,
+                "gunShip": 2,
+                "lightGunship": 2,
+                "c_helicopter": 1,
+                "heavyInterceptor": 1,
+                "c_tank": 1,
+                "hoverTank": 3,
+                "c_artillery": 1,
+                "scout": 2,
+                "heavyTank": 1
+              },
+              "movement_modes": {
+                "AIR": 9,
+                "LAND": 3,
+                "HOVER": 5
+              },
+              "fighting_value": 10600,
+              "visible_opponents": 6,
+              "armed_orders": {
+                "attack": 2,
+                "attackMove": 7,
+                "idle": 8
+              },
+              "idle_fighters": 8,
+              "mines": 4,
+              "credits": 1310.0,
+              "finished_factories": 5
+            },
+            {
+              "fighting_types": {
+                "c_tank": 15
+              },
+              "movement_modes": {
+                "LAND": 15
+              },
+              "fighting_value": 5250,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 14,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 130.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 28800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 4,
+                "gunShip": 4,
+                "lightGunship": 4,
+                "c_helicopter": 1,
+                "heavyInterceptor": 1,
+                "hoverTank": 7,
+                "c_artillery": 1,
+                "scout": 1,
+                "heavyTank": 1,
+                "c_tank": 3,
+                "heavyHoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 14,
+                "HOVER": 9,
+                "LAND": 5
+              },
+              "fighting_value": 16100,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attack": 3,
+                "attackMove": 14,
+                "idle": 11
+              },
+              "idle_fighters": 11,
+              "mines": 4,
+              "credits": 1060.0,
+              "finished_factories": 5
+            },
+            {
+              "fighting_types": {
+                "c_tank": 6
+              },
+              "movement_modes": {
+                "LAND": 6
+              },
+              "fighting_value": 2100,
+              "visible_opponents": 7,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 230.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 32400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 4,
+                "heavyInterceptor": 1,
+                "hoverTank": 7,
+                "c_artillery": 4,
+                "heavyTank": 1,
+                "c_tank": 5,
+                "gunShip": 2,
+                "lightGunship": 2,
+                "heavyHoverTank": 1,
+                "scout": 4
+              },
+              "movement_modes": {
+                "AIR": 9,
+                "HOVER": 12,
+                "LAND": 10
+              },
+              "fighting_value": 18800,
+              "visible_opponents": 11,
+              "armed_orders": {
+                "attackMove": 16,
+                "idle": 15
+              },
+              "idle_fighters": 15,
+              "mines": 5,
+              "credits": 2050.0,
+              "finished_factories": 6
+            },
+            {
+              "fighting_types": {
+                "c_tank": 16
+              },
+              "movement_modes": {
+                "LAND": 16
+              },
+              "fighting_value": 5600,
+              "visible_opponents": 4,
+              "armed_orders": {
+                "attackMove": 14,
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 330.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 36000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 5,
+                "heavyInterceptor": 1,
+                "hoverTank": 8,
+                "c_artillery": 7,
+                "gunShip": 1,
+                "heavyHoverTank": 2,
+                "c_tank": 2,
+                "scout": 7,
+                "c_laserTank": 1,
+                "mechGun": 1,
+                "lightGunship": 2,
+                "c_helicopter": 1,
+                "mechMissile": 1
+              },
+              "movement_modes": {
+                "AIR": 10,
+                "HOVER": 17,
+                "LAND": 12
+              },
+              "fighting_value": 26800,
+              "visible_opponents": 7,
+              "armed_orders": {
+                "attackMove": 23,
+                "idle": 15,
+                "move": 1
+              },
+              "idle_fighters": 15,
+              "mines": 5,
+              "credits": 720.0,
+              "finished_factories": 6
+            },
+            {
+              "fighting_types": {
+                "c_tank": 10
+              },
+              "movement_modes": {
+                "LAND": 10
+              },
+              "fighting_value": 3500,
+              "visible_opponents": 2,
+              "armed_orders": {
+                "attackMove": 10
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 80.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 39600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 6,
+                "heavyInterceptor": 1,
+                "hoverTank": 8,
+                "c_artillery": 6,
+                "gunShip": 1,
+                "c_tank": 3,
+                "scout": 7,
+                "mechGun": 1,
+                "lightGunship": 4,
+                "heavyHoverTank": 1,
+                "c_helicopter": 1,
+                "mechMissile": 1,
+                "amphibiousJet": 1,
+                "mechArtillery": 1,
+                "plasmaTank": 1
+              },
+              "movement_modes": {
+                "AIR": 14,
+                "HOVER": 16,
+                "LAND": 12,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 29150,
+              "visible_opponents": 7,
+              "armed_orders": {
+                "attackMove": 26,
+                "idle": 16,
+                "move": 1
+              },
+              "idle_fighters": 16,
+              "mines": 6,
+              "credits": 2620.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 10
+              },
+              "movement_modes": {
+                "LAND": 10
+              },
+              "fighting_value": 3500,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 9,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 180.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 43200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 6,
+                "heavyInterceptor": 1,
+                "hoverTank": 8,
+                "c_artillery": 8,
+                "c_tank": 7,
+                "heavyHoverTank": 1,
+                "mechMissile": 1,
+                "scout": 6,
+                "mechArtillery": 1,
+                "plasmaTank": 1,
+                "lightGunship": 3,
+                "heavyTank": 1,
+                "amphibiousJet": 2,
+                "c_helicopter": 1
+              },
+              "movement_modes": {
+                "AIR": 13,
+                "HOVER": 15,
+                "LAND": 18,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 32800,
+              "visible_opponents": 8,
+              "armed_orders": {
+                "attackMove": 34,
+                "idle": 13
+              },
+              "idle_fighters": 13,
+              "mines": 7,
+              "credits": 3130.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 6
+              },
+              "movement_modes": {
+                "LAND": 6
+              },
+              "fighting_value": 2100,
+              "visible_opponents": 9,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 280.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 46800,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 8,
+                "heavyInterceptor": 2,
+                "hoverTank": 8,
+                "c_artillery": 6,
+                "c_tank": 9,
+                "mechMissile": 2,
+                "plasmaTank": 1,
+                "c_helicopter": 1,
+                "scout": 7,
+                "amphibiousJet": 1,
+                "lightGunship": 2,
+                "c_laserTank": 1,
+                "gunShip": 1,
+                "missileTank": 1
+              },
+              "movement_modes": {
+                "AIR": 15,
+                "HOVER": 15,
+                "LAND": 20
+              },
+              "fighting_value": 35150,
+              "visible_opponents": 4,
+              "armed_orders": {
+                "attackMove": 29,
+                "idle": 21
+              },
+              "idle_fighters": 21,
+              "mines": 7,
+              "credits": 2030.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 5
+              },
+              "movement_modes": {
+                "LAND": 5
+              },
+              "fighting_value": 1750,
+              "visible_opponents": 5,
+              "armed_orders": {
+                "attackMove": 3,
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 380.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 50400,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 8,
+                "heavyInterceptor": 2,
+                "hoverTank": 8,
+                "c_artillery": 6,
+                "c_tank": 8,
+                "mechMissile": 2,
+                "scout": 8,
+                "missileTank": 1,
+                "heavyTank": 1,
+                "c_helicopter": 1,
+                "heavyHoverTank": 1,
+                "amphibiousJet": 1,
+                "mechArtillery": 1,
+                "bomber": 1,
+                "lightGunship": 1
+              },
+              "movement_modes": {
+                "AIR": 14,
+                "HOVER": 17,
+                "LAND": 18,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 39050,
+              "visible_opponents": 10,
+              "armed_orders": {
+                "attackMove": 34,
+                "idle": 15,
+                "loadInto": 1
+              },
+              "idle_fighters": 15,
+              "mines": 7,
+              "credits": 790.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 10
+              },
+              "movement_modes": {
+                "LAND": 10
+              },
+              "fighting_value": 3500,
+              "visible_opponents": 1,
+              "armed_orders": {
+                "attackMove": 10
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 130.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 54000,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 9,
+                "heavyInterceptor": 3,
+                "hoverTank": 8,
+                "c_artillery": 10,
+                "c_tank": 6,
+                "scout": 4,
+                "heavyHoverTank": 1,
+                "amphibiousJet": 2,
+                "mechArtillery": 2,
+                "bomber": 1,
+                "lightGunship": 1,
+                "c_helicopter": 3,
+                "heavyArtillery": 1
+              },
+              "movement_modes": {
+                "AIR": 19,
+                "HOVER": 13,
+                "LAND": 17,
+                "OVER_CLIFF": 2
+              },
+              "fighting_value": 43750,
+              "visible_opponents": 21,
+              "armed_orders": {
+                "attack": 4,
+                "attackMove": 22,
+                "idle": 25
+              },
+              "idle_fighters": 25,
+              "mines": 7,
+              "credits": 1740.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 22
+              },
+              "movement_modes": {
+                "LAND": 22
+              },
+              "fighting_value": 7700,
+              "visible_opponents": 3,
+              "armed_orders": {
+                "attackMove": 22
+              },
+              "idle_fighters": 0,
+              "mines": 1,
+              "credits": 230.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 57600,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 9,
+                "heavyInterceptor": 4,
+                "hoverTank": 15,
+                "c_artillery": 8,
+                "c_tank": 4,
+                "mechArtillery": 2,
+                "bomber": 1,
+                "lightGunship": 4,
+                "c_helicopter": 2,
+                "heavyArtillery": 1,
+                "amphibiousJet": 3,
+                "scout": 3,
+                "mechMissile": 1,
+                "missileTank": 1
+              },
+              "movement_modes": {
+                "AIR": 23,
+                "HOVER": 18,
+                "LAND": 15,
+                "OVER_CLIFF": 2
+              },
+              "fighting_value": 49350,
+              "visible_opponents": 6,
+              "armed_orders": {
+                "attackMove": 23,
+                "idle": 35
+              },
+              "idle_fighters": 35,
+              "mines": 7,
+              "credits": 2270.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 7
+              },
+              "movement_modes": {
+                "LAND": 7
+              },
+              "fighting_value": 2450,
+              "visible_opponents": 11,
+              "armed_orders": {
+                "attackMove": 5,
+                "idle": 1,
+                "move": 1
+              },
+              "idle_fighters": 1,
+              "mines": 1,
+              "credits": 330.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 61200,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 9,
+                "heavyInterceptor": 4,
+                "hoverTank": 19,
+                "c_artillery": 8,
+                "c_tank": 6,
+                "bomber": 1,
+                "heavyArtillery": 1,
+                "mechArtillery": 1,
+                "scout": 6,
+                "mechMissile": 1,
+                "lightGunship": 5,
+                "amphibiousJet": 4,
+                "missileTank": 1,
+                "heavyHoverTank": 1
+              },
+              "movement_modes": {
+                "AIR": 23,
+                "HOVER": 26,
+                "LAND": 17,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 54400,
+              "visible_opponents": 10,
+              "armed_orders": {
+                "attack": 9,
+                "attackMove": 31,
+                "idle": 26,
+                "move": 1
+              },
+              "idle_fighters": 26,
+              "mines": 7,
+              "credits": 1330.0,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {
+                "c_tank": 3
+              },
+              "movement_modes": {
+                "LAND": 3
+              },
+              "fighting_value": 1050,
+              "visible_opponents": 12,
+              "armed_orders": {
+                "attackMove": 2,
+                "move": 1
+              },
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 360.0,
+              "finished_factories": 4
+            }
+          ]
+        },
+        {
+          "tick": 62837,
+          "sides": [
+            {
+              "fighting_types": {
+                "c_interceptor": 9,
+                "heavyInterceptor": 4,
+                "hoverTank": 19,
+                "c_artillery": 9,
+                "c_tank": 9,
+                "bomber": 1,
+                "heavyArtillery": 1,
+                "mechArtillery": 1,
+                "scout": 6,
+                "mechMissile": 1,
+                "lightGunship": 6,
+                "amphibiousJet": 4,
+                "missileTank": 1,
+                "heavyHoverTank": 2,
+                "c_helicopter": 2
+              },
+              "movement_modes": {
+                "AIR": 26,
+                "HOVER": 27,
+                "LAND": 21,
+                "OVER_CLIFF": 1
+              },
+              "fighting_value": 59000,
+              "visible_opponents": 0,
+              "armed_orders": {
+                "attackMove": 39,
+                "idle": 36
+              },
+              "idle_fighters": 36,
+              "mines": 7,
+              "credits": 3053.75,
+              "finished_factories": 7
+            },
+            {
+              "fighting_types": {},
+              "movement_modes": {},
+              "fighting_value": 0,
+              "visible_opponents": 23,
+              "armed_orders": {},
+              "idle_fighters": 0,
+              "mines": 0,
+              "credits": 290.0,
+              "finished_factories": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ MAP = "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
 RUN_ROOT = arena.RUNS / "human"
 ARENA_POLICIES = frozenset({"arena-allocator", "arena-no-focus", "arena-fixed-economy",
     "arena-cohort", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam",
-    "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious"})
+    "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak"})
 
 
 def difficulty_for(policy):
