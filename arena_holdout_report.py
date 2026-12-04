@@ -3,6 +3,9 @@ from collections import defaultdict
 from pathlib import Path
 import argparse
 import json
+import re
+
+from arena_duel import check_engine_contract, classify
 
 SCORES = {"win": 1.0, "loss": 0.0, "draw": .5}
 
@@ -25,6 +28,20 @@ def normalize(rows, plan):
     if any(sides != {0, 1} for sides in expect.values()) or result.keys() - expect.keys():
         raise ValueError("manifest/results do not represent the same paired experiment")
     return {k: [SCORES.get(result[k].get(s)) for s in (0, 1)] for k in expect}
+
+
+def verify_rows(rows, plan):
+    by_key={(r["challenger"],r["opponent"],r["side"],json.dumps(r["spec"],sort_keys=True)) for r in plan}
+    for row in rows:
+        key=(row["challenger"],row["opponent"],row["side"],json.dumps(row["spec"],sort_keys=True))
+        if key not in by_key:
+            raise ValueError("result settings differ from the frozen match")
+        verified=row.get("verified_replay") is True
+        if verified and not re.fullmatch(r"[0-9a-f]{64}",str(row.get("replay_sha256"))):
+            raise ValueError("verified row has no native replay hash")
+        evidence=verified and check_engine_contract(row["spec"],row["result"])
+        if row["label"] != classify(row["result"],row["side"],evidence):
+            raise ValueError("label contradicts engine verdict or replay evidence")
 
 
 def report(rows, plan):
@@ -59,6 +76,10 @@ if __name__ == "__main__":
     data=json.loads((chosen if final else a.run/"duel-partial.json").read_text())
     if data["head"] != metadata["head"] or data["engine"] != metadata["engine"]:
         raise SystemExit("result/manifest hash mismatch")
+    rows=data["matches"] if final else data["rows"]
+    verify_rows(rows,metadata["plan"])
+    if final and len(rows)!=len(metadata["plan"]):
+        raise SystemExit("terminal batch dropped planned games")
     print(json.dumps({"split":metadata["split"],"head":metadata["head"],"is_terminal_batch":final,
-                      "results":report(data["matches"] if final else data["rows"],metadata["plan"])},
+                      "results":report(rows,metadata["plan"])},
                      ensure_ascii=False,indent=2))

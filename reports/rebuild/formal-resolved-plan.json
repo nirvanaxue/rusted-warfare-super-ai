@@ -1,0 +1,997 @@
+{
+  "head": "ff30674d657574ac6f3ee01390dcf559fea09f4f",
+  "engine": "7e5fea595bd07d7c6b9e3413b034b7fae60d87a0b45130ce170abd3bb27609fe",
+  "split": "holdout",
+  "plan": [
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    }
+  ]
+}

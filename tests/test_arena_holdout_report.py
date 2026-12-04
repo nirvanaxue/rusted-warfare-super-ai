@@ -23,3 +23,11 @@ class PairedReporting(unittest.TestCase):
         group = next(r for r in report_rows if r["map"] is None and r["income"]==1)
         self.assertEqual(group["complete_pair_score"],1.)
         self.assertEqual(group["planned_pairs"],2)
+
+    def test_rejects_win_after_failed_replay(self):
+        from arena_holdout_report import verify_rows
+        plan = {"challenger":"a","opponent":"b","side":0,"spec":{"map":"m","seed":7}}
+        bad = {**plan,"result":{"status":"valid","outcome":"win","winner":0},
+               "label":"win","verified_replay":False}
+        with self.assertRaises(ValueError):
+            verify_rows([bad],[plan])
