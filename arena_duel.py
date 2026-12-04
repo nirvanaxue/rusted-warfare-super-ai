@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import math
@@ -132,8 +132,20 @@ def main():
         manifest = {"head": head, "engine": arena.engine_fingerprint(), "split": opt.split, "plan": plan}
         arena.write(directory / "duel-plan.json", manifest)
         with ThreadPoolExecutor(max_workers=opt.workers) as pool:
-            fs = [pool.submit(execute, directory / f"match-{i:04d}", entry) for i, entry in enumerate(plan)]
-            rows = [f.result() for f in fs]
+            fs = {pool.submit(execute, directory / f"match-{i:04d}", entry): i
+                  for i, entry in enumerate(plan)}
+            done = {}
+            for f in as_completed(fs):
+                i = fs[f]
+                row = f.result()
+                done[i] = row
+                arena.write(directory / f"match-{i:04d}" / "duel-row.json", row)
+                arena.write(directory / "duel-partial.json", {
+                    "head": head, "engine": manifest["engine"], "split": opt.split,
+                    "expected": len(plan), "count": len(done), "completed": sorted(done),
+                    "rows": [done[j] for j in sorted(done)],
+                })
+            rows = [done[i] for i in range(len(plan))]
         evidence = {**manifest, "plan": None, "summary": summarize(rows), "matches": rows}
         evidence.pop("plan")
         arena.write(directory / "duel-results.json", evidence)
