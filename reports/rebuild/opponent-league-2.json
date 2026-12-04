@@ -1,0 +1,1303 @@
+{
+  "mode": "development_league",
+  "engine": "3af162d83111a7325fd5f02286064688e2b2527c0d6133d9a792ee586b60c8c2",
+  "head": "9faa97cb69c405b49bab1e67c44b924bb6710520",
+  "config_sha256": "86fd6308c1613e133164079eb917e2310c4ff1370dc25af4cacbc193a0081dd9",
+  "cells": [
+    [
+      "arena-amphibious",
+      "air-raid"
+    ],
+    [
+      "arena-amphibious",
+      "rush"
+    ],
+    [
+      "arena-amphibious",
+      "arena-mix"
+    ],
+    [
+      "arena-intercept",
+      "air-raid"
+    ],
+    [
+      "arena-intercept",
+      "rush"
+    ],
+    [
+      "arena-intercept",
+      "arena-mix"
+    ]
+  ],
+  "conditions_in_order": [
+    [
+      1811,
+      1,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1811,
+      1,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ],
+    [
+      1811,
+      2.5,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1811,
+      2.5,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ],
+    [
+      1907,
+      1,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1907,
+      1,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ],
+    [
+      1907,
+      2.5,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1907,
+      2.5,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ]
+  ],
+  "pair_budget": 8,
+  "wall_seconds": 115,
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "decisions": [
+    {
+      "index": 0,
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "air-raid",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-amphibious",
+              "air-raid"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 160030,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              11,
+              20
+            ],
+            "end_units": [
+              0,
+              12
+            ],
+            "minute_eight_units": [
+              0,
+              7
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              68205.0,
+              83.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 5.94
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "3c578bad5da4db1db09162c717a5a662abb2f9249fae77d123d05bb23fc99f8c",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "air-raid",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "air-raid",
+              "arena-amphibious"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 71800,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              31,
+              13
+            ],
+            "end_units": [
+              4,
+              5
+            ],
+            "minute_eight_units": [
+              9,
+              7
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              479.5,
+              96.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 5.26
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "7d3c4e4b0e10d7cca79b15a095a18bc77b6069fad8dc3ede0fbe571dfadf6e80",
+          "label": "loss"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "challenger": "arena-amphibious",
+      "opponent": "rush",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "rush",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-amphibious",
+              "rush"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 15832,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              28,
+              8
+            ],
+            "end_units": [
+              23,
+              0
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              271.5,
+              860.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.57
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "9afe2d5e5d791387865c6c859f000b243cd09b90f54ca7d5ff6cc9744cda6517",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "rush",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "rush",
+              "arena-amphibious"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 14060,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              8,
+              24
+            ],
+            "end_units": [
+              0,
+              18
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              122.0,
+              173.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.57
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "d83ac7bc0f7780d0bb6bdd52a7b0388322f5c0290312ea5d44f65a73f3e0b1e6",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "challenger": "arena-amphibious",
+      "opponent": "arena-mix",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "arena-mix",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-amphibious",
+              "arena-mix"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 31429,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              13,
+              23
+            ],
+            "end_units": [
+              0,
+              20
+            ],
+            "minute_eight_units": [
+              0,
+              20
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              5007.0,
+              257.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.07
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "39ceb4222c4c917de62eebd36e2c56fac171f991ba487331103c82bfedeed5a5",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "arena-mix",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-mix",
+              "arena-amphibious"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 31429,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              13,
+              23
+            ],
+            "end_units": [
+              0,
+              20
+            ],
+            "minute_eight_units": [
+              0,
+              20
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              5007.0,
+              257.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.91
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "a5776408c8589df615b76f447d61a583b116094d48c73164b7fa756943f208cb",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "air-raid",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-intercept",
+              "air-raid"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 160030,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              11,
+              20
+            ],
+            "end_units": [
+              0,
+              12
+            ],
+            "minute_eight_units": [
+              0,
+              7
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              68205.0,
+              83.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.5
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "e5f2e46d6c66d72f348a4674e36e43333dd7703aa5a9869d67731fad6ad88d70",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "air-raid",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "air-raid",
+              "arena-intercept"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 71800,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              31,
+              13
+            ],
+            "end_units": [
+              4,
+              5
+            ],
+            "minute_eight_units": [
+              9,
+              7
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              479.5,
+              96.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.61
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "c85ddacb04b490fd43e9d102cf9e18e8c49b8425d7cda20c80dd920f0e0d57cc",
+          "label": "loss"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "rush",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-intercept",
+              "rush"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 15832,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              28,
+              8
+            ],
+            "end_units": [
+              23,
+              0
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              271.5,
+              860.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.85
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "98d2cf958b9bad704bce73bc77d551376b189b902f5c0753ce48503f7b55ede2",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "rush",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "rush",
+              "arena-intercept"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 14060,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              8,
+              24
+            ],
+            "end_units": [
+              0,
+              18
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              122.0,
+              173.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.52
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "b6abd1c1e9c1f6252ea5d54b0c687f31356cc97bac01144c32d5a3c6f8f67050",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "challenger": "arena-intercept",
+      "opponent": "arena-mix",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "arena-mix",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-intercept",
+              "arena-mix"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 31429,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              13,
+              23
+            ],
+            "end_units": [
+              0,
+              20
+            ],
+            "minute_eight_units": [
+              0,
+              20
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              5007.0,
+              257.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.27
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "fb9b4c15f9e14f5215e127c8092422feb523042b06070912690dfa0e0da972fb",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "arena-mix",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "policies": [
+              "arena-mix",
+              "arena-intercept"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 31429,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              13,
+              23
+            ],
+            "end_units": [
+              0,
+              20
+            ],
+            "minute_eight_units": [
+              0,
+              20
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              5007.0,
+              257.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.84
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "f840caeaed24cafd50a977cd620e49039689d26a79ed017043a7742881e4c4e9",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p6]Crossing (6p).tmx"
+      ],
+      "reason": "probe weak opponent with balanced candidate depth",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "air-raid",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "policies": [
+              "arena-amphibious",
+              "air-raid"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 33035,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              13,
+              33
+            ],
+            "end_units": [
+              2,
+              32
+            ],
+            "minute_eight_units": [
+              7,
+              26
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              363.5,
+              81.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.7
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "6b7bf63bbf0c0cc25fb59b02e86fd9fbbfd4377d47a9f7c8555616c234823824",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "air-raid",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "policies": [
+              "air-raid",
+              "arena-amphibious"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 15194,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              33,
+              16
+            ],
+            "end_units": [
+              15,
+              2
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              235.5,
+              175.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.75
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "056c94532a7c87bcf9094ec47d745d7f17dbb178f1bdf74067954a4b26fc4fa9",
+          "label": "loss"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p6]Crossing (6p).tmx"
+      ],
+      "reason": "probe weak opponent with balanced candidate depth",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "air-raid",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "policies": [
+              "arena-intercept",
+              "air-raid"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 33035,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              13,
+              33
+            ],
+            "end_units": [
+              2,
+              32
+            ],
+            "minute_eight_units": [
+              7,
+              26
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              363.5,
+              81.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.07
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "2736a42b5d4bd37f255db54ac3b4eb70496708a0c816cf123b015ace7c745b2e",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "air-raid",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "policies": [
+              "air-raid",
+              "arena-intercept"
+            ],
+            "seed": 1811,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1811,
+            "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 15194,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              33,
+              16
+            ],
+            "end_units": [
+              15,
+              2
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              235.5,
+              175.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.26
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "945408034147be77f5d8f5832ffdc29a2c7ade1e26dbafddd0f954194b9a7e31",
+          "label": "loss"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "arena-amphibious": {
+      "opponents": {
+        "air-raid": {
+          "pairs_attempted": 2,
+          "complete_pairs": 2,
+          "counts": {
+            "loss": 4
+          },
+          "attempted_score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rush": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "win": 2
+          },
+          "attempted_score_bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "arena-mix": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "loss": 1,
+            "win": 1
+          },
+          "attempted_score_bounds": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "all_cells_sampled": true,
+      "worst_cell_score_bounds": [
+        0.0,
+        0.0
+      ]
+    },
+    "arena-intercept": {
+      "opponents": {
+        "air-raid": {
+          "pairs_attempted": 2,
+          "complete_pairs": 2,
+          "counts": {
+            "loss": 4
+          },
+          "attempted_score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "rush": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "win": 2
+          },
+          "attempted_score_bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "arena-mix": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "loss": 1,
+            "win": 1
+          },
+          "attempted_score_bounds": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "all_cells_sampled": true,
+      "worst_cell_score_bounds": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

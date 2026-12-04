@@ -1,0 +1,77 @@
+{
+  "mode": "development_league",
+  "engine": "3af162d83111a7325fd5f02286064688e2b2527c0d6133d9a792ee586b60c8c2",
+  "head": "9faa97cb69c405b49bab1e67c44b924bb6710520",
+  "config_sha256": "86fd6308c1613e133164079eb917e2310c4ff1370dc25af4cacbc193a0081dd9",
+  "cells": [
+    [
+      "arena-amphibious",
+      "air-raid"
+    ],
+    [
+      "arena-amphibious",
+      "rush"
+    ],
+    [
+      "arena-amphibious",
+      "arena-mix"
+    ],
+    [
+      "arena-intercept",
+      "air-raid"
+    ],
+    [
+      "arena-intercept",
+      "rush"
+    ],
+    [
+      "arena-intercept",
+      "arena-mix"
+    ]
+  ],
+  "conditions_in_order": [
+    [
+      1811,
+      1,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1811,
+      1,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ],
+    [
+      1811,
+      2.5,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1811,
+      2.5,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ],
+    [
+      1907,
+      1,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1907,
+      1,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ],
+    [
+      1907,
+      2.5,
+      "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+    ],
+    [
+      1907,
+      2.5,
+      "maps/skirmish/[p6]Crossing (6p).tmx"
+    ]
+  ],
+  "pair_budget": 8,
+  "wall_seconds": 115,
+  "project_deadline": "2026-12-04T10:00:00Z"
+}
