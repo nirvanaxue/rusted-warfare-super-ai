@@ -1,0 +1,62 @@
+[
+  {
+    "index": 2,
+    "candidate": "arena-amphibious",
+    "side": 0,
+    "map": "maps/skirmish/[p4]Islands (4p).tmx",
+    "label": "win",
+    "sample_stride_ticks": 600,
+    "sampled_unit_ids_by_movement": {
+      "HOVER": 64
+    },
+    "water_occupancy_unit_samples_by_movement": {
+      "HOVER": 447
+    },
+    "unique_fighters_sampled_over_water": 63,
+    "first_hover_near_enemy_base_sample_tick": 16800
+  },
+  {
+    "index": 18,
+    "candidate": "arena-resolved",
+    "side": 0,
+    "map": "maps/skirmish/[p4]Islands (4p).tmx",
+    "label": "loss",
+    "sample_stride_ticks": 600,
+    "sampled_unit_ids_by_movement": {
+      "LAND": 55
+    },
+    "water_occupancy_unit_samples_by_movement": {},
+    "unique_fighters_sampled_over_water": 0,
+    "first_hover_near_enemy_base_sample_tick": null
+  },
+  {
+    "index": 8,
+    "candidate": "arena-amphibious",
+    "side": 0,
+    "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+    "label": "win",
+    "sample_stride_ticks": 600,
+    "sampled_unit_ids_by_movement": {
+      "HOVER": 76
+    },
+    "water_occupancy_unit_samples_by_movement": {
+      "HOVER": 1891
+    },
+    "unique_fighters_sampled_over_water": 75,
+    "first_hover_near_enemy_base_sample_tick": 40800
+  },
+  {
+    "index": 24,
+    "candidate": "arena-resolved",
+    "side": 0,
+    "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+    "label": "loss",
+    "sample_stride_ticks": 600,
+    "sampled_unit_ids_by_movement": {
+      "LAND": 76
+    },
+    "water_occupancy_unit_samples_by_movement": {},
+    "unique_fighters_sampled_over_water": 0,
+    "first_hover_near_enemy_base_sample_tick": null
+  }
+]

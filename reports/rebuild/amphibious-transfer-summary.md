@@ -13,3 +13,9 @@
 五个候选未核验为四个墙钟护栏、一个原生回放校验分叉；八个基准未核验为六个墙钟护栏、两个原生回放校验分叉。均不得算胜负。这里是对静态几何满足前提的场景测试，不是原版地图的大样本随机抽样，没测试真人。
 
 [预注册](../../docs/WATER-EVALUATION.md) · [32局原数据](amphibious-transfer-games.json) · [成对变化](amphibious-transfer-contrast.json) · [评分与区间](amphibious-transfer-score.json) · [原计划](amphibious-transfer-plan.json)。
+
+## 复盘中的真实机制
+对每张地图首个可逐条件对照的负→胜案例回读原生回放（每600帧采样）：
+Islands 中悬浮臂有 **63 个不同战斗单位曾采在水面**，第一份看到悬浮单位出现在敌基地450世界单位附近的采样是16800帧；对应原候选只有陆地单位，水面采样为0。Coastline 对应案例为75个悬浮个体、水面采样同样是0对照。**这是对机制的点检，不等于所有个体完整渡海或其他未核验场次也获胜。** [采样证据](water-transfer-traces.json) · [Islands 真实跨水胜局回放](replays/transfer-islands-hover-0002.replay)。
+
+另在之前五张陆地/连接地图做了原生初始化不回归探针，两出生位均未触发开关，见 [原生地图标记](land-flag-regression.json)。它验证分流判定不误触，但不是另一次完整胜率重测。

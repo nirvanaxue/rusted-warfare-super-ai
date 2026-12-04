@@ -1,0 +1,104 @@
+{
+  "not_a_match_result": true,
+  "family": "regression",
+  "seed": 1231,
+  "seconds": 2,
+  "engine": "9a4946ce53b2b6c458f93a6ab756cf0fdf5b7cd63432f89ac9e947d27f9345be",
+  "maps": [
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 10,
+          "hover": 10,
+          "sites": 20,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 10,
+          "hover": 10,
+          "sites": 20,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 6,
+          "hover": 8,
+          "sites": 8,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 6,
+          "hover": 8,
+          "sites": 8,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 8,
+          "hover": 10,
+          "sites": 10,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 8,
+          "hover": 10,
+          "sites": 10,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 4,
+          "hover": 6,
+          "sites": 6,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 4,
+          "hover": 6,
+          "sites": 6,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p2]Lake (2p).tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 8,
+          "hover": 9,
+          "sites": 9,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 8,
+          "hover": 9,
+          "sites": 9,
+          "flag": false
+        }
+      ]
+    }
+  ]
+}
