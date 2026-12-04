@@ -1,0 +1,2227 @@
+{
+  "head": "96f7e8e8e266824d068993281854e993bc5de9d3",
+  "engine": "6194f10da2bbef6e5ac7b315f7a37ed532d1015c2d41b7ac2b1c5ee1c2e687c3",
+  "config_sha256": "d65a40deaa4ce30ce8d935e3ebed261f26f541d1648a6cd01253ef03aeb7ac06",
+  "split": "holdout",
+  "summary": [
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 15,
+      "pair_patterns": {
+        "loss+loss": 11,
+        "loss+win": 4,
+        "unresolved": 3
+      },
+      "win": 4,
+      "loss": 29,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 3
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 188663,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          281,
+          123
+        ],
+        "end_units": [
+          217,
+          120
+        ],
+        "minute_eight_units": [
+          54,
+          20
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          48.5,
+          985.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 24.19
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_sha256": "6cd86cdaa346b4fcd78a2a18bfd0dd8da06b65a62771c7a8c4fae9df1342e014",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 26579,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          41,
+          64
+        ],
+        "end_units": [
+          40,
+          47
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          78.5,
+          269.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.09
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "954426a721ce3010bd901360c68f5584ed752e86bf94d39c6b476aef86eeb939",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 14929,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          64,
+          51
+        ],
+        "end_units": [
+          34,
+          41
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1036.25,
+          5865.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.43
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "fa9c13ff200d9eb169c9aa985a51a3f9b293ede05ac18b6d89dbfa9ede7974e2",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 22267,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          42,
+          70
+        ],
+        "end_units": [
+          21,
+          58
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          21552.5,
+          14116.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.88
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "414c45c3f3580c1b897517c5216738108189549993c5a22fc0e0fb0ae4490d1b",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 199124,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          327,
+          97
+        ],
+        "end_units": [
+          26,
+          97
+        ],
+        "minute_eight_units": [
+          80,
+          16
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          226.5,
+          166.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 25.25
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_sha256": "cf77ccb0792e29ecbb2273b75bcb9f30acc6fa922d2018d487031cea19538441",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 20474,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          45,
+          43
+        ],
+        "end_units": [
+          43,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1165.5,
+          282.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.18
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "64600e87ddb32044085345df7cfbe995e656013cc6a3061c239975877d7b0fda",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 22277,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          113,
+          44
+        ],
+        "end_units": [
+          29,
+          32
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          112.5,
+          7903.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.5
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "57f9c6230c24efeff94c15ba4faa2c41957d86638d805c9b621c15020059290b",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 15733,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          81,
+          47
+        ],
+        "end_units": [
+          71,
+          24
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          7886.25,
+          10393.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.14
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "aa16b553fe7be2eb91f956fe9e75333d2a5948b2583a5c79cca2aa390c0cfe0c",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 236029,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          391,
+          166
+        ],
+        "end_units": [
+          38,
+          166
+        ],
+        "minute_eight_units": [
+          80,
+          18
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          364.5,
+          249.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 32.15
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_sha256": "e255d179e9a38b376ac36c188bb19ad10b949b6c54ff18c20134ad827d9bff6b",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18076,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          40,
+          40
+        ],
+        "end_units": [
+          30,
+          32
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1041.5,
+          198.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.16
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "91dc8e888e7dec6f2e9672560265f543308204f838dd32b6a672128781580e31",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 14830,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          63,
+          54
+        ],
+        "end_units": [
+          35,
+          43
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          620.0,
+          5333.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.75
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "4af340a27d5b3433765c005cebb088842be51f35a10bbb9e255cc3a43d1160b3",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 14908,
+        "replay": "replays/match.replay",
+        "start_units": [
+          5,
+          5
+        ],
+        "peak_units": [
+          109,
+          46
+        ],
+        "end_units": [
+          109,
+          21
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          772.5,
+          10338.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.85
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "551064c79aacb1eaa3d13b46337fa03d41c9b0def5d8e789fb3248e652d76a23",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 84692,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          78,
+          35
+        ],
+        "end_units": [
+          70,
+          1
+        ],
+        "minute_eight_units": [
+          46,
+          23
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          210.5,
+          92.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 17.98
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "21783e4d0773b00d072e377106f2874b36883164b2bd24148cb4fd7645c82e28",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 37799,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          41,
+          24
+        ],
+        "end_units": [
+          34,
+          0
+        ],
+        "minute_eight_units": [
+          23,
+          5
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          101.5,
+          981.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.08
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "2d120a25600ac13b4d2ff86ee6d180ea61bf09ef2ceea754ffc0208fe6c53d96",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 47863,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          57,
+          34
+        ],
+        "end_units": [
+          0,
+          35
+        ],
+        "minute_eight_units": [
+          48,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          86.25,
+          467.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.48
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "e4a4713bf2f76e43976c862dbe30f21efcaa3f576f8fb6084a83d1b2cecce433",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 45543,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          38,
+          53
+        ],
+        "end_units": [
+          38,
+          0
+        ],
+        "minute_eight_units": [
+          11,
+          38
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3817.5,
+          376.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.68
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "82c16cc907a0bb9e9c0b7068cb8ab30370fefaffade7e9f96e8cc500d4941267",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 101709,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          95,
+          34
+        ],
+        "end_units": [
+          84,
+          1
+        ],
+        "minute_eight_units": [
+          32,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          65.0,
+          279.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 22.33
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "de87dff9fa38fcf3b54ccf5648d713d117629aaa8df1652eed94aef97bd7e956",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 35577,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          42,
+          23
+        ],
+        "end_units": [
+          26,
+          0
+        ],
+        "minute_eight_units": [
+          41,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          8.5,
+          1512.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.01
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "d26ff6d9d4a3b82b1e89b2b6e507c146af6280a87f25a1f49d0a8fd13ca6d019",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 59369,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          84,
+          31
+        ],
+        "end_units": [
+          0,
+          31
+        ],
+        "minute_eight_units": [
+          74,
+          12
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          316.25,
+          1265.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 13.1
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "1dc97a6b7e0f19448216c260ab801f09374fd8c016d5e75d684f7e148a95d192",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 55663,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          35,
+          80
+        ],
+        "end_units": [
+          35,
+          0
+        ],
+        "minute_eight_units": [
+          10,
+          77
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3447.5,
+          4446.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 13.24
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "886f78099c01164107681db48c1d3f9bfb5a3332e6fd821d47b368f630a1c22d",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 61569,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          29,
+          60
+        ],
+        "end_units": [
+          0,
+          56
+        ],
+        "minute_eight_units": [
+          13,
+          12
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          696.0,
+          364.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.39
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "d3eeadb189e048302434f70ec7fc24ac99e5555e3470982cc840c1f2182e1e57",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 46367,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          55
+        ],
+        "end_units": [
+          0,
+          52
+        ],
+        "minute_eight_units": [
+          10,
+          35
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          341.0,
+          172.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.77
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "36eabd6f9655c64a2d1527588a5977068646eede6a73545da45456582c0c6109",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 49656,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          59,
+          31
+        ],
+        "end_units": [
+          0,
+          31
+        ],
+        "minute_eight_units": [
+          53,
+          12
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          46.25,
+          1671.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.11
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "cc83102bccd6f1dbfc72a252d58a527e1a83b7d210b34d5b611b5eae965cd0aa",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 63231,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          40,
+          88
+        ],
+        "end_units": [
+          41,
+          0
+        ],
+        "minute_eight_units": [
+          8,
+          54
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1138.75,
+          8082.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.6
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "2468cfc51704be0a7b2584677475427f31b54781cb8f193f260ef308bf2d65bd",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 189829,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          14,
+          13
+        ],
+        "end_units": [
+          0,
+          13
+        ],
+        "minute_eight_units": [
+          9,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          171.5,
+          9537.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3856d9ab7b80e8a196a8c501ac5263657c25a8daa4728618051c3c5b25dc8924",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 99333,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          16,
+          14
+        ],
+        "end_units": [
+          11,
+          0
+        ],
+        "minute_eight_units": [
+          10,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          284.5,
+          630.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.11
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "bed09dba4cdced129ea40c903834bc2514cea4108d6ba74daa93d63430b08181",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 21562,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          15,
+          8
+        ],
+        "end_units": [
+          0,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          71.25,
+          795.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.92
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "ec7d3b25bbd7ded86be33e344cdab153c9a611bebc0e8f712bfe175fec83c637",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 653,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 33949,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          30
+        ],
+        "end_units": [
+          8,
+          0
+        ],
+        "minute_eight_units": [
+          8,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2483.75,
+          875.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.18
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3df18fe2fd338720f53ec28d7ed8dbacf8aceae192812620d03d621631c371cc",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 60975,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          13,
+          16
+        ],
+        "end_units": [
+          0,
+          11
+        ],
+        "minute_eight_units": [
+          6,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          542.0,
+          224.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.01
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "c329f1255246d77aa4f3a701c405c99ec735316a953467313adf0f5c318bea58",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 117362,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          14
+        ],
+        "end_units": [
+          13,
+          0
+        ],
+        "minute_eight_units": [
+          6,
+          5
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          54.0,
+          173.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.63
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3940332e21fe192dd8acfadf86e89fcb5f17adf77535ec195f7d165792bc012d",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 20451,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          15,
+          7
+        ],
+        "end_units": [
+          0,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          811.25,
+          3386.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.82
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "81de8a4dafff7cd2ffe53c2af9a9bc88dd2d726741c524c510475b74846cae1e",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 751,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 36017,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          14,
+          24
+        ],
+        "end_units": [
+          14,
+          0
+        ],
+        "minute_eight_units": [
+          9,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1271.25,
+          90.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.59
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "d37792eed4bfbdb38a205ae716f9c67dedbc428f3d7617f8c6119e14f1b3a1f6",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 103226,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          14,
+          22
+        ],
+        "end_units": [
+          0,
+          18
+        ],
+        "minute_eight_units": [
+          6,
+          5
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          597.0,
+          2519.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.59
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "2b9d5bcc4dea7354f5e735573022fec1c5ab2dbfecfab245f6a0003391a5aada",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 157380,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          15
+        ],
+        "end_units": [
+          14,
+          0
+        ],
+        "minute_eight_units": [
+          9,
+          5
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          91.0,
+          223.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.06
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "4a7f18ac54e74082937613fb8b31b4198464d7777f6275439a87753954e792ab",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 29581,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          8
+        ],
+        "end_units": [
+          0,
+          8
+        ],
+        "minute_eight_units": [
+          3,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          345.0,
+          6317.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.84
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "14a7717b6fa6346b734b643839055baf3bb6e62967a3b675999c39f52cee7c60",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 853,
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 20088,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          6,
+          35
+        ],
+        "end_units": [
+          0,
+          36
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          22017.5,
+          110.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.0
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "cd6a2ad62e9bbbd31ed86672d17ad672d36816a979673172c1478ebfa2667870",
+      "label": "win"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "match": 0,
+    "side": 0,
+    "seed": 653,
+    "cause": "native_replay_checksum_divergence",
+    "first_mismatch_tick": 178650,
+    "native_play_tick_end": 188663,
+    "end_marker_present": true
+  },
+  {
+    "match": 4,
+    "side": 0,
+    "seed": 751,
+    "cause": "native_replay_checksum_divergence",
+    "first_mismatch_tick": 116700,
+    "native_play_tick_end": 199124,
+    "end_marker_present": true
+  },
+  {
+    "match": 8,
+    "side": 0,
+    "seed": 853,
+    "cause": "native_replay_checksum_divergence",
+    "first_mismatch_tick": 92160,
+    "native_play_tick_end": 236029,
+    "end_marker_present": true
+  }
+]

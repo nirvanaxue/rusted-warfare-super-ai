@@ -56,6 +56,26 @@ def check_engine_contract(spec, result):
         return False
 
 
+def verification_detail(directory, result, verified):
+    if verified:
+        return {"state":"verified"}
+    if result.get("status")!="valid":
+        return {"state":"no_native_result","reason":result.get("reason")}
+    log=directory/"replay-check.log"
+    if not log.is_file():
+        return {"state":"verify_log_missing"}
+    mismatch=False
+    with log.open(encoding="utf-8",errors="replace") as stream:
+        for line in stream:
+            if "checksums don't match" in line or "This replay might be out of sync" in line:
+                mismatch=True
+            if mismatch:
+                frame=re.search(r"frameNumber:(\d+)",line)
+                if frame:
+                    return {"state":"checksum_divergence","first_mismatch_tick":int(frame[1])}
+    return {"state":"checksum_divergence" if mismatch else "native_reader_rejected"}
+
+
 def execute(directory, entry):
     spec = entry["spec"]
     result = arena.run_match(spec, directory)
@@ -70,6 +90,7 @@ def execute(directory, entry):
         except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
             result["replay_error"] = str(exc)
     return {**entry, "result": result, "verified_replay": verified, "engine_contract": contract,
+            "replay_verification_detail": verification_detail(directory,result,verified),
             "replay_sha256": digest, "label": classify(result, entry["side"], verified and contract)}
 
 
