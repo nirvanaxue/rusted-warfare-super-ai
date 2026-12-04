@@ -28,6 +28,15 @@ def mine_observations(samples, side):
     }
 
 
+def known_mines_at_shared_time(ours, theirs, ceiling=36000):
+    """Do not reward the arm whose game simply kept running longer."""
+    common=sorted((set(ours)&set(theirs)) & set(range(10800,ceiling+1,3600)))
+    if not common:
+        return None,None
+    tick=common[-1]
+    return tick,ours[tick]-theirs[tick]
+
+
 def compare(ours, theirs):
     return (ours["max_finished_mines"]-theirs["max_finished_mines"]) if ours is not None and theirs is not None else None
 
@@ -43,6 +52,7 @@ def main():
     root=arena.RUNS/args.run
     results=arena.read(root/"duel-results.json")["matches"]
     cases={}
+    timelines={}
     for index,row in enumerate(results):
         if row["challenger"] not in (args.baseline,args.candidate):
             continue
@@ -56,17 +66,25 @@ def main():
         key=(spec["map"],spec["seed"],spec.get("income",1),row["opponent"],side)
         if row["challenger"] in cases.setdefault(key,{}):
             raise ValueError(f"duplicate paired condition {key}")
+        progress=read_progress(d/"native-progress.jsonl")
+        timelines[key,row["challenger"]]={
+            sample["tick"]: next(x["finished_mines"] for x in sample["teams"] if x["side"]==side)
+            for sample in progress
+        }
         cases[key][row["challenger"]]={
             "index":index,"native_label":row["label"],
             "public_topology":list(geometry.groups()) if geometry else None,
             "island_orders":events,
-            "mines":mine_observations(read_progress(d/"native-progress.jsonl"),side),
+            "mines":mine_observations(progress,side),
         }
     out=[]
     for k,v in cases.items():
         a,b=v.get(args.baseline),v.get(args.candidate)
-        out.append({"case":k,"baseline":a,"candidate":b,"observed_mine_delta":
-                    compare(b["mines"],a["mines"]) if a and b else None})
+        tick,delta=known_mines_at_shared_time(timelines.get((k,args.candidate),{}),
+                                              timelines.get((k,args.baseline),{}))
+        out.append({"case":k,"baseline":a,"candidate":b,"shared_comparison_tick":tick,
+                    "observed_mine_delta":delta,
+                    "descriptive_peak_delta":compare(b["mines"],a["mines"]) if a and b else None})
     summary=Counter(str(x["observed_mine_delta"]) for x in out)
     print(json.dumps({"baseline":args.baseline,"candidate":args.candidate,
                       "policy_projection":"observations only; never score unresolved games",

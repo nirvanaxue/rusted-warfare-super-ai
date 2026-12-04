@@ -1,5 +1,5 @@
 import unittest
-from arena_expansion_report import compare, mine_observations
+from arena_expansion_report import compare, known_mines_at_shared_time, mine_observations
 
 
 class ActualExpansion(unittest.TestCase):
@@ -14,3 +14,10 @@ class ActualExpansion(unittest.TestCase):
     def test_never_treat_missing_as_no_mines(self):
         self.assertIsNone(compare({"max_finished_mines":3},None))
         self.assertEqual(compare({"max_finished_mines":2},{"max_finished_mines":1}),1)
+
+
+    def test_later_samples_of_the_longer_game_do_not_inflate_the_comparison(self):
+        old={0:0,10800:1,14400:1,18000:1}
+        new={0:0,10800:1,14400:1,18000:1,21600:3,25200:4}
+        self.assertEqual(known_mines_at_shared_time(new,old),(18000,0))
+        self.assertEqual(known_mines_at_shared_time(new,{0:0}),(None,None))
