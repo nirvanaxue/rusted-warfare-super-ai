@@ -1,0 +1,222 @@
+{
+  "run": "allocator-screen-1",
+  "matches": [
+    {
+      "index": 0,
+      "challenger_side": 0,
+      "outcome": "loss",
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-allocator",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": 540,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": null,
+          "peak_completed_mines_sampled": 0,
+          "peak_fighting_unit_value_sampled": 4500,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 0,
+              "fighting_unit_value": 1350
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 0,
+              "fighting_unit_value": 4050
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 0,
+              "fighting_unit_value": 4500
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 0,
+              "fighting_unit_value": 1350
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 0,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 24798,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 4,
+          "peak_fighting_unit_value_sampled": 5250,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 1,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 2,
+              "fighting_unit_value": 1750
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 2,
+              "fighting_unit_value": 3500
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 4,
+              "fighting_unit_value": 3500
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 4,
+              "fighting_unit_value": 4550
+            },
+            {
+              "tick": 24798,
+              "completed_mines": 4,
+              "fighting_unit_value": 3500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "challenger_side": 1,
+      "outcome": "loss",
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-allocator"
+        ],
+        "seed": 7,
+        "seconds": 540,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": 1800,
+          "peak_completed_mines_sampled": 4,
+          "peak_fighting_unit_value_sampled": 25000,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 2,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 5000
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 3,
+              "fighting_unit_value": 10000
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 3,
+              "fighting_unit_value": 15000
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 4,
+              "fighting_unit_value": 25000
+            },
+            {
+              "tick": 18958,
+              "completed_mines": 4,
+              "fighting_unit_value": 25000
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": null,
+          "peak_completed_mines_sampled": 0,
+          "peak_fighting_unit_value_sampled": 10350,
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 0,
+              "fighting_unit_value": 1800
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 0,
+              "fighting_unit_value": 7650
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 0,
+              "fighting_unit_value": 5850
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 0,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 18958,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "original_engine": false,
+  "sample_interval_ticks": 600
+}

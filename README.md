@@ -77,3 +77,18 @@ Linux 对局仅共享 `.local/skiko-native-cache/` 中的原生运行时库缓�
 项目配置、源码、报告和许可随 Git 跟踪。Steam 文件、原始回放、日志、SDK、依赖和本机设置不进入远端。引擎适配遵循上游 AGPL-3.0 许可证。资料库数据归其作者并采用 CC BY 4.0。
 
 在已授权的项目账号下，`uv run --python 3.12 --offline python backup.py --tag env-v0.1` 将已提交的 Git 树备份至私有远端，并验证远端提交和标签。脚本通过已登录的 GitHub CLI 使用 Git 对象 API。
+
+## 竞技场重构实验分支
+
+历史冠军仍可通过 `git checkout train-v0.1.4` 查看。Linux 本地已缓存环境：
+`python3 bootstrap_linux.py --offline`；从零安装请不加 `--offline`。
+实验代理 `arena-allocator` 不替换任何现有默认策略。
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 arena_duel.py --run layout-a --candidate arena-allocator \
+  --opponent land-mech-room:6:5:500:900 --opponent impossible \
+  --seed 7 --seconds 540 --workers 4
+```
+
+不填 `--seconds` 时只等游戏自然判决；进程到 `--wall-seconds` 会终止并记录为无效，不算输赢。Seed、地图、倍率成对换边，记录逐局原生回放与 SHA-256。开发阶段不能使用 holdout 地图调参；保留超时、失联、回放校验失败及负结果。见 [进度和实测](docs/PROGRESS.md)。

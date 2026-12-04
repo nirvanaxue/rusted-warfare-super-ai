@@ -1,6 +1,7 @@
 package com.corrodinggames.rts.game.ai.custom.training;
 
 import com.corrodinggames.rts.game.ai.strategy.*;
+import com.corrodinggames.rts.game.ai.custom.util.AiUnits;
 import com.corrodinggames.rts.game.units.*;
 import com.corrodinggames.rts.gameFramework.GameEngine;
 import io.github.rwx.geometry.PointF;
@@ -20,12 +21,14 @@ public final class ArenaAllocator implements AiStrategy {
     @FunctionalInterface private interface RunnableOrder { boolean issue(); }
 
     private float hx, hy;
+    private List<PointF> deposits = List.of();
+    private ArenaCohort cohort;
     private boolean focus, economy;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -38,10 +41,20 @@ public final class ArenaAllocator implements AiStrategy {
         String mode = System.getProperty("rwai.policy." + c.team().teamId, "arena-allocator");
         focus = !mode.equals("arena-no-focus");
         economy = !mode.equals("arena-fixed-economy");
+        // AiContext.resourcePools returns approach anchors, not construction
+        // centers. Read public resource geometry and copy the mutable points.
+        var map = GameEngine.getInstance().tileMap;
+        var centers = new ArrayList<PointF>();
+        for (var tile : map.unitObjects) {
+            var origin = map.tileToWorldPoint(tile);
+            centers.add(new PointF(origin.x + map.halfTileWorldSizeX, origin.y + map.halfTileWorldSizeY));
+        }
+        deposits = List.copyOf(centers);
         var own = c.ownUnits();
         var home = own.stream().filter(u -> u.r() == UnitTypeEnum.commandCenter).findFirst()
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
+        if (mode.equals("arena-cohort")) cohort = new ArenaCohort(hx, hy);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -80,6 +93,21 @@ public final class ArenaAllocator implements AiStrategy {
         return false;
     }
 
+    private static PointF poolApproach(AiContext c, OrderableUnit u, PointF p) {
+        PointF best = null;
+        double shortest = Double.POSITIVE_INFINITY;
+        for (double a : ANGLES) {
+            double radians = a * Math.PI / 4;
+            float x = p.x + (float)(60 * Math.cos(radians)), y = p.y + (float)(60 * Math.sin(radians));
+            double d = dist(u.posX, u.posY, x, y);
+            if (d > 40 && d < shortest && c.canReach(u, x, y)) {
+                shortest = d;
+                best = new PointF(x, y);
+            }
+        }
+        return best;
+    }
+
     @Override public void onEconomy(AiContext c, float frames) {
         if (c.tick() < nextSpend) return;
         var own = c.ownUnits();
@@ -88,13 +116,13 @@ public final class ArenaAllocator implements AiStrategy {
         long land = count(own, UnitTypeEnum.landFactory), air = count(own, UnitTypeEnum.airFactory);
         long mines = own.stream().filter(u -> u.r().p()).count();
         long builders = own.stream().filter(u -> u.r().l()).count();
-        var fighters = own.stream().filter(ArenaAllocator::fighter).toList();
         long hostileAir = visible.stream().filter(e -> e.canAttack() && e.r().o() == UnitMovementType.AIR).count();
         long hostileStatic = visible.stream().filter(e -> e.canAttack() && e.r().isBuildingUnit()).count();
         long homePressure = visible.stream().filter(e -> e.canAttack()
                 && dist(e.posX, e.posY, hx, hy) < 520).count();
         double pressure = Math.min(4, homePressure) * 15.0;
-        var pools = c.resourcePools();
+        var pools = deposits;
+        UnitType extractor = AiUnits.extractorT1();
         for (var u : own) {
             if (u.buildProgress < 1f || u.canNotBeGivenOrdersByPlayer()) continue;
             if (u.r().l() && u.getCurrentWaypoint() == null) {
@@ -112,11 +140,16 @@ public final class ArenaAllocator implements AiStrategy {
                     if (d > 525 || own.stream().anyMatch(m -> m.r().p() && dist(m.posX, m.posY, p.x, p.y) < 42)
                             || visible.stream().anyMatch(e -> e.canAttack() && dist(e.posX, e.posY, p.x, p.y) < 235)) continue;
                     double value = economy ? 105 - d / 10 - Math.min(mines, 6) * 6 - pressure : mines < 4 ? 75 : 26;
+                    if (extractor == null) continue;
                     if (mayPlace(c, p.x, p.y)) {
-                        bids.add(new Bid(value, UnitTypeEnum.extractor.c(), u,
-                                () -> c.orders().tryBuildBuilding(UnitTypeEnum.extractor, p.x, p.y, u)));
-                    } else if (d > 105 && c.canReach(u, p.x, p.y)) {
-                        bids.add(new Bid(value - 20, 0, u, () -> { c.orders().move(p.x, p.y, u); return true; }));
+                        bids.add(new Bid(value, extractor.c(), u,
+                                () -> c.orders().tryBuildBuilding(extractor, p.x, p.y, u)));
+                    } else if (d > 110) {
+                        // Resource centers can report a blocked pathing tile. Walk to
+                        // a nearby reachable point, then place only after revealing it.
+                        PointF approach = poolApproach(c, u, p);
+                        if (approach != null) bids.add(new Bid(value - 16, 0, u,
+                                () -> { c.orders().move(approach.x, approach.y, u); return true; }));
                     }
                 }
             }
@@ -162,8 +195,9 @@ public final class ArenaAllocator implements AiStrategy {
                 .filter(u -> !u.canNotBeGivenOrdersByPlayer()).toList();
         if (army.isEmpty()) return;
         var foes = c.visibleEnemies();
+        if (cohort != null) { cohort.act(c, army, foes); return; }
         var assigned = new IdentityHashMap<BaseUnit, Integer>();
-        var pools = c.resourcePools().stream().filter(p -> dist(hx, hy, p.x, p.y) > 300)
+        var pools = deposits.stream().filter(p -> dist(hx, hy, p.x, p.y) > 300)
                 .sorted(Comparator.comparingDouble(p -> dist(hx, hy, p.x, p.y))).toList();
         if (c.tick() % 540 < 100 && !pools.isEmpty()) scoutIndex++;
         for (var u : army) {
