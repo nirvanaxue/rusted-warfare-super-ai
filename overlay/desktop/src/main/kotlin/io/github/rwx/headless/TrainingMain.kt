@@ -48,7 +48,7 @@ object TrainingMain {
                 koin.get<HeadlessGameSession>().use { session ->
                     val engine = session.preload(viewport)
                     when (args.firstOrNull()) {
-                        "--verify-replay", "--inspect-replay", "--trace-replay", "--audit-air-replay", "--audit-siege-replay", "--audit-mine-sight", "--audit-approach-replay" -> {
+                        "--verify-replay", "--inspect-replay", "--trace-replay", "--audit-air-replay", "--audit-siege-replay", "--audit-mine-sight", "--audit-approach-replay", "--audit-air-outcome" -> {
                             require(args.size == 3) { "Expected replay filename and expected ticks" }
                             verifyReplay(session, engine, args[1], args[2].toInt(), args[0])
                         }
@@ -225,6 +225,7 @@ object TrainingMain {
         val trace = mode == "--trace-replay"
         val audit = if (trace || mode == "--inspect-replay") ReplayAudit(trace) else null
         val airAudit = if (mode == "--audit-air-replay") AirTimingAudit() else null
+        val airOutcome = if (mode == "--audit-air-outcome") AirOutcomeAudit(engine) else null
         val siegeAudit = if (mode == "--audit-siege-replay") SiegeReplayAudit(engine) else null
         val mineAudit = if (mode == "--audit-mine-sight") MineVisionAudit(engine, expectedTick) else null
         val approachAudit = if (mode == "--audit-approach-replay") ApproachReplayAudit(engine) else null
@@ -245,6 +246,7 @@ object TrainingMain {
         // A render-loop step need not advance the simulation by one tick.
         // Step beyond the recorded stop tick so playback can consume its end block.
         siegeAudit?.let { GameStatistics.f.addObserver(it) }
+        airOutcome?.let { GameStatistics.f.addObserver(it) }
         try {
             while (engine.replayEngine.isReplaying && engine.currentTick < expectedTick + 2) {
                 check(remainingSteps-- > 0) { "Replay did not reach its end marker near tick $expectedTick" }
@@ -261,6 +263,7 @@ object TrainingMain {
             }
         } finally {
             siegeAudit?.let { GameStatistics.f.removeObserver(it) }
+            airOutcome?.let { GameStatistics.f.removeObserver(it) }
         }
         check(engine.currentTick in (expectedTick - 1)..(expectedTick + 60)) {
             "Replay stopped at ${engine.currentTick}, expected tick $expectedTick"
@@ -285,6 +288,9 @@ object TrainingMain {
         if (approachAudit != null) {
             approachAudit.sample(engine.currentTick)
             File(System.getProperty("launch.dir"), "replay-approach.json").writeText(approachAudit.encode())
+        }
+        airOutcome?.let {
+            File(System.getProperty("launch.dir"), "replay-air-outcome.json").writeText(it.encode())
         }
         println("RWAI_REPLAY_OK tick=${engine.currentTick} command_tick=${engine.replayEngine.lastCommandTick}")
     }

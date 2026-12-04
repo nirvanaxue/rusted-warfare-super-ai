@@ -125,9 +125,11 @@ def run_match(spec, directory):
     return result
 
 
-def verify_replay(directory, result, *, inspect=False, trace=False, audit_air=False, audit_siege=False, audit_approach=False):
+def verify_replay(directory, result, *, inspect=False, trace=False, audit_air=False, audit_siege=False, audit_approach=False, audit_air_outcome=False):
     replay_name = Path(result["replay"]).name
-    if audit_approach:
+    if audit_air_outcome:
+        mode, log_name = "--audit-air-outcome", "replay-air-outcome.log"
+    elif audit_approach:
         mode, log_name = "--audit-approach-replay", "replay-approach.log"
     elif audit_siege:
         mode, log_name = "--audit-siege-replay", "replay-siege.log"
