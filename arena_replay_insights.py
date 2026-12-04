@@ -13,6 +13,7 @@ def side_metrics(trace, side):
     if not events:
         raise ValueError("empty verified replay trace")
     ticks, finished, stock, first, peak = [], [], [], None, 0
+    capacity = []
     for tick, team in events:
         mines = sum(x["build_progress"] >= 1 for x in team.get("resource_sites", []))
         if mines and first is None:
@@ -21,8 +22,23 @@ def side_metrics(trace, side):
         ticks.append(tick)
         finished.append(mines)
         stock.append(team["strength_credits"])
+        if "finished_factories" in team:
+            capacity.append({"tick": tick, **{k: team[k] for k in
+                ("credits", "finished_factories", "unfinished_factories", "idle_factories", "free_workers")}})
+    bins = None
+    if capacity:
+        rich = [row for row in capacity if row["credits"] >= 2400]
+        bins = {"ready_but_idle": 0, "at_least_one_busy": 0, "only_construction": 0, "none": 0}
+        for row in rich:
+            ready, idle = row["finished_factories"], row["idle_factories"]
+            category = ("ready_but_idle" if ready == idle else "at_least_one_busy") if ready else (
+                "only_construction" if row["unfinished_factories"] else "none")
+            bins[category] += 1
     return {"first_completed_mine_sample_tick": first, "peak_completed_mines_sampled": peak,
             "peak_fighting_unit_value_sampled": max(stock),
+            "rich_samples_by_production_state": bins,
+            "factory_samples": [x for i, x in enumerate(capacity)
+                                if x["tick"] % 3600 == 0 or i == len(capacity)-1],
             "keyframes": [{"tick": tick, "completed_mines": mines, "fighting_unit_value": value}
                           for i, (tick, mines, value) in enumerate(zip(ticks, finished, stock))
                           if tick % 3600 == 0 or i == len(ticks) - 1]}

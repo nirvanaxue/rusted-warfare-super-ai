@@ -1,0 +1,1760 @@
+{
+  "run": "cohort-native-2",
+  "matches": [
+    {
+      "index": 0,
+      "challenger_side": 0,
+      "outcome": "loss",
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 2,
+          "peak_fighting_unit_value_sampled": 7200,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 0,
+            "at_least_one_busy": 2,
+            "only_construction": 1,
+            "none": 11
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 1580.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 7200,
+              "credits": 1490.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 10800,
+              "credits": 1400.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 14400,
+              "credits": 1310.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 18000,
+              "credits": 1220.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 21600,
+              "credits": 1130.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 25200,
+              "credits": 1490.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 28800,
+              "credits": 218.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 32400,
+              "credits": 1722.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 36000,
+              "credits": 3342.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 39538,
+              "credits": 4930.5,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 2,
+              "fighting_unit_value": 1350
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 4500
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 2,
+              "fighting_unit_value": 6300
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 2,
+              "fighting_unit_value": 2250
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 2,
+              "fighting_unit_value": 3600
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 2,
+              "fighting_unit_value": 2700
+            },
+            {
+              "tick": 25200,
+              "completed_mines": 2,
+              "fighting_unit_value": 1350
+            },
+            {
+              "tick": 28800,
+              "completed_mines": 2,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 32400,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 36000,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 39538,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 4,
+          "peak_fighting_unit_value_sampled": 5250,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 0,
+            "at_least_one_busy": 2,
+            "only_construction": 1,
+            "none": 1
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 810.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 7200,
+              "credits": 516.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 10800,
+              "credits": 334.0,
+              "finished_factories": 1,
+              "unfinished_factories": 1,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 14400,
+              "credits": 942.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 18000,
+              "credits": 956.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 21600,
+              "credits": 1334.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 25200,
+              "credits": 914.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 0
+            },
+            {
+              "tick": 28800,
+              "credits": 166.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 32400,
+              "credits": 486.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 36000,
+              "credits": 1156.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 39538,
+              "credits": 342.5,
+              "finished_factories": 3,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 1,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 3,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 1,
+              "fighting_unit_value": 700
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 2,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 2,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 25200,
+              "completed_mines": 2,
+              "fighting_unit_value": 4550
+            },
+            {
+              "tick": 28800,
+              "completed_mines": 4,
+              "fighting_unit_value": 4550
+            },
+            {
+              "tick": 32400,
+              "completed_mines": 4,
+              "fighting_unit_value": 3850
+            },
+            {
+              "tick": 36000,
+              "completed_mines": 4,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 39538,
+              "completed_mines": 4,
+              "fighting_unit_value": 4900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "challenger_side": 1,
+      "outcome": "loss",
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-cohort"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": 3000,
+          "peak_completed_mines_sampled": 4,
+          "peak_fighting_unit_value_sampled": 4900,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 0,
+            "at_least_one_busy": 2,
+            "only_construction": 1,
+            "none": 1
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 802.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 7200,
+              "credits": 1004.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 10800,
+              "credits": 812.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 14400,
+              "credits": 530.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 18000,
+              "credits": 860.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 21600,
+              "credits": 220.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 25200,
+              "credits": 1162.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 1
+            },
+            {
+              "tick": 28800,
+              "credits": 402.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 32400,
+              "credits": 556.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 36000,
+              "credits": 876.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 39600,
+              "credits": 146.0,
+              "finished_factories": 2,
+              "unfinished_factories": 1,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 43200,
+              "credits": 116.0,
+              "finished_factories": 3,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 43378,
+              "credits": 10.5,
+              "finished_factories": 3,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 1,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 1,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 2,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 2,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 3,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 25200,
+              "completed_mines": 2,
+              "fighting_unit_value": 3850
+            },
+            {
+              "tick": 28800,
+              "completed_mines": 3,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 32400,
+              "completed_mines": 4,
+              "fighting_unit_value": 3850
+            },
+            {
+              "tick": 36000,
+              "completed_mines": 4,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 39600,
+              "completed_mines": 4,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 43200,
+              "completed_mines": 4,
+              "fighting_unit_value": 4900
+            },
+            {
+              "tick": 43378,
+              "completed_mines": 4,
+              "fighting_unit_value": 4550
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 2,
+          "peak_fighting_unit_value_sampled": 5850,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 0,
+            "at_least_one_busy": 2,
+            "only_construction": 1,
+            "none": 13
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 1564.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 7200,
+              "credits": 1474.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 10800,
+              "credits": 396.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 14400,
+              "credits": 274.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 18000,
+              "credits": 184.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 21600,
+              "credits": 94.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 25200,
+              "credits": 454.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 28800,
+              "credits": 398.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 32400,
+              "credits": 296.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 0
+            },
+            {
+              "tick": 36000,
+              "credits": 1916.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 39600,
+              "credits": 3536.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 43200,
+              "credits": 5156.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 43378,
+              "credits": 5228.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 2,
+              "fighting_unit_value": 1350
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 1,
+              "fighting_unit_value": 2250
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 2,
+              "fighting_unit_value": 4950
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 2,
+              "fighting_unit_value": 4050
+            },
+            {
+              "tick": 25200,
+              "completed_mines": 2,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 28800,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 32400,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 36000,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 39600,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 43200,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 43378,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "challenger_side": 0,
+      "outcome": "loss",
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-cohort",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 2,
+          "peak_fighting_unit_value_sampled": 5400,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 5,
+            "at_least_one_busy": 20,
+            "only_construction": 1,
+            "none": 2
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 1750.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 7200,
+              "credits": 130.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 10800,
+              "credits": 1730.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 14400,
+              "credits": 4230.0,
+              "finished_factories": 5,
+              "unfinished_factories": 1,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 18000,
+              "credits": 3480.0,
+              "finished_factories": 4,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 21443,
+              "credits": 5563.75,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 2,
+              "fighting_unit_value": 1350
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 4050
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 21443,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": 1800,
+          "peak_completed_mines_sampled": 7,
+          "peak_fighting_unit_value_sampled": 25000,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 7,
+            "at_least_one_busy": 8,
+            "only_construction": 2,
+            "none": 2
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 2190.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 7200,
+              "credits": 2040.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 10800,
+              "credits": 3700.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 14400,
+              "credits": 2530.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 18000,
+              "credits": 2700.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 21443,
+              "credits": 2290.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 2,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 2,
+              "fighting_unit_value": 5000
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 3,
+              "fighting_unit_value": 10000
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 4,
+              "fighting_unit_value": 15000
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 5,
+              "fighting_unit_value": 20000
+            },
+            {
+              "tick": 21443,
+              "completed_mines": 7,
+              "fighting_unit_value": 25000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "challenger_side": 1,
+      "outcome": "loss",
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-cohort"
+        ],
+        "seed": 7,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "sides": [
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 2,
+          "peak_fighting_unit_value_sampled": 4900,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 3,
+            "at_least_one_busy": 2,
+            "only_construction": 1,
+            "none": 1
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 834.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 7200,
+              "credits": 752.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 10800,
+              "credits": 1352.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 14400,
+              "credits": 1952.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 18000,
+              "credits": 852.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 21600,
+              "credits": 602.0,
+              "finished_factories": 1,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 25200,
+              "credits": 474.0,
+              "finished_factories": 1,
+              "unfinished_factories": 1,
+              "idle_factories": 0,
+              "free_workers": 0
+            },
+            {
+              "tick": 28800,
+              "credits": 44.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 32400,
+              "credits": 314.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 36000,
+              "credits": 234.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 39600,
+              "credits": 154.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 43200,
+              "credits": 74.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 46800,
+              "credits": 344.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 50400,
+              "credits": 264.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 54000,
+              "credits": 184.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 57600,
+              "credits": 104.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 61200,
+              "credits": 24.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 64800,
+              "credits": 294.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 68400,
+              "credits": 214.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 72000,
+              "credits": 134.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 75600,
+              "credits": 54.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 79200,
+              "credits": 324.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 82800,
+              "credits": 244.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 86400,
+              "credits": 164.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            },
+            {
+              "tick": 90000,
+              "credits": 84.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 3
+            },
+            {
+              "tick": 92416,
+              "credits": 288.5,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 3
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 1,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 1,
+              "fighting_unit_value": 700
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 1,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 1,
+              "fighting_unit_value": 1400
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 1,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 1,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 25200,
+              "completed_mines": 2,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 28800,
+              "completed_mines": 2,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 32400,
+              "completed_mines": 2,
+              "fighting_unit_value": 3500
+            },
+            {
+              "tick": 36000,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 39600,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 43200,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 46800,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 50400,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 54000,
+              "completed_mines": 2,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 57600,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 61200,
+              "completed_mines": 2,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 64800,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 68400,
+              "completed_mines": 2,
+              "fighting_unit_value": 3150
+            },
+            {
+              "tick": 72000,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 75600,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 79200,
+              "completed_mines": 2,
+              "fighting_unit_value": 2100
+            },
+            {
+              "tick": 82800,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 86400,
+              "completed_mines": 2,
+              "fighting_unit_value": 2450
+            },
+            {
+              "tick": 90000,
+              "completed_mines": 2,
+              "fighting_unit_value": 2800
+            },
+            {
+              "tick": 92416,
+              "completed_mines": 2,
+              "fighting_unit_value": 4900
+            }
+          ]
+        },
+        {
+          "first_completed_mine_sample_tick": 2400,
+          "peak_completed_mines_sampled": 1,
+          "peak_fighting_unit_value_sampled": 4950,
+          "rich_samples_by_production_state": {
+            "ready_but_idle": 0,
+            "at_least_one_busy": 2,
+            "only_construction": 1,
+            "none": 1
+          },
+          "factory_samples": [
+            {
+              "tick": 0,
+              "credits": 4000.0,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 1
+            },
+            {
+              "tick": 3600,
+              "credits": 568.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 2
+            },
+            {
+              "tick": 7200,
+              "credits": 208.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 10800,
+              "credits": 298.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 14400,
+              "credits": 388.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 2
+            },
+            {
+              "tick": 18000,
+              "credits": 28.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 21600,
+              "credits": 118.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 25200,
+              "credits": 208.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 28800,
+              "credits": 298.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 32400,
+              "credits": 388.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 2
+            },
+            {
+              "tick": 36000,
+              "credits": 28.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 2
+            },
+            {
+              "tick": 39600,
+              "credits": 118.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 43200,
+              "credits": 208.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 46800,
+              "credits": 298.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 50400,
+              "credits": 388.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 1
+            },
+            {
+              "tick": 54000,
+              "credits": 28.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 57600,
+              "credits": 118.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 61200,
+              "credits": 208.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 64800,
+              "credits": 298.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 68400,
+              "credits": 388.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 1
+            },
+            {
+              "tick": 72000,
+              "credits": 384.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 1
+            },
+            {
+              "tick": 75600,
+              "credits": 204.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 79200,
+              "credits": 24.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 82800,
+              "credits": 294.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 1
+            },
+            {
+              "tick": 86400,
+              "credits": 114.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 1,
+              "free_workers": 1
+            },
+            {
+              "tick": 90000,
+              "credits": 384.0,
+              "finished_factories": 2,
+              "unfinished_factories": 0,
+              "idle_factories": 2,
+              "free_workers": 1
+            },
+            {
+              "tick": 92416,
+              "credits": 109.5,
+              "finished_factories": 0,
+              "unfinished_factories": 0,
+              "idle_factories": 0,
+              "free_workers": 0
+            }
+          ],
+          "keyframes": [
+            {
+              "tick": 0,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 3600,
+              "completed_mines": 1,
+              "fighting_unit_value": 1800
+            },
+            {
+              "tick": 7200,
+              "completed_mines": 1,
+              "fighting_unit_value": 2700
+            },
+            {
+              "tick": 10800,
+              "completed_mines": 1,
+              "fighting_unit_value": 4500
+            },
+            {
+              "tick": 14400,
+              "completed_mines": 1,
+              "fighting_unit_value": 4050
+            },
+            {
+              "tick": 18000,
+              "completed_mines": 1,
+              "fighting_unit_value": 1800
+            },
+            {
+              "tick": 21600,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 25200,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 28800,
+              "completed_mines": 1,
+              "fighting_unit_value": 0
+            },
+            {
+              "tick": 32400,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 36000,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 39600,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 43200,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 46800,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 50400,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 54000,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 57600,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 61200,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 64800,
+              "completed_mines": 1,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 68400,
+              "completed_mines": 1,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 72000,
+              "completed_mines": 0,
+              "fighting_unit_value": 900
+            },
+            {
+              "tick": 75600,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 79200,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 82800,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 86400,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 90000,
+              "completed_mines": 0,
+              "fighting_unit_value": 450
+            },
+            {
+              "tick": 92416,
+              "completed_mines": 0,
+              "fighting_unit_value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "original_engine": false,
+  "sample_interval_ticks": 600
+}

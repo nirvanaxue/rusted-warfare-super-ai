@@ -1,5 +1,6 @@
 package io.github.rwx.headless
 
+import com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface
 import com.corrodinggames.rts.game.PlayerTeam
 import com.corrodinggames.rts.game.ai.AIController
 import com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy
@@ -328,6 +329,17 @@ object TrainingMain {
                 put("unfinished", own.size - finished.size)
                 put("strength_credits", army.sumOf { it.r().c() })
                 put("idle_combat", army.count { it.currentWaypoint == null })
+                val production = own.filterIsInstance<OrderableUnit>().filter {
+                    it is FactoryQueueInterface && (it.r() in setOf(UnitTypeEnum.landFactory, UnitTypeEnum.airFactory, UnitTypeEnum.seaFactory, UnitTypeEnum.experimentalLandFactory) || it.r().v() in setOf("mechFactory", "mechFactoryT2"))
+                }
+                put("finished_factories", production.count { it.buildProgress >= 1f })
+                put("unfinished_factories", production.count { it.buildProgress < 1f })
+                put("idle_factories", production.count {
+                    it.buildProgress >= 1f && (it as FactoryQueueInterface).dy()
+                })
+                put("free_workers", finished.filterIsInstance<OrderableUnit>().count {
+                    it.r().l() && it.currentWaypoint == null
+                })
                 put("visible_enemy_units", rival.count { opponent != null && it.d(opponent) && !it.t() })
                 if (trace) {
                     ownBase?.let { (x, y) -> put("base_x", x); put("base_y", y) }

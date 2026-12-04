@@ -23,12 +23,12 @@ public final class ArenaAllocator implements AiStrategy {
     private float hx, hy;
     private List<PointF> deposits = List.of();
     private ArenaCohort cohort;
-    private boolean focus, economy, drill;
+    private boolean focus, economy, drill, investor, recovery;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -40,6 +40,8 @@ public final class ArenaAllocator implements AiStrategy {
     @Override public void onStart(AiContext c, boolean restored) {
         String mode = System.getProperty("rwai.policy." + c.team().teamId, "arena-allocator");
         drill = mode.endsWith("-drill");
+        investor = mode.equals("arena-investor");
+        recovery = mode.equals("arena-rebuild");
         focus = !mode.equals("arena-no-focus");
         economy = !mode.equals("arena-fixed-economy");
         // AiContext.resourcePools returns approach anchors, not construction
@@ -55,7 +57,7 @@ public final class ArenaAllocator implements AiStrategy {
         var home = own.stream().filter(u -> u.r() == UnitTypeEnum.commandCenter).findFirst()
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
-        if (mode.startsWith("arena-cohort")) cohort = new ArenaCohort(hx, hy);
+        if (mode.startsWith("arena-cohort") || investor || recovery) cohort = new ArenaCohort(hx, hy);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -64,6 +66,9 @@ public final class ArenaAllocator implements AiStrategy {
     private static double dist(BaseUnit a, BaseUnit b) { return dist(a.posX, a.posY, b.posX, b.posY); }
     private static boolean fighter(OrderableUnit u) {
         return u.canExecuteMovementCommands() && u.canAttack() && !u.r().isBuildingUnit();
+    }
+    private static long friendlyGuard(List<OrderableUnit> own) {
+        return own.stream().filter(ArenaAllocator::fighter).count();
     }
     private static long count(List<OrderableUnit> own, UnitType type) {
         return own.stream().filter(u -> u.r() == type).count();
@@ -122,13 +127,31 @@ public final class ArenaAllocator implements AiStrategy {
         long homePressure = visible.stream().filter(e -> e.canAttack()
                 && dist(e.posX, e.posY, hx, hy) < 520).count();
         double pressure = Math.min(4, homePressure) * 15.0;
+        boolean noFactory = land + air == 0;
         var pools = deposits;
         UnitType extractor = AiUnits.extractorT1();
+        // Read the published room setting, not the opponent's economy.
+        double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
+        double earmark = 0;
+        long fighters = investor ? friendlyGuard(own) : 0;
         for (var u : own) {
             if (u.buildProgress < 1f || u.canNotBeGivenOrdersByPlayer()) continue;
-            if (u.r().l() && u.getCurrentWaypoint() == null) {
+            if (recovery && noFactory && builders == 0 && u.r() == UnitTypeEnum.commandCenter) {
+                bids.add(new Bid(360, UnitTypeEnum.builder.c(), u,
+                        () -> c.orders().tryProduceUnit(UnitTypeEnum.builder, u)));
+            }
+            var waypoint = u.getCurrentWaypoint();
+            boolean freeBuilder = waypoint == null;
+            if (recovery && noFactory && waypoint != null && waypoint.getCommandType() == UnitCommandType.repair) {
+                var target = waypoint.getTargetUnit();
+                // Native auto-assist may retain a repair waypoint after the
+                // target finishes. Do not interrupt a real heal or busy build.
+                freeBuilder = target == null || target.isDead || (target.buildProgress >= 1
+                        && target.currentHealth >= target.maxHealth - 1);
+            }
+            if (u.r().l() && freeBuilder) {
                 if (land == 0 || (land < 5 && c.credits() > 1900 + land * 560)) {
-                    bids.add(new Bid(land == 0 ? 150 : 47 + pressure / 3, UnitTypeEnum.landFactory.c(), u,
+                    bids.add(new Bid(recovery && noFactory ? 340 : land == 0 ? 150 : 47 + pressure / 3, UnitTypeEnum.landFactory.c(), u,
                             () -> near(c, u, UnitTypeEnum.landFactory)));
                 }
                 if (air < 3 && land > 0 && ((c.credits() > 2850 && air == 0) ||
@@ -142,6 +165,20 @@ public final class ArenaAllocator implements AiStrategy {
                             || visible.stream().anyMatch(e -> e.canAttack() && dist(e.posX, e.posY, p.x, p.y) < 235)) continue;
                     double value = economy ? 105 - d / 10 - Math.min(mines, 6) * 6 - pressure : mines < 4 ? 75 : 26;
                     if (extractor == null) continue;
+                    if (investor) {
+                        double risk = visible.stream().filter(e -> e.canAttack()).mapToDouble(e ->
+                                Math.max(0, 1 - dist(e.posX, e.posY, p.x, p.y) / 520)).sum();
+                        double travel = d / Math.max(0.4, u.getMoveSpeed()) / 60.0;
+                        // The estimate uses the INI's $8 per 40 frames, a rough
+                        // observed build allowance, and a defensive liquidity reserve.
+                        // It is a planning model, not a simulated engine trajectory.
+                        double net = Math.max(0, 115 - 19 - travel) * 12 * incomeMultiplier
+                                * Math.exp(-0.44 * risk) - extractor.c();
+                        value = 59 + Math.max(-45, Math.min(48, net / 26)) - 6 * Math.min(mines, 7) - pressure;
+                        if (homePressure == 0 && net > 260 && mines < 4 && mayPlace(c, p.x, p.y)
+                                && c.credits() >= extractor.c() * .55 && c.credits() < extractor.c()
+                                && land > 0 && fighters >= 3) earmark = extractor.c();
+                    }
                     if (mayPlace(c, p.x, p.y)) {
                         bids.add(new Bid(value, extractor.c(), u,
                                 () -> c.orders().tryBuildBuilding(extractor, p.x, p.y, u)));
@@ -180,7 +217,9 @@ public final class ArenaAllocator implements AiStrategy {
         bids.sort(Comparator.comparingDouble(Bid::utility).reversed());
         // Native commands are enqueued rather than applied immediately. Issue
         // one spending order per cadence to avoid double-spending observed credits.
-        for (Bid b : bids) if (b.credits <= c.credits() && b.command.issue()) {
+        for (Bid b : bids) if (b.credits <= c.credits()
+                && !(earmark > 0 && b.credits > 0 && !b.executor.r().l() && !b.executor.r().p())
+                && b.command.issue()) {
             if (b.executor.r().l()) builds++;
             else if (b.executor.r().p()) upgrades++;
             else production++;
