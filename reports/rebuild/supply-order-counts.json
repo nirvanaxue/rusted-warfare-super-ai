@@ -1,0 +1,58 @@
+[
+  {
+    "index": 0,
+    "side": 0,
+    "outcome": "loss",
+    "approach_orders": 13,
+    "accepted_construction_orders": 9
+  },
+  {
+    "index": 1,
+    "side": 1,
+    "outcome": "win",
+    "approach_orders": 0,
+    "accepted_construction_orders": 0
+  },
+  {
+    "index": 2,
+    "side": 0,
+    "outcome": "loss",
+    "approach_orders": 6,
+    "accepted_construction_orders": 5
+  },
+  {
+    "index": 3,
+    "side": 1,
+    "outcome": "win",
+    "approach_orders": 6,
+    "accepted_construction_orders": 3
+  },
+  {
+    "index": 4,
+    "side": 0,
+    "outcome": "loss",
+    "approach_orders": 0,
+    "accepted_construction_orders": 0
+  },
+  {
+    "index": 5,
+    "side": 1,
+    "outcome": "loss",
+    "approach_orders": 0,
+    "accepted_construction_orders": 0
+  },
+  {
+    "index": 6,
+    "side": 0,
+    "outcome": "loss",
+    "approach_orders": 0,
+    "accepted_construction_orders": 0
+  },
+  {
+    "index": 7,
+    "side": 1,
+    "outcome": "loss",
+    "approach_orders": 0,
+    "accepted_construction_orders": 0
+  }
+]

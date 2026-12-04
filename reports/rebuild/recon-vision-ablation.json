@@ -1,0 +1,46 @@
+[
+  [
+    {
+      "run": "supply-development-native-1",
+      "index": 9,
+      "side": 1,
+      "outcome": "win",
+      "first_observed_tick": 8400,
+      "visible_on_first_sample": 1,
+      "own_unit_value_first_contact": 5250,
+      "own_value_sample_near_40_seconds_after_contact": 4200
+    },
+    {
+      "run": "recon-development-1",
+      "index": 1,
+      "side": 1,
+      "outcome": "loss",
+      "first_observed_tick": 8400,
+      "visible_on_first_sample": 1,
+      "own_unit_value_first_contact": 5250,
+      "own_value_sample_near_40_seconds_after_contact": 3150
+    }
+  ],
+  [
+    {
+      "run": "supply-development-native-1",
+      "index": 11,
+      "side": 1,
+      "outcome": "win",
+      "first_observed_tick": 9600,
+      "visible_on_first_sample": 1,
+      "own_unit_value_first_contact": 9800,
+      "own_value_sample_near_40_seconds_after_contact": 14250
+    },
+    {
+      "run": "recon-development-1",
+      "index": 3,
+      "side": 1,
+      "outcome": "loss",
+      "first_observed_tick": 5400,
+      "visible_on_first_sample": 1,
+      "own_unit_value_first_contact": 3850,
+      "own_value_sample_near_40_seconds_after_contact": 7000
+    }
+  ]
+]
