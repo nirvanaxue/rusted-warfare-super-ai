@@ -1,2 +1,4 @@
+ba8c0bdcd164feb6a6983143288a1b9b2595bdda98047401e21cfed6214287bf  reports/rebuild/replays/formal-cold-win-0016.replay
+b1462fa4f11e0175e54de7f0c7cbbd54c6b14fe9240f21c09ad6e3542fcbedca  reports/rebuild/replays/formal-lake-loss-0047.replay
 e8c5558b79e22f5855987f6efe47767cc4a2a62f82b5ec17b2ec2db275dbbdb8  reports/rebuild/replays/hills-contact-cohort-0.replay
 818fe34ad2fea39ef8f696c00c6ad4b96f656f1693d659adb9fa7c6685fd41f3  reports/rebuild/replays/hills-contact-cohort-1.replay
