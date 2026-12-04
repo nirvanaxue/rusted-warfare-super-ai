@@ -23,6 +23,7 @@ def mine_observations(samples, side):
         "first_second_mine_sample_tick":earliest(lambda s:s["finished_mines"]>=2),
         "first_third_mine_sample_tick":earliest(lambda s:s["finished_mines"]>=3),
         "first_visible_enemy_building_sample_tick":earliest(lambda s:s["visible_enemy_buildings"]>0),
+        "first_ready_hover_engineer_sample_tick":earliest(lambda s:s.get("finished_workers_by_type",{}).get("combatEngineer",0)>0),
         "ready_mines_at_ten_minutes":next(
             (team(x)["finished_mines"] for x in samples if x["tick"]==36000),None),
     }
@@ -62,6 +63,7 @@ def main():
         txt=log.read_text(errors="replace") if log.is_file() else ""
         geometry=re.search(fr"RWAI_MOBILITY team={side} land=(\d+) hover=(\d+) sites=(\d+) prefer=(true|false)",txt)
         events=Counter(re.findall(fr"RWAI_ISLAND_JOB team={side} tick=\d+ order=([a-z_]+)",txt))
+        bridge_events=Counter(re.findall(fr"RWAI_ISLAND_BRIDGE team={side} tick=\d+ order=([a-z_-]+)",txt))
         spec=row["spec"]
         key=(spec["map"],spec["seed"],spec.get("income",1),row["opponent"],side)
         if row["challenger"] in cases.setdefault(key,{}):
@@ -74,7 +76,7 @@ def main():
         cases[key][row["challenger"]]={
             "index":index,"native_label":row["label"],
             "public_topology":list(geometry.groups()) if geometry else None,
-            "island_orders":events,
+            "island_orders":events,"bridge_orders":bridge_events,
             "mines":mine_observations(progress,side),
         }
     out=[]

@@ -41,6 +41,11 @@ internal class ProgressAudit(private val file: File, private val teams: List<AIC
         put("side",side); put("credits",team.credits)
         put("living",own.size); put("finished_buildings",units.count { it.r().isBuildingUnit })
         put("finished_mines",units.count { it.r().p() })
+        put("finished_workers_by_type",buildJsonObject {
+            units.filter { it.r().l() }.groupingBy { it.r().v() }.eachCount().toSortedMap()
+                .forEach { (type,count) -> put(type,count) }
+        })
+
         put("visible_enemy_units",visible.size)
         put("visible_enemy_buildings",visible.count { it.r().isBuildingUnit })
         put("idle_armed",armed.count { it.currentWaypoint==null })
