@@ -1,0 +1,141 @@
+{
+  "not_a_match_result": true,
+  "seed": 1231,
+  "seconds": 2,
+  "engine": "a01e916c52860f6a35f6716be89730559a4f31deea8bb0e18d406ec409ccafd9",
+  "maps": [
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 6,
+          "hover": 9,
+          "sites": 9,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 6,
+          "hover": 9,
+          "sites": 9,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p4]Island freeze (4p) [by hxyy].tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 13,
+          "hover": 13,
+          "sites": 13,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 13,
+          "hover": 13,
+          "sites": 13,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p4]Islands (4p).tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 1,
+          "hover": 6,
+          "sites": 6,
+          "flag": true
+        },
+        {
+          "side": 1,
+          "land": 1,
+          "hover": 6,
+          "sites": 6,
+          "flag": true
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p4]Magma Island (4p).tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 10,
+          "hover": 12,
+          "sites": 12,
+          "flag": false
+        },
+        {
+          "side": 1,
+          "land": 10,
+          "hover": 12,
+          "sites": 12,
+          "flag": false
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 4,
+          "hover": 14,
+          "sites": 14,
+          "flag": true
+        },
+        {
+          "side": 1,
+          "land": 4,
+          "hover": 14,
+          "sites": 14,
+          "flag": true
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p8]Many Islands (8p).tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 2,
+          "hover": 18,
+          "sites": 18,
+          "flag": true
+        },
+        {
+          "side": 1,
+          "land": 2,
+          "hover": 18,
+          "sites": 18,
+          "flag": true
+        }
+      ]
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "markers": [
+        {
+          "side": 0,
+          "land": 1,
+          "hover": 16,
+          "sites": 16,
+          "flag": true
+        },
+        {
+          "side": 1,
+          "land": 1,
+          "hover": 16,
+          "sites": 16,
+          "flag": true
+        }
+      ]
+    }
+  ]
+}

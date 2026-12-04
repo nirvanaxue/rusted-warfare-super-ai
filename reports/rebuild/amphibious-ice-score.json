@@ -1,0 +1,151 @@
+{
+  "split": "holdout",
+  "head": "a5a7f7b931c5967febb9a758f3cb8a7c438dca74",
+  "is_terminal_batch": true,
+  "results": [
+    {
+      "candidate": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": null,
+      "income": null,
+      "complete_pairs": 4,
+      "planned_pairs": 4,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "income": null,
+      "complete_pairs": 4,
+      "planned_pairs": 4,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": null,
+      "income": 1,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "income": 1,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": null,
+      "income": 2.5,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "income": 2.5,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": null,
+      "income": null,
+      "complete_pairs": 4,
+      "planned_pairs": 4,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "income": null,
+      "complete_pairs": 4,
+      "planned_pairs": 4,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": null,
+      "income": 1,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "income": 1,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": null,
+      "income": 2.5,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    },
+    {
+      "candidate": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+      "income": 2.5,
+      "complete_pairs": 2,
+      "planned_pairs": 2,
+      "pair_coverage": 1.0,
+      "complete_pair_score": 0.5,
+      "all_matches_worst_case": 0.5,
+      "all_matches_best_case": 0.5
+    }
+  ]
+}

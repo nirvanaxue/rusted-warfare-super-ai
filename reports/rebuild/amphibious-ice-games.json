@@ -1,0 +1,1060 @@
+{
+  "head": "a5a7f7b931c5967febb9a758f3cb8a7c438dca74",
+  "engine": "a01e916c52860f6a35f6716be89730559a4f31deea8bb0e18d406ec409ccafd9",
+  "config_sha256": "224d6903e43d14915c83ed72dbdb7b05bd9d4d357fbe4b8ccd9132cae52477d1",
+  "split": "holdout",
+  "summary": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+win": 4
+      },
+      "win": 4,
+      "loss": 4,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+win": 4
+      },
+      "win": 4,
+      "loss": 4,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 53683,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          11
+        ],
+        "end_units": [
+          23,
+          1
+        ],
+        "minute_eight_units": [
+          8,
+          3
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          124.0,
+          201.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.59
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "830dc1fd4d094d6edb40ac3688d74846a3d321572aad171f48ad9bb1585a180f",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 35489,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          18
+        ],
+        "end_units": [
+          24,
+          0
+        ],
+        "minute_eight_units": [
+          12,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          48.0,
+          3130.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.85
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "fba6c39d4e7a6419597ed05841567219679c13ce64de5186d83895e846879c35",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 26127,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          10
+        ],
+        "end_units": [
+          0,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          248.75,
+          2885.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.71
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "af60838f78b8f558816ca70ce949566c373685aedefc27caeff4af4b6c607a3a",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 19296,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          4,
+          73
+        ],
+        "end_units": [
+          0,
+          74
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5000.0,
+          1121.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.76
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "67a4963c6dd1da7b8301f608e7d10dcf7289752128c8b985a2a683414eeef029",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 40890,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          26,
+          13
+        ],
+        "end_units": [
+          21,
+          0
+        ],
+        "minute_eight_units": [
+          15,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          282.5,
+          265.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.63
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "c3d8db9d4893952453fac5097b80364b39ab8f2fb8bca6bab84a04ceadf9b1f0",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 52308,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          18
+        ],
+        "end_units": [
+          14,
+          0
+        ],
+        "minute_eight_units": [
+          6,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          253.0,
+          3282.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.59
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "640dc0576350b908f5ec30164dfe78e819978506204564a1188f6193b64a7980",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 33585,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          14
+        ],
+        "end_units": [
+          1,
+          14
+        ],
+        "minute_eight_units": [
+          7,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2902.5,
+          1347.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.75
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "c1d8ab3ab3af765111bdbd49166023f49260243c55605aca85a3c972ee133f9d",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 20088,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          5,
+          68
+        ],
+        "end_units": [
+          0,
+          68
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5977.5,
+          1630.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.33
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "2aa31459a9a5002fc60f03ea7593e017cfd4ce21a1b2143c7b792a51c27b0485",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 53683,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          11
+        ],
+        "end_units": [
+          23,
+          1
+        ],
+        "minute_eight_units": [
+          8,
+          3
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          124.0,
+          201.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.83
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "f457bf6d40843b4abc80f714e3ae5564a923bf41a95da5c3f22ccbe5edfb0a8a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 35489,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          18
+        ],
+        "end_units": [
+          24,
+          0
+        ],
+        "minute_eight_units": [
+          12,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          48.0,
+          3130.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.69
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "eac5b532747ff1ca8ffecdc87850697de6e0fa9ff2b2f83fb4606641b9958c70",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 26127,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          10
+        ],
+        "end_units": [
+          0,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          248.75,
+          2885.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.41
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "5df2c7789bf72f8a1b228b90cc15c2bbf28ab7db481b023b4a8e807ee74c11db",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 907,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 907,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 19296,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          4,
+          73
+        ],
+        "end_units": [
+          0,
+          74
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5000.0,
+          1121.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.25
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "1bb3a04f5dd6c5c046c53747dd07bbfa3ff9b50f8274a82d0152c599fb41cbbe",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 40890,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          26,
+          13
+        ],
+        "end_units": [
+          21,
+          0
+        ],
+        "minute_eight_units": [
+          15,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          282.5,
+          265.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.0
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "2ee51c2623ee9270f81761b982eaffa49f0fba0f7c697fe95e01d9ed67ece24d",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 52308,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          18
+        ],
+        "end_units": [
+          14,
+          0
+        ],
+        "minute_eight_units": [
+          6,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          253.0,
+          3282.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.61
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "49e014ba1125550ba7eddf3efac07317d7094a5e996616859d7871ac83d56418",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 33585,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          14
+        ],
+        "end_units": [
+          1,
+          14
+        ],
+        "minute_eight_units": [
+          7,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2902.5,
+          1347.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.69
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "1b8f2b4abbd42a12dbe2945cebb0609a8d5a813380bf96d95f2070645d0ac076",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 991,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 991,
+        "map": "maps/skirmish/[p2]Ice Island (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 20088,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          5,
+          68
+        ],
+        "end_units": [
+          0,
+          68
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5977.5,
+          1630.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "beff915d1a84484cd374a66f88a02aaae90e6f98bfb6808b92b8ab239f29aaee",
+      "label": "win"
+    }
+  ]
+}
