@@ -26,6 +26,7 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaCohort cohort;
     private ArenaRecon recon;
     private ArenaTempo tempo;
+    private ArenaAirEscort escort;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
     private boolean antiAirBuilding, antiAirFlight, antiAirScout;
     private int airThreatUntil;
@@ -39,7 +40,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -55,7 +56,7 @@ public final class ArenaAllocator implements AiStrategy {
         mix = mode.equals("arena-mix");
         supply = mode.equals("arena-supply");
         antiAirBuilding = mode.equals("arena-flak");
-        antiAirFlight = mode.equals("arena-intercept");
+        antiAirFlight = mode.equals("arena-intercept") || mode.equals("arena-escort");
         antiAirScout = mode.equals("arena-scout-screen");
         resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo") || mode.equals("arena-amphibious") || antiAirFlight || antiAirBuilding || antiAirScout;
         beam = mode.equals("arena-beam") || resolved;
@@ -76,6 +77,7 @@ public final class ArenaAllocator implements AiStrategy {
         var home = own.stream().filter(u -> u.r() == UnitTypeEnum.commandCenter).findFirst()
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
+        if (mode.equals("arena-escort")) escort = new ArenaAirEscort(hx, hy);
         if (mode.startsWith("arena-cohort") || investor || recovery || beam) cohort = new ArenaCohort(hx, hy);
         if (mode.equals("arena-recon") || mode.equals("arena-tempo")) recon=new ArenaRecon(hx,hy);
         if (mode.equals("arena-tempo")) tempo=new ArenaTempo(hx,hy);
@@ -484,6 +486,7 @@ public final class ArenaAllocator implements AiStrategy {
                 .filter(u -> !u.canNotBeGivenOrdersByPlayer()).toList();
         if (army.isEmpty()) return;
         var foes = c.visibleEnemies();
+        if (escort != null) army = escort.assign(c, army, foes);
         if (cohort != null) {
             var cohortArmy=recon==null ? army : recon.assign(c,army,foes);
             if(tempo==null || !tempo.delayApproach(c,cohortArmy,foes)) cohort.act(c,cohortArmy,foes);
