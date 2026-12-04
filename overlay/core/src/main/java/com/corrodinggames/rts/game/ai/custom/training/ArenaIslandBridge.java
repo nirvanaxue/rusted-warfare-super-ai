@@ -15,10 +15,13 @@ import java.util.List;
 final class ArenaIslandBridge {
     private final float homeX,homeY;
     private final UnitType worker;
+    private final boolean cashOnly;
+    private static final int CASH_PROTECTION_FLOOR = 1200;
     private int started=-1,next;
     private boolean completed,abandoned;
 
-    ArenaIslandBridge(float homeX,float homeY) {
+    ArenaIslandBridge(float homeX,float homeY,boolean cashOnly) {
+        this.cashOnly=cashOnly;
         this.homeX=homeX;
         this.homeY=homeY;
         worker=AiUnits.resolve("combatEngineer");
@@ -37,24 +40,27 @@ final class ArenaIslandBridge {
             return false;
         }
         if(started<0) {
-            if(tick>18000 || own.stream().filter(u->u.r().p()).count()!=1 ||
+            if(tick>(cashOnly?36000:18000) || own.stream().filter(u->u.r().p()).count()!=1 ||
                     own.stream().filter(u->u.canAttack() && u.canExecuteMovementCommands()
                             && !u.r().isBuildingUnit() && u.buildProgress>=1).count()<6) return false;
             if(own.stream().noneMatch(u->u.r()==UnitTypeEnum.landFactory && u.buildProgress>=1)) return false;
-            started=tick;
-            System.out.printf("RWAI_ISLAND_BRIDGE team=%d tick=%d order=save%n",c.team().teamId,tick);
+            if(!cashOnly) {
+                started=tick;
+                System.out.printf("RWAI_ISLAND_BRIDGE team=%d tick=%d order=save%n",c.team().teamId,tick);
+            }
         }
-        if(tick>started+21000) {abandoned=true;return false;}
-        if(tick<next) return true;
+        if(!cashOnly && tick>started+21000) {abandoned=true;return false;}
+        if(tick<next) return !cashOnly;
         next=tick+150;
         var factories=own.stream().filter(u->u.r()==UnitTypeEnum.landFactory && u.buildProgress>=1
                 && !u.canNotBeGivenOrdersByPlayer()).toList();
         if(factories.isEmpty()) {abandoned=true;return false;}
+        final int floor=cashOnly?CASH_PROTECTION_FLOOR:350;
         for(var factory:factories) {
             var selected=factory.getUnitAction(worker);
             if(selected==null || selected.isAiDisabled(factory) || selected.isNotAvailable(factory)) continue;
-            if(factory instanceof FactoryQueueInterface f && !f.dy()) return true;
-            if(c.credits()<selected.getPrice().a()+350) return true;
+            if(factory instanceof FactoryQueueInterface f && !f.dy()) return !cashOnly;
+            if(c.credits()<selected.getPrice().a()+floor) return !cashOnly;
             if(c.orders().tryProduceUnit(worker,factory)) {
                 completed=true;
                 System.out.printf("RWAI_ISLAND_BRIDGE team=%d tick=%d order=worker price=%d%n",
@@ -63,14 +69,15 @@ final class ArenaIslandBridge {
             }
         }
         var factory=factories.get(0);
-        if(factory instanceof FactoryQueueInterface f && !f.dy()) return true;
+        if(factory instanceof FactoryQueueInterface f && !f.dy()) return !cashOnly;
         var upgrade=factory.validateActionId(factory.cm());
         if(upgrade==null || !AiUpgrades.isUpgradeAction(factory,upgrade)) {abandoned=true;return false;}
-        if(c.credits()<upgrade.getPrice().a()+350) return true;
+        if(c.credits()<upgrade.getPrice().a()+floor) return !cashOnly;
         if(c.orders().tryUpgradeAction(factory,upgrade)) {
             System.out.printf("RWAI_ISLAND_BRIDGE team=%d tick=%d order=tier-up price=%d%n",
                     c.team().teamId,tick,upgrade.getPrice().a());
+            return true;
         }
-        return true;
+        return !cashOnly;
     }
 }
