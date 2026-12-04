@@ -1,0 +1,863 @@
+{
+  "scope": "finished Shore to Shore stratum only; other map excluded until finished",
+  "engine": "059a16a67524cc58075d24e2a6988e8880702d719ec97d201bc5ebd36b48e268",
+  "expected_full_study": 16,
+  "completed_stratum": [
+    {
+      "slot": 0,
+      "native_match": {
+        "challenger": "arena-portfolio",
+        "opponent": "rush",
+        "side": 0,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "arena-portfolio",
+            "rush"
+          ],
+          "seed": 2243,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "status": "error",
+          "reason": "wall-clock deadline exceeded",
+          "wall_seconds": 130.02
+        },
+        "verified_replay": false,
+        "engine_contract": false,
+        "replay_verification_detail": {
+          "state": "no_native_result",
+          "reason": "wall-clock deadline exceeded"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": null,
+        "label": "invalid"
+      },
+      "observations": {
+        "samples": 197,
+        "last_sample_tick": 705600,
+        "max_finished_mines": 1,
+        "first_second_mine_sample_tick": null,
+        "first_third_mine_sample_tick": null,
+        "first_visible_enemy_building_sample_tick": null,
+        "ready_mines_at_ten_minutes": 1
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          1
+        ],
+        [
+          10800,
+          1
+        ],
+        [
+          14400,
+          1
+        ],
+        [
+          18000,
+          1
+        ],
+        [
+          21600,
+          1
+        ],
+        [
+          25200,
+          1
+        ],
+        [
+          28800,
+          1
+        ],
+        [
+          32400,
+          1
+        ],
+        [
+          36000,
+          1
+        ]
+      ]
+    },
+    {
+      "slot": 1,
+      "native_match": {
+        "challenger": "arena-portfolio",
+        "opponent": "rush",
+        "side": 1,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "rush",
+            "arena-portfolio"
+          ],
+          "seed": 2243,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "status": "error",
+          "reason": "wall-clock deadline exceeded",
+          "wall_seconds": 130.02
+        },
+        "verified_replay": false,
+        "engine_contract": false,
+        "replay_verification_detail": {
+          "state": "no_native_result",
+          "reason": "wall-clock deadline exceeded"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": null,
+        "label": "invalid"
+      },
+      "observations": {
+        "samples": 155,
+        "last_sample_tick": 554400,
+        "max_finished_mines": 1,
+        "first_second_mine_sample_tick": null,
+        "first_third_mine_sample_tick": null,
+        "first_visible_enemy_building_sample_tick": 14400,
+        "ready_mines_at_ten_minutes": 1
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          1
+        ],
+        [
+          10800,
+          1
+        ],
+        [
+          14400,
+          1
+        ],
+        [
+          18000,
+          1
+        ],
+        [
+          21600,
+          1
+        ],
+        [
+          25200,
+          1
+        ],
+        [
+          28800,
+          1
+        ],
+        [
+          32400,
+          1
+        ],
+        [
+          36000,
+          1
+        ]
+      ]
+    },
+    {
+      "slot": 2,
+      "native_match": {
+        "challenger": "arena-portfolio-island",
+        "opponent": "rush",
+        "side": 0,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "arena-portfolio-island",
+            "rush"
+          ],
+          "seed": 2243,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "seed": 2243,
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "outcome": "win",
+          "winner": 0,
+          "ticks": 171251,
+          "replay": "replays/match.replay",
+          "start_units": [
+            1,
+            1
+          ],
+          "peak_units": [
+            143,
+            109
+          ],
+          "end_units": [
+            115,
+            0
+          ],
+          "minute_eight_units": [
+            48,
+            44
+          ],
+          "start_credits": [
+            4000.0,
+            4000.0
+          ],
+          "starting_visible_enemies": [
+            0,
+            0
+          ],
+          "end_credits": [
+            432.5,
+            718.0
+          ],
+          "fog": "line-of-sight",
+          "income": 1,
+          "peace_seconds": 0,
+          "termination": "native",
+          "status": "valid",
+          "wall_seconds": 24.37
+        },
+        "verified_replay": true,
+        "engine_contract": true,
+        "replay_verification_detail": {
+          "state": "verified"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": "d0847ef101f9c55e6df930944b20aaf963a9ac6194d928bd915ae5409ffb360f",
+        "label": "win"
+      },
+      "observations": {
+        "samples": 48,
+        "last_sample_tick": 169200,
+        "max_finished_mines": 3,
+        "first_second_mine_sample_tick": 7200,
+        "first_third_mine_sample_tick": 18000,
+        "first_visible_enemy_building_sample_tick": null,
+        "ready_mines_at_ten_minutes": 3
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          2
+        ],
+        [
+          10800,
+          2
+        ],
+        [
+          14400,
+          2
+        ],
+        [
+          18000,
+          3
+        ],
+        [
+          21600,
+          3
+        ],
+        [
+          25200,
+          3
+        ],
+        [
+          28800,
+          3
+        ],
+        [
+          32400,
+          3
+        ],
+        [
+          36000,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": 3,
+      "native_match": {
+        "challenger": "arena-portfolio-island",
+        "opponent": "rush",
+        "side": 1,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "rush",
+            "arena-portfolio-island"
+          ],
+          "seed": 2243,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "seed": 2243,
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "outcome": "win",
+          "winner": 1,
+          "ticks": 150229,
+          "replay": "replays/match.replay",
+          "start_units": [
+            1,
+            1
+          ],
+          "peak_units": [
+            87,
+            99
+          ],
+          "end_units": [
+            0,
+            93
+          ],
+          "minute_eight_units": [
+            44,
+            48
+          ],
+          "start_credits": [
+            4000.0,
+            4000.0
+          ],
+          "starting_visible_enemies": [
+            0,
+            0
+          ],
+          "end_credits": [
+            318.5,
+            181.0
+          ],
+          "fog": "line-of-sight",
+          "income": 1,
+          "peace_seconds": 0,
+          "termination": "native",
+          "status": "valid",
+          "wall_seconds": 19.65
+        },
+        "verified_replay": true,
+        "engine_contract": true,
+        "replay_verification_detail": {
+          "state": "verified"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": "5cfad21f4f189ae681ce91b45c10b1207b00d45946741fa167c212d410868f89",
+        "label": "win"
+      },
+      "observations": {
+        "samples": 42,
+        "last_sample_tick": 147600,
+        "max_finished_mines": 3,
+        "first_second_mine_sample_tick": 7200,
+        "first_third_mine_sample_tick": 21600,
+        "first_visible_enemy_building_sample_tick": 14400,
+        "ready_mines_at_ten_minutes": 3
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          2
+        ],
+        [
+          10800,
+          2
+        ],
+        [
+          14400,
+          2
+        ],
+        [
+          18000,
+          2
+        ],
+        [
+          21600,
+          3
+        ],
+        [
+          25200,
+          3
+        ],
+        [
+          28800,
+          3
+        ],
+        [
+          32400,
+          3
+        ],
+        [
+          36000,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": 4,
+      "native_match": {
+        "challenger": "arena-portfolio",
+        "opponent": "rush",
+        "side": 0,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "arena-portfolio",
+            "rush"
+          ],
+          "seed": 2297,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "status": "error",
+          "reason": "wall-clock deadline exceeded",
+          "wall_seconds": 130.02
+        },
+        "verified_replay": false,
+        "engine_contract": false,
+        "replay_verification_detail": {
+          "state": "no_native_result",
+          "reason": "wall-clock deadline exceeded"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": null,
+        "label": "invalid"
+      },
+      "observations": {
+        "samples": 160,
+        "last_sample_tick": 572400,
+        "max_finished_mines": 1,
+        "first_second_mine_sample_tick": null,
+        "first_third_mine_sample_tick": null,
+        "first_visible_enemy_building_sample_tick": null,
+        "ready_mines_at_ten_minutes": 1
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          1
+        ],
+        [
+          10800,
+          1
+        ],
+        [
+          14400,
+          1
+        ],
+        [
+          18000,
+          1
+        ],
+        [
+          21600,
+          1
+        ],
+        [
+          25200,
+          1
+        ],
+        [
+          28800,
+          1
+        ],
+        [
+          32400,
+          1
+        ],
+        [
+          36000,
+          1
+        ]
+      ]
+    },
+    {
+      "slot": 5,
+      "native_match": {
+        "challenger": "arena-portfolio",
+        "opponent": "rush",
+        "side": 1,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "rush",
+            "arena-portfolio"
+          ],
+          "seed": 2297,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "status": "error",
+          "reason": "wall-clock deadline exceeded",
+          "wall_seconds": 130.02
+        },
+        "verified_replay": false,
+        "engine_contract": false,
+        "replay_verification_detail": {
+          "state": "no_native_result",
+          "reason": "wall-clock deadline exceeded"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": null,
+        "label": "invalid"
+      },
+      "observations": {
+        "samples": 144,
+        "last_sample_tick": 514800,
+        "max_finished_mines": 1,
+        "first_second_mine_sample_tick": null,
+        "first_third_mine_sample_tick": null,
+        "first_visible_enemy_building_sample_tick": 14400,
+        "ready_mines_at_ten_minutes": 1
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          1
+        ],
+        [
+          10800,
+          1
+        ],
+        [
+          14400,
+          1
+        ],
+        [
+          18000,
+          1
+        ],
+        [
+          21600,
+          1
+        ],
+        [
+          25200,
+          1
+        ],
+        [
+          28800,
+          1
+        ],
+        [
+          32400,
+          1
+        ],
+        [
+          36000,
+          1
+        ]
+      ]
+    },
+    {
+      "slot": 6,
+      "native_match": {
+        "challenger": "arena-portfolio-island",
+        "opponent": "rush",
+        "side": 0,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "arena-portfolio-island",
+            "rush"
+          ],
+          "seed": 2297,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "seed": 2297,
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "outcome": "win",
+          "winner": 0,
+          "ticks": 123951,
+          "replay": "replays/match.replay",
+          "start_units": [
+            1,
+            1
+          ],
+          "peak_units": [
+            139,
+            86
+          ],
+          "end_units": [
+            99,
+            0
+          ],
+          "minute_eight_units": [
+            49,
+            44
+          ],
+          "start_credits": [
+            4000.0,
+            4000.0
+          ],
+          "starting_visible_enemies": [
+            0,
+            0
+          ],
+          "end_credits": [
+            21.5,
+            419.5
+          ],
+          "fog": "line-of-sight",
+          "income": 1,
+          "peace_seconds": 0,
+          "termination": "native",
+          "status": "valid",
+          "wall_seconds": 18.17
+        },
+        "verified_replay": true,
+        "engine_contract": true,
+        "replay_verification_detail": {
+          "state": "verified"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": "6edac3d0c22ec0e1acf4d65fe6fb9c8a123124bf4b8a989336be10104ab714ec",
+        "label": "win"
+      },
+      "observations": {
+        "samples": 35,
+        "last_sample_tick": 122400,
+        "max_finished_mines": 3,
+        "first_second_mine_sample_tick": 7200,
+        "first_third_mine_sample_tick": 18000,
+        "first_visible_enemy_building_sample_tick": 28800,
+        "ready_mines_at_ten_minutes": 3
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          2
+        ],
+        [
+          10800,
+          2
+        ],
+        [
+          14400,
+          2
+        ],
+        [
+          18000,
+          3
+        ],
+        [
+          21600,
+          3
+        ],
+        [
+          25200,
+          3
+        ],
+        [
+          28800,
+          3
+        ],
+        [
+          32400,
+          3
+        ],
+        [
+          36000,
+          3
+        ]
+      ]
+    },
+    {
+      "slot": 7,
+      "native_match": {
+        "challenger": "arena-portfolio-island",
+        "opponent": "rush",
+        "side": 1,
+        "spec": {
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "policies": [
+            "rush",
+            "arena-portfolio-island"
+          ],
+          "seed": 2297,
+          "seconds": null,
+          "wall_seconds": 130,
+          "peace_seconds": 0,
+          "progress_audit": true
+        },
+        "result": {
+          "seed": 2297,
+          "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+          "outcome": "win",
+          "winner": 1,
+          "ticks": 162373,
+          "replay": "replays/match.replay",
+          "start_units": [
+            1,
+            1
+          ],
+          "peak_units": [
+            87,
+            111
+          ],
+          "end_units": [
+            0,
+            103
+          ],
+          "minute_eight_units": [
+            44,
+            48
+          ],
+          "start_credits": [
+            4000.0,
+            4000.0
+          ],
+          "starting_visible_enemies": [
+            0,
+            0
+          ],
+          "end_credits": [
+            365.5,
+            68.5
+          ],
+          "fog": "line-of-sight",
+          "income": 1,
+          "peace_seconds": 0,
+          "termination": "native",
+          "status": "valid",
+          "wall_seconds": 20.3
+        },
+        "verified_replay": true,
+        "engine_contract": true,
+        "replay_verification_detail": {
+          "state": "verified"
+        },
+        "actual_wall_guard_seconds": 130,
+        "replay_sha256": "46ea6fcc08506969dfa530e42f59f3af116450ff44a25bdfd2654d1209a2f3cf",
+        "label": "win"
+      },
+      "observations": {
+        "samples": 46,
+        "last_sample_tick": 162000,
+        "max_finished_mines": 3,
+        "first_second_mine_sample_tick": 7200,
+        "first_third_mine_sample_tick": 21600,
+        "first_visible_enemy_building_sample_tick": 14400,
+        "ready_mines_at_ten_minutes": 3
+      },
+      "finished_mines_first_ten_minutes": [
+        [
+          0,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          7200,
+          2
+        ],
+        [
+          10800,
+          2
+        ],
+        [
+          14400,
+          2
+        ],
+        [
+          18000,
+          2
+        ],
+        [
+          21600,
+          3
+        ],
+        [
+          25200,
+          3
+        ],
+        [
+          28800,
+          3
+        ],
+        [
+          32400,
+          3
+        ],
+        [
+          36000,
+          3
+        ]
+      ]
+    }
+  ]
+}
