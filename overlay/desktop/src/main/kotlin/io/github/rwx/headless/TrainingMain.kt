@@ -341,6 +341,15 @@ object TrainingMain {
                     it.r().l() && it.currentWaypoint == null
                 })
                 put("visible_enemy_units", rival.count { opponent != null && it.d(opponent) && !it.t() })
+                put("visible_surface_attack_aircraft", rival.filterIsInstance<OrderableUnit>().count {
+                    opponent != null && it.d(opponent) && !it.t()
+                            && it.movementType == UnitMovementType.AIR && it.canAttack() && it.canAttackSurfaceUnits()
+                })
+                put("ready_anti_air_types", buildJsonObject {
+                    finished.filterIsInstance<OrderableUnit>().filter {
+                        it.canAttack() && it.canAttackFlyingUnits()
+                    }.groupingBy { it.r().v() }.eachCount().toSortedMap().forEach { (type,count) -> put(type,count) }
+                })
                 if (trace) {
                     val workers = finished.filterIsInstance<OrderableUnit>().filter {
                         (it.r().l() || it.r().v() == "mechEngineer") && it.canExecuteMovementCommands()

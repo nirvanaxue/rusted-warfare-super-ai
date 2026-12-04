@@ -1,0 +1,22 @@
+# 如何继续演化候选
+
+1. 从 GitHub 的 `xingtong/arena-rebuild` 分支开始。历史标签不改，默认真人对局仍使用历史冠军。先看 [结论索引](../reports/rebuild/README.md)，避免重复已失败的路线。
+2. 在 `overlay/core/.../custom/training/` 给假设独立的命名与开关。只读己方单位、当下可见接触与公开地形；派发原生游戏命令。把回放诊断写到比赛结束后的读取器，不给策略看全局回放状态。
+3. 构建后先跑测试和来源核查：
+   ```sh
+   python3 bootstrap_linux.py --offline
+   python3 -m unittest discover -s tests -v
+   python3 arena_engine_provenance.py
+   ```
+   首次没有缓存时构建不加 `--offline`，依赖与上游锁定；Windows 有仓库的 PowerShell 构建入口，但这轮 GUI 没验收。
+4. 用同一 seed、对手、地图和倍率换边。优先做一个因素的开发对照，不把游戏时长窗口当作主成绩。
+   ```sh
+   python3 arena_duel.py --run my-change --candidate arena-intercept --candidate arena-amphibious --opponent impossible --seed 29 --wall-seconds 115 --workers 4
+   python3 arena_ablation.py runs/my-change/duel-results.json --candidate arena-intercept --baseline arena-amphibious --opponent impossible
+   ```
+5. 预先锁测试地图和种子，再跑正式。保存 manifest、逐局结果、校验和和少数可点开的原生样本；报完整换位块、未核验原因及分地图结果，而非只列分数高的图。
+   ```sh
+   python3 arena_duel.py --config training-water-transfer.json --split holdout --run frozen-transfer-copy --candidate arena-amphibious --candidate arena-resolved --opponent land-mech-room:6:5:500:900 --wall-seconds 108 --workers 4
+   python3 arena_holdout_report.py runs/frozen-transfer-copy
+   ```
+6. 如需确认机制，用 `arena_replay_insights.py` 生成原生时间线，再用 `arena_factory_story.py` / `arena_water_trace.py` 查施工或渡水；若当前浏览器下载的样本要校验，先用 `arena_verify_published.py` 核对原始字节和原生回放。结果只代表被验证的场景和对手。编译与新测试共用引擎锁，遇到锁不得强制覆盖。

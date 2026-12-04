@@ -14,7 +14,9 @@ def profile(frame, side):
             "fighting_value":s["strength_credits"],"visible_opponents":s["visible_enemy_units"],
             "armed_orders":s["army_orders"],"idle_fighters":s["idle_combat"],
             "mines":sum(x["build_progress"]>=1 for x in s["resource_sites"]),
-            "credits":s["credits"],"finished_factories":s.get("finished_factories")}
+            "credits":s["credits"],"finished_factories":s.get("finished_factories"),
+            "visible_surface_attack_aircraft":s.get("visible_surface_attack_aircraft"),
+            "ready_anti_air_types":s.get("ready_anti_air_types")}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
