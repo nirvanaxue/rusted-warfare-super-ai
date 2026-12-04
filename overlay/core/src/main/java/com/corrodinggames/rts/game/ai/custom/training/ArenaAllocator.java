@@ -26,7 +26,7 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaCohort cohort;
     private ArenaRecon recon;
     private ArenaTempo tempo;
-    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply;
+    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
     private OrderableUnit supplyWorker;
@@ -36,7 +36,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -51,7 +51,7 @@ public final class ArenaAllocator implements AiStrategy {
         investor = mode.equals("arena-investor");
         mix = mode.equals("arena-mix");
         supply = mode.equals("arena-supply");
-        resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo");
+        resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo") || mode.equals("arena-amphibious");
         beam = mode.equals("arena-beam") || resolved;
         maintenance = mode.equals("arena-maintain");
         recovery = mode.equals("arena-rebuild") || maintenance;
@@ -73,6 +73,10 @@ public final class ArenaAllocator implements AiStrategy {
         if (mode.startsWith("arena-cohort") || investor || recovery || beam) cohort = new ArenaCohort(hx, hy);
         if (mode.equals("arena-recon") || mode.equals("arena-tempo")) recon=new ArenaRecon(hx,hy);
         if (mode.equals("arena-tempo")) tempo=new ArenaTempo(hx,hy);
+        if (mode.equals("arena-amphibious")) {
+            var at = own.stream().filter(u->u.r().l()).findFirst().orElse(home);
+            if(at!=null)hoverAccess=ArenaMobility.preferHover(at.posX,at.posY,deposits,c.team().teamId);
+        }
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -152,7 +156,7 @@ public final class ArenaAllocator implements AiStrategy {
                 .mapToDouble(u->u.getCreditIncomeRate()*60/com.corrodinggames.rts.game.PlayerTeam.resourceIncomeRatePeriod).sum();
         boolean hasBuilder=own.stream().anyMatch(u->u.r().l() && u.buildProgress>=1);
         int mineSeconds=17+(int)Math.ceil(route/Math.max(.35,builder==null ? 1 : builder.getMoveSpeed())/60);
-        UnitType openingTank=resolved ? AiUnits.resolve("c_tank","tank") : UnitTypeEnum.tank;
+        UnitType openingTank=hoverAccess ? UnitTypeEnum.hoverTank : resolved ? AiUnits.resolve("c_tank","tank") : UnitTypeEnum.tank;
         if(openingTank==null) openingTank=UnitTypeEnum.tank;
         var input = new ArenaOpeningSearch.View(c.credits(), mines, factories.size(), army, multiplier,
                 baseIncome, threat, extractor.c(), UnitTypeEnum.landFactory.c(), openingTank.c(),
@@ -386,7 +390,7 @@ public final class ArenaAllocator implements AiStrategy {
                         default -> 0;
                     };
                     UnitType requested = resolved ? switch(t) {
-                        case tank -> AiUnits.resolve("c_tank","tank");
+                        case tank -> hoverAccess ? UnitTypeEnum.hoverTank : AiUnits.resolve("c_tank","tank");
                         case artillery -> AiUnits.resolve("c_artillery","artillery");
                         case heavyTank -> AiUnits.resolve("c_heavyTank","heavyTank");
                         default -> t;

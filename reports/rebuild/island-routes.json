@@ -1,0 +1,124 @@
+{
+  "run": "island-stress-resolved-1",
+  "purpose": "diagnostic first available requested outcome per map",
+  "engine_unchanged": false,
+  "maps": [
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "match": 2,
+      "candidate_side": 0,
+      "seed": 653,
+      "label": "loss",
+      "income": 2.5,
+      "terrain": [
+        {
+          "side": 0,
+          "movement": "LAND",
+          "reachable_tiles_within_450_of_enemy_hq": 0
+        },
+        {
+          "side": 0,
+          "movement": "OVER_CLIFF",
+          "reachable_tiles_within_450_of_enemy_hq": 0
+        },
+        {
+          "side": 1,
+          "movement": "LAND",
+          "reachable_tiles_within_450_of_enemy_hq": 0
+        },
+        {
+          "side": 1,
+          "movement": "OVER_CLIFF",
+          "reachable_tiles_within_450_of_enemy_hq": 0
+        }
+      ],
+      "sample_ticks": 60
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "match": 14,
+      "candidate_side": 0,
+      "seed": 653,
+      "label": "loss",
+      "income": 2.5,
+      "terrain": [
+        {
+          "side": 0,
+          "movement": "LAND",
+          "reachable_tiles_within_450_of_enemy_hq": 1089,
+          "shortest_path_tiles": 266,
+          "first_arrival_x": 910.0,
+          "first_arrival_y": 750.0
+        },
+        {
+          "side": 0,
+          "movement": "OVER_CLIFF",
+          "reachable_tiles_within_450_of_enemy_hq": 1194,
+          "shortest_path_tiles": 262,
+          "first_arrival_x": 890.0,
+          "first_arrival_y": 770.0
+        },
+        {
+          "side": 1,
+          "movement": "LAND",
+          "reachable_tiles_within_450_of_enemy_hq": 1315,
+          "shortest_path_tiles": 266,
+          "first_arrival_x": 2610.0,
+          "first_arrival_y": 2830.0
+        },
+        {
+          "side": 1,
+          "movement": "OVER_CLIFF",
+          "reachable_tiles_within_450_of_enemy_hq": 1432,
+          "shortest_path_tiles": 262,
+          "first_arrival_x": 2610.0,
+          "first_arrival_y": 2830.0
+        }
+      ],
+      "sample_ticks": 60
+    },
+    {
+      "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+      "match": 26,
+      "candidate_side": 0,
+      "seed": 653,
+      "label": "loss",
+      "income": 2.5,
+      "terrain": [
+        {
+          "side": 0,
+          "movement": "LAND",
+          "reachable_tiles_within_450_of_enemy_hq": 1268,
+          "shortest_path_tiles": 43,
+          "first_arrival_x": 990.0,
+          "first_arrival_y": 810.0
+        },
+        {
+          "side": 0,
+          "movement": "OVER_CLIFF",
+          "reachable_tiles_within_450_of_enemy_hq": 1334,
+          "shortest_path_tiles": 43,
+          "first_arrival_x": 990.0,
+          "first_arrival_y": 810.0
+        },
+        {
+          "side": 1,
+          "movement": "LAND",
+          "reachable_tiles_within_450_of_enemy_hq": 1479,
+          "shortest_path_tiles": 43,
+          "first_arrival_x": 930.0,
+          "first_arrival_y": 1230.0
+        },
+        {
+          "side": 1,
+          "movement": "OVER_CLIFF",
+          "reachable_tiles_within_450_of_enemy_hq": 1525,
+          "shortest_path_tiles": 43,
+          "first_arrival_x": 930.0,
+          "first_arrival_y": 1230.0
+        }
+      ],
+      "sample_ticks": 60
+    }
+  ]
+}

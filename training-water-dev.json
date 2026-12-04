@@ -1,0 +1,9 @@
+{
+  "development": [
+    "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "maps/skirmish/[p2]Big Island (2p).tmx"
+  ],
+  "seeds": [61],
+  "holdout": ["maps/skirmish/[p2]Ice Island (2p).tmx"],
+  "holdout_seeds": [907, 991]
+}
