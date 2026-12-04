@@ -19,6 +19,14 @@ python play_local.py start --run practice-two-lines --policy arena-portfolio --i
 
 传 `--map` 时，整段地图名必须带引号。命令只安排本地试打房，不公开，不替你开局。
 
+要试本轮确实跑过的断岸图，可以用：
+
+```sh
+python play_local.py start --run practice-island --policy arena-portfolio-island-bridge --map "maps/skirmish/[p8]Random Islands (8p).tmx" --income 1.0
+```
+
+这张图的两出生位都只有一座陆路可达矿。若换图发现工人本来就能走到下一座矿，悬浮工程师版不会强制走昂贵的跨水科技路线。
+
 ## 建议先看这组同场对照
 
 [一盘普通拦截败局](../reports/rebuild/replays/portfolio-control-air-loss-0000.replay) 对 [一盘双产线胜局](../reports/rebuild/replays/portfolio-dual-line-air-win-0002.replay)。两者是同一图、同一种子、同收入与出生位。可用 `python arena_verify_published.py portfolio-dual-line-air-win-0002.replay` 校验归档文件；[完整得分与核验范围](../reports/rebuild/portfolio-summary.md) 比单盘演示更重要。
