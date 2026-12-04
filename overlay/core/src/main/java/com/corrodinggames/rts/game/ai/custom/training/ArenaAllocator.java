@@ -366,7 +366,7 @@ public final class ArenaAllocator implements AiStrategy {
         // Read the published room setting, not the opponent's economy.
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
         if (islandSupply!=null) {
-            if (airAlert) islandSupply.cancel(c.tick());
+            if (airAlert) islandSupply.abort(c);
             else if (islandSupply.spend(c,own,visible,extractor,incomeMultiplier)) {
                 nextSpend=c.tick()+35;
                 return;

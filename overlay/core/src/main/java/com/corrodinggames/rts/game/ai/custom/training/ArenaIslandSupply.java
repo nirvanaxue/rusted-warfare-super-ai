@@ -37,10 +37,18 @@ final class ArenaIslandSupply {
         return contacts.stream().anyMatch(e->e.canAttack() && distance(e.posX,e.posY,p)<radius);
     }
 
-    void cancel(int tick) {
+    private void cancel(int tick) {
         if(project==null) return;
         retryAfter.put(project.deposit,tick+1350);
         project=null;
+    }
+
+    void abort(AiContext c) {
+        if(project==null) return;
+        var worker=project.worker;
+        if(!worker.isDead && !worker.canNotBeGivenOrdersByPlayer() && worker.getCurrentWaypoint()!=null)
+            c.orders().stop(worker);
+        cancel(c.tick());
     }
 
     /** Return true only while this specific project owns the active spending decision. */
@@ -49,9 +57,10 @@ final class ArenaIslandSupply {
         if(tick<4200 || extractor==null) return false;
         if(own.stream().filter(u->u.r().p()).count()>=3) { cancel(tick); return false; }
         var home=new PointF(homeX,homeY);
-        if(enemyNear(home,contacts,405)) { cancel(tick); return false; }
-        if(project!=null && (project.worker.isDead || tick>=project.until || occupied(project.deposit,own)
-                || occupied(project.deposit,contacts) || enemyNear(project.deposit,contacts,285))) cancel(tick);
+        if(enemyNear(home,contacts,405)) { abort(c); return false; }
+        if(project!=null && (project.worker.isDead || occupied(project.deposit,own))) cancel(tick);
+        if(project!=null && (tick>=project.until || occupied(project.deposit,contacts)
+                || enemyNear(project.deposit,contacts,285))) abort(c);
         if(tick<next) return project!=null && c.credits()<extractor.c();
         next=tick+110;
         if(project==null) {
