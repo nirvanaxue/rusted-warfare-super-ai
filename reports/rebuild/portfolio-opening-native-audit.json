@@ -1,0 +1,328 @@
+{
+  "source": "native replay (600-tick stride) and accepted own command log",
+  "rows": [
+    {
+      "index": 0,
+      "side": 0,
+      "challenger": "arena-intercept",
+      "case": {
+        "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "portfolio_accepted": {},
+      "portfolio_first_air_command_ticks": {
+        "AIR": null,
+        "INTERCEPTOR": null
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 4200,
+        "first_own_air_production_sample": null,
+        "first_ready_own_air_factory_sample": null,
+        "first_ready_own_interceptor_sample": null,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 296.0,
+          "seen": 3,
+          "army_cost": 2100,
+          "ready_anti_air_types": {
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "side": 1,
+      "challenger": "arena-intercept",
+      "case": {
+        "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "portfolio_accepted": {},
+      "portfolio_first_air_command_ticks": {
+        "AIR": null,
+        "INTERCEPTOR": null
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 4200,
+        "first_own_air_production_sample": null,
+        "first_ready_own_air_factory_sample": null,
+        "first_ready_own_interceptor_sample": null,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 418.0,
+          "seen": 3,
+          "army_cost": 2800,
+          "ready_anti_air_types": {
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "side": 0,
+      "challenger": "arena-portfolio",
+      "case": {
+        "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "win",
+      "portfolio_accepted": {
+        "LAND": 1,
+        "ARMOR": 5,
+        "AIR": 1,
+        "INTERCEPTOR": 2,
+        "MINE": 1
+      },
+      "portfolio_first_air_command_ticks": {
+        "AIR": 1125,
+        "INTERCEPTOR": 2200
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 4200,
+        "first_own_air_production_sample": 1200,
+        "first_ready_own_air_factory_sample": 2400,
+        "first_ready_own_interceptor_sample": 3000,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 318.0,
+          "seen": 1,
+          "army_cost": 2950,
+          "ready_anti_air_types": {
+            "c_interceptor": 2,
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "side": 1,
+      "challenger": "arena-portfolio",
+      "case": {
+        "map": "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "win",
+      "portfolio_accepted": {
+        "LAND": 1,
+        "ARMOR": 5,
+        "AIR": 1,
+        "INTERCEPTOR": 2
+      },
+      "portfolio_first_air_command_ticks": {
+        "AIR": 1125,
+        "INTERCEPTOR": 2200
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 5400,
+        "first_own_air_production_sample": 1200,
+        "first_ready_own_air_factory_sample": 2400,
+        "first_ready_own_interceptor_sample": 3000,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 30.0,
+          "seen": 1,
+          "army_cost": 3650,
+          "ready_anti_air_types": {
+            "c_interceptor": 2,
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 12,
+      "side": 0,
+      "challenger": "arena-intercept",
+      "case": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "portfolio_accepted": {},
+      "portfolio_first_air_command_ticks": {
+        "AIR": null,
+        "INTERCEPTOR": null
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 4200,
+        "first_own_air_production_sample": null,
+        "first_ready_own_air_factory_sample": null,
+        "first_ready_own_interceptor_sample": null,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 356.0,
+          "seen": 3,
+          "army_cost": 2100,
+          "ready_anti_air_types": {
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 13,
+      "side": 1,
+      "challenger": "arena-intercept",
+      "case": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "portfolio_accepted": {},
+      "portfolio_first_air_command_ticks": {
+        "AIR": null,
+        "INTERCEPTOR": null
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 5400,
+        "first_own_air_production_sample": null,
+        "first_ready_own_air_factory_sample": null,
+        "first_ready_own_interceptor_sample": null,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 194.0,
+          "seen": 7,
+          "army_cost": 3150,
+          "ready_anti_air_types": {
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 14,
+      "side": 0,
+      "challenger": "arena-portfolio",
+      "case": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "portfolio_accepted": {
+        "LAND": 1,
+        "ARMOR": 5,
+        "AIR": 1,
+        "INTERCEPTOR": 2,
+        "MINE": 1
+      },
+      "portfolio_first_air_command_ticks": {
+        "AIR": 1125,
+        "INTERCEPTOR": 2175
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 7200,
+        "first_own_air_production_sample": 1200,
+        "first_ready_own_air_factory_sample": 2400,
+        "first_ready_own_interceptor_sample": 3000,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 216.0,
+          "seen": 6,
+          "army_cost": 5050,
+          "ready_anti_air_types": {
+            "c_interceptor": 2,
+            "commandCenter": 1
+          }
+        }
+      }
+    },
+    {
+      "index": 15,
+      "side": 1,
+      "challenger": "arena-portfolio",
+      "case": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "label": "win",
+      "portfolio_accepted": {
+        "LAND": 1,
+        "ARMOR": 8,
+        "AIR": 1,
+        "INTERCEPTOR": 2,
+        "MINE": 1
+      },
+      "portfolio_first_air_command_ticks": {
+        "AIR": 1125,
+        "INTERCEPTOR": 2200
+      },
+      "readiness_sample_ticks": {
+        "enemy_surface_air_threat_first_seen": 5400,
+        "first_own_air_production_sample": 1200,
+        "first_ready_own_air_factory_sample": 2400,
+        "first_ready_own_interceptor_sample": 3000,
+        "first_ready_own_land_factory_sample": 1200,
+        "seen_initial": {
+          "credits": 88.0,
+          "seen": 6,
+          "army_cost": 4000,
+          "ready_anti_air_types": {
+            "c_interceptor": 2,
+            "commandCenter": 1
+          }
+        }
+      }
+    }
+  ]
+}

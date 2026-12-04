@@ -1,0 +1,6 @@
+{
+  "development": ["maps/skirmish/[p6]Crossing (6p).tmx"],
+  "holdout": ["maps/skirmish/[p8]Interlocked Large (8p).tmx"],
+  "seeds": [1811, 1907],
+  "holdout_seeds": [2111]
+}

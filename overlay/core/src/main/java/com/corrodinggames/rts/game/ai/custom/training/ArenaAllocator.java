@@ -40,7 +40,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -56,7 +56,7 @@ public final class ArenaAllocator implements AiStrategy {
         mix = mode.equals("arena-mix");
         supply = mode.equals("arena-supply");
         antiAirBuilding = mode.equals("arena-flak");
-        openingPortfolio = mode.equals("arena-portfolio");
+        openingPortfolio = mode.startsWith("arena-portfolio");
         antiAirFlight = mode.startsWith("arena-intercept") || mode.startsWith("arena-escort") || openingPortfolio;
         antiAirScout = mode.equals("arena-scout-screen");
         resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo") || mode.equals("arena-amphibious") || antiAirFlight || antiAirBuilding || antiAirScout;
@@ -78,7 +78,7 @@ public final class ArenaAllocator implements AiStrategy {
         var home = own.stream().filter(u -> u.r() == UnitTypeEnum.commandCenter).findFirst()
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
-        if (mode.startsWith("arena-escort")) escort = new ArenaAirEscort(hx, hy);
+        if (mode.startsWith("arena-escort") || mode.equals("arena-portfolio-escort")) escort = new ArenaAirEscort(hx, hy);
         if (mode.startsWith("arena-cohort") || investor || recovery || beam) cohort = new ArenaCohort(hx, hy);
         if (mode.equals("arena-recon") || mode.equals("arena-tempo")) recon=new ArenaRecon(hx,hy);
         if (mode.equals("arena-tempo")) tempo=new ArenaTempo(hx,hy);
