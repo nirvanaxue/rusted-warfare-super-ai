@@ -1,0 +1,216 @@
+{
+  "candidate": "arena-scout-screen",
+  "baseline": "arena-amphibious",
+  "opponent": "impossible",
+  "paired_seat_transitions": {
+    "loss->win": 5,
+    "loss->loss": 7,
+    "win->loss": 3,
+    "loss->invalid": 1
+  },
+  "planned_blocks": 8,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 1,
+      "seed": 29,
+      "two_seats_complete": true,
+      "mean_delta": 0.5
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 1,
+      "seed": 73,
+      "two_seats_complete": true,
+      "mean_delta": 0.5
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 2.5,
+      "seed": 29,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 2.5,
+      "seed": 73,
+      "two_seats_complete": false,
+      "mean_delta": null
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 1,
+      "seed": 29,
+      "two_seats_complete": true,
+      "mean_delta": -0.5
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 1,
+      "seed": 73,
+      "two_seats_complete": true,
+      "mean_delta": -0.5
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 2.5,
+      "seed": 29,
+      "two_seats_complete": true,
+      "mean_delta": 1.0
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 2.5,
+      "seed": 73,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 1,
+      "seed": 29,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 1,
+      "seed": 29,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 1,
+      "seed": 73,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 1,
+      "seed": 73,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 2.5,
+      "seed": 29,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 2.5,
+      "seed": 29,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "loss",
+      "delta": -1
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 2.5,
+      "seed": 73,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "income": 2.5,
+      "seed": 73,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "invalid",
+      "delta": null
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 1,
+      "seed": 29,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 1,
+      "seed": 29,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "loss",
+      "delta": -1
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 1,
+      "seed": 73,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "loss",
+      "delta": -1
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 1,
+      "seed": 73,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 2.5,
+      "seed": 29,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 2.5,
+      "seed": 29,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 2.5,
+      "seed": 73,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "income": 2.5,
+      "seed": 73,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    }
+  ]
+}

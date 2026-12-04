@@ -1,0 +1,368 @@
+[
+  {
+    "match": 0,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      86100,
+      "scout",
+      10
+    ],
+    "accepted_orders": {
+      "scout": 8
+    }
+  },
+  {
+    "match": 1,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 2,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      9000,
+      "scout",
+      2
+    ],
+    "accepted_orders": {
+      "scout": 11
+    }
+  },
+  {
+    "match": 3,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      11400,
+      "scout",
+      1
+    ],
+    "accepted_orders": {
+      "scout": 3
+    }
+  },
+  {
+    "match": 4,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 5,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 6,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      9000,
+      "scout",
+      5
+    ],
+    "accepted_orders": {
+      "scout": 62
+    }
+  },
+  {
+    "match": 7,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      10150,
+      "scout",
+      1
+    ],
+    "accepted_orders": {
+      "scout": 15
+    }
+  },
+  {
+    "match": 8,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 9,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 10,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      9025,
+      "scout",
+      1
+    ],
+    "accepted_orders": {
+      "scout": 2
+    }
+  },
+  {
+    "match": 11,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 29,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      10800,
+      "scout",
+      1
+    ],
+    "accepted_orders": {
+      "scout": 2
+    }
+  },
+  {
+    "match": 12,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 13,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 14,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "arena-scout-screen",
+        "impossible"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      10025,
+      "scout",
+      2
+    ],
+    "accepted_orders": {
+      "scout": 4
+    }
+  },
+  {
+    "match": 15,
+    "policy": "arena-scout-screen",
+    "case": {
+      "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+      "policies": [
+        "impossible",
+        "arena-scout-screen"
+      ],
+      "seed": 73,
+      "seconds": null,
+      "wall_seconds": 115,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "invalid",
+    "log_present": true,
+    "first_accepted_order": [
+      10125,
+      "scout",
+      1
+    ],
+    "accepted_orders": {
+      "scout": 3
+    }
+  }
+]

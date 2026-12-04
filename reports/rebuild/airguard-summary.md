@@ -13,3 +13,9 @@
 - [预登记规则](../../docs/AIRGUARD-EVALUATION.md)
 - [开发逐局](airguard-dev-games.json) · [新种子逐局](airguard-fresh-games.json)
 - [拦截逐条件](intercept-73-contrast.json) · [静态逐条件](flak-73-contrast.json) · [下单明细](airguard-73-intents.json)
+
+## 第三条供给链：现有陆厂出兼容侦察兵
+
+不新建机场，保持原有开局，在能看见对地敌机时才从现有陆厂有限补原生 HOVER 侦察车。使用两组已经用过的开发种子，不算独立留出。Seed29 **4胜4负**、seed73 **1胜6负1无终局**。总共五个负转胜、三个胜转负、一个负转未决；尤其 Hills 的 1× 两种子各出现一次退步，不能晋升。Fire Bridge 1× 两种子各翻一局，仍须确认在实际触发后发生。
+
+[逐局结果](scout-screen-games.json) · [逐条件对照](scout-screen-contrast.json) · [下单明细](scout-screen-intents.json)。最后一局墙钟未完成，不能记输赢。样本里也有赢局没有侦察车下单，不把整个比分归因于单一动作。
