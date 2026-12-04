@@ -1,0 +1,1156 @@
+{
+  "head": "9206276b098d127c938e22aec12c3af30f37be1c",
+  "engine": "95eeee52219e6664c04ee1ddb205b881c61d007a3d5fd74007258bfeab2967f2",
+  "engine_source_attestation": {
+    "engine": "95eeee52219e6664c04ee1ddb205b881c61d007a3d5fd74007258bfeab2967f2",
+    "applied_overlay": {
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/AirCover.java": "b5648b1c062dee07f5e9cbc29c95f03be16c8af0e405c2981451b99f22b1a028",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaAirEscort.java": "fc833395a22d5daae31684289a3f243eacd48f1979346f29aff63e71ac9726ef",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaAllocator.java": "b77bfb0530c3c451f953d73a39ba1047e6acf9143ee72c7fec98bc1e40443da8",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaCohort.java": "d6419927186194516dc19a449969181ae0dfa89958fc37d8cdcc3fdfa3e728ed",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaIslandBridge.java": "c7bc6b01f5619e087d57c7e08363442af9b86ec3d182acb612f92516523a5df4",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaIslandSupply.java": "f55bc9cabe4d0ccb91de1dc5d1f6174d59109c9855e429a422ce9c0f7c574fdc",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaMobility.java": "05946c1b020b882ac91327571b0813501cf6bd288a0a0d98c7d1c19422765627",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaOpeningPortfolio.java": "dc2cf9b9bfe66bf34e1c720a237416f365c367242f98be404c9d0b4d98771610",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaOpeningSearch.java": "d71f8da7a42bcf13f111ec6f6fdd6f2da8ef10bc6cd5aea04d64a8b34ba2c6d6",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaRecon.java": "312061bd53dc4b55b7648c072f5ceca660fd07109dc2bbfafcf4a64dca0a0b59",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaTempo.java": "1ea490e8c1279790dae301c8f013a9c956e6ecb22624b4157a80d283db14ec4b",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CombatMatchup.java": "8dfe757a4658cdf9362a4f1e266c72b36ec3d13b5a83a335a58adfcbbceb41cd",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CombinedArmsProduction.java": "3eb08ea6e4b1769d9ae3ec313ae49a65b54c16509f7cf160ce5458cc9f205a1b",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CombinedArmsTactics.java": "b42ef5257b988eaf92837cf8cb20c6e796d2cea138cd17476d47a69a94b003d8",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/FieldService.java": "b164c00a0c50639d10021a9778f8d4d8cce90e42884d5ba33070372bfcdfa3dc",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ForwardClaim.java": "0e15b9d018b687166f7f39c93cb5f8b78c6c3ba1e52352b08780e98238bf8ce3",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LandBreach.java": "143b5f25893de1de77c91fc69164d59aa3390806cfe0910b6af6c667072a7d4a",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LandNavigation.java": "289f28bc0fff96cb7a229c5f8cfe923afc305d2ea3fee5fd71e01752d98e2654",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LandSurvey.java": "c57dc75f9fb1c918e3d523e67902086f3c1c2381c39c73bf4d729f0296705228",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LaserStandoff.java": "7726a21615f0965a6ce83f0164de9d171a64d46b063eb59fcab5d8f86a5e5061",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechAdvance.java": "53696bc1ae126d068ad20169b6beb1f90f8d45aa702ad48e17c9f6dbdb0baa8d",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechFactoryAssignment.java": "1051ab967b3ee7e722cbe743723ce5468e28de8459829479677c2cebc48534b8",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechOpeningAudit.java": "de07dc5512173541b17bfd52c1e061ed27bcb0c9993b653a73559bb15c44f0ec",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechPlaybook.java": "1c41cdea1d13ef1ac0d70f82bf00ef75bc6bf70364360888babac4eff3b22fe2",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechPlaybookCombat.java": "33c500ba224cfbfccb35d7b5e32c3fdd39fe32bd733b8af36f954080799fad4a",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/SiegeEscort.java": "638d262062badafdd7364f6c99ccde47c16da2ec55e3f2930efb05959e5a2481",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/TrainingStrategy.java": "5d1e43c38abcd0dc974ea3e8655e69029c5ef5ada453f448de8361839dc2342c",
+      "desktop/src/main/kotlin/io/github/rwx/LocalPlayMain.kt": "5edbe0d4f31e07e3d2f540b7d6d63653e47594c622aa93189287d714d28d1f96",
+      "desktop/src/main/kotlin/io/github/rwx/headless/AirOutcomeAudit.kt": "1806a563b4aadac2f390477911f81c90680d8df823b8759eabf94f4f473d3cbe",
+      "desktop/src/main/kotlin/io/github/rwx/headless/AirTimingAudit.kt": "c252aaea2078c3a9caaa3d1eb6ca7e239d37ca7eee4d05e54d477a5b9845ea2f",
+      "desktop/src/main/kotlin/io/github/rwx/headless/ApproachReplayAudit.kt": "9b841a4a39e1bbc51b9d16dd85f17b986d45d610fbc396330e853e443fd2b235",
+      "desktop/src/main/kotlin/io/github/rwx/headless/MineVisionAudit.kt": "07df9d9623ecdea53380e69e838ff38cb47a463b4f7c699f695e58367365020c",
+      "desktop/src/main/kotlin/io/github/rwx/headless/ProgressAudit.kt": "89fc520dafb9e2695ab90318b51223fa8f55ba20ad561e9c4bf083a407821619",
+      "desktop/src/main/kotlin/io/github/rwx/headless/RoleFixture.kt": "d270b39fa60176aade9a02e18c62426aa0487060ac6355523a0e87ec4c504622",
+      "desktop/src/main/kotlin/io/github/rwx/headless/SiegeReplayAudit.kt": "1d8e71915b944f61dbf7cabe7f4fbff6ce7d99f6cf22c0532283e72661a49a4e",
+      "desktop/src/main/kotlin/io/github/rwx/headless/TrainingMain.kt": "d24368da08b8846e321aa13df1d6ffc254975d8b569133f6d6939d33e87f4ebf"
+    },
+    "native_registry_sha256": "a77a9215cc20138f7a8f2df8016bed5bb069686ad7299cdfeb1fbf93d7c9096c"
+  },
+  "config_sha256": "d874b8154551f6558d2effa49392664bb8f3fc46f32f865102831ddf7e6555b6",
+  "split": "development",
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "harness_sha256": "5d388bd600bce6c82e894677a665c363f86ae4872a3659cdbc5fac11d037c46e",
+  "interleave": false,
+  "balanced_prefix": true,
+  "summary": [
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+loss": 1,
+        "loss+win": 3
+      },
+      "win": 3,
+      "loss": 5,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+loss": 2,
+        "loss+win": 2
+      },
+      "win": 2,
+      "loss": 6,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "arena-portfolio-island",
+          "impossible"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 133729,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          18,
+          117
+        ],
+        "end_units": [
+          0,
+          117
+        ],
+        "minute_eight_units": [
+          5,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          514.0,
+          2004.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 17.03
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "7f09f6db890a8d7eacb159edfb9e48b9a3a9523dff1f9debc12d8bfe52a6a2a9",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 75935,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          15,
+          57
+        ],
+        "end_units": [
+          2,
+          57
+        ],
+        "minute_eight_units": [
+          6,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          283.0,
+          108.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 11.16
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "c04f9162b2c954482576faa786bf5b998a93660a8123b3a65b5e165d84eb34a8",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "arena-portfolio-island-bridge",
+          "impossible"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 42265,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          16
+        ],
+        "end_units": [
+          18,
+          0
+        ],
+        "minute_eight_units": [
+          24,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          315.0,
+          155.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.03
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "9d5cdc173647ac71f9ceb07dc75fee6b16783bbacf6d4628fed4859a986cd608",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island-bridge"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 134973,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          129,
+          44
+        ],
+        "end_units": [
+          129,
+          0
+        ],
+        "minute_eight_units": [
+          13,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2240.5,
+          413.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 18.13
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "cebee681b5905c4af596b0e85a83e9c20c5674e01c19572d78d2df9b4de78cb1",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "arena-portfolio-island",
+          "impossible"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 116636,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          50,
+          19
+        ],
+        "end_units": [
+          42,
+          1
+        ],
+        "minute_eight_units": [
+          17,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          373.5,
+          234.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 13.24
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "b75a44cb4ba8a813c7efd159e814dc07a292a7e91173ed120074503291ee17fb",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 179985,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          54,
+          29
+        ],
+        "end_units": [
+          54,
+          0
+        ],
+        "minute_eight_units": [
+          6,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          709.0,
+          1764.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 14.37
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "5c1c20169f51dc5874fb184874d6347498e469f46eed8c19c7b3e9e400be976d",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "arena-portfolio-island-bridge",
+          "impossible"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 271768,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          90
+        ],
+        "end_units": [
+          0,
+          90
+        ],
+        "minute_eight_units": [
+          8,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          120.5,
+          2392.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 18.05
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "68f1f5744df6f77819aecac206ef0c1c0ecd6678a967497fdd30af07457ac76c",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island-bridge"
+        ],
+        "seed": 2511,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2511,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 114678,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          103,
+          18
+        ],
+        "end_units": [
+          104,
+          2
+        ],
+        "minute_eight_units": [
+          7,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1991.5,
+          432.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 13.36
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "9aa9015d552910db85e949a1e9b4833901d61540f48cd447cf0820644090edd4",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "arena-portfolio-island",
+          "impossible"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 169039,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          133
+        ],
+        "end_units": [
+          2,
+          134
+        ],
+        "minute_eight_units": [
+          21,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          430.0,
+          1079.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 20.39
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "867987d69b8ecba6177128087aa2234ffa8b72cc355274ede3e08d444e8b0681",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 128989,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          125,
+          17
+        ],
+        "end_units": [
+          124,
+          0
+        ],
+        "minute_eight_units": [
+          8,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2411.0,
+          294.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.86
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "f6f710a1d5223401da96395e9f24b1007b5cf8fc32a83805468b9eceaea9b3bd",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "arena-portfolio-island-bridge",
+          "impossible"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 112841,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          74,
+          19
+        ],
+        "end_units": [
+          74,
+          0
+        ],
+        "minute_eight_units": [
+          11,
+          18
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          109.0,
+          363.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 11.19
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "51c6e8358d0ee11e7337d85629365f6f2052646bc27c22b27dd5e6a398ab9ed1",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island-bridge"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 253938,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          126,
+          30
+        ],
+        "end_units": [
+          126,
+          0
+        ],
+        "minute_eight_units": [
+          5,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1428.5,
+          492.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 18.29
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "5bacfc4967fd0a92aeef4e8d6e0355fef2792994471253cd46b04aeb2cf6f568",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "arena-portfolio-island",
+          "impossible"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 344500,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          34,
+          101
+        ],
+        "end_units": [
+          1,
+          101
+        ],
+        "minute_eight_units": [
+          22,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          364.5,
+          1121.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 21.69
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "9fb84d3b986c9ccf6bce863fd4431de27ca4545aa02774c4006a7cb0202e4633",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 58621,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          18,
+          22
+        ],
+        "end_units": [
+          0,
+          13
+        ],
+        "minute_eight_units": [
+          14,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1052.5,
+          461.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.25
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "5e078a1421439b9a98badb08b82ab4abcba2a131b82a588f26dd8b8ff682c397",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "arena-portfolio-island-bridge",
+          "impossible"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 147358,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          79
+        ],
+        "end_units": [
+          1,
+          73
+        ],
+        "minute_eight_units": [
+          8,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          516.5,
+          1437.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.0
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "75d964c14f7a6cf3ce6b2b093eae84a903ca80462658a9a94cef5f3daba8227c",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-island-bridge",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-island-bridge"
+        ],
+        "seed": 2531,
+        "seconds": null,
+        "wall_seconds": 125,
+        "peace_seconds": 0,
+        "progress_audit": true
+      },
+      "result": {
+        "seed": 2531,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 127768,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          76,
+          21
+        ],
+        "end_units": [
+          76,
+          1
+        ],
+        "minute_eight_units": [
+          6,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1956.0,
+          285.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 11.1
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 125,
+      "replay_sha256": "ea4ee9a0e2aa85f9efde0110f5b15a8d28ca17cfee5e0da52dcfa6c10f7dc29b",
+      "label": "loss"
+    }
+  ]
+}

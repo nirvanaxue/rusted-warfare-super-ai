@@ -1,0 +1,115 @@
+{
+  "candidate": "arena-portfolio-island-bridge",
+  "baseline": "arena-portfolio-island",
+  "opponent": "impossible",
+  "paired_seat_transitions": {
+    "loss->win": 2,
+    "win->loss": 3,
+    "loss->loss": 3
+  },
+  "planned_blocks": 4,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    },
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2531,
+      "two_seats_complete": true,
+      "mean_delta": 0.5
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "two_seats_complete": true,
+      "mean_delta": -0.5
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2531,
+      "two_seats_complete": true,
+      "mean_delta": -0.5
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "loss",
+      "delta": -1
+    },
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2531,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2531,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "loss",
+      "delta": -1
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2531,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2531,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "loss",
+      "delta": -1
+    }
+  ]
+}
