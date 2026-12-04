@@ -414,6 +414,8 @@ object TrainingMain {
                             put("y", unit.posY)
                             put("hp", unit.currentHealth)
                             put("max_hp", unit.maxHealth)
+                            put("movement_type", unit.movementType.name)
+                            put("over_water", unit.isOverWater())
                             unit.attackTarget?.let { target ->
                                 if (!target.isDead && opponent != null && target.d(opponent) && !target.t()) {
                                     put("visible_combat_target", target.objectId)

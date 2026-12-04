@@ -32,8 +32,8 @@ internal class ApproachReplayAudit(private val engine: GameEngine) {
         for (side in 0..1) {
             val (fromX, fromY) = spawn[side]
             val (toX, toY) = spawn[1 - side]
-            for (kind in listOf(UnitMovementType.LAND, UnitMovementType.OVER_CLIFF)) {
-                val map = checkNotNull(AiMapGraph.of(kind))
+            for (kind in listOf(UnitMovementType.LAND, UnitMovementType.OVER_CLIFF, UnitMovementType.HOVER)) {
+                val map = AiMapGraph.of(kind) ?: continue
                 val tileX = AiMapGraph.worldToTileX(fromX)
                 val tileY = AiMapGraph.worldToTileY(fromY)
                 val source = (-3..3).flatMap { dx -> (-3..3).map { dy -> (tileX + dx) to (tileY + dy) } }

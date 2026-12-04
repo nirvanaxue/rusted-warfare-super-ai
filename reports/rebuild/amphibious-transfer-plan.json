@@ -1,0 +1,536 @@
+{
+  "head": "b467c06cf436460e9c9f63cfed9d2ea4870fcaf4",
+  "engine": "a01e916c52860f6a35f6716be89730559a4f31deea8bb0e18d406ec409ccafd9",
+  "config_sha256": "458be817603e83d8ed51f0fc8ec9d52c4d8fbbe384fcf41129a89ec7716b7401",
+  "split": "holdout",
+  "plan": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    }
+  ]
+}
