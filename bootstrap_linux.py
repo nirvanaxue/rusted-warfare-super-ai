@@ -13,7 +13,7 @@ import tempfile
 from urllib.parse import urlsplit
 from urllib.request import getproxies
 
-from arena import ROOT, coordinator_lock, read
+from arena import ROOT, coordinator_lock, engine_fingerprint, read, write
 
 
 LOCAL = ROOT / ".local"
@@ -132,6 +132,14 @@ def build(offline, skip_build):
         if skip_build:
             return
         shutil.copytree(ROOT / "overlay", source, dirs_exist_ok=True)
+        applied_overlay = {}
+        # Hash what is now installed in the native tree, not the Git HEAD
+        # someone might advance while Gradle compiles.
+        overlays=ROOT / "overlay"
+        for file in sorted(overlays.rglob("*")):
+            if file.is_file():
+                relative=file.relative_to(overlays).as_posix()
+                applied_overlay[relative]=hashlib.sha256((source/relative).read_bytes()).hexdigest()
         catalog = source / CATALOG
         content = catalog.read_text(encoding="utf-8")
         if ENTRY not in content:
@@ -150,6 +158,8 @@ def build(offline, skip_build):
         subprocess.run([str(gradle), "--no-daemon", "--console=plain", "--max-workers=2",
                         "-Pkotlin.compiler.execution.strategy=in-process", *flags,
                         ":desktop:headlessDist"], cwd=source, env=environment, check=True)
+        write(LOCAL/"engine-build-source.json", {"engine":engine_fingerprint(), "applied_overlay":applied_overlay,
+                                                   "native_registry_sha256":hashlib.sha256(catalog.read_bytes()).hexdigest()})
 
 
 def main():

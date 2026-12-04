@@ -253,7 +253,12 @@ def main():
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=arena.ROOT, text=True).strip()
         with opt.config.open("rb") as cfg_file:
             config_hash = hashlib.file_digest(cfg_file,"sha256").hexdigest()
-        manifest = {"head": head, "engine": arena.engine_fingerprint(), "config_sha256": config_hash,
+        engine=arena.engine_fingerprint()
+        stamp_path=arena.ROOT/".local"/"engine-build-source.json"
+        stamp=arena.read(stamp_path) if stamp_path.is_file() else None
+        if stamp and stamp.get("engine")!=engine:
+            stamp=None
+        manifest = {"head": head, "engine": engine, "engine_source_attestation":stamp, "config_sha256": config_hash,
                     "split": opt.split, "plan": plan, "project_deadline": opt.deadline,
                     "harness_sha256": execution_fingerprint(), "interleave": opt.interleave}
         done = {}
