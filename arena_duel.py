@@ -118,19 +118,21 @@ def main():
                       seeds, opt.seconds, opt.wall_seconds))
     if not plan:
         parser.error("no eligible pairs")
-    directory = (arena.RUNS / opt.run).resolve()
-    directory.mkdir(parents=True, exist_ok=False)
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=arena.ROOT, text=True).strip()
-    manifest = {"head": head, "engine": arena.engine_fingerprint(), "split": opt.split, "plan": plan}
-    arena.write(directory / "duel-plan.json", manifest)
-    with ThreadPoolExecutor(max_workers=opt.workers) as pool:
-        fs = [pool.submit(execute, directory / f"match-{i:04d}", entry) for i, entry in enumerate(plan)]
-        rows = [f.result() for f in fs]
-    evidence = {**manifest, "plan": None, "summary": summarize(rows), "matches": rows}
-    evidence.pop("plan")
-    arena.write(directory / "duel-results.json", evidence)
-    print(json.dumps(evidence["summary"], ensure_ascii=False))
-    return int(any(row["label"] == "invalid" for row in rows))
+    # Same .local lock as the build; no rebuild can replace JARs during a batch.
+    with arena.coordinator_lock(arena.ROOT / ".local"):
+        directory = (arena.RUNS / opt.run).resolve()
+        directory.mkdir(parents=True, exist_ok=False)
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=arena.ROOT, text=True).strip()
+        manifest = {"head": head, "engine": arena.engine_fingerprint(), "split": opt.split, "plan": plan}
+        arena.write(directory / "duel-plan.json", manifest)
+        with ThreadPoolExecutor(max_workers=opt.workers) as pool:
+            fs = [pool.submit(execute, directory / f"match-{i:04d}", entry) for i, entry in enumerate(plan)]
+            rows = [f.result() for f in fs]
+        evidence = {**manifest, "plan": None, "summary": summarize(rows), "matches": rows}
+        evidence.pop("plan")
+        arena.write(directory / "duel-results.json", evidence)
+        print(json.dumps(evidence["summary"], ensure_ascii=False))
+        return int(any(row["label"] == "invalid" for row in rows))
 
 
 if __name__ == "__main__":
