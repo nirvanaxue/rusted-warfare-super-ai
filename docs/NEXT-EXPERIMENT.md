@@ -14,3 +14,10 @@
 2. `air-escort-controlled-gated`：原生对称夹具，必须先编译带诊断门的树，再运行 `arena_air_contact_lab.py`。首次入口拒绝已单独记录，不算胜负。选四组经过校验的真实伤害与归因移除，不用时窗判胜。
 3. `airguard-transfer-native`：按已经提交的 [独立验证协议](AIRGUARD-EVALUATION.md) 跑两张未使用地图和不同的对手，不动原先学到的候选逻辑。如果活动在第一轮里停到一半，记无判定而不是算负。
 4. 仍有时间且结果有信号再继续；首选从最难对手的真实回放判断是早期经济、夺取空间还是反应来不及，再构造最小验证。不靠重复调权堆漂亮胜率。运行到指定时点停，保留原冠军和历史标签。
+
+## 双产线以后
+
+- 已完成的是双产线 vs 普通拦截的开发和独立迁移。两个证据集、可浏览的原生胜负回放在 [新开局总览](../reports/rebuild/portfolio-summary.md)。抗空袭可推荐研究试用；对最强原版行为没有净提高，不能替换历史默认。
+- 目前首先完成 `portfolio-escort-transfer`（Interlocked Large / Enclosed Island，2111、两倍率、空气/快攻/原版行为，48局）。其 JAR 指纹与当时实际装入的 overlay 已通过[独立核对](../reports/rebuild/portfolio-escort-transfer-build.json)，不能把以后增加的海岛代码当成这个冻结评测的一部分。
+- 接着才构建 `arena-portfolio-island`，跑 `island-supply-dev`（Shore to Shore / Isle Ring，1×、2243/2297、对 rush 换位，16局，裁判打开进程观察）。归档 [独立矿位预算](ISLAND-SUPPLY.md) 的实际矿井完工数与相同条件终局，不因看到了新工人订单而称成功。用 `arena_expansion_report.py` 生成已完成矿井的指标。
+- 如岸边矿位方案不起效，先区分「从未找到现有工人能走的矿」「有路线但命令失败」「矿成了但仍然接敌困难」。成本较高的悬浮工程师与舰/机运输只作后续假设，尚未跑实测。项目截止前只推进有明确可验证目标的工作。
