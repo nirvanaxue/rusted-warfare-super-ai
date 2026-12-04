@@ -16,6 +16,13 @@ MAPS = [
     "maps/skirmish/[p8]Many Islands (8p).tmx",
     "maps/skirmish/[p8]Random Islands (8p).tmx",
 ]
+REGRESSION_MAPS = [
+    "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+    "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+    "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+    "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+    "maps/skirmish/[p2]Lake (2p).tmx",
+]
 PATTERN = re.compile(r"RWAI_MOBILITY team=(\d+) land=(\d+) hover=(\d+) sites=(\d+) prefer=(\w+)")
 
 
@@ -36,14 +43,16 @@ def measure(root, idx, name):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",required=True)
+    p.add_argument("--family",choices=("fresh","regression"),default="fresh")
     a=p.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+",a.run):p.error("unsafe run name")
     out=(arena.RUNS/a.run).resolve()
     out.mkdir(parents=True,exist_ok=False)
     with arena.coordinator_lock(arena.ROOT/".local"):
         with ThreadPoolExecutor(max_workers=3) as pool:
-            rows=list(pool.map(lambda row:measure(out,*row),enumerate(MAPS)))
-        report={"not_a_match_result":True,"seed":1231,"seconds":2,"engine":arena.engine_fingerprint(),
+            maps=REGRESSION_MAPS if a.family=="regression" else MAPS
+            rows=list(pool.map(lambda row:measure(out,*row),enumerate(maps)))
+        report={"not_a_match_result":True,"family":a.family,"seed":1231,"seconds":2,"engine":arena.engine_fingerprint(),
                 "maps":rows}
         arena.write(out/"census.json",report)
     print(json.dumps(report,ensure_ascii=False,indent=2))

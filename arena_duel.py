@@ -5,11 +5,13 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
+from datetime import datetime
 import json
 import math
 from pathlib import Path
 import re
 import subprocess
+import time
 
 import arena
 
@@ -76,9 +78,22 @@ def verification_detail(directory, result, verified):
     return {"state":"checksum_divergence" if mismatch else "native_reader_rejected"}
 
 
-def execute(directory, entry):
+def remaining_wall_budget(spec, deadline, now=None):
+    if deadline is None:
+        return spec["wall_seconds"]
+    left=deadline-(time.time() if now is None else now)
+    return min(spec["wall_seconds"],max(0,left))
+
+
+def execute(directory, entry, deadline=None):
     spec = entry["spec"]
-    result = arena.run_match(spec, directory)
+    budget=remaining_wall_budget(spec,deadline)
+    if budget<2:
+        return {**entry,"result":{"status":"not_started","reason":"project cutoff before match start"},
+                "verified_replay":False,"engine_contract":False,"replay_sha256":None,
+                "replay_verification_detail":{"state":"not_started_before_cutoff"},
+                "actual_wall_guard_seconds":0,"label":"invalid"}
+    result = arena.run_match({**spec,"wall_seconds":budget}, directory)
     verified = False
     digest = None
     contract = check_engine_contract(spec, result)
@@ -91,6 +106,7 @@ def execute(directory, entry):
             result["replay_error"] = str(exc)
     return {**entry, "result": result, "verified_replay": verified, "engine_contract": contract,
             "replay_verification_detail": verification_detail(directory,result,verified),
+            "actual_wall_guard_seconds":budget,
             "replay_sha256": digest, "label": classify(result, entry["side"], verified and contract)}
 
 
@@ -129,8 +145,21 @@ def main():
     parser.add_argument("--seed", action="append", type=int)
     parser.add_argument("--seconds", type=int, help="Diagnostic cap; omit for native verdicts")
     parser.add_argument("--wall-seconds", type=int, default=300)
+    parser.add_argument("--deadline",help="Optional timezone-qualified absolute cutoff for simulation, not game scoring")
     parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
     opt = parser.parse_args()
+    deadline=None
+    if opt.deadline:
+        try:
+            absolute=datetime.fromisoformat(opt.deadline.replace("Z","+00:00"))
+            if not absolute.utcoffset() is None:
+                deadline=absolute.timestamp()
+            else:
+                raise ValueError("timezone needed")
+        except ValueError:
+            parser.error("--deadline requires ISO-8601 with a timezone")
+        if deadline <= time.time():
+            parser.error("--deadline has already passed")
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", opt.run):
         parser.error("unsafe run name")
     if opt.wall_seconds <= 0 or (opt.seconds is not None and not 0 < opt.seconds <= 7200):
@@ -163,10 +192,10 @@ def main():
         with opt.config.open("rb") as cfg_file:
             config_hash = hashlib.file_digest(cfg_file,"sha256").hexdigest()
         manifest = {"head": head, "engine": arena.engine_fingerprint(), "config_sha256": config_hash,
-                    "split": opt.split, "plan": plan}
+                    "split": opt.split, "plan": plan, "project_deadline": opt.deadline}
         arena.write(directory / "duel-plan.json", manifest)
         with ThreadPoolExecutor(max_workers=opt.workers) as pool:
-            fs = {pool.submit(execute, directory / f"match-{i:04d}", entry): i
+            fs = {pool.submit(execute, directory / f"match-{i:04d}", entry, deadline): i
                   for i, entry in enumerate(plan)}
             done = {}
             for f in as_completed(fs):
