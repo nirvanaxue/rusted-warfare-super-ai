@@ -54,7 +54,7 @@ def paths():
     return sdk, libraries
 
 
-def launch_arguments(directory, *, income=1):
+def launch_arguments(directory, *, income=1, progress=False):
     sdk, libraries = paths()
     source = libraries.parents[3]
     isolated_home = []
@@ -69,7 +69,7 @@ def launch_arguments(directory, *, income=1):
         str(sdk), "-Xms128m", "-Xmx768m", "-Dfile.encoding=UTF-8",
         "-Djava.awt.headless=true", f"-Dlaunch.dir={directory}", *isolated_home,
         f"-Drwx.assetsDir={source / 'assets'}",
-        f"-Drwai.roomIncome={income}",
+        f"-Drwai.roomIncome={income}", *([] if not progress else ["-Drwai.auditProgress=true"]),
         "-cp", str(libraries / "*"), "io.github.rwx.headless.TrainingMain",
     ]
 
@@ -92,7 +92,7 @@ def run_match(spec, directory):
     engine_result = directory / "engine.json"
     engine_result.unlink(missing_ok=True)
     command = [
-        *launch_arguments(directory, income=spec.get("income", 1)),
+        *launch_arguments(directory, income=spec.get("income", 1), progress=spec.get("progress_audit",False)),
         spec["map"], *spec["policies"], str(spec["seed"]), str(spec["seconds"] if spec["seconds"] is not None else 0),
         str(spec.get("peace_seconds", 0)),
     ]

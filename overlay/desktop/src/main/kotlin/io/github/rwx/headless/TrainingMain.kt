@@ -144,6 +144,10 @@ object TrainingMain {
         val startCredits = teams.map { it.credits }
         val startingVisibleEnemies = teams.map { AiContext(it).visibleEnemies().size }
         val peaks = startUnits.toMutableList()
+        val progressAudit = if (java.lang.Boolean.getBoolean("rwai.auditProgress")) {
+            ProgressAudit(File(System.getProperty("launch.dir"), "native-progress.jsonl"),teams)
+        } else null
+        progressAudit?.sample(engine.currentTick)
         var teamAtMinuteEight: List<Int>? = null
         var idle = 0
         val deadline = if (seconds == 0) null else seconds * 60
@@ -152,6 +156,8 @@ object TrainingMain {
             session.step()
             idle = if (engine.currentTick == previous) idle + 1 else 0
             check(idle < 3_600) { "Simulation stopped advancing at tick ${engine.currentTick}" }
+            if (progressAudit != null && engine.currentTick != previous && engine.currentTick % 3600 == 0)
+                progressAudit.sample(engine.currentTick)
             if (engine.currentTick % 120 == 0) {
                 teams.forEachIndexed { index, team ->
                     peaks[index] = maxOf(peaks[index], team.getTeamUnitCountInt())

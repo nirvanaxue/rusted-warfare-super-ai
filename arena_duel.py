@@ -200,6 +200,7 @@ def main():
     parser.add_argument("--wall-seconds", type=int, default=300)
     parser.add_argument("--deadline",help="Optional timezone-qualified absolute cutoff for simulation, not game scoring")
     parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
+    parser.add_argument("--progress-audit", action="store_true", help="Log read-only native snapshots before an external cutoff")
     parser.add_argument("--interleave", action="store_true", help="Compare arms within each condition before starting the next")
     parser.add_argument("--resume", action="store_true", help="Resume an interrupted run with the exact plan, engine and harness")
     opt = parser.parse_args()
@@ -241,6 +242,9 @@ def main():
         parser.error("no eligible pairs")
     if opt.interleave:
         plan = interleave_conditions(plan)
+    if opt.progress_audit:
+        for entry in plan:
+            entry["spec"]["progress_audit"]=True
     # Same .local lock as the build; no rebuild can replace JARs during a batch.
     with arena.coordinator_lock(arena.ROOT / ".local"):
         directory = (arena.RUNS / opt.run).resolve()
