@@ -31,3 +31,7 @@
       --pairs 8 --deadline <本次试验带时区的结束点>
 
 每格先换位一次，再根据前面输在谁手里选下一对。见 [联赛口径](LEAGUE.md)。首次试运行等原生对照落地后再把状态写成已验证。
+
+## 正式候选的信息边界
+
+锁定 RWX 的 AiContext.visibleEnemies 用作用侧的雾过滤，不取人类当前视角。AiContext.canReach 到原生 AIController.isPathPossibleBetweenPoints，再读 PathCostMap.g；该连通分组由仅基于地图图层的 PathCostMap.d 静态代价生成，与动态建筑占用层 PathCostMap.e 分离。建造前另要求当前队伍能看见目标周围足迹范围，再走原生命令。后验的两个 ReplayAudit 读取全局属于独立复盘，不在任何正式候选回调中运行。上面是针对这些代码路径的源码审计，不等于证明原版引擎所有间接可观察量都没有信息泄露。
