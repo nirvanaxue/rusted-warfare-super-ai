@@ -27,6 +27,7 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaRecon recon;
     private ArenaTempo tempo;
     private ArenaAirEscort escort;
+    private ArenaIslandSupply islandSupply;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
     private boolean antiAirBuilding, antiAirFlight, antiAirScout, openingPortfolio;
     private int airThreatUntil;
@@ -40,7 +41,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -86,6 +87,8 @@ public final class ArenaAllocator implements AiStrategy {
             var at = own.stream().filter(u->u.r().l()).findFirst().orElse(home);
             if(at!=null)hoverAccess=ArenaMobility.preferHover(at.posX,at.posY,deposits,c.team().teamId);
         }
+        if (hoverAccess && mode.equals("arena-portfolio-island"))
+            islandSupply=new ArenaIslandSupply(hx,hy,deposits);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -104,7 +107,7 @@ public final class ArenaAllocator implements AiStrategy {
 
     // Use the same acting-team threshold as BaseUnit visibility. Never query
     // building placement in fog: the engine's collision check can reveal occupants.
-    private static boolean mayPlace(AiContext c, float x, float y) {
+    static boolean mayPlace(AiContext c, float x, float y) {
         var map = GameEngine.getInstance().tileMap;
         byte[][] fog = c.team().fogOfWarData;
         if (!map.fogEnabled || fog == null) return false;
@@ -127,7 +130,7 @@ public final class ArenaAllocator implements AiStrategy {
         return false;
     }
 
-    private static PointF poolApproach(AiContext c, OrderableUnit u, PointF p) {
+    static PointF poolApproach(AiContext c, OrderableUnit u, PointF p) {
         PointF best = null;
         double shortest = Double.POSITIVE_INFINITY;
         for (double a : ANGLES) {
@@ -362,7 +365,15 @@ public final class ArenaAllocator implements AiStrategy {
         UnitType extractor = AiUnits.extractorT1();
         // Read the published room setting, not the opponent's economy.
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
-        if (beam && (!airAlert || antiAirScout) && c.tick() < 9000 && extractor != null &&
+        if (islandSupply!=null) {
+            if (airAlert) islandSupply.cancel(c.tick());
+            else if (islandSupply.spend(c,own,visible,extractor,incomeMultiplier)) {
+                nextSpend=c.tick()+35;
+                return;
+            }
+        }
+        int heldMineBudget = islandSupply==null ? 0 : islandSupply.reserve(extractor);
+        if (beam && heldMineBudget==0 && (!airAlert || antiAirScout) && c.tick() < 9000 && extractor != null &&
                 openingOrder(c, own, visible, extractor, incomeMultiplier, pressure > 0)) return;
         if (supply && c.tick()>=9000 && forwardSupply(c,own,visible,extractor)) return;
         double earmark = 0;
@@ -382,7 +393,7 @@ public final class ArenaAllocator implements AiStrategy {
                 freeBuilder = target == null || target.isDead || (target.buildProgress >= 1
                         && target.currentHealth >= target.maxHealth - 1);
             }
-            if (u.r().l() && freeBuilder && u != supplyWorker) {
+            if (u.r().l() && freeBuilder && u != supplyWorker && (islandSupply==null || !islandSupply.committed(u))) {
                 if(airAlert && dist(u.posX,u.posY,hx,hy)<460) {
                     if(antiAirFlight && air==0) {
                         bids.add(new Bid(220,UnitTypeEnum.airFactory.c(),u,()->{
@@ -502,7 +513,7 @@ public final class ArenaAllocator implements AiStrategy {
         bids.sort(Comparator.comparingDouble(Bid::utility).reversed());
         // Native commands are enqueued rather than applied immediately. Issue
         // one spending order per cadence to avoid double-spending observed credits.
-        for (Bid b : bids) if (b.credits <= c.credits()
+        for (Bid b : bids) if (b.credits <= c.credits() - (airAlert ? 0 : heldMineBudget)
                 && !(earmark > 0 && b.credits > 0 && !b.executor.r().l() && !b.executor.r().p())
                 && b.command.issue()) {
             if (b.executor.r().l()) builds++;

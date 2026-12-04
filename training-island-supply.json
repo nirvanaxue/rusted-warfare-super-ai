@@ -1,0 +1,6 @@
+{
+  "development": ["maps/skirmish/[p6]Shore to Shore (6p).tmx", "maps/skirmish/[p8]Isle Ring (8p).tmx"],
+  "holdout": ["maps/skirmish/[p8]Bridges Over Lava (8p).tmx", "maps/skirmish/[z;p10]Wetlands (10p).tmx"],
+  "seeds": [2243, 2297],
+  "holdout_seeds": [2351]
+}
