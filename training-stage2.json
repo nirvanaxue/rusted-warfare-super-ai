@@ -1,0 +1,13 @@
+{
+  "development": [
+    "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+    "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
+  ],
+  "seeds": [47, 53, 61],
+  "holdout": [
+    "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "maps/skirmish/[p2]Big Island (2p).tmx",
+    "maps/skirmish/[p2]Small_Island (2p).tmx"
+  ],
+  "holdout_seeds": [653, 751, 853]
+}

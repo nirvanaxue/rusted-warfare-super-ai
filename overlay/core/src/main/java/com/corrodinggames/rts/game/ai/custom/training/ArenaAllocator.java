@@ -24,12 +24,17 @@ public final class ArenaAllocator implements AiStrategy {
     private float hx, hy;
     private List<PointF> deposits = List.of();
     private ArenaCohort cohort;
-    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved;
+    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
+    private OrderableUnit supplyWorker;
+    private PointF supplySite;
+    private int supplyExpires;
+    private int supplyCheck;
+    private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -43,7 +48,8 @@ public final class ArenaAllocator implements AiStrategy {
         drill = mode.endsWith("-drill");
         investor = mode.equals("arena-investor");
         mix = mode.equals("arena-mix");
-        resolved = mode.equals("arena-resolved") || mix;
+        supply = mode.equals("arena-supply");
+        resolved = mode.equals("arena-resolved") || mix || supply;
         beam = mode.equals("arena-beam") || resolved;
         maintenance = mode.equals("arena-maintain");
         recovery = mode.equals("arena-rebuild") || maintenance;
@@ -205,6 +211,60 @@ public final class ArenaAllocator implements AiStrategy {
         }
     }
 
+    /** Allocate a single bounded expansion job from public terrain and current contacts. */
+    private boolean forwardSupply(AiContext c, List<OrderableUnit> own, List<BaseUnit> visible, UnitType extractor) {
+        int tick=c.tick();
+        if(tick<supplyCheck) return false;
+        supplyCheck=tick+130;
+        if(supplyWorker!=null && (supplyWorker.isDead || tick>=supplyExpires || visible.stream()
+                .anyMatch(e->e.canAttack() && dist(e.posX,e.posY,supplySite.x,supplySite.y)<245))) {
+            supplyCooldown.put(supplySite,tick+1800);
+            supplyWorker=null; supplySite=null;
+        }
+        if (extractor==null || c.credits()<extractor.c()
+                || own.stream().filter(u->u.r().p()).count()>=6
+                || friendlyGuard(own)<4) return false;
+        if(supplyWorker==null && visible.stream().anyMatch(e->e.canAttack() && dist(hx,hy,e.posX,e.posY)<470)) return false;
+        if(supplyWorker==null) {
+            double top=Double.NEGATIVE_INFINITY;
+            for(var worker:own) {
+                if(!worker.r().l()||!worker.canExecuteMovementCommands()||worker.getCurrentWaypoint()!=null)continue;
+                for(var p:deposits) {
+                    double d=dist(worker.posX,worker.posY,p.x,p.y);
+                    if(d<200 || d>1040 || tick<supplyCooldown.getOrDefault(p,0)
+                            || own.stream().anyMatch(u->u.r().p() && dist(u.posX,u.posY,p.x,p.y)<43)
+                            || visible.stream().anyMatch(e->(e.canAttack() && dist(e.posX,e.posY,p.x,p.y)<300)
+                                    || (e.r().p() && dist(e.posX,e.posY,p.x,p.y)<43))) continue;
+                    var approach=poolApproach(c,worker,p);
+                    if(approach==null)continue;
+                    double nearestGuard=own.stream().filter(ArenaAllocator::fighter)
+                            .mapToDouble(u->dist(u.posX,u.posY,p.x,p.y)).min().orElse(1200);
+                    double score=300-d*.25-Math.min(950,nearestGuard)*.15;
+                    if(score>top) {top=score;supplyWorker=worker;supplySite=p;}
+                }
+            }
+            if(supplyWorker==null)return false;
+            supplyExpires=tick+3200;
+        }
+        var worker=supplyWorker; var p=supplySite;
+        if(own.stream().anyMatch(u->u.r().p() && dist(u.posX,u.posY,p.x,p.y)<43)) {
+            supplyWorker=null;supplySite=null;return false;
+        }
+        if(mayPlace(c,p.x,p.y) && c.orders().tryBuildBuilding(extractor,p.x,p.y,worker)) {
+            System.out.printf("RWAI_SUPPLY team=%d tick=%d order=build x=%.0f y=%.0f%n",c.team().teamId,tick,p.x,p.y);
+            supplyCooldown.put(p,tick+3200);supplyWorker=null;supplySite=null;nextSpend=tick+40;return true;
+        }
+        if(worker.getCurrentWaypoint()==null) {
+            var approach=poolApproach(c,worker,p);
+            if(approach!=null && dist(worker.posX,worker.posY,p.x,p.y)>110) {
+                c.orders().move(approach.x,approach.y,worker);
+                System.out.printf("RWAI_SUPPLY team=%d tick=%d order=approach x=%.0f y=%.0f%n",c.team().teamId,tick,p.x,p.y);
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override public void onEconomy(AiContext c, float frames) {
         if (drill || c.tick() < nextSpend) return;
         var own = c.ownUnits();
@@ -235,6 +295,7 @@ public final class ArenaAllocator implements AiStrategy {
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
         if (beam && c.tick() < 9000 && extractor != null &&
                 openingOrder(c, own, visible, extractor, incomeMultiplier, pressure > 0)) return;
+        if (supply && c.tick()>=9000 && forwardSupply(c,own,visible,extractor)) return;
         double earmark = 0;
         long fighters = investor ? friendlyGuard(own) : 0;
         for (var u : own) {
@@ -252,7 +313,7 @@ public final class ArenaAllocator implements AiStrategy {
                 freeBuilder = target == null || target.isDead || (target.buildProgress >= 1
                         && target.currentHealth >= target.maxHealth - 1);
             }
-            if (u.r().l() && freeBuilder) {
+            if (u.r().l() && freeBuilder && u != supplyWorker) {
                 for (var shell : shells) {
                     double d = dist(u, shell);
                     if (u.canRepairTarget(shell) && (d < 130 || c.canReach(u, shell.posX, shell.posY))) {

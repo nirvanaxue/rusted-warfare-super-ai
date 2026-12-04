@@ -99,6 +99,8 @@ def summarize(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True)
+    parser.add_argument("--config", type=Path, default=arena.ROOT/"training.json",
+                        help="A frozen map/seed split manifest")
     parser.add_argument("--split", choices=("development", "holdout"), default="development")
     parser.add_argument("--candidate", action="append", required=True)
     parser.add_argument("--opponent", action="append", required=True)
@@ -118,7 +120,15 @@ def main():
         parser.error("holdout seeds are frozen")
     if any(len(set(x)) != len(x) for x in (opt.candidate, opt.opponent, opt.income or [], opt.seed or [])):
         parser.error("duplicate conditions")
-    cfg = arena.read(arena.ROOT / "training.json")
+    cfg = arena.read(opt.config)
+    dev, hold = cfg["development"], cfg["holdout"]
+    ds, hs = cfg["seeds"], cfg["holdout_seeds"]
+    if not dev or not hold or not ds or not hs or set(dev)&set(hold) or set(ds)&set(hs):
+        parser.error("development and held-out maps and seeds must be nonempty and disjoint")
+    if any(len(set(x))!=len(x) for x in (dev,hold,ds,hs)):
+        parser.error("duplicate maps or seeds in config")
+    if opt.split == "development" and opt.seed and set(opt.seed)&set(hs):
+        parser.error("do not use held-out seeds during development")
     seeds = cfg["holdout_seeds"] if opt.split == "holdout" else opt.seed or cfg["seeds"]
     plan = list(pairs(cfg, opt.split, opt.candidate, opt.opponent, opt.income or [1.0, 2.5],
                       seeds, opt.seconds, opt.wall_seconds))
@@ -129,7 +139,10 @@ def main():
         directory = (arena.RUNS / opt.run).resolve()
         directory.mkdir(parents=True, exist_ok=False)
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=arena.ROOT, text=True).strip()
-        manifest = {"head": head, "engine": arena.engine_fingerprint(), "split": opt.split, "plan": plan}
+        with opt.config.open("rb") as cfg_file:
+            config_hash = hashlib.file_digest(cfg_file,"sha256").hexdigest()
+        manifest = {"head": head, "engine": arena.engine_fingerprint(), "config_sha256": config_hash,
+                    "split": opt.split, "plan": plan}
         arena.write(directory / "duel-plan.json", manifest)
         with ThreadPoolExecutor(max_workers=opt.workers) as pool:
             fs = {pool.submit(execute, directory / f"match-{i:04d}", entry): i

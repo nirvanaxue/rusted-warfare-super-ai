@@ -1,0 +1,78 @@
+[
+  {
+    "match": 42,
+    "land_approach": [
+      {
+        "side": 0,
+        "movement": "LAND",
+        "reachable_tiles_within_450_of_enemy_hq": 1254,
+        "shortest_path_tiles": 131,
+        "first_arrival_x": 850.0,
+        "first_arrival_y": 450.0
+      },
+      {
+        "side": 0,
+        "movement": "OVER_CLIFF",
+        "reachable_tiles_within_450_of_enemy_hq": 1255,
+        "shortest_path_tiles": 129,
+        "first_arrival_x": 850.0,
+        "first_arrival_y": 450.0
+      },
+      {
+        "side": 1,
+        "movement": "LAND",
+        "reachable_tiles_within_450_of_enemy_hq": 1339,
+        "shortest_path_tiles": 132,
+        "first_arrival_x": 590.0,
+        "first_arrival_y": 1810.0
+      },
+      {
+        "side": 1,
+        "movement": "OVER_CLIFF",
+        "reachable_tiles_within_450_of_enemy_hq": 1379,
+        "shortest_path_tiles": 129,
+        "first_arrival_x": 610.0,
+        "first_arrival_y": 1770.0
+      }
+    ],
+    "sample_ticks": 60
+  },
+  {
+    "match": 43,
+    "land_approach": [
+      {
+        "side": 0,
+        "movement": "LAND",
+        "reachable_tiles_within_450_of_enemy_hq": 1254,
+        "shortest_path_tiles": 131,
+        "first_arrival_x": 850.0,
+        "first_arrival_y": 450.0
+      },
+      {
+        "side": 0,
+        "movement": "OVER_CLIFF",
+        "reachable_tiles_within_450_of_enemy_hq": 1255,
+        "shortest_path_tiles": 129,
+        "first_arrival_x": 850.0,
+        "first_arrival_y": 450.0
+      },
+      {
+        "side": 1,
+        "movement": "LAND",
+        "reachable_tiles_within_450_of_enemy_hq": 1339,
+        "shortest_path_tiles": 132,
+        "first_arrival_x": 590.0,
+        "first_arrival_y": 1810.0
+      },
+      {
+        "side": 1,
+        "movement": "OVER_CLIFF",
+        "reachable_tiles_within_450_of_enemy_hq": 1379,
+        "shortest_path_tiles": 129,
+        "first_arrival_x": 610.0,
+        "first_arrival_y": 1770.0
+      }
+    ],
+    "sample_ticks": 60
+  }
+]

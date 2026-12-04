@@ -1,0 +1,1295 @@
+[
+  {
+    "index": 42,
+    "seed": 137,
+    "side": 0,
+    "outcome": "won",
+    "fixture": false,
+    "stop_tick": 30957,
+    "measure": [
+      {
+        "tick": 0,
+        "sides": [
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 3600,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 2090.0,
+            "combat": {
+              "c_tank": 4
+            },
+            "orders": {
+              "attackMove": 3,
+              "idle": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 1950.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 7200,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 3840.0,
+            "combat": {
+              "c_tank": 18
+            },
+            "orders": {
+              "attackMove": 18
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 2700.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 10800,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 1270.0,
+            "combat": {
+              "c_tank": 27
+            },
+            "orders": {
+              "attackMove": 27
+            },
+            "visible_enemy_units": 4,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 1850.0,
+            "combat": {
+              "mechMinigun": 2
+            },
+            "orders": {
+              "attackMove": 1,
+              "move": 1
+            },
+            "visible_enemy_units": 18,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 14400,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 2170.0,
+            "combat": {
+              "c_tank": 6,
+              "c_artillery": 6
+            },
+            "orders": {
+              "attackMove": 11,
+              "move": 1
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 420.0,
+            "combat": {
+              "mechMinigun": 2,
+              "mechGun": 2
+            },
+            "orders": {
+              "attackMove": 3,
+              "move": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 18000,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 4420.0,
+            "combat": {
+              "c_tank": 23,
+              "c_artillery": 6
+            },
+            "orders": {
+              "attackMove": 28,
+              "idle": 1
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 3,
+            "credits": 2980.0,
+            "combat": {
+              "mechMinigun": 3
+            },
+            "orders": {
+              "attackMove": 3
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 21600,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 5070.0,
+            "combat": {
+              "c_artillery": 5,
+              "c_tank": 30
+            },
+            "orders": {
+              "attackMove": 35
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 3,
+            "credits": 820.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 22,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 25200,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 4020.0,
+            "combat": {
+              "c_artillery": 12,
+              "c_tank": 23
+            },
+            "orders": {
+              "attackMove": 35
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 3,
+            "credits": 310.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 28800,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 2970.0,
+            "combat": {
+              "c_artillery": 14,
+              "c_tank": 10
+            },
+            "orders": {
+              "attackMove": 24
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 5838.75,
+            "combat": {
+              "mechMinigun": 1,
+              "mechGun": 1
+            },
+            "orders": {
+              "attack": 2
+            },
+            "visible_enemy_units": 11,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 30959,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 588.75,
+            "combat": {
+              "c_artillery": 16,
+              "c_tank": 16
+            },
+            "orders": {
+              "attackMove": 32
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 9378.75,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 5,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "seed": 137,
+    "side": 1,
+    "outcome": "lost",
+    "fixture": false,
+    "stop_tick": 25699,
+    "measure": [
+      {
+        "tick": 0,
+        "sides": [
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 3600,
+        "sides": [
+          {
+            "mine_count": 2,
+            "credits": 1970.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 2110.0,
+            "combat": {
+              "c_tank": 4
+            },
+            "orders": {
+              "attackMove": 3,
+              "idle": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 7200,
+        "sides": [
+          {
+            "mine_count": 2,
+            "credits": 1720.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 10,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 2460.0,
+            "combat": {
+              "c_tank": 19
+            },
+            "orders": {
+              "attackMove": 19
+            },
+            "visible_enemy_units": 2,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 10800,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 4360.0,
+            "combat": {
+              "mechMinigun": 1,
+              "mechGun": 2
+            },
+            "orders": {
+              "idle": 3
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 210.0,
+            "combat": {
+              "c_tank": 8,
+              "c_artillery": 4
+            },
+            "orders": {
+              "attackMove": 12
+            },
+            "visible_enemy_units": 5,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 14400,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 4010.0,
+            "combat": {
+              "mechMinigun": 2,
+              "mechGun": 4
+            },
+            "orders": {
+              "attack": 4,
+              "move": 2
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 310.0,
+            "combat": {
+              "c_tank": 13
+            },
+            "orders": {
+              "attackMove": 11,
+              "idle": 1,
+              "move": 1
+            },
+            "visible_enemy_units": 4,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 18000,
+        "sides": [
+          {
+            "mine_count": 4,
+            "credits": 2380.0,
+            "combat": {
+              "mechMinigun": 2
+            },
+            "orders": {
+              "attackMove": 2
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 60.0,
+            "combat": {
+              "c_tank": 16
+            },
+            "orders": {
+              "attackMove": 13,
+              "idle": 2,
+              "move": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 21600,
+        "sides": [
+          {
+            "mine_count": 3,
+            "credits": 660.0,
+            "combat": {
+              "mechMinigun": 4
+            },
+            "orders": {
+              "attackMove": 4
+            },
+            "visible_enemy_units": 21,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 160.0,
+            "combat": {
+              "c_tank": 32
+            },
+            "orders": {
+              "attackMove": 32
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 25200,
+        "sides": [
+          {
+            "mine_count": 4,
+            "credits": 2190.0,
+            "combat": {
+              "mechMinigun": 5
+            },
+            "orders": {
+              "attackMove": 5
+            },
+            "visible_enemy_units": 20,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 480.0,
+            "combat": {
+              "c_tank": 23
+            },
+            "orders": {
+              "attackMove": 23
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 25701,
+        "sides": [
+          {
+            "mine_count": 4,
+            "credits": 4202.5,
+            "combat": {
+              "mechMinigun": 4
+            },
+            "orders": {
+              "attack": 1,
+              "attackMove": 3
+            },
+            "visible_enemy_units": 17,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 681.25,
+            "combat": {
+              "c_tank": 17
+            },
+            "orders": {
+              "attackMove": 17
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "index": 54,
+    "seed": 443,
+    "side": 0,
+    "outcome": "lost",
+    "fixture": false,
+    "stop_tick": 38557,
+    "measure": [
+      {
+        "tick": 0,
+        "sides": [
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 3600,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 2090.0,
+            "combat": {
+              "c_tank": 4
+            },
+            "orders": {
+              "attackMove": 3,
+              "idle": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 1950.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 7200,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 3840.0,
+            "combat": {
+              "c_tank": 18
+            },
+            "orders": {
+              "attackMove": 18
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 2700.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 10800,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 1270.0,
+            "combat": {
+              "c_tank": 27
+            },
+            "orders": {
+              "attackMove": 27
+            },
+            "visible_enemy_units": 4,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 1850.0,
+            "combat": {
+              "mechMinigun": 2
+            },
+            "orders": {
+              "attackMove": 1,
+              "move": 1
+            },
+            "visible_enemy_units": 16,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 14400,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 2870.0,
+            "combat": {
+              "c_artillery": 6,
+              "c_tank": 5
+            },
+            "orders": {
+              "attackMove": 10,
+              "move": 1
+            },
+            "visible_enemy_units": 5,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 2,
+            "credits": 2270.0,
+            "combat": {
+              "mechMinigun": 2,
+              "mechGun": 2
+            },
+            "orders": {
+              "idle": 3,
+              "move": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 18000,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 6870.0,
+            "combat": {
+              "c_artillery": 5,
+              "c_tank": 18
+            },
+            "orders": {
+              "attackMove": 22,
+              "idle": 1
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 4,
+            "credits": 2850.0,
+            "combat": {
+              "mechMinigun": 3,
+              "mechGun": 1
+            },
+            "orders": {
+              "attackMove": 2,
+              "idle": 1,
+              "move": 1
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 21600,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 2520.0,
+            "combat": {
+              "c_artillery": 5,
+              "c_tank": 17
+            },
+            "orders": {
+              "attackMove": 22
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 6,
+            "credits": 2690.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 18,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 25200,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 6470.0,
+            "combat": {
+              "c_artillery": 7,
+              "c_tank": 14
+            },
+            "orders": {
+              "attackMove": 20,
+              "move": 1
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 5,
+            "credits": 700.0,
+            "combat": {
+              "mechMinigun": 3
+            },
+            "orders": {
+              "attackMove": 3
+            },
+            "visible_enemy_units": 2,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 28800,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 9770.0,
+            "combat": {
+              "c_artillery": 8,
+              "c_tank": 4
+            },
+            "orders": {
+              "attackMove": 12
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 3,
+            "credits": 570.0,
+            "combat": {
+              "mechMinigun": 4
+            },
+            "orders": {
+              "attackMove": 4
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 32400,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 13938.75,
+            "combat": {
+              "c_artillery": 8,
+              "c_tank": 4
+            },
+            "orders": {
+              "attackMove": 11,
+              "idle": 1
+            },
+            "visible_enemy_units": 4,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 5,
+            "credits": 2340.0,
+            "combat": {
+              "mechMinigun": 5
+            },
+            "orders": {
+              "attackMove": 3,
+              "idle": 2
+            },
+            "visible_enemy_units": 13,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 36000,
+        "sides": [
+          {
+            "mine_count": 0,
+            "credits": 16688.75,
+            "combat": {
+              "c_artillery": 3
+            },
+            "orders": {
+              "attackMove": 3
+            },
+            "visible_enemy_units": 2,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 6,
+            "credits": 3050.0,
+            "combat": {
+              "mechMinigun": 6
+            },
+            "orders": {
+              "attackMove": 5,
+              "idle": 1
+            },
+            "visible_enemy_units": 4,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 38559,
+        "sides": [
+          {
+            "mine_count": 0,
+            "credits": 16688.75,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 5,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 7,
+            "credits": 1648.75,
+            "combat": {
+              "mechMinigun": 7
+            },
+            "orders": {
+              "attackMove": 4,
+              "idle": 3
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "index": 55,
+    "seed": 443,
+    "side": 1,
+    "outcome": "lost",
+    "fixture": false,
+    "stop_tick": 36655,
+    "measure": [
+      {
+        "tick": 0,
+        "sides": [
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 4000.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 3600,
+        "sides": [
+          {
+            "mine_count": 2,
+            "credits": 1970.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 2110.0,
+            "combat": {
+              "c_tank": 4
+            },
+            "orders": {
+              "attackMove": 3,
+              "idle": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 7200,
+        "sides": [
+          {
+            "mine_count": 2,
+            "credits": 1720.0,
+            "combat": {
+              "mechMinigun": 1
+            },
+            "orders": {
+              "attackMove": 1
+            },
+            "visible_enemy_units": 10,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 2460.0,
+            "combat": {
+              "c_tank": 19
+            },
+            "orders": {
+              "attackMove": 19
+            },
+            "visible_enemy_units": 2,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 10800,
+        "sides": [
+          {
+            "mine_count": 1,
+            "credits": 4460.0,
+            "combat": {
+              "mechMinigun": 1,
+              "mechGun": 2
+            },
+            "orders": {
+              "attackMove": 1,
+              "idle": 1,
+              "move": 1
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 210.0,
+            "combat": {
+              "c_tank": 8,
+              "c_artillery": 4
+            },
+            "orders": {
+              "attackMove": 12
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 14400,
+        "sides": [
+          {
+            "mine_count": 2,
+            "credits": 4730.0,
+            "combat": {
+              "mechMinigun": 2,
+              "mechGun": 3
+            },
+            "orders": {
+              "attackMove": 3,
+              "idle": 2
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 310.0,
+            "combat": {
+              "c_artillery": 1,
+              "c_tank": 14
+            },
+            "orders": {
+              "attackMove": 13,
+              "idle": 1,
+              "move": 1
+            },
+            "visible_enemy_units": 4,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 18000,
+        "sides": [
+          {
+            "mine_count": 3,
+            "credits": 1530.0,
+            "combat": {
+              "mechMinigun": 2,
+              "mechGun": 5
+            },
+            "orders": {
+              "attack": 1,
+              "attackMove": 5,
+              "move": 1
+            },
+            "visible_enemy_units": 16,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 60.0,
+            "combat": {
+              "c_tank": 21
+            },
+            "orders": {
+              "attackMove": 19,
+              "idle": 2
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 21600,
+        "sides": [
+          {
+            "mine_count": 3,
+            "credits": 860.0,
+            "combat": {
+              "mechMinigun": 3,
+              "mechGun": 1
+            },
+            "orders": {
+              "attackMove": 3,
+              "move": 1
+            },
+            "visible_enemy_units": 14,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 160.0,
+            "combat": {
+              "c_tank": 34
+            },
+            "orders": {
+              "attackMove": 34
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 25200,
+        "sides": [
+          {
+            "mine_count": 4,
+            "credits": 3340.0,
+            "combat": {
+              "mechMinigun": 3
+            },
+            "orders": {
+              "attackMove": 3
+            },
+            "visible_enemy_units": 15,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 260.0,
+            "combat": {
+              "c_tank": 20
+            },
+            "orders": {
+              "attackMove": 20
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 28800,
+        "sides": [
+          {
+            "mine_count": 4,
+            "credits": 9866.25,
+            "combat": {
+              "mechMinigun": 4
+            },
+            "orders": {
+              "attack": 2,
+              "attackMove": 2
+            },
+            "visible_enemy_units": 14,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 360.0,
+            "combat": {
+              "c_tank": 26
+            },
+            "orders": {
+              "attackMove": 25,
+              "move": 1
+            },
+            "visible_enemy_units": 7,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 32400,
+        "sides": [
+          {
+            "mine_count": 4,
+            "credits": 2506.25,
+            "combat": {
+              "mechMinigun": 5,
+              "mechGun": 2
+            },
+            "orders": {
+              "attackMove": 4,
+              "idle": 2,
+              "move": 1
+            },
+            "visible_enemy_units": 12,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 1,
+            "credits": 110.0,
+            "combat": {
+              "c_tank": 7
+            },
+            "orders": {
+              "attackMove": 6,
+              "idle": 1
+            },
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 36000,
+        "sides": [
+          {
+            "mine_count": 6,
+            "credits": 4611.25,
+            "combat": {
+              "mechMinigun": 6,
+              "mechGun": 1
+            },
+            "orders": {
+              "attack": 1,
+              "attackMove": 5,
+              "idle": 1
+            },
+            "visible_enemy_units": 1,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 2370.0,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 3,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      },
+      {
+        "tick": 36657,
+        "sides": [
+          {
+            "mine_count": 6,
+            "credits": 3506.25,
+            "combat": {
+              "mechMinigun": 7,
+              "mechGun": 1
+            },
+            "orders": {
+              "attackMove": 4,
+              "idle": 4
+            },
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          },
+          {
+            "mine_count": 0,
+            "credits": 3101.25,
+            "combat": {},
+            "orders": {},
+            "visible_enemy_units": 0,
+            "out_of_region_move_orders": 0
+          }
+        ]
+      }
+    ]
+  }
+]
