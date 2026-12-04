@@ -1,0 +1,386 @@
+{
+  "mode": "noncompetitive_mechanism_fixture",
+  "engine": "dde30ec071a65cdff3b1b2e24c14817ffd400db97c64e76207de678a1bbad485",
+  "rows": [
+    {
+      "seed": 1741,
+      "escort_side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-escort-drill",
+          "arena-intercept-drill"
+        ],
+        "seed": 1741,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "evidence": {
+        "source": "native replay damage/removal callbacks only",
+        "interactions": [
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "lightGunship",
+            "direction": "air_air",
+            "first_tick": 174,
+            "last_tick": 327,
+            "damage_callbacks": 6,
+            "attributed_removals": 3,
+            "first_removal_tick": 217,
+            "hp_lost": 150.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 352,
+            "last_tick": 842,
+            "damage_callbacks": 16,
+            "attributed_removals": 1,
+            "first_removal_tick": 603,
+            "hp_lost": 400.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 369,
+            "last_tick": 842,
+            "damage_callbacks": 20,
+            "attributed_removals": 2,
+            "first_removal_tick": 529,
+            "hp_lost": 500.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "commandCenter",
+            "target_side": 0,
+            "to": "c_interceptor",
+            "direction": "surface_air",
+            "first_tick": 2461,
+            "last_tick": 2530,
+            "damage_callbacks": 2,
+            "attributed_removals": 1,
+            "first_removal_tick": 2530,
+            "hp_lost": 100.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "commandCenter",
+            "target_side": 0,
+            "to": "lightGunship",
+            "direction": "surface_air",
+            "first_tick": 3866,
+            "last_tick": 3993,
+            "damage_callbacks": 3,
+            "attributed_removals": 3,
+            "first_removal_tick": 3866,
+            "hp_lost": 150.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "lightGunship",
+            "target_side": 1,
+            "to": "builder",
+            "direction": "air_surface",
+            "first_tick": 3990,
+            "last_tick": 3990,
+            "damage_callbacks": 1,
+            "attributed_removals": 0,
+            "hp_lost": 10.0,
+            "shield_lost": 0.0
+          }
+        ]
+      },
+      "simulated_ticks": 5400
+    },
+    {
+      "seed": 1741,
+      "escort_side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-intercept-drill",
+          "arena-escort-drill"
+        ],
+        "seed": 1741,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "evidence": {
+        "source": "native replay damage/removal callbacks only",
+        "interactions": [
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "lightGunship",
+            "direction": "air_air",
+            "first_tick": 175,
+            "last_tick": 312,
+            "damage_callbacks": 6,
+            "attributed_removals": 3,
+            "first_removal_tick": 212,
+            "hp_lost": 150.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 355,
+            "last_tick": 2181,
+            "damage_callbacks": 20,
+            "attributed_removals": 2,
+            "first_removal_tick": 514,
+            "hp_lost": 500.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 360,
+            "last_tick": 2163,
+            "damage_callbacks": 15,
+            "attributed_removals": 1,
+            "first_removal_tick": 602,
+            "hp_lost": 375.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "lightGunship",
+            "direction": "air_air",
+            "first_tick": 2000,
+            "last_tick": 2120,
+            "damage_callbacks": 4,
+            "attributed_removals": 2,
+            "first_removal_tick": 2037,
+            "hp_lost": 100.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "lightGunship",
+            "target_side": 0,
+            "to": "c_tank",
+            "direction": "air_surface",
+            "first_tick": 2228,
+            "last_tick": 2268,
+            "damage_callbacks": 2,
+            "attributed_removals": 0,
+            "hp_lost": 20.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "commandCenter",
+            "target_side": 1,
+            "to": "lightGunship",
+            "direction": "surface_air",
+            "first_tick": 2278,
+            "last_tick": 2278,
+            "damage_callbacks": 1,
+            "attributed_removals": 1,
+            "first_removal_tick": 2278,
+            "hp_lost": 50.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "commandCenter",
+            "target_side": 1,
+            "to": "c_interceptor",
+            "direction": "surface_air",
+            "first_tick": 2487,
+            "last_tick": 2556,
+            "damage_callbacks": 2,
+            "attributed_removals": 1,
+            "first_removal_tick": 2556,
+            "hp_lost": 125.0,
+            "shield_lost": 0.0
+          }
+        ]
+      },
+      "simulated_ticks": 5400
+    },
+    {
+      "seed": 1753,
+      "escort_side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-escort-drill",
+          "arena-intercept-drill"
+        ],
+        "seed": 1753,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "evidence": {
+        "source": "native replay damage/removal callbacks only",
+        "interactions": [
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "lightGunship",
+            "direction": "air_air",
+            "first_tick": 174,
+            "last_tick": 325,
+            "damage_callbacks": 6,
+            "attributed_removals": 3,
+            "first_removal_tick": 216,
+            "hp_lost": 150.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 351,
+            "last_tick": 764,
+            "damage_callbacks": 13,
+            "attributed_removals": 1,
+            "first_removal_tick": 642,
+            "hp_lost": 325.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 367,
+            "last_tick": 769,
+            "damage_callbacks": 19,
+            "attributed_removals": 1,
+            "first_removal_tick": 527,
+            "hp_lost": 475.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "commandCenter",
+            "target_side": 0,
+            "to": "c_interceptor",
+            "direction": "surface_air",
+            "first_tick": 2461,
+            "last_tick": 2600,
+            "damage_callbacks": 3,
+            "attributed_removals": 1,
+            "first_removal_tick": 2600,
+            "hp_lost": 175.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "lightGunship",
+            "direction": "air_air",
+            "first_tick": 3352,
+            "last_tick": 3589,
+            "damage_callbacks": 6,
+            "attributed_removals": 3,
+            "first_removal_tick": 3403,
+            "hp_lost": 150.0,
+            "shield_lost": 0.0
+          }
+        ]
+      },
+      "simulated_ticks": 5400
+    },
+    {
+      "seed": 1753,
+      "escort_side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-intercept-drill",
+          "arena-escort-drill"
+        ],
+        "seed": 1753,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "evidence": {
+        "source": "native replay damage/removal callbacks only",
+        "interactions": [
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "lightGunship",
+            "direction": "air_air",
+            "first_tick": 175,
+            "last_tick": 319,
+            "damage_callbacks": 6,
+            "attributed_removals": 3,
+            "first_removal_tick": 212,
+            "hp_lost": 150.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 1,
+            "from": "c_interceptor",
+            "target_side": 0,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 354,
+            "last_tick": 2088,
+            "damage_callbacks": 20,
+            "attributed_removals": 2,
+            "first_removal_tick": 521,
+            "hp_lost": 500.0,
+            "shield_lost": 0.0
+          },
+          {
+            "side": 0,
+            "from": "c_interceptor",
+            "target_side": 1,
+            "to": "c_interceptor",
+            "direction": "air_air",
+            "first_tick": 360,
+            "last_tick": 2083,
+            "damage_callbacks": 16,
+            "attributed_removals": 1,
+            "first_removal_tick": 602,
+            "hp_lost": 400.0,
+            "shield_lost": 0.0
+          }
+        ]
+      },
+      "simulated_ticks": 5400
+    }
+  ]
+}
