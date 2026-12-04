@@ -28,7 +28,7 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaTempo tempo;
     private ArenaAirEscort escort;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
-    private boolean antiAirBuilding, antiAirFlight, antiAirScout;
+    private boolean antiAirBuilding, antiAirFlight, antiAirScout, openingPortfolio;
     private int airThreatUntil;
     private int airPressure;
     private int moveAfter, scoutIndex, nextSpend;
@@ -40,7 +40,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -56,7 +56,8 @@ public final class ArenaAllocator implements AiStrategy {
         mix = mode.equals("arena-mix");
         supply = mode.equals("arena-supply");
         antiAirBuilding = mode.equals("arena-flak");
-        antiAirFlight = mode.startsWith("arena-intercept") || mode.startsWith("arena-escort");
+        openingPortfolio = mode.equals("arena-portfolio");
+        antiAirFlight = mode.startsWith("arena-intercept") || mode.startsWith("arena-escort") || openingPortfolio;
         antiAirScout = mode.equals("arena-scout-screen");
         resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo") || mode.equals("arena-amphibious") || antiAirFlight || antiAirBuilding || antiAirScout;
         beam = mode.equals("arena-beam") || resolved;
@@ -148,7 +149,7 @@ public final class ArenaAllocator implements AiStrategy {
         var factories = own.stream().filter(u -> u.r() == UnitTypeEnum.landFactory && u.buildProgress >= 1).toList();
         var factory = factories.stream().filter(u -> u instanceof com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface q
                 && q.dy()).findFirst().orElse(null);
-        if (builder == null && factory == null) return false; // keep native work going
+        if (builder == null && factory == null && !openingPortfolio) return false; // keep native work going
         PointF point = null;
         double route = 0;
         if (builder != null) for (var p : deposits) {
@@ -166,6 +167,39 @@ public final class ArenaAllocator implements AiStrategy {
         int mineSeconds=17+(int)Math.ceil(route/Math.max(.35,builder==null ? 1 : builder.getMoveSpeed())/60);
         UnitType openingTank=hoverAccess ? UnitTypeEnum.hoverTank : resolved ? AiUnits.resolve("c_tank","tank") : UnitTypeEnum.tank;
         if(openingTank==null) openingTank=UnitTypeEnum.tank;
+        if(openingPortfolio) {
+            var airFactories=own.stream().filter(u->u.r()==UnitTypeEnum.airFactory && u.buildProgress>=1).toList();
+            var airFactory=airFactories.stream().filter(u->u instanceof com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface q
+                    && q.dy()).findFirst().orElse(null);
+            var flight=AiUnits.resolve("c_interceptor","interceptor");
+            if(flight!=null && (builder!=null || factory!=null || airFactory!=null)) {
+                int armor=(int)own.stream().filter(ArenaAllocator::fighter)
+                        .filter(u->u.getMovementType()!=UnitMovementType.AIR).count();
+                int activeScreen=(int)own.stream().filter(u->u.r()==flight && u.buildProgress>=1).count();
+                boolean construction=count(own,UnitTypeEnum.landFactory)>factories.size()
+                        || count(own,UnitTypeEnum.airFactory)>airFactories.size();
+                var d=ArenaOpeningPortfolio.solve(new ArenaOpeningPortfolio.View(c.credits(),mines,factories.size(),
+                        airFactories.size(),armor,activeScreen,extractor.c(),UnitTypeEnum.landFactory.c(),
+                        UnitTypeEnum.airFactory.c(),openingTank.c(),flight.c(),mineSeconds,multiplier,
+                        baseIncome,point!=null,hasBuilder,builder!=null&&!construction,factory!=null,
+                        airFactory!=null,threat));
+                boolean accepted=switch(d.first()) {
+                    case MINE -> builder!=null && point!=null && c.orders().tryBuildBuilding(extractor,point.x,point.y,builder);
+                    case LAND -> builder!=null && near(c,builder,UnitTypeEnum.landFactory);
+                    case AIR -> builder!=null && near(c,builder,UnitTypeEnum.airFactory);
+                    case ARMOR -> factory!=null && c.orders().tryProduceUnit(openingTank,factory);
+                    case INTERCEPTOR -> airFactory!=null && c.orders().tryProduceUnit(flight,airFactory);
+                    case WAIT -> !factories.isEmpty() && airFactories.isEmpty()
+                            && c.credits()<UnitTypeEnum.airFactory.c();
+                };
+                if(accepted) {
+                    nextSpend=c.tick()+45;
+                    System.out.printf("RWAI_PORTFOLIO team=%d tick=%d first=%s forecast_land=%d forecast_air=%d armor=%d screen=%d%n",
+                            c.team().teamId,c.tick(),d.first(),d.land(),d.air(),d.armor(),d.interceptors());
+                    return true;
+                }
+            }
+        }
         var input = new ArenaOpeningSearch.View(c.credits(), mines, factories.size(), army, multiplier,
                 baseIncome, threat, extractor.c(), UnitTypeEnum.landFactory.c(), openingTank.c(),
                 mineSeconds, point!=null, hasBuilder, builder!=null && count(own,UnitTypeEnum.landFactory)==factories.size(),

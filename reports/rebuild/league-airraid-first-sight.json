@@ -1,0 +1,849 @@
+{
+  "source": "native postgame; enemy fields are never shown to the live policy",
+  "rows": [
+    {
+      "pair": 3,
+      "side": 0,
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "label": "loss",
+      "first_visible_air_threat_tick": 4200,
+      "context_window": [
+        {
+          "tick": 2400,
+          "own_credits": 2630.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 3
+          }
+        },
+        {
+          "tick": 3000,
+          "own_credits": 562.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 5
+          }
+        },
+        {
+          "tick": 3600,
+          "own_credits": 252.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.31099954
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 7
+          }
+        },
+        {
+          "tick": 4200,
+          "own_credits": 296.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 3,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.91099185
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 8
+          }
+        },
+        {
+          "tick": 4800,
+          "own_credits": 46.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 5,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 11
+          }
+        },
+        {
+          "tick": 5400,
+          "own_credits": 26.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 7,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 15
+          }
+        },
+        {
+          "tick": 6000,
+          "own_credits": 296.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 10,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 17
+          }
+        },
+        {
+          "tick": 6600,
+          "own_credits": 216.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 8,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 12
+          }
+        },
+        {
+          "tick": 7200,
+          "own_credits": 136.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 5,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 7
+          }
+        },
+        {
+          "tick": 7800,
+          "own_credits": 56.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 4,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 8
+          }
+        },
+        {
+          "tick": 8400,
+          "own_credits": 326.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 1,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 7,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 10
+          }
+        }
+      ],
+      "policy_orders_accepted": 0
+    },
+    {
+      "pair": 3,
+      "side": 1,
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p4]Manipulation_(4p)_[By Tstis].tmx"
+      ],
+      "label": "loss",
+      "first_visible_air_threat_tick": 4200,
+      "context_window": [
+        {
+          "tick": 2400,
+          "own_credits": 2280.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 3
+          }
+        },
+        {
+          "tick": 3000,
+          "own_credits": 1150.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 5
+          }
+        },
+        {
+          "tick": 3600,
+          "own_credits": 728.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.28099993
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 7
+          }
+        },
+        {
+          "tick": 4200,
+          "own_credits": 418.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 3,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.88099223
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 8
+          }
+        },
+        {
+          "tick": 4800,
+          "own_credits": 108.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 6,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 11
+          }
+        },
+        {
+          "tick": 5400,
+          "own_credits": 148.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 9,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 15
+          }
+        },
+        {
+          "tick": 6000,
+          "own_credits": 188.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 9,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 17
+          }
+        },
+        {
+          "tick": 6600,
+          "own_credits": 148.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 14,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 19
+          }
+        },
+        {
+          "tick": 7200,
+          "own_credits": 68.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 17,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 21
+          }
+        },
+        {
+          "tick": 7800,
+          "own_credits": 338.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 22
+          }
+        },
+        {
+          "tick": 8400,
+          "own_credits": 258.0,
+          "own_idle_workers_near_base": 0,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 24
+          }
+        }
+      ],
+      "policy_orders_accepted": 0
+    },
+    {
+      "pair": 7,
+      "side": 0,
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p6]Crossing (6p).tmx"
+      ],
+      "label": "loss",
+      "first_visible_air_threat_tick": 5400,
+      "context_window": [
+        {
+          "tick": 3600,
+          "own_credits": 292.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.30399963
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 7
+          }
+        },
+        {
+          "tick": 4200,
+          "own_credits": 356.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.90399194
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 8
+          }
+        },
+        {
+          "tick": 4800,
+          "own_credits": 106.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 11
+          }
+        },
+        {
+          "tick": 5400,
+          "own_credits": 206.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 5,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 15
+          }
+        },
+        {
+          "tick": 6000,
+          "own_credits": 306.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 6,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 17
+          }
+        },
+        {
+          "tick": 6600,
+          "own_credits": 56.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 8,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 19
+          }
+        },
+        {
+          "tick": 7200,
+          "own_credits": 156.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 16,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 21
+          }
+        },
+        {
+          "tick": 7800,
+          "own_credits": 256.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 18,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 22
+          }
+        },
+        {
+          "tick": 8400,
+          "own_credits": 356.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 15,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 21
+          }
+        },
+        {
+          "tick": 9000,
+          "own_credits": 106.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 9,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 12
+          }
+        },
+        {
+          "tick": 9600,
+          "own_credits": 206.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 4,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 4
+          }
+        }
+      ],
+      "policy_orders_accepted": 0
+    },
+    {
+      "pair": 7,
+      "side": 1,
+      "case": [
+        1811,
+        1,
+        "maps/skirmish/[p6]Crossing (6p).tmx"
+      ],
+      "label": "loss",
+      "first_visible_air_threat_tick": 5400,
+      "context_window": [
+        {
+          "tick": 3600,
+          "own_credits": 284.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.2530003
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 7
+          }
+        },
+        {
+          "tick": 4200,
+          "own_credits": 344.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            0.8529926
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 8
+          }
+        },
+        {
+          "tick": 4800,
+          "own_credits": 94.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 11
+          }
+        },
+        {
+          "tick": 5400,
+          "own_credits": 194.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 7,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 15
+          }
+        },
+        {
+          "tick": 6000,
+          "own_credits": 294.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 15,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 17
+          }
+        },
+        {
+          "tick": 6600,
+          "own_credits": 44.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 17,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 19
+          }
+        },
+        {
+          "tick": 7200,
+          "own_credits": 144.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 16,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 21
+          }
+        },
+        {
+          "tick": 7800,
+          "own_credits": 244.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 22
+          }
+        },
+        {
+          "tick": 8400,
+          "own_credits": 344.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 24
+          }
+        },
+        {
+          "tick": 9000,
+          "own_credits": 94.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 25
+          }
+        },
+        {
+          "tick": 9600,
+          "own_credits": 194.0,
+          "own_idle_workers_near_base": 1,
+          "own_finished_factories": 2,
+          "own_air_factory_build_progress": [],
+          "seen_surface_attack_aircraft": 0,
+          "own_air_defense_ready": {
+            "commandCenter": 1
+          },
+          "enemy_air_factory_build_progress": [
+            1.0,
+            1.0
+          ],
+          "enemy_flying_combat": {
+            "lightGunship": 27
+          }
+        }
+      ],
+      "policy_orders_accepted": 0
+    }
+  ]
+}
