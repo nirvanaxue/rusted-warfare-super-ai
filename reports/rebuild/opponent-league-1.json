@@ -1,0 +1,1303 @@
+{
+  "mode": "development_league",
+  "engine": "447cf5b4e0c304810ac320eeebfb1f9005aac385eb25af192a382555398e7c17",
+  "head": "df33d35a76ef912e3ab8aa3e44b9c4fc0d943baa",
+  "config_sha256": "552f8548d24d4cb76ee904dce84484e7fc97fbff026124218ec6b03994526106",
+  "cells": [
+    [
+      "arena-amphibious",
+      "land-mech-room:6:5:500:900"
+    ],
+    [
+      "arena-amphibious",
+      "impossible"
+    ],
+    [
+      "arena-amphibious",
+      "arena-resolved"
+    ],
+    [
+      "arena-intercept",
+      "land-mech-room:6:5:500:900"
+    ],
+    [
+      "arena-intercept",
+      "impossible"
+    ],
+    [
+      "arena-intercept",
+      "arena-resolved"
+    ]
+  ],
+  "conditions_in_order": [
+    [
+      1301,
+      1,
+      "maps/skirmish/[p4]Desert (4p).tmx"
+    ],
+    [
+      1301,
+      1,
+      "maps/skirmish/[p6]Valley Pass (6p).tmx"
+    ],
+    [
+      1301,
+      2.5,
+      "maps/skirmish/[p4]Desert (4p).tmx"
+    ],
+    [
+      1301,
+      2.5,
+      "maps/skirmish/[p6]Valley Pass (6p).tmx"
+    ],
+    [
+      1423,
+      1,
+      "maps/skirmish/[p4]Desert (4p).tmx"
+    ],
+    [
+      1423,
+      1,
+      "maps/skirmish/[p6]Valley Pass (6p).tmx"
+    ],
+    [
+      1423,
+      2.5,
+      "maps/skirmish/[p4]Desert (4p).tmx"
+    ],
+    [
+      1423,
+      2.5,
+      "maps/skirmish/[p6]Valley Pass (6p).tmx"
+    ]
+  ],
+  "pair_budget": 8,
+  "wall_seconds": 115,
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "decisions": [
+    {
+      "index": 0,
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p4]Desert (4p).tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "land-mech-room:6:5:500:900",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-amphibious",
+              "land-mech-room:6:5:500:900"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 36215,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              19,
+              10
+            ],
+            "end_units": [
+              11,
+              0
+            ],
+            "minute_eight_units": [
+              6,
+              9
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              344.5,
+              155.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.01
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "7755794ee06c706be66aca3ec3a00961beb835a3d21e228aa7f00dba41f629f6",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "land-mech-room:6:5:500:900",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "land-mech-room:6:5:500:900",
+              "arena-amphibious"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 28184,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              9,
+              22
+            ],
+            "end_units": [
+              1,
+              22
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              102.5,
+              231.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.91
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "bc6f4b19efd5b5645a552047d2f12a6082fc581a783f57d6390b8a5f426a8183",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p4]Desert (4p).tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "impossible",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-amphibious",
+              "impossible"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 25831,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              18,
+              10
+            ],
+            "end_units": [
+              15,
+              3
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              223.5,
+              136.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.03
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "2904906aadc6327e00e7b3d5260dfa4cbc071e0ee6625a5342fad6349e4bab5d",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "impossible",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "impossible",
+              "arena-amphibious"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 25192,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              7,
+              23
+            ],
+            "end_units": [
+              4,
+              10
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              366.5,
+              285.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.17
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "f87292ed372b3b9dcffe8f68a3303c3aca4342ccddfcf214d08d60c3003e529e",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "challenger": "arena-amphibious",
+      "opponent": "arena-resolved",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p4]Desert (4p).tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "arena-resolved",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-amphibious",
+              "arena-resolved"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 60305,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              18,
+              18
+            ],
+            "end_units": [
+              11,
+              0
+            ],
+            "minute_eight_units": [
+              7,
+              5
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              335.0,
+              7685.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.76
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "3dfaf504365b284d24312b8dc3fb81a38f2543ede49a72168fd3dcc9a88a078c",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "arena-resolved",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-resolved",
+              "arena-amphibious"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 60305,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              18,
+              18
+            ],
+            "end_units": [
+              11,
+              0
+            ],
+            "minute_eight_units": [
+              7,
+              5
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              335.0,
+              7685.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.81
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "2aab4814576ee4deb12f52782840f7a096754d5a39b977285c783a717684e9d9",
+          "label": "loss"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "challenger": "arena-intercept",
+      "opponent": "land-mech-room:6:5:500:900",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p4]Desert (4p).tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "land-mech-room:6:5:500:900",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-intercept",
+              "land-mech-room:6:5:500:900"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 36215,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              19,
+              10
+            ],
+            "end_units": [
+              11,
+              0
+            ],
+            "minute_eight_units": [
+              6,
+              9
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              344.5,
+              155.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.21
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "7c32d2529b50b9ed54d76b1b58a0a3a5da135c0207e4db03b0f8740b14804141",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "land-mech-room:6:5:500:900",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "land-mech-room:6:5:500:900",
+              "arena-intercept"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 28184,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              9,
+              22
+            ],
+            "end_units": [
+              1,
+              22
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              102.5,
+              231.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.94
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "1840c745c5c3501fddb3e755ba2b73f811406e5271a60079f8ee27e1f73e4128",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p4]Desert (4p).tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "impossible",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-intercept",
+              "impossible"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 22553,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              28,
+              7
+            ],
+            "end_units": [
+              21,
+              3
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              147.5,
+              566.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.91
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "40361d3c9acc2837cf687125980bb341368c59317a50886fe369f39bf0160071",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "impossible",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "impossible",
+              "arena-intercept"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 17536,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              10,
+              26
+            ],
+            "end_units": [
+              3,
+              15
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              697.0,
+              338.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.71
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "f900c24ff7e1ce10dc8aa340e4be156fec221789ebe44f6f9c9bee24d168e6b6",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "challenger": "arena-intercept",
+      "opponent": "arena-resolved",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p4]Desert (4p).tmx"
+      ],
+      "reason": "cover a new cell",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "arena-resolved",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-intercept",
+              "arena-resolved"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 60305,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              18,
+              18
+            ],
+            "end_units": [
+              11,
+              0
+            ],
+            "minute_eight_units": [
+              7,
+              5
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              335.0,
+              7685.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 4.09
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "fb6aa2cdfb6786defb8654cd39e0a109e7a8dcaeceb87886da9b7a7fe15388b7",
+          "label": "win"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "arena-resolved",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "policies": [
+              "arena-resolved",
+              "arena-intercept"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p4]Desert (4p).tmx",
+            "outcome": "win",
+            "winner": 0,
+            "ticks": 60305,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              18,
+              18
+            ],
+            "end_units": [
+              11,
+              0
+            ],
+            "minute_eight_units": [
+              7,
+              5
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              335.0,
+              7685.0
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 3.99
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "ea9a62515bb79cb9fd74d36ab7b30a746b7ba2ac4fe053ef1f01d85856682b14",
+          "label": "loss"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "challenger": "arena-amphibious",
+      "opponent": "arena-resolved",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p6]Valley Pass (6p).tmx"
+      ],
+      "reason": "probe weak opponent with balanced candidate depth",
+      "rows": [
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "arena-resolved",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "policies": [
+              "arena-amphibious",
+              "arena-resolved"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 53572,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              19,
+              41
+            ],
+            "end_units": [
+              0,
+              37
+            ],
+            "minute_eight_units": [
+              7,
+              18
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              316.5,
+              220.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 6.27
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "e5f154235120d6d63ae7489e9ca8fddc5697a245901806ab314aa7dc8cb562ec",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-amphibious",
+          "opponent": "arena-resolved",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "policies": [
+              "arena-resolved",
+              "arena-amphibious"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 53572,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              19,
+              41
+            ],
+            "end_units": [
+              0,
+              37
+            ],
+            "minute_eight_units": [
+              7,
+              18
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              316.5,
+              220.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 6.53
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "826a5b08f05512fd31d330cda84722f813b641a957aa5fd264238224464977cd",
+          "label": "win"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "challenger": "arena-intercept",
+      "opponent": "arena-resolved",
+      "case": [
+        1301,
+        1,
+        "maps/skirmish/[p6]Valley Pass (6p).tmx"
+      ],
+      "reason": "probe weak opponent with balanced candidate depth",
+      "rows": [
+        {
+          "challenger": "arena-intercept",
+          "opponent": "arena-resolved",
+          "side": 0,
+          "spec": {
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "policies": [
+              "arena-intercept",
+              "arena-resolved"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 53572,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              19,
+              41
+            ],
+            "end_units": [
+              0,
+              37
+            ],
+            "minute_eight_units": [
+              7,
+              18
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              316.5,
+              220.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 6.27
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "8ff18d02d003b7e41ebc88f9895e24994dbdb84ea243f550512a183231653fe6",
+          "label": "loss"
+        },
+        {
+          "challenger": "arena-intercept",
+          "opponent": "arena-resolved",
+          "side": 1,
+          "spec": {
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "policies": [
+              "arena-resolved",
+              "arena-intercept"
+            ],
+            "seed": 1301,
+            "seconds": null,
+            "wall_seconds": 115,
+            "peace_seconds": 0
+          },
+          "result": {
+            "seed": 1301,
+            "map": "maps/skirmish/[p6]Valley Pass (6p).tmx",
+            "outcome": "win",
+            "winner": 1,
+            "ticks": 53572,
+            "replay": "replays/match.replay",
+            "start_units": [
+              1,
+              1
+            ],
+            "peak_units": [
+              19,
+              41
+            ],
+            "end_units": [
+              0,
+              37
+            ],
+            "minute_eight_units": [
+              7,
+              18
+            ],
+            "start_credits": [
+              4000.0,
+              4000.0
+            ],
+            "starting_visible_enemies": [
+              0,
+              0
+            ],
+            "end_credits": [
+              316.5,
+              220.5
+            ],
+            "fog": "line-of-sight",
+            "income": 1,
+            "peace_seconds": 0,
+            "termination": "native",
+            "status": "valid",
+            "wall_seconds": 6.36
+          },
+          "verified_replay": true,
+          "engine_contract": true,
+          "replay_verification_detail": {
+            "state": "verified"
+          },
+          "actual_wall_guard_seconds": 115,
+          "replay_sha256": "73b79959bc1c2232a86bc8d6accad4b7b2783d847350652811a4eae4c61d3aad",
+          "label": "win"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "arena-amphibious": {
+      "opponents": {
+        "land-mech-room:6:5:500:900": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "win": 2
+          },
+          "attempted_score_bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "impossible": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "win": 2
+          },
+          "attempted_score_bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "arena-resolved": {
+          "pairs_attempted": 2,
+          "complete_pairs": 2,
+          "counts": {
+            "win": 2,
+            "loss": 2
+          },
+          "attempted_score_bounds": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "all_cells_sampled": true,
+      "worst_cell_score_bounds": [
+        0.5,
+        0.5
+      ]
+    },
+    "arena-intercept": {
+      "opponents": {
+        "land-mech-room:6:5:500:900": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "win": 2
+          },
+          "attempted_score_bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "impossible": {
+          "pairs_attempted": 1,
+          "complete_pairs": 1,
+          "counts": {
+            "win": 2
+          },
+          "attempted_score_bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "arena-resolved": {
+          "pairs_attempted": 2,
+          "complete_pairs": 2,
+          "counts": {
+            "win": 2,
+            "loss": 2
+          },
+          "attempted_score_bounds": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "all_cells_sampled": true,
+      "worst_cell_score_bounds": [
+        0.5,
+        0.5
+      ]
+    }
+  }
+}
