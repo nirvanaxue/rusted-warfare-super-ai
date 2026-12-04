@@ -1,0 +1,9 @@
+{
+  "trial": "archived known recording/replay divergence, no new game",
+  "engine": "fda960fbbd7144e9055c8292eed0e0aa8ddf056a49005a789b7ef8f3c0907c45",
+  "source_result_index": 3,
+  "replay_sha256": "9df62d9b897244890bbc42bcb5c454b01d9241fff34f8e921346cc86008eb277",
+  "archived_first_bad_tick": 95325,
+  "reader_accepted": false,
+  "latest_first_bad_tick": 95325
+}
