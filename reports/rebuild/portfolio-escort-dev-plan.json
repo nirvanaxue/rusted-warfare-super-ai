@@ -1,0 +1,267 @@
+{
+  "head": "2389b1d2c9669ba151828644a70df6add9fb8c37",
+  "engine": "fc75dd5fc0c2364127cb8486527b104d7da72929f65867d1b63f0721c91424b5",
+  "config_sha256": "ec8d5d970048d907bfdbf6a9f517a9154e9c576a9506e2f4d8baf9f96c364e35",
+  "split": "development",
+  "plan": [
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "air-raid"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "air-raid"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "rush"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "rush"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      }
+    }
+  ],
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "harness_sha256": "de5537ce35642f7f1b966da01b1c42a919097f5e0982eee8f493b53207b4e72f",
+  "interleave": true
+}

@@ -1,0 +1,1110 @@
+{
+  "head": "2389b1d2c9669ba151828644a70df6add9fb8c37",
+  "engine": "fc75dd5fc0c2364127cb8486527b104d7da72929f65867d1b63f0721c91424b5",
+  "config_sha256": "ec8d5d970048d907bfdbf6a9f517a9154e9c576a9506e2f4d8baf9f96c364e35",
+  "split": "development",
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "harness_sha256": "de5537ce35642f7f1b966da01b1c42a919097f5e0982eee8f493b53207b4e72f",
+  "interleave": true,
+  "summary": [
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "loss+loss": 1,
+        "loss+win": 1
+      },
+      "win": 1,
+      "loss": 3,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "win+win": 2
+      },
+      "win": 4,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "win+win": 2
+      },
+      "win": 4,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "win+win": 2
+      },
+      "win": 4,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 57092,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          15,
+          52
+        ],
+        "end_units": [
+          0,
+          46
+        ],
+        "minute_eight_units": [
+          4,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          323.0,
+          216.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.09
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "66034130761c4d779a664bf5130d98ef2af737409cf22a775fccdb651be95e8c",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 28548,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          31,
+          14
+        ],
+        "end_units": [
+          16,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          157.0,
+          313.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.06
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "dce04e5a9d523b884edbdbe44a4e4d64b27f89a89ccd4b48bfaec586ed8a1a59",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "air-raid"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 58314,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          20,
+          19
+        ],
+        "end_units": [
+          11,
+          4
+        ],
+        "minute_eight_units": [
+          8,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          189.5,
+          298.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.91
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "3d352623fe6ed29f6b373c90bee28432aefa2143d92b38c387a437e9767ae5b4",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 63967,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          25
+        ],
+        "end_units": [
+          0,
+          19
+        ],
+        "minute_eight_units": [
+          14,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          743.5,
+          352.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.87
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "f1afecd46ee06eaaf068a9f06c592af091df5e2106a19b780fbc7b4ab6d94069",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 37204,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          40
+        ],
+        "end_units": [
+          7,
+          29
+        ],
+        "minute_eight_units": [
+          6,
+          22
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          148.0,
+          132.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.97
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "206bfbe0e8bd0118f3d80a8270785648bc6a5046815f30c924da000605b0fa20",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 24939,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          26
+        ],
+        "end_units": [
+          6,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          167.0,
+          188.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.87
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "1eaffd54b716a78d60a586d1f3f9c5e4f1327dfe530cae0f50e92b66f55d5ba6",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "air-raid"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 56180,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          17
+        ],
+        "end_units": [
+          21,
+          0
+        ],
+        "minute_eight_units": [
+          11,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          199.0,
+          183.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.05
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "a78eba45e2e9dabd48b4356e668950e15cbfadeb85c027c9380068fdccfd56f6",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 35642,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          31
+        ],
+        "end_units": [
+          2,
+          31
+        ],
+        "minute_eight_units": [
+          2,
+          18
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          120.5,
+          144.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "1238bd88ad884307f3aa11cf1c40fe3908431f868c354d10038e911ccfa1e005",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 33718,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          20,
+          9
+        ],
+        "end_units": [
+          14,
+          0
+        ],
+        "minute_eight_units": [
+          19,
+          3
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          299.5,
+          1028.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.28
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "1ecaa9d49b86f11176e5c1683ecf2d7d0e40c844650d4b5f7e5268b59716db82",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 64638,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          12,
+          18
+        ],
+        "end_units": [
+          1,
+          13
+        ],
+        "minute_eight_units": [
+          4,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          333.5,
+          89.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.79
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "2921a16eac9b73638ccf3c4bd11ce8e1c13428767fb84d2e20cf6b1797f052f0",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "rush"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 32563,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          9
+        ],
+        "end_units": [
+          20,
+          0
+        ],
+        "minute_eight_units": [
+          22,
+          5
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          250.0,
+          1190.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.9
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "48533935f5795c32354979d14b415d6b08279afcf67124b12b90526d322f98cc",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1811,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1811,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 43485,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          23
+        ],
+        "end_units": [
+          0,
+          19
+        ],
+        "minute_eight_units": [
+          2,
+          16
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          441.0,
+          340.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.16
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "8527411d7be87211fe1412002e49b9e7b1d5e8bca686c1177f1bc3021c5d4c6d",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 42507,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          22,
+          9
+        ],
+        "end_units": [
+          17,
+          0
+        ],
+        "minute_eight_units": [
+          11,
+          2
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          57.0,
+          3.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.84
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "45865763a746f803dbc1418f8fc215f99a81ee419fb073f0707fa0752a0985bb",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 57554,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          19
+        ],
+        "end_units": [
+          0,
+          11
+        ],
+        "minute_eight_units": [
+          2,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          583.0,
+          37.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "4f36a969922d59a7593ca12eba3b93361646d02681dec3896b3f275b55b29b17",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "rush"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 25413,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          9
+        ],
+        "end_units": [
+          16,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          150.5,
+          5047.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.89
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "17d2c0677ae0226b3b74b493019d0b507c3a85f0ce3bbb425e8aa1fa3e6a7d8f",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio-escort"
+        ],
+        "seed": 1907,
+        "seconds": null,
+        "wall_seconds": 130,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1907,
+        "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 43573,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          35
+        ],
+        "end_units": [
+          0,
+          34
+        ],
+        "minute_eight_units": [
+          5,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          328.5,
+          46.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.93
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 130,
+      "replay_sha256": "3cb2c26b4324d27683a1216b2236b6a79b4ca33ddf0b8b0bace7fe005f3740cb",
+      "label": "win"
+    }
+  ]
+}

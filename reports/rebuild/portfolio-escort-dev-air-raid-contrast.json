@@ -1,0 +1,64 @@
+{
+  "candidate": "arena-portfolio-escort",
+  "baseline": "arena-portfolio",
+  "opponent": "air-raid",
+  "paired_seat_transitions": {
+    "loss->win": 3,
+    "win->win": 1
+  },
+  "planned_blocks": 2,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "income": 1,
+      "seed": 1811,
+      "two_seats_complete": true,
+      "mean_delta": 1.0
+    },
+    {
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "income": 1,
+      "seed": 1907,
+      "two_seats_complete": true,
+      "mean_delta": 0.5
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "income": 1,
+      "seed": 1811,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "income": 1,
+      "seed": 1811,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "income": 1,
+      "seed": 1907,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p6]Crossing (6p).tmx",
+      "income": 1,
+      "seed": 1907,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    }
+  ]
+}
