@@ -12,6 +12,7 @@
 | 对方出空军时，补防空有用吗？ | [开发结果](airguard-summary.md)有局部收益；[32 局新图](airguard-transfer-summary.md)只翻一场空袭对局，未达到晋升阈值。 |
 | 训练会自行把预算换到更难对手吗？ | [原生联赛 16 局](league-summary.md)：跑通先覆盖、再适应；同时发现同构策略会虚占困难对手席位。 |
 | 双产线能反制早期空袭吗？ | [开发](portfolio-summary.md)对空袭 0–8→5–3；[陌生地图](portfolio-transfer-summary.md)5–3→7–1。快攻在一水图未核验，impossible 净分不变。 |
+| 水图为什么打不完？ | [原生裁判复盘](island-stalemate-summary.md)：两局推进约 3 小时游戏时间，长期一矿、只反复接触，仍无胜负。 |
 
 - [可下载的原生回放](replays/)含确定的好局与败局，附 SHA-256；不是原版游戏安装包。
 - [运行说明及可选真人练习 CLI](../../README.md)；未验收真人、GUI 实机或 Steam 原版兼容。
