@@ -1,6 +1,6 @@
-d0847ef101f9c55e6df930944b20aaf963a9ac6194d928bd915ae5409ffb360f  reports/rebuild/replays/island-supply-shore-win-0002.replay.gz
-41c6e6058618a7d6480742a9baa2437cd3632521c587bd4d5259e4dcc478ee6f  reports/rebuild/replays/island-bridge-isle-ring-win-0002.replay.gz
-13ff9dc82bab70b5c07f87c935cbd50ea754f1eaac17ec2a5b14543cf688987a  reports/rebuild/replays/island-bridge-random-win-0002.replay.gz
+d0847ef101f9c55e6df930944b20aaf963a9ac6194d928bd915ae5409ffb360f  island-supply-shore-win-0002.replay.gz
+41c6e6058618a7d6480742a9baa2437cd3632521c587bd4d5259e4dcc478ee6f  island-bridge-isle-ring-win-0002.replay.gz
+13ff9dc82bab70b5c07f87c935cbd50ea754f1eaac17ec2a5b14543cf688987a  island-bridge-random-win-0002.replay.gz
 b75a44cb4ba8a813c7efd159e814dc07a292a7e91173ed120074503291ee17fb  island-pressure-baseline-random-win-0004.replay.gz
 68f1f5744df6f77819aecac206ef0c1c0ecd6678a967497fdd30af07457ac76c  island-pressure-bridge-random-loss-0006.replay.gz
 03c7486fc7e85ddb9b1a8aa8022acde1c4ba1f5d4ab2dda4a5f5a1bcad421c8d  ferry-controlled-map-0-seat-0.replay.gz
