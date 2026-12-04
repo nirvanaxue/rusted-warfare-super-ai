@@ -1,0 +1,115 @@
+{
+  "candidate": "arena-portfolio-escort",
+  "baseline": "arena-portfolio",
+  "opponent": "rush",
+  "paired_seat_transitions": {
+    "invalid->invalid": 4,
+    "win->win": 3,
+    "loss->win": 1
+  },
+  "planned_blocks": 4,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+      "income": 1,
+      "seed": 2111,
+      "two_seats_complete": false,
+      "mean_delta": null
+    },
+    {
+      "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+      "income": 2.5,
+      "seed": 2111,
+      "two_seats_complete": false,
+      "mean_delta": null
+    },
+    {
+      "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+      "income": 1,
+      "seed": 2111,
+      "two_seats_complete": true,
+      "mean_delta": 0.5
+    },
+    {
+      "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+      "income": 2.5,
+      "seed": 2111,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+      "income": 1,
+      "seed": 2111,
+      "side": 0,
+      "baseline": "invalid",
+      "candidate": "invalid",
+      "delta": null
+    },
+    {
+      "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+      "income": 1,
+      "seed": 2111,
+      "side": 1,
+      "baseline": "invalid",
+      "candidate": "invalid",
+      "delta": null
+    },
+    {
+      "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+      "income": 2.5,
+      "seed": 2111,
+      "side": 0,
+      "baseline": "invalid",
+      "candidate": "invalid",
+      "delta": null
+    },
+    {
+      "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+      "income": 2.5,
+      "seed": 2111,
+      "side": 1,
+      "baseline": "invalid",
+      "candidate": "invalid",
+      "delta": null
+    },
+    {
+      "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+      "income": 1,
+      "seed": 2111,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+      "income": 1,
+      "seed": 2111,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+      "income": 2.5,
+      "seed": 2111,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+      "income": 2.5,
+      "seed": 2111,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    }
+  ]
+}
