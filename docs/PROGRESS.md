@@ -133,3 +133,7 @@
 对 seed29 的一胜三负抽查原生回放（约10秒一次），候选在 Hills 败局120秒有13个 c_tank、抽样战斗造价4550；180秒后对手开始保有成群能打地面的 lightGunship/gunShip，而候选仍偏纯坦克。Fire Bridge 的两场失利也见地面数量领先、对方空地混编形成后逆转。INFO 源文件确认 `c_tank.canAttackFlyingUnits=false`，`c_interceptor` 可攻击飞行单位、不能打地面；不能仅凭空军数量强行解释所有失败，经济扩张和视野也不同。四份回放见 [按帧拆解](../reports/rebuild/impossible-native-profiles.json)。
 - `arena-intercept` 与 `arena-flak` 都以经过复核的 `arena-amphibious` 为控制，只从实时可见且能打地面的敌机、以及短期记忆做不同反应：前者补空厂和拦截机，后者补己方基地附近的防空设施；不识别对手身份、不改游戏规则。不应因为看到只能空战的拦截机就花掉地面开局预算。
 - `airguard-native-dev-29` 已启动：两开发地图、两倍率、两出生位、三策略共24局。开关触发和真实拦截量另验；程序传入项目绝对 18:00 截止参数。若只在已诊断种子有效，不写成跨种子能力；随后用全新种子做至少两个完整换位反证。
+
+### 防空对照：先区分有动作和真改善
+
+等收入原版行为 `impossible`，Hills / Fire Bridge，两个收入倍率、交换出生位。开发种子 29 中，地形版、近家静态防空、机场拦截三个版本均为 **2 胜 6 负**，24 局全部有原生裁定。拦截改了一赢一输，静态改了两赢两输；没有净提升。保留[逐局结果](../reports/rebuild/airguard-dev-games.json)、[下单记录](../reports/rebuild/airguard-29-intents.json)和[选定的复盘抽样](../reports/rebuild/airguard-29-profiles.json)，接受命令不能作为已建成或胜率的证据。[预登记的新种子复验](AIRGUARD-EVALUATION.md)继续保留全部三臂，不因开发结果改评测口径。
