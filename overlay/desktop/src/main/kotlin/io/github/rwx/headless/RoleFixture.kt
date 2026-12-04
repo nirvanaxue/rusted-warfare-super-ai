@@ -15,6 +15,10 @@ import kotlin.math.hypot
 /** Explicit, noncompetitive unit tests with the normal native combat and command loop. */
 internal object RoleFixture {
     fun prepare(name: String, engine: GameEngine, friendly: PlayerTeam, rival: PlayerTeam) {
+        if (name == "air-escort-contact") {
+            symmetricAirEscort(engine, friendly, rival)
+            return
+        }
         if (name == "cohort-contact") {
             symmetricContact(engine, friendly, rival)
             return
@@ -96,6 +100,34 @@ internal object RoleFixture {
                 spawn(engine, UnitTypeEnum.tank, team, PointF(center.x + sign * 212f, center.y + rows[i]))
                 spawn(engine, UnitTypeEnum.artillery, team, PointF(center.x + sign * 258f, center.y + rows[i]))
             }
+        }
+    }
+
+    /** Both sides have identical forces. Diagnostic only; neither side can buy units. */
+    private fun symmetricAirEscort(engine: GameEngine, first: PlayerTeam, second: PlayerTeam) {
+        val map = engine.tileMap
+        val mx = map.getWorldWidth() / 2f
+        val my = map.getWorldHeight() / 2f
+        val land = UnitMovementType.LAND
+        val dxs = listOf(-175f, -145f, -115f, 115f, 145f, 175f)
+        val dys = listOf(-88f, -44f, 0f, 44f, 88f)
+        val offsets = listOf(0f, 80f, -80f, 160f, -160f, 240f, -240f)
+        val center = offsets.flatMap { x -> offsets.map { y -> PointF(mx+x,my+y) } }
+            .sortedBy { hypot(it.x-mx,it.y-my) }.firstOrNull { p ->
+                val g = GameViewUtils.b(p.x,p.y,land)
+                g > 0 && dxs.all { dx -> dys.all { dy -> GameViewUtils.b(p.x+dx,p.y+dy,land)==g } }
+            } ?: error("No mirrored connected air-escort fixture zone")
+        val tank = checkNotNull(AiUnits.resolve("c_tank","tank"))
+        val gunship = checkNotNull(AiUnits.resolve(AiUnits.LIGHT_GUNSHIP))
+        val interceptor = checkNotNull(AiUnits.resolve("c_interceptor","interceptor"))
+        for ((side,team) in listOf(first,second).withIndex()) {
+            val sign = if (side==0) -1f else 1f
+            team.credits = 0.0
+            for (dy in dys) spawn(engine,tank,team,PointF(center.x+sign*145f,center.y+sign*dy))
+            for (dy in listOf(-55f,0f,55f))
+                spawn(engine,gunship,team,PointF(center.x+sign*115f,center.y+sign*dy))
+            for (dy in listOf(-30f,30f))
+                spawn(engine,interceptor,team,PointF(center.x+sign*175f,center.y+sign*dy))
         }
     }
 
