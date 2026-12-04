@@ -47,20 +47,9 @@
   "launch_head": "370fc4210b85c0bac827cc74088a4b00cc14d310",
   "project_deadline": "2026-12-04T10:00:00Z",
   "planned_count": 48,
-  "observed_count": 12,
+  "observed_count": 23,
   "not_observed": [
-    9,
-    10,
-    11,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
     22,
-    23,
     24,
     25,
     26,
@@ -147,7 +136,10 @@
         11
       ],
       "observed_slots": [
-        8
+        8,
+        9,
+        10,
+        11
       ],
       "verified_native_slots": [],
       "native_block_complete": false
@@ -168,14 +160,16 @@
       "observed_slots": [
         12,
         13,
-        14
+        14,
+        15
       ],
       "verified_native_slots": [
         12,
         13,
-        14
+        14,
+        15
       ],
-      "native_block_complete": false
+      "native_block_complete": true
     },
     {
       "case": [
@@ -190,9 +184,19 @@
         18,
         19
       ],
-      "observed_slots": [],
-      "verified_native_slots": [],
-      "native_block_complete": false
+      "observed_slots": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "verified_native_slots": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "native_block_complete": true
     },
     {
       "case": [
@@ -207,8 +211,16 @@
         22,
         23
       ],
-      "observed_slots": [],
-      "verified_native_slots": [],
+      "observed_slots": [
+        20,
+        21,
+        23
+      ],
+      "verified_native_slots": [
+        20,
+        21,
+        23
+      ],
       "native_block_complete": false
     },
     {
@@ -315,9 +327,9 @@
     }
   ],
   "labels_of_observed_only": {
-    "invalid": 8,
-    "loss": 2,
-    "win": 2
+    "invalid": 11,
+    "loss": 8,
+    "win": 4
   },
   "rows": [
     {
@@ -604,6 +616,90 @@
       }
     },
     {
+      "index": 9,
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "invalid",
+      "verified_replay": false,
+      "replay_sha256": null,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "native": {
+        "status": "error",
+        "wall_seconds": 150.03
+      }
+    },
+    {
+      "index": 10,
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "rush"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "invalid",
+      "verified_replay": false,
+      "replay_sha256": null,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "native": {
+        "status": "error",
+        "wall_seconds": 150.04
+      }
+    },
+    {
+      "index": 11,
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio-escort"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "invalid",
+      "verified_replay": false,
+      "replay_sha256": null,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "native": {
+        "status": "error",
+        "wall_seconds": 150.02
+      }
+    },
+    {
       "index": 12,
       "challenger": "arena-portfolio",
       "opponent": "rush",
@@ -706,6 +802,286 @@
         "outcome": "win",
         "fog": "line-of-sight",
         "wall_seconds": 4.53
+      }
+    },
+    {
+      "index": 15,
+      "challenger": "arena-portfolio-escort",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio-escort"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "win",
+      "verified_replay": true,
+      "replay_sha256": "05c05ef411c3426d84ef5bbd88c97fb05a519e457cc14828e47d9610294d0464",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 112554,
+        "status": "valid",
+        "winner": 1,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 6.45
+      }
+    },
+    {
+      "index": 16,
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "verified_replay": true,
+      "replay_sha256": "50ea58aa13d45c86e041ea9888cda38d3df7c1b1affeaaf796a7c31d4bf9b167",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 80808,
+        "status": "valid",
+        "winner": 1,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 8.07
+      }
+    },
+    {
+      "index": 17,
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "verified_replay": true,
+      "replay_sha256": "62d5b6e931da7dc28c0d3b2e4e3f2cfa25c770646f01bdab4b7fed849f9122b4",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 107066,
+        "status": "valid",
+        "winner": 0,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 10.1
+      }
+    },
+    {
+      "index": 18,
+      "challenger": "arena-portfolio-escort",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "arena-portfolio-escort",
+          "impossible"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "verified_replay": true,
+      "replay_sha256": "c1d590cd88f27a206ff029ee9a711573e36727f07edb46cc02131284b6175501",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 102313,
+        "status": "valid",
+        "winner": 1,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 10.35
+      }
+    },
+    {
+      "index": 19,
+      "challenger": "arena-portfolio-escort",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Interlocked Large (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-escort"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "verified_replay": true,
+      "replay_sha256": "8f7f1c35305ed7adbf764360b971c1c1a116c465c62da685a869e96e7afe0dc5",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 98970,
+        "status": "valid",
+        "winner": 0,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 10.56
+      }
+    },
+    {
+      "index": 20,
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "win",
+      "verified_replay": true,
+      "replay_sha256": "c42d982cfd342f976c4cc21b18ccf3d521158bbff51e34763e75c8def167500e",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 21541,
+        "status": "valid",
+        "winner": 0,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 6.16
+      }
+    },
+    {
+      "index": 21,
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "verified_replay": true,
+      "replay_sha256": "b9c8d6ad229b16b4fdbe75ce05e0438fea83c1a8bef6d8c41f3462f277ccefd0",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 87761,
+        "status": "valid",
+        "winner": 0,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 12.59
+      }
+    },
+    {
+      "index": 23,
+      "challenger": "arena-portfolio-escort",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[z;p10]Enclosed Island (10p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio-escort"
+        ],
+        "seed": 2111,
+        "seconds": null,
+        "wall_seconds": 150,
+        "peace_seconds": 0
+      },
+      "label": "loss",
+      "verified_replay": true,
+      "replay_sha256": "776ed218774c9231a3d1f3dcff76a7773452ca252339e69ce782ccfad447333e",
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "native": {
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "ticks": 100191,
+        "status": "valid",
+        "winner": 0,
+        "outcome": "win",
+        "fog": "line-of-sight",
+        "wall_seconds": 12.68
       }
     }
   ]

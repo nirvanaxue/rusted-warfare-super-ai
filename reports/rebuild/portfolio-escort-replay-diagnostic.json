@@ -1,0 +1,40 @@
+{
+  "same_engine": "95eeee52219e6664c04ee1ddb205b881c61d007a3d5fd74007258bfeab2967f2",
+  "same_replay_sha256": "9df62d9b897244890bbc42bcb5c454b01d9241fff34f8e921346cc86008eb277",
+  "fresh_directory": true,
+  "first_verification_failures": [
+    [
+      95325,
+      1813844225,
+      1807615232
+    ],
+    [
+      95360,
+      1813950337,
+      1807702784
+    ],
+    [
+      95440,
+      1813983745,
+      1807786240
+    ]
+  ],
+  "second_verification_failures": [
+    [
+      95325,
+      1813844225,
+      1807615232
+    ],
+    [
+      95360,
+      1813950337,
+      1807702784
+    ],
+    [
+      95440,
+      1813983745,
+      1807786240
+    ]
+  ],
+  "verified_again": false
+}

@@ -19,3 +19,7 @@
 - [可下载的原生回放](replays/)含确定的好局与败局，附 SHA-256；不是原版游戏安装包。
 - [运行说明及可选真人练习 CLI](../../README.md)；未验收真人、GUI 实机或 Steam 原版兼容。
 - [RWX 覆盖边界核验](source-provenance.json)、[留出规则](../../docs/HOLDOUT-PROTOCOL.md)、[阶段记录](../../docs/PROGRESS.md)。不把超时、缺失或回放分叉计成任何一方获胜。
+
+## 护航组合仍在复验
+
+[已观测局面](portfolio-escort-transfer-r1-checkpoint.json)是 48 局冻结计划的检查点，不是完整胜率。Interlocked Large 的三份空袭回放出现校验分叉，基线和候选都受影响。选取候选侧一份已经生成的回放，在干净目录用同一 JAR 重放，前三个分叉帧与两侧校验值完全相同；[复验记录](portfolio-escort-replay-diagnostic.json)仅证明这一份录制/回放差异可复现，不能定位根因，也不能用对局进程里的赢家字段代替回放。另一类失败是墙钟保护先到、没有原生终局；两类都单列，不计胜负。
