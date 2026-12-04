@@ -1,0 +1,6 @@
+{
+  "development": ["maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx", "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"],
+  "holdout": ["maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx", "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx"],
+  "seeds": [29, 73],
+  "holdout_seeds": [1549]
+}

@@ -1,0 +1,78 @@
+{
+  "mode": "noncompetitive_mechanism_fixture",
+  "engine": "3af162d83111a7325fd5f02286064688e2b2527c0d6133d9a792ee586b60c8c2",
+  "rows": [
+    {
+      "seed": 1741,
+      "escort_side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-escort-drill",
+          "arena-intercept-drill"
+        ],
+        "seed": 1741,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "error": "fixture not verified",
+      "simulated_ticks": null
+    },
+    {
+      "seed": 1741,
+      "escort_side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-intercept-drill",
+          "arena-escort-drill"
+        ],
+        "seed": 1741,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "error": "fixture not verified",
+      "simulated_ticks": null
+    },
+    {
+      "seed": 1753,
+      "escort_side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-escort-drill",
+          "arena-intercept-drill"
+        ],
+        "seed": 1753,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "error": "fixture not verified",
+      "simulated_ticks": null
+    },
+    {
+      "seed": 1753,
+      "escort_side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-intercept-drill",
+          "arena-escort-drill"
+        ],
+        "seed": 1753,
+        "seconds": 90,
+        "wall_seconds": 55,
+        "peace_seconds": 0,
+        "role_fixture": "air-escort-contact"
+      },
+      "error": "fixture not verified",
+      "simulated_ticks": null
+    }
+  ]
+}
