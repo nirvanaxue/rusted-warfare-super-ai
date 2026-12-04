@@ -103,3 +103,5 @@ python3 arena_duel.py --run layout-a --candidate arena-allocator \
 想换到本轮复验的水图或其他内置地图，先运行 `python play_local.py maps`，将列出的精确文件名或路径放入 `start --map "…"`。不传选项仍使用 Fire Bridge，旧默认冠军也仍保留。地图列表和参数校验已跑通；桌面真人实机与 Steam 兼容未验证。
 
 目前可选的抗空袭研发版本是 `--policy arena-portfolio`。[匹配局与原生回放](reports/rebuild/portfolio-summary.md)支持其早期防空改善，但不能当作全地图冠军。这个入口不改变历史默认，也不是直接往原版 Steam 游戏安装 Mod。
+
+要判断该试哪一种候选，先看[试打地图、策略和原生对照回放](docs/PRACTICE.md)。同一套工具下保留了胜盘和败盘，不用单盘演示代替成绩。
