@@ -1,0 +1,63 @@
+{
+  "candidate": "arena-portfolio-island-bridge-cash",
+  "baseline": "arena-portfolio-island",
+  "opponent": "impossible",
+  "paired_seat_transitions": {
+    "loss->loss": 4
+  },
+  "planned_blocks": 2,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "income": 1,
+      "seed": 2511,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    }
+  ]
+}
