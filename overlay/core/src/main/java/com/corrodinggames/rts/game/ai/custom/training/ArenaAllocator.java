@@ -25,6 +25,7 @@ public final class ArenaAllocator implements AiStrategy {
     private List<PointF> deposits = List.of();
     private ArenaCohort cohort;
     private ArenaRecon recon;
+    private ArenaTempo tempo;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
@@ -35,7 +36,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -50,7 +51,7 @@ public final class ArenaAllocator implements AiStrategy {
         investor = mode.equals("arena-investor");
         mix = mode.equals("arena-mix");
         supply = mode.equals("arena-supply");
-        resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon");
+        resolved = mode.equals("arena-resolved") || mix || supply || mode.equals("arena-recon") || mode.equals("arena-tempo");
         beam = mode.equals("arena-beam") || resolved;
         maintenance = mode.equals("arena-maintain");
         recovery = mode.equals("arena-rebuild") || maintenance;
@@ -70,7 +71,8 @@ public final class ArenaAllocator implements AiStrategy {
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
         if (mode.startsWith("arena-cohort") || investor || recovery || beam) cohort = new ArenaCohort(hx, hy);
-        if (mode.equals("arena-recon")) recon=new ArenaRecon(hx,hy);
+        if (mode.equals("arena-recon") || mode.equals("arena-tempo")) recon=new ArenaRecon(hx,hy);
+        if (mode.equals("arena-tempo")) tempo=new ArenaTempo(hx,hy);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -419,7 +421,11 @@ public final class ArenaAllocator implements AiStrategy {
                 .filter(u -> !u.canNotBeGivenOrdersByPlayer()).toList();
         if (army.isEmpty()) return;
         var foes = c.visibleEnemies();
-        if (cohort != null) { cohort.act(c, recon==null ? army : recon.assign(c,army,foes), foes); return; }
+        if (cohort != null) {
+            var cohortArmy=recon==null ? army : recon.assign(c,army,foes);
+            if(tempo==null || !tempo.delayApproach(c,cohortArmy,foes)) cohort.act(c,cohortArmy,foes);
+            return;
+        }
         var assigned = new IdentityHashMap<BaseUnit, Integer>();
         var pools = deposits.stream().filter(p -> dist(hx, hy, p.x, p.y) > 300)
                 .sorted(Comparator.comparingDouble(p -> dist(hx, hy, p.x, p.y))).toList();

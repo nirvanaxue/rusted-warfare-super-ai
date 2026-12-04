@@ -1,0 +1,602 @@
+{
+  "head": "96f7e8e8e266824d068993281854e993bc5de9d3",
+  "engine": "6194f10da2bbef6e5ac7b315f7a37ed532d1015c2d41b7ac2b1c5ee1c2e687c3",
+  "config_sha256": "d65a40deaa4ce30ce8d935e3ebed261f26f541d1648a6cd01253ef03aeb7ac06",
+  "split": "holdout",
+  "plan": [
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 653,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 751,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Small_Island (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 853,
+        "seconds": null,
+        "wall_seconds": 105,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    }
+  ]
+}
