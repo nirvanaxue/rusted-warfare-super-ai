@@ -1,0 +1,257 @@
+{
+  "baseline": "arena-portfolio-island",
+  "candidate": "arena-portfolio-island-bridge",
+  "policy_projection": "observations only; never score unresolved games",
+  "mine_delta_frequency": {
+    "4": 2,
+    "3": 2
+  },
+  "pairs": [
+    {
+      "case": [
+        "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        2243,
+        1,
+        "rush",
+        0
+      ],
+      "baseline": {
+        "index": 0,
+        "native_label": "invalid",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "mines": {
+          "samples": 149,
+          "last_sample_tick": 532800,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 36000,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 2,
+        "native_label": "win",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {
+          "reserve": 2,
+          "build": 2
+        },
+        "bridge_orders": {
+          "save": 1,
+          "tier-up": 1,
+          "worker": 1
+        },
+        "mines": {
+          "samples": 20,
+          "last_sample_tick": 68400,
+          "max_finished_mines": 5,
+          "first_second_mine_sample_tick": 21600,
+          "first_third_mine_sample_tick": 25200,
+          "first_visible_enemy_building_sample_tick": 50400,
+          "first_ready_hover_engineer_sample_tick": 18000,
+          "ready_mines_at_ten_minutes": 5
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 4,
+      "descriptive_peak_delta": 4
+    },
+    {
+      "case": [
+        "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        2243,
+        1,
+        "rush",
+        1
+      ],
+      "baseline": {
+        "index": 1,
+        "native_label": "invalid",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "mines": {
+          "samples": 110,
+          "last_sample_tick": 392400,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 54000,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 3,
+        "native_label": "win",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {
+          "save": 1,
+          "tier-up": 1,
+          "worker": 1
+        },
+        "mines": {
+          "samples": 30,
+          "last_sample_tick": 104400,
+          "max_finished_mines": 4,
+          "first_second_mine_sample_tick": 21600,
+          "first_third_mine_sample_tick": 21600,
+          "first_visible_enemy_building_sample_tick": 39600,
+          "first_ready_hover_engineer_sample_tick": 18000,
+          "ready_mines_at_ten_minutes": 4
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 3,
+      "descriptive_peak_delta": 3
+    },
+    {
+      "case": [
+        "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        2297,
+        1,
+        "rush",
+        0
+      ],
+      "baseline": {
+        "index": 4,
+        "native_label": "invalid",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "mines": {
+          "samples": 148,
+          "last_sample_tick": 529200,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 93600,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 6,
+        "native_label": "win",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {
+          "reserve": 2,
+          "build": 2
+        },
+        "bridge_orders": {
+          "save": 1,
+          "tier-up": 1,
+          "worker": 1
+        },
+        "mines": {
+          "samples": 14,
+          "last_sample_tick": 46800,
+          "max_finished_mines": 5,
+          "first_second_mine_sample_tick": 21600,
+          "first_third_mine_sample_tick": 25200,
+          "first_visible_enemy_building_sample_tick": 46800,
+          "first_ready_hover_engineer_sample_tick": 18000,
+          "ready_mines_at_ten_minutes": 5
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 4,
+      "descriptive_peak_delta": 4
+    },
+    {
+      "case": [
+        "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        2297,
+        1,
+        "rush",
+        1
+      ],
+      "baseline": {
+        "index": 5,
+        "native_label": "invalid",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "mines": {
+          "samples": 118,
+          "last_sample_tick": 421200,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 18000,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 7,
+        "native_label": "win",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {
+          "save": 1,
+          "tier-up": 1,
+          "worker": 1
+        },
+        "mines": {
+          "samples": 34,
+          "last_sample_tick": 118800,
+          "max_finished_mines": 4,
+          "first_second_mine_sample_tick": 21600,
+          "first_third_mine_sample_tick": 21600,
+          "first_visible_enemy_building_sample_tick": 54000,
+          "first_ready_hover_engineer_sample_tick": 18000,
+          "ready_mines_at_ten_minutes": 4
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 3,
+      "descriptive_peak_delta": 3
+    }
+  ]
+}
