@@ -82,10 +82,16 @@ def summarize(rows):
         key = (*key, s["map"], s["seed"], s.get("income", 1))
         blocks.setdefault(key, {})[row["side"]] = row["label"]
     complete = Counter()
+    patterns = {}
     for key, sides in blocks.items():
+        label = "unresolved"
         if set(sides) == {0, 1} and not {"invalid", "timeout"}.intersection(sides.values()):
             complete[key[:2]] += 1
+            a, b = sorted(sides.values())
+            label = f"{a}+{b}"
+        patterns.setdefault(key[:2], Counter())[label] += 1
     return [{"challenger": a, "opponent": b, "matched_blocks_with_two_verdicts": complete[a, b],
+             "pair_patterns": dict(sorted(patterns[a, b].items())),
              **{k: counter[k] for k in ("win", "loss", "draw", "timeout", "invalid")}}
             for (a, b), counter in groups.items()]
 

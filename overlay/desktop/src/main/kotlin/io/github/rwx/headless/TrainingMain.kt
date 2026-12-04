@@ -342,6 +342,28 @@ object TrainingMain {
                 })
                 put("visible_enemy_units", rival.count { opponent != null && it.d(opponent) && !it.t() })
                 if (trace) {
+                    val workers = finished.filterIsInstance<OrderableUnit>().filter {
+                        (it.r().l() || it.r().v() == "mechEngineer") && it.canExecuteMovementCommands()
+                    }
+                    put("factory_trace", buildJsonArray {
+                        for (factory in production) {
+                            val nearby = workers.minOfOrNull { worker ->
+                                val dx = worker.posX - factory.posX
+                                val dy = worker.posY - factory.posY
+                                kotlin.math.sqrt(dx * dx + dy * dy)
+                            }
+                            add(buildJsonObject {
+                                put("id", factory.objectId)
+                                put("type", factory.r().v())
+                                put("x", factory.posX)
+                                put("y", factory.posY)
+                                put("progress", factory.buildProgress)
+                                put("hp_fraction", factory.currentHealth / factory.maxHealth.coerceAtLeast(1f))
+                                put("assigned_workers", workers.count { it.currentWaypoint?.targetUnit === factory })
+                                nearby?.let { put("nearest_worker_distance", it) }
+                            })
+                        }
+                    })
                     ownBase?.let { (x, y) -> put("base_x", x); put("base_y", y) }
                     put("worker_trace", buildJsonArray {
                         val map = GameEngine.getInstance().tileMap

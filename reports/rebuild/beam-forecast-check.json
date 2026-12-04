@@ -1,0 +1,106 @@
+[
+  {
+    "index": 8,
+    "side": 0,
+    "error": null,
+    "first_logged_action": "FACTORY",
+    "forecast_tick": 5725,
+    "sample_tick": 6000,
+    "forecast": {
+      "mines": 1,
+      "factories": 1,
+      "army": 5,
+      "credits": 4120
+    },
+    "observed": {
+      "mines": 2,
+      "factories": 2,
+      "army": 9,
+      "credits": 116.0
+    },
+    "champion": {
+      "mines": 1,
+      "factories": 1,
+      "army": 7,
+      "credits": 804.0
+    }
+  },
+  {
+    "index": 9,
+    "side": 1,
+    "error": null,
+    "first_logged_action": "FACTORY",
+    "forecast_tick": 5725,
+    "sample_tick": 6000,
+    "forecast": {
+      "mines": 1,
+      "factories": 1,
+      "army": 5,
+      "credits": 4120
+    },
+    "observed": {
+      "mines": 2,
+      "factories": 2,
+      "army": 9,
+      "credits": 108.0
+    },
+    "champion": {
+      "mines": 1,
+      "factories": 1,
+      "army": 8,
+      "credits": 1154.0
+    }
+  },
+  {
+    "index": 10,
+    "side": 0,
+    "error": null,
+    "first_logged_action": "FACTORY",
+    "forecast_tick": 5725,
+    "sample_tick": 6000,
+    "forecast": {
+      "mines": 2,
+      "factories": 1,
+      "army": 4,
+      "credits": 9785
+    },
+    "observed": {
+      "mines": 2,
+      "factories": 2,
+      "army": 14,
+      "credits": 1520.0
+    },
+    "champion": {
+      "mines": 2,
+      "factories": 1,
+      "army": 0,
+      "credits": 2290.0
+    }
+  },
+  {
+    "index": 14,
+    "side": 0,
+    "error": null,
+    "first_logged_action": "FACTORY",
+    "forecast_tick": 5725,
+    "sample_tick": 6000,
+    "forecast": {
+      "mines": 2,
+      "factories": 1,
+      "army": 4,
+      "credits": 9785
+    },
+    "observed": {
+      "mines": 1,
+      "factories": 2,
+      "army": 13,
+      "credits": 2410.0
+    },
+    "champion": {
+      "mines": 2,
+      "factories": 1,
+      "army": 0,
+      "credits": 950.0
+    }
+  }
+]

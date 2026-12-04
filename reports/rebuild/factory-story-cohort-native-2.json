@@ -1,0 +1,15 @@
+[
+  {
+    "id": 5,
+    "type": "landFactory",
+    "first_sample_tick": 600,
+    "last_sample_tick": 33000,
+    "completed_at_sample_tick": 1200,
+    "max_progress": 1.0,
+    "building_samples": 1,
+    "same_progress_intervals": 0,
+    "same_progress_without_any_order_linked_worker": 0,
+    "same_progress_with_nearest_worker_over_150_or_absent": 0,
+    "at_least_one_damaged_sample": true
+  }
+]

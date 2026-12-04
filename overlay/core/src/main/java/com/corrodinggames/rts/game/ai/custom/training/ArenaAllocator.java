@@ -23,12 +23,12 @@ public final class ArenaAllocator implements AiStrategy {
     private float hx, hy;
     private List<PointF> deposits = List.of();
     private ArenaCohort cohort;
-    private boolean focus, economy, drill, investor, recovery;
+    private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam;
     private int moveAfter, scoutIndex, nextSpend;
     private int builds, production, upgrades, moves;
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -41,7 +41,9 @@ public final class ArenaAllocator implements AiStrategy {
         String mode = System.getProperty("rwai.policy." + c.team().teamId, "arena-allocator");
         drill = mode.endsWith("-drill");
         investor = mode.equals("arena-investor");
-        recovery = mode.equals("arena-rebuild");
+        beam = mode.equals("arena-beam");
+        maintenance = mode.equals("arena-maintain");
+        recovery = mode.equals("arena-rebuild") || maintenance;
         focus = !mode.equals("arena-no-focus");
         economy = !mode.equals("arena-fixed-economy");
         // AiContext.resourcePools returns approach anchors, not construction
@@ -57,7 +59,7 @@ public final class ArenaAllocator implements AiStrategy {
         var home = own.stream().filter(u -> u.r() == UnitTypeEnum.commandCenter).findFirst()
                 .orElse(own.isEmpty() ? null : own.get(0));
         if (home != null) { hx = home.posX; hy = home.posY; }
-        if (mode.startsWith("arena-cohort") || investor || recovery) cohort = new ArenaCohort(hx, hy);
+        if (mode.startsWith("arena-cohort") || investor || recovery || beam) cohort = new ArenaCohort(hx, hy);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -114,6 +116,53 @@ public final class ArenaAllocator implements AiStrategy {
         return best;
     }
 
+    private boolean openingOrder(AiContext c, List<OrderableUnit> own, List<BaseUnit> visible,
+                                 UnitType extractor, double multiplier, boolean threat) {
+        var builder = own.stream().filter(u -> u.r().l() && u.buildProgress >= 1 &&
+                !u.canNotBeGivenOrdersByPlayer() && u.getCurrentWaypoint() == null).findFirst().orElse(null);
+        var factories = own.stream().filter(u -> u.r() == UnitTypeEnum.landFactory && u.buildProgress >= 1).toList();
+        var factory = factories.stream().filter(u -> u instanceof com.corrodinggames.rts.game.units.buildings.FactoryQueueInterface q
+                && q.dy()).findFirst().orElse(null);
+        if (builder == null && factory == null) return false; // keep native work going
+        PointF point = null;
+        double route = 0;
+        if (builder != null) for (var p : deposits) {
+            double d = dist(builder.posX,builder.posY,p.x,p.y);
+            if (d > 290 || (point != null && d >= route) || !mayPlace(c,p.x,p.y)
+                    || own.stream().anyMatch(u -> u.r().p() && dist(u.posX,u.posY,p.x,p.y)<42)
+                    || visible.stream().anyMatch(e -> e.canAttack() && dist(e.posX,e.posY,p.x,p.y)<200)) continue;
+            point=p; route=d;
+        }
+        int mines=(int)own.stream().filter(u->u.r().p() && u.buildProgress>=1).count();
+        int army=(int)friendlyGuard(own);
+        double baseIncome=own.stream().filter(u->u.r()==UnitTypeEnum.commandCenter && u.buildProgress>=1)
+                .mapToDouble(u->u.getCreditIncomeRate()*60/com.corrodinggames.rts.game.PlayerTeam.resourceIncomeRatePeriod).sum();
+        boolean hasBuilder=own.stream().anyMatch(u->u.r().l() && u.buildProgress>=1);
+        int mineSeconds=17+(int)Math.ceil(route/Math.max(.35,builder==null ? 1 : builder.getMoveSpeed())/60);
+        var input = new ArenaOpeningSearch.View(c.credits(), mines, factories.size(), army, multiplier,
+                baseIncome, threat, extractor.c(), UnitTypeEnum.landFactory.c(), UnitTypeEnum.tank.c(),
+                mineSeconds, point!=null, hasBuilder, builder!=null && count(own,UnitTypeEnum.landFactory)==factories.size(),
+                factory!=null);
+        var decision=ArenaOpeningSearch.solve(input);
+        var action=decision.first();
+        boolean ok=switch(action) {
+            case MINE -> builder!=null && point!=null && c.orders().tryBuildBuilding(extractor,point.x,point.y,builder);
+            case FACTORY -> builder!=null && near(c,builder,UnitTypeEnum.landFactory);
+            case TANK -> factory!=null && c.orders().tryProduceUnit(UnitTypeEnum.tank,factory);
+            // WAIT is meaningful with less cash than these executable actions.
+            // Don't idle with cash and no reachable observed mine.
+            case WAIT -> point!=null && factories.size()>0 && c.credits()<extractor.c();
+        };
+        if(ok) {
+            nextSpend = c.tick() + (action == ArenaOpeningSearch.Action.WAIT ? 110 : 45);
+            if (action != ArenaOpeningSearch.Action.WAIT)
+                System.out.printf("RWAI_BEAM team=%d tick=%d first=%s horizon=%d mines=%d factories=%d army=%d cash=%d%n",
+                        c.team().teamId,c.tick(),action,decision.horizon(),decision.mines(),decision.factories(),
+                        decision.tanks(),decision.cash());
+        }
+        return ok;
+    }
+
     @Override public void onEconomy(AiContext c, float frames) {
         if (drill || c.tick() < nextSpend) return;
         var own = c.ownUnits();
@@ -128,21 +177,33 @@ public final class ArenaAllocator implements AiStrategy {
                 && dist(e.posX, e.posY, hx, hy) < 520).count();
         double pressure = Math.min(4, homePressure) * 15.0;
         boolean noFactory = land + air == 0;
+        List<OrderableUnit> shells = List.of();
+        boolean factoryCrisis = false;
+        if (maintenance) {
+            var ownFactories = own.stream().filter(x -> x.r() == UnitTypeEnum.landFactory
+                    || x.r() == UnitTypeEnum.airFactory).toList();
+            boolean online = ownFactories.stream().anyMatch(x -> x.buildProgress >= 1);
+            hadFactory |= online;
+            factoryCrisis = hadFactory && !online;
+            if (factoryCrisis) shells = ownFactories;
+        }
         var pools = deposits;
         UnitType extractor = AiUnits.extractorT1();
         // Read the published room setting, not the opponent's economy.
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
+        if (beam && c.tick() < 9000 && extractor != null &&
+                openingOrder(c, own, visible, extractor, incomeMultiplier, pressure > 0)) return;
         double earmark = 0;
         long fighters = investor ? friendlyGuard(own) : 0;
         for (var u : own) {
             if (u.buildProgress < 1f || u.canNotBeGivenOrdersByPlayer()) continue;
-            if (recovery && noFactory && builders == 0 && u.r() == UnitTypeEnum.commandCenter) {
+            if (recovery && (noFactory || factoryCrisis) && builders == 0 && u.r() == UnitTypeEnum.commandCenter) {
                 bids.add(new Bid(360, UnitTypeEnum.builder.c(), u,
                         () -> c.orders().tryProduceUnit(UnitTypeEnum.builder, u)));
             }
             var waypoint = u.getCurrentWaypoint();
             boolean freeBuilder = waypoint == null;
-            if (recovery && noFactory && waypoint != null && waypoint.getCommandType() == UnitCommandType.repair) {
+            if (recovery && (noFactory || factoryCrisis) && waypoint != null && waypoint.getCommandType() == UnitCommandType.repair) {
                 var target = waypoint.getTargetUnit();
                 // Native auto-assist may retain a repair waypoint after the
                 // target finishes. Do not interrupt a real heal or busy build.
@@ -150,6 +211,13 @@ public final class ArenaAllocator implements AiStrategy {
                         && target.currentHealth >= target.maxHealth - 1);
             }
             if (u.r().l() && freeBuilder) {
+                for (var shell : shells) {
+                    double d = dist(u, shell);
+                    if (u.canRepairTarget(shell) && (d < 130 || c.canReach(u, shell.posX, shell.posY))) {
+                        double score = 320 + 100 * shell.buildProgress - d / 12;
+                        bids.add(new Bid(score, 0, u, () -> { c.orders().repair(shell, u); return true; }));
+                    }
+                }
                 if (land == 0 || (land < 5 && c.credits() > 1900 + land * 560)) {
                     bids.add(new Bid(recovery && noFactory ? 340 : land == 0 ? 150 : 47 + pressure / 3, UnitTypeEnum.landFactory.c(), u,
                             () -> near(c, u, UnitTypeEnum.landFactory)));

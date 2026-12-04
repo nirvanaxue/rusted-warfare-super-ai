@@ -38,6 +38,7 @@ class Duels(unittest.TestCase):
                           [42], 120, 99))
         out = summarize([{**plan[0], "label": "win"}, {**plan[1], "label": "timeout"}])[0]
         self.assertEqual(out["matched_blocks_with_two_verdicts"], 0)
+        self.assertEqual(out["pair_patterns"], {"unresolved": 1})
         self.assertEqual((out["win"], out["timeout"]), (1, 1))
 
 
