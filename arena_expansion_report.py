@@ -84,6 +84,7 @@ def main():
         geometry=re.search(fr"RWAI_MOBILITY team={side} land=(\d+) hover=(\d+) sites=(\d+) prefer=(true|false)",txt)
         events=Counter(re.findall(fr"RWAI_ISLAND_JOB team={side} tick=\d+ order=([a-z_]+)",txt))
         bridge_events=Counter(re.findall(fr"RWAI_ISLAND_BRIDGE team={side} tick=\d+ order=([a-z_-]+)",txt))
+        ferry_events=Counter(re.findall(fr"RWAI_ISLAND_FERRY team={side} tick=\d+ order=([a-z_-]+)",txt))
         spec=row["spec"]
         key=(spec["map"],spec["seed"],spec.get("income",1),row["opponent"],side)
         if row["challenger"] in cases.setdefault(key,{}):
@@ -97,7 +98,7 @@ def main():
         cases[key][row["challenger"]]={
             "index":index,"native_label":row["label"],
             "public_topology":list(geometry.groups()) if geometry else None,
-            "island_orders":events,"bridge_orders":bridge_events,
+            "island_orders":events,"bridge_orders":bridge_events,"ferry_orders":ferry_events,
             "mines":mine_observations(progress,side),
         }
     out=[]

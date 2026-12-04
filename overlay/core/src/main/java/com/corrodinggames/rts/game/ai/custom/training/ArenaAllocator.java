@@ -29,6 +29,7 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaAirEscort escort;
     private ArenaIslandSupply islandSupply;
     private ArenaIslandBridge islandBridge;
+    private ArenaIslandFerry islandFerry;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
     private boolean antiAirBuilding, antiAirFlight, antiAirScout, openingPortfolio;
     private int airThreatUntil;
@@ -42,7 +43,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island", "arena-portfolio-island-bridge", "arena-portfolio-island-bridge-cash").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island", "arena-portfolio-island-bridge", "arena-portfolio-island-bridge-cash", "arena-portfolio-island-ferry").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -93,6 +94,9 @@ public final class ArenaAllocator implements AiStrategy {
         if (hoverAccess && mode.startsWith("arena-portfolio-island-bridge")
                 && ArenaMobility.landApproaches(hx,hy,deposits)<=1)
             islandBridge=new ArenaIslandBridge(hx,hy,mode.endsWith("-cash"));
+        if (hoverAccess && mode.equals("arena-portfolio-island-ferry")
+                && ArenaMobility.landApproaches(hx,hy,deposits)<=1)
+            islandFerry=new ArenaIslandFerry(hx,hy,deposits);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -324,7 +328,8 @@ public final class ArenaAllocator implements AiStrategy {
 
     @Override public void onEconomy(AiContext c, float frames) {
         if (drill || c.tick() < nextSpend) return;
-        var own = c.ownUnits();
+        var all = c.ownUnits();
+        var own = islandFerry==null?all:all.stream().filter(u->!islandFerry.leases(u)).toList();
         var visible = c.visibleEnemies();
         var bids = new ArrayList<Bid>();
         long land = count(own, UnitTypeEnum.landFactory), air = count(own, UnitTypeEnum.airFactory);
@@ -369,6 +374,10 @@ public final class ArenaAllocator implements AiStrategy {
         UnitType extractor = AiUnits.extractorT1();
         // Read the published room setting, not the opponent's economy.
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
+        if (islandFerry!=null && islandFerry.advance(c,all,visible,airAlert,extractor)) {
+            nextSpend=c.tick()+45;
+            return;
+        }
         if (islandBridge!=null && islandBridge.budget(c,own,visible,airAlert)) {
             nextSpend=c.tick()+45;
             return;
