@@ -1,0 +1,405 @@
+{
+  "head": "ba6b32be802fef9aade8cdbe03e9e2bfdcb03001",
+  "engine": "6db62d8e2ec2615ed796e79d5aaf33fba6bb115103064236877aeb4f713882e8",
+  "config_sha256": "06be80d56ccc729cd8d9e5c7c83f8835867fee63cecb6406f9debb17b24c9edb",
+  "split": "development",
+  "plan": [
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-flak",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-flak"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-flak",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-flak"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-flak",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-flak"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-flak",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-flak",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-flak"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 73,
+        "seconds": null,
+        "wall_seconds": 115,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    }
+  ],
+  "project_deadline": "2026-12-04T10:00:00Z"
+}

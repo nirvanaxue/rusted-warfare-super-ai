@@ -42,6 +42,19 @@ if __name__=="__main__":
             first=[next((x["tick"] for x in frames if x["teams"][s]["visible_enemy_units"]),None) for s in (0,1)]
             selected=[x for x in frames if x["tick"]%3600==0 or x["tick"] in first or x is frames[-1]]
             item["first_visible_sample_ticks"]=first
+            def first_sample(side, key, condition):
+                return next((frame["tick"] for frame in frames
+                             if condition(frame["teams"][side].get(key))), None)
+            def first_types(side):
+                first_seen={}
+                for frame in frames:
+                    for name, total in (frame["teams"][side].get("ready_anti_air_types") or {}).items():
+                        if total > 0:
+                            first_seen.setdefault(name, frame["tick"])
+                return first_seen
+            item["first_surface_threat_sample_ticks"]=[
+                first_sample(s, "visible_surface_attack_aircraft", bool) for s in (0,1)]
+            item["first_ready_anti_air_type_sample_ticks"]=[first_types(s) for s in (0,1)]
             item["observations"]=[{"tick":f["tick"],"sides":[profile(f,side) for side in (0,1)]} for f in selected]
             out.append(item)
     print(json.dumps({"source":"postgame native replay only","sample_interval_ticks":600,"profiles":out},

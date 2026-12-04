@@ -137,3 +137,5 @@
 ### 防空对照：先区分有动作和真改善
 
 等收入原版行为 `impossible`，Hills / Fire Bridge，两个收入倍率、交换出生位。开发种子 29 中，地形版、近家静态防空、机场拦截三个版本均为 **2 胜 6 负**，24 局全部有原生裁定。拦截改了一赢一输，静态改了两赢两输；没有净提升。保留[逐局结果](../reports/rebuild/airguard-dev-games.json)、[下单记录](../reports/rebuild/airguard-29-intents.json)和[选定的复盘抽样](../reports/rebuild/airguard-29-profiles.json)，接受命令不能作为已建成或胜率的证据。[预登记的新种子复验](AIRGUARD-EVALUATION.md)继续保留全部三臂，不因开发结果改评测口径。
+
+- 防空新种子 73 的 24 局结算完整：[48 局合并报告](../reports/rebuild/airguard-summary.md)。机场拦截在两个完整换位块有各一局负转胜、无退步，达到进入复盘的门槛；其中一局没有新增防空下单，不能把两场都归因于拦截机。近家静态防空为 0–8。已安排用原有地面产线、只有限增产兼有对地能力的悬浮侦察兵作第三种供给链对照。

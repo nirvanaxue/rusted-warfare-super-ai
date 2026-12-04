@@ -8,7 +8,8 @@
 | 能外推到岛屿/登陆类吗？ | [第二环境 36 局](island-stress-summary.md)：4 胜 29 负 3 局回放未核验，不能外推 |
 | 击败别的强对手了吗？ | [等收入原版行为 impossible](secondary-resolved-native-1.json)：两张开发图，简单候选 1 胜 7 负；[额外对照](secondary-native-controls-1.json)含未决，不能排成统一榜 |
 | 分组扩张、纯侦察和集合分别有效吗？ | [逐步实测](../../docs/PROGRESS.md)保留正反证据；多种实现没有晋升，不凭下单数量和时长判定强弱 |
-| 专门的可达性判断有没有改善渡水？ | [匹配开发条件](amphibious-dev-contrast.json)四个 Beach Landing 出生位/倍率条件由负转胜；Big Island四局不变。[独立迁移协议](../../docs/WATER-EVALUATION.md)与逐局文件单独维护 |
+| 地形驱动的悬浮兵能否过水并提升成绩？ | [新图 32 局](amphibious-transfer-summary.md)：候选 11 胜 0 负 5 未核验；Islands 8 战全胜、Coastline 仍不确定。[Ice Island](amphibious-ice-contrast.json) 开关未触发，16 局对照不变。 |
+| 对方出空军时，补防空有用吗？ | [原生 48 局对照](airguard-summary.md)：拦截版有改善信号，但未确认两场翻盘由拦截机造成；静态版无提升。 |
 
 - [可下载的原生回放](replays/)含确定的好局与败局，附 SHA-256；不是原版游戏安装包。
 - [运行说明及可选真人练习 CLI](../../README.md)；未验收真人、GUI 实机或 Steam 原版兼容。
