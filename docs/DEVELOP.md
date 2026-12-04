@@ -20,3 +20,14 @@
    python3 arena_holdout_report.py runs/frozen-transfer-copy
    ```
 6. 如需确认机制，用 `arena_replay_insights.py` 生成原生时间线，再用 `arena_factory_story.py` / `arena_water_trace.py` 查施工或渡水；若当前浏览器下载的样本要校验，先用 `arena_verify_published.py` 核对原始字节和原生回放。结果只代表被验证的场景和对手。编译与新测试共用引擎锁，遇到锁不得强制覆盖。
+
+## 多样化对手池
+
+已实际有不同架构候选时，用有预算的两侧联赛分配开发局，不消耗冻结场景：
+
+    python3 arena_league.py --config training-league-pilot.json --run pool-1 \
+      --candidate arena-amphibious --candidate arena-intercept \
+      --opponent land-mech-room:6:5:500:900 --opponent impossible --opponent arena-resolved \
+      --pairs 8 --deadline <本次试验带时区的结束点>
+
+每格先换位一次，再根据前面输在谁手里选下一对。见 [联赛口径](LEAGUE.md)。首次试运行等原生对照落地后再把状态写成已验证。
