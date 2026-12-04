@@ -7,3 +7,4 @@ ddadb006bba8c069d112cceaea7327a1e076fcff29409d40adc7a8d90483e02d  reports/rebuil
 2fc3a99747e0fc0798977669ccee399f7feaada09b01c8f0e66699a354690526  reports/rebuild/replays/portfolio-dual-line-air-win-0002.replay
 98dafb169d3439e0ee03e250afe133f8e44c503d47968aed898b079547627ed7  reports/rebuild/replays/island-supply-shore-win-0002.replay.gz
 b3e3e2169ac13447656f5d88cf9fad7c19b32a63a85d687d7e8cb4c42f74f1c0  reports/rebuild/replays/island-bridge-isle-ring-win-0002.replay.gz
+def46c492aeb4fbf066521ad5c8d50a09fd709fa0e751d6de2c5b0d25669a201  reports/rebuild/replays/island-bridge-random-win-0002.replay.gz

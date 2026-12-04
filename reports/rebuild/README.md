@@ -14,7 +14,7 @@
 | 双产线能反制早期空袭吗？ | [开发](portfolio-summary.md)对空袭 0–8→5–3；[陌生地图](portfolio-transfer-summary.md)5–3→7–1。快攻在一水图未核验，impossible 净分不变。 |
 | 水图为什么打不完？ | [原生裁判复盘](island-stalemate-summary.md)：两局推进约 3 小时游戏时间，长期一矿、只反复接触，仍无胜负。 |
 | 地面工人扩矿能破僵局吗？ | [16 局开发](island-supply-dev-r1-summary.md)：Shore 扩到 3 矿、4 局有真实胜负；Isle Ring 无第二个陆工可达矿，仍无裁定。 |
-| 当陆工只有出生矿可达怎么办？ | [悬浮工程师开发](island-bridge-dev-summary.md)：Isle Ring 两种子换座，工程师到位后由 1 矿到 4–5 矿，4 局实际获胜，旧臂 4 无裁定。 |
+| 当陆工只有出生矿可达怎么办？ | [Isle Ring 开发](island-bridge-dev-summary.md)与[Random Islands 独立验证](island-bridge-transfer-summary.md)均为悬浮工人四胜、原预算臂四无裁定；勿把未判算负。 |
 
 - [可下载的原生回放](replays/)含确定的好局与败局，附 SHA-256；不是原版游戏安装包。
 - [运行说明及可选真人练习 CLI](../../README.md)；未验收真人、GUI 实机或 Steam 原版兼容。

@@ -9,3 +9,5 @@ Isle Ring 的原生出生位只可从陆地靠近一座矿，悬浮路径可接�
 [8 局原生记录](island-bridge-dev-games.json) · [共同时间窗观察](island-bridge-dev-observed.json) · [逐座对照](island-bridge-dev-contrast.json) · [包含工程师与矿井的真实胜局回放](replays/island-bridge-isle-ring-win-0002.replay.gz)。
 
 只看出生连通、不看比赛结果的 [5 图公开几何普查](island-bridge-fresh-census.json) 仅找出一张满足预定门槛的陌生图 Random Islands（两出生位 LAND1/HOVER16）。没有凑足两张，不放宽选择门槛。对这张图做[冻结验证](../../training-island-bridge-transfer.json)：种子 2411、两收入倍率、双方换位，原矿位任务对比追加过水工人，共 8 局。原生赢局与实际完工矿分别报告。
+
+[Random Islands 的独立验证已完成](island-bridge-transfer-summary.md)：两档收入、双出生位的四场试验均原生胜利，控制四场无裁定，匹配第十分钟均 1→3 矿。仅支持本次拓扑和对手。

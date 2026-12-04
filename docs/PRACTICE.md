@@ -7,6 +7,7 @@
 | 开放地面图，对照旧冠军 | `arena-resolved` | [独立 60 局](../reports/rebuild/formal-resolved-summary.md) 47 胜 11 负、2 无判定；没有泛化到所有岛图。 |
 | 两出生位确实被海峡隔断时 | `arena-amphibious` | [跨水验证](../reports/rebuild/amphibious-transfer-summary.md) 陆路不够用时才切悬浮，Islands 8 战全胜；Coastline 有多场无判定。 |
 | 最先吃亏的是对方早期空袭 | `arena-portfolio` | [独立 48 局](../reports/rebuild/portfolio-transfer-summary.md) 对专门空袭 AI 由 5–3 到 7–1；对等收入的原版强对手没有净提升。 |
+| 陆工只有本岛初始矿，另一岸完全断开 | `arena-portfolio-island-bridge` | [Random Islands 独立验证](../reports/rebuild/island-bridge-transfer-summary.md) 双倍率换位四胜，旧臂四无判定；仅支持触发拓扑和实测对手。 |
 
 ## 自己试一盘
 
