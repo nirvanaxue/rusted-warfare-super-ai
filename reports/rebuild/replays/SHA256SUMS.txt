@@ -10,3 +10,7 @@ b3e3e2169ac13447656f5d88cf9fad7c19b32a63a85d687d7e8cb4c42f74f1c0  reports/rebuil
 def46c492aeb4fbf066521ad5c8d50a09fd709fa0e751d6de2c5b0d25669a201  reports/rebuild/replays/island-bridge-random-win-0002.replay.gz
 40fe022bc928556fe7ff5798617ed5da11be5cc6e9388e7cf17fb556f0dba7b8  island-pressure-baseline-random-win-0004.replay.gz
 aa055da72460d389b1dc9d9b00d8b2d730d06d6b594eab2bad5ce854bef71297  island-pressure-bridge-random-loss-0006.replay.gz
+be69411ac6309f0c390440b723d972b3fa98bb26964d5e354dc2b6380a0c9c29  ferry-controlled-map-0-seat-0.replay.gz
+588558691ed168c6184f84da6973d90a6f83232541d86e22caa0382fbe575f36  ferry-controlled-map-0-seat-1.replay.gz
+a889d2e82963ad20ce06739b93d8f8db1a9615ded1acace2938e1b6ba6b8fb7b  ferry-controlled-map-1-seat-0.replay.gz
+316a766362324e98ac610c02ec086bbe1d3b7dea687e3f28435d049384fd5223  ferry-controlled-map-1-seat-1.replay.gz

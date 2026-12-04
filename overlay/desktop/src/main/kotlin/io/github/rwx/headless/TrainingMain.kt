@@ -80,7 +80,11 @@ object TrainingMain {
         require(seed in 1..1_000_000_000 && seconds in 0..7_200)
         require(if (seconds == 0) peaceSeconds == 0 else peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
+        val ferrySide = if (roleFixture in setOf("ferry-crossing-0", "ferry-crossing-1"))
+            roleFixture?.last()?.digitToInt() else null
         when (roleFixture) {
+            "ferry-crossing-0", "ferry-crossing-1" -> require(seconds in 1..90 &&
+                left == "arena-allocator-drill" && right == "arena-allocator-drill")
             "cohort-contact" -> require(seconds in 1..90 &&
                 setOf(left, right) == setOf("arena-cohort-drill", "arena-allocator-drill"))
             "air-escort-contact" -> require(seconds in 1..90 &&
@@ -129,7 +133,8 @@ object TrainingMain {
         check(teams.all { it.spectatorEnergyFactor == 1f } && network.roomSettings.incomeMultiplier == income) {
             "Both teams must use the requested room income"
         }
-        if (roleFixture != null) RoleFixture.prepare(roleFixture, engine, teams[0], teams[1])
+        val ferry = ferrySide?.let { FerryProbe.prepare(engine, teams[it]) }
+        if (roleFixture != null && ferry == null) RoleFixture.prepare(roleFixture, engine, teams[0], teams[1])
         // The caller-driven upstream headless backend advertises itself as a
         // dedicated server and skips local auto-recording. Open the same native
         // writer here while the world is still at tick zero.
@@ -153,6 +158,7 @@ object TrainingMain {
         val deadline = if (seconds == 0) null else seconds * 60
         while ((deadline == null || engine.currentTick < deadline) && teams.none { defeated(it) || it.isTeamVictory }) {
             val previous = engine.currentTick
+            ferry?.sample(engine.currentTick)
             session.step()
             idle = if (engine.currentTick == previous) idle + 1 else 0
             check(idle < 3_600) { "Simulation stopped advancing at tick ${engine.currentTick}" }
@@ -204,6 +210,7 @@ object TrainingMain {
             put("peace_seconds", peaceSeconds)
             if (deadline == null) put("termination", "native")
             roleFixture?.let { put("role_fixture", it) }
+            ferry?.let { put("ferry_fixture", it.evidence()) }
         }
         File(directory, "engine.json").writeText(result.toString())
         println("RWAI_RESULT " + result)

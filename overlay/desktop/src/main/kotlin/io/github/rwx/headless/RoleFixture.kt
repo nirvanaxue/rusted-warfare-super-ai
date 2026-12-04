@@ -135,7 +135,7 @@ internal object RoleFixture {
         it.team === team && it.r() == UnitTypeEnum.commandCenter
     }
 
-    private fun spawn(engine: GameEngine, type: UnitType, team: PlayerTeam, point: PointF, tier: Int = 1) {
+    fun spawn(engine: GameEngine, type: UnitType, team: PlayerTeam, point: PointF, tier: Int = 1): BaseUnit {
         val unit = type.a()
         unit.posX = point.x
         unit.posY = point.y
@@ -148,5 +148,6 @@ internal object RoleFixture {
             if (unit.bI()) engine.pathfindingEngine.a(unit)
         }
         PlayerTeam.c(unit)
+        return unit
     }
 }
