@@ -1,0 +1,3585 @@
+{
+  "head": "ff30674d657574ac6f3ee01390dcf559fea09f4f",
+  "engine": "7e5fea595bd07d7c6b9e3413b034b7fae60d87a0b45130ce170abd3bb27609fe",
+  "split": "holdout",
+  "summary": [
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 28,
+      "pair_patterns": {
+        "loss+loss": 2,
+        "loss+win": 7,
+        "unresolved": 2,
+        "win+win": 19
+      },
+      "win": 47,
+      "loss": 11,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 2
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 21222,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          22,
+          9
+        ],
+        "end_units": [
+          15,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          133.0,
+          320.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.0
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "87299a2b2d9b54d5cc4459c4cc10925f3fbd9e0bc2f224fb6a1b8429a2c40c2e",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 38623,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          13,
+          25
+        ],
+        "end_units": [
+          0,
+          17
+        ],
+        "minute_eight_units": [
+          5,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          411.5,
+          21.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.53
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "26ccc9321f6a3289598da1f23df5891ed4bfa8cfcec2d51bf59ccc39f8f72ad7",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 27393,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          111,
+          5
+        ],
+        "end_units": [
+          112,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          23.75,
+          22138.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.54
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "e746c33b53b909d39a94e39f575e33c10d73bede5639559a317158b65ff25014",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 120.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 24731,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          11
+        ],
+        "end_units": [
+          14,
+          2
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          306.5,
+          189.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.51
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "22b48ce1bdeeb91a6b6235a913f4633206fb2febd61a7d4bc876582732467ba7",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 39030,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          22
+        ],
+        "end_units": [
+          1,
+          20
+        ],
+        "minute_eight_units": [
+          2,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          20313.0,
+          293.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.78
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "0322a2867b0a520cd1586561db312ffbc7e2d98f9c80e8204c06b1fa521c4b0b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 16976,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          62,
+          5
+        ],
+        "end_units": [
+          62,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          101.25,
+          15960.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.02
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "feb51db182dfcf01e6eb5103c8035f86f4d2c238db13d3cf902bdc7eb0ab2ced",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 45609,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          16,
+          35
+        ],
+        "end_units": [
+          16,
+          0
+        ],
+        "minute_eight_units": [
+          8,
+          34
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2730.0,
+          2511.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.2
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "bd399d34e9cefcd2f6bcc5abc77c22f210585a0894f0f3b09183ea841fc8aa3f",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 34972,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          9
+        ],
+        "end_units": [
+          14,
+          1
+        ],
+        "minute_eight_units": [
+          12,
+          2
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          298.5,
+          7840.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.99
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "be8b019d0ceebc267501a6395d13f4d42d3fa7c14a42bdf676166c40ea891ff5",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 55838,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          17
+        ],
+        "end_units": [
+          1,
+          13
+        ],
+        "minute_eight_units": [
+          7,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          6284.0,
+          13.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.67
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "59344cf24926edc2512e385ce5caf973c5324e818b3884f35384ff4bc3f2dd27",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18175,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          62,
+          5
+        ],
+        "end_units": [
+          62,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          251.25,
+          13576.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.16
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "b9b904530ee78bdb978425ffca80288d8823fa360f98792034d2ec91a9f4af88",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 39635,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          7,
+          64
+        ],
+        "end_units": [
+          0,
+          64
+        ],
+        "minute_eight_units": [
+          4,
+          32
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          6770.0,
+          303.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.95
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "5bdfa1e0627e7941047f14d1291cc45fc4707b28f7814464ea699c78b3d7190b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 29670,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          20,
+          9
+        ],
+        "end_units": [
+          18,
+          1
+        ],
+        "minute_eight_units": [
+          16,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          167.5,
+          168.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.26
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "970319baabb28469aa46002e3fa3e3110b9bc081c80de4d97ecae553e6852206",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 41472,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          17
+        ],
+        "end_units": [
+          1,
+          9
+        ],
+        "minute_eight_units": [
+          3,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          9283.0,
+          129.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.97
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "a5c6244294e1b15cd5e7b078fd7beb152ef76ae934c22f1afbd06d6f0fbcfd7f",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18252,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          70,
+          5
+        ],
+        "end_units": [
+          70,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          51.25,
+          17868.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.53
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "eb3470b71a7388673a582b22811ae7ce1b4bf2356244f9a9fba8f8eb90f12423",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 120.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 16690,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          10
+        ],
+        "end_units": [
+          13,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          226.5,
+          876.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.4
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "ba8c0bdcd164feb6a6983143288a1b9b2595bdda98047401e21cfed6214287bf",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 58830,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          20
+        ],
+        "end_units": [
+          1,
+          17
+        ],
+        "minute_eight_units": [
+          5,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5335.0,
+          213.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.34
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "cca7451adbb75e4ddb871ad22a352cc86d26e77bec1f0ff245916ef6bb72c2da",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18582,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          61,
+          5
+        ],
+        "end_units": [
+          60,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          312.5,
+          14710.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.43
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "dfd9533621f9d8b96d7d54aa72b388b16b73f506e7631ac029bfe7eb1b4e14f0",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Two_cold_sides (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 40890,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          31
+        ],
+        "end_units": [
+          9,
+          1
+        ],
+        "minute_eight_units": [
+          4,
+          16
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5152.5,
+          2815.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.17
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3bb7872d6fd15b084413b71d9d2b9af572043da15f9c7db21d63ac7a63bbb0e2",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 63572,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          19,
+          9
+        ],
+        "end_units": [
+          15,
+          0
+        ],
+        "minute_eight_units": [
+          13,
+          2
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          44.5,
+          468.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.33
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "8b65044251ead2755e486d19033df42f401b3da0f9130ed8014a6650da075f5f",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 100070,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          17
+        ],
+        "end_units": [
+          14,
+          0
+        ],
+        "minute_eight_units": [
+          9,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          203.5,
+          2973.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.6
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3a1b2fb69f328e8a075c6d2553ce02175b9be522036e181c1edcd0239b906abc",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 13247,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          37,
+          4
+        ],
+        "end_units": [
+          32,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          455.0,
+          1807.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.86
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "ab9e28ea74f35330a35d45fc6212fae4c2aad0f8204a27a7721adbf5aa5c0264",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 12641,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          5,
+          30
+        ],
+        "end_units": [
+          0,
+          30
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3976.25,
+          330.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.45
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "ebfddebdf6554fc89701f5782c5835292b2975fbbcff6326cb62442852829d06",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 32310,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          24,
+          10
+        ],
+        "end_units": [
+          21,
+          0
+        ],
+        "minute_eight_units": [
+          20,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          55.5,
+          237.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.27
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "79e0932a008904c3dea13f4fefc161d12e6672f3114e461187e7c8a395a9f05e",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 60810,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          11,
+          20
+        ],
+        "end_units": [
+          0,
+          8
+        ],
+        "minute_eight_units": [
+          3,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          672.5,
+          74.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.86
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "cbd0537a59c867196cee069fb95f5090f9cbf6681cafe5752249375d79f81b9d",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 16327,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          38,
+          4
+        ],
+        "end_units": [
+          37,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          280.0,
+          517.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.03
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "61741dbd5c6abc759e7cccafe50036c93a72a8158ba116db8f12f88f947209de",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 13433,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          4,
+          28
+        ],
+        "end_units": [
+          0,
+          28
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3588.75,
+          68.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.2
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3e8657b344a99820d6103a26763f97f80bcd9dfcc3810b7747f2fd44f873ecb9",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 33509,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          9
+        ],
+        "end_units": [
+          16,
+          0
+        ],
+        "minute_eight_units": [
+          20,
+          5
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          251.0,
+          423.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.21
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "2965248027b32a5564da5db4af53a27921a5d465c1428e4c846f87cb2e335ae1",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 39877,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          20
+        ],
+        "end_units": [
+          1,
+          11
+        ],
+        "minute_eight_units": [
+          4,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          123.5,
+          125.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.29
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "8094e87edb105502d1b5a7d812d7b1bd341c0ac8fa7072c212c58bef1bc3fdb2",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 12235,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          31,
+          4
+        ],
+        "end_units": [
+          31,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          318.75,
+          3265.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.5
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "b94c8b65f56d1048a9fb415c63f05e2baf89026d4947fc0ac49d11d05a87a16f",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 13037,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          5,
+          29
+        ],
+        "end_units": [
+          0,
+          29
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4107.5,
+          168.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.49
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "6b8577bdcb4aab1f78fdb60a28b04ee02d525de08e47f1893edc581d77aad82b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 20408,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          24,
+          9
+        ],
+        "end_units": [
+          20,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          220.0,
+          711.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.46
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "60e2b61f0014e110f5d46e6becb6d54d9e6fcfe6b17486b1b5fdb8be84b5331b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 34850,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          19
+        ],
+        "end_units": [
+          0,
+          12
+        ],
+        "minute_eight_units": [
+          4,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          555.0,
+          204.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.95
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "7a5d9886373681bb5f51bcd921d635e937e57b2ca4d735825659a1049c146f5a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 12301,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          33,
+          4
+        ],
+        "end_units": [
+          30,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          457.5,
+          4508.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.58
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "9a6ae653788c425b89b9fe5c47fa16e0c22aee669d8d79a059f77589fc4bef7c",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 14522,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          5,
+          29
+        ],
+        "end_units": [
+          0,
+          29
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1922.5,
+          775.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.26
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "eac98d81fe2f99b5cfbf9f1a165c9686967eaf4e7cc8a66d9e060df671c9812e",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 70810,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          26,
+          11
+        ],
+        "end_units": [
+          24,
+          0
+        ],
+        "minute_eight_units": [
+          17,
+          3
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          224.5,
+          211.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.54
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "0cab9ca1a236f5dba1d8b61e5dd9b2af9b304d0781b6912864ff816687a420b0",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 55145,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          9,
+          20
+        ],
+        "end_units": [
+          0,
+          12
+        ],
+        "minute_eight_units": [
+          1,
+          14
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          201.5,
+          19.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.06
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "f02f2fd3d342c89cac5a5af72c9bd2e81cea2a8fc992cd07aec2342f3f83c926",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 17515,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          31,
+          5
+        ],
+        "end_units": [
+          31,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          68.75,
+          3018.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.62
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "0d8eccceba341473b1529c7e228c905268166d4568f9553fc5791aacf8bde27d",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Dire_Straight (2p) [by uber].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 13433,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          5,
+          27
+        ],
+        "end_units": [
+          0,
+          28
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2555.0,
+          68.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.83
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "2ca804472466afc265082bb1775c83fcec76dc8d14685af6596fe72ac6441e38",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 16800,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          14
+        ],
+        "end_units": [
+          11,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          324.0,
+          465.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.15
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "1b34a1c637bf504e9e2ded3aed994d68388dbcabf9800a4552a1c28f1aa29662",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 160295,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          19,
+          23
+        ],
+        "end_units": [
+          12,
+          0
+        ],
+        "minute_eight_units": [
+          16,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          354.5,
+          9604.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.51
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "49dd392cdf260976086d0c5a1406b8f38aae0e44c2ddf13fda70f8ea662850ef",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 30957,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          43,
+          8
+        ],
+        "end_units": [
+          38,
+          0
+        ],
+        "minute_eight_units": [
+          30,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          588.75,
+          9348.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.01
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "f0b992e3166f9617d3913ad4690d810f5fda170c267c6fa524fd8b8e069f9ffc",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 137,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 137,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 25699,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          42
+        ],
+        "end_units": [
+          9,
+          17
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4191.25,
+          681.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.55
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "b3ba1cbc0764bb10a3bad5a0662cbc3f8bbd24ea90d5dc1ef1bed8e89c510d82",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 50735,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          28,
+          14
+        ],
+        "end_units": [
+          28,
+          0
+        ],
+        "minute_eight_units": [
+          20,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          218.5,
+          322.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.06
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "d0d661aaed5f9fc65d9239fc2c0397463daf99890fbbf980fb466d99f2a08c57",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 25324,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          11,
+          24
+        ],
+        "end_units": [
+          0,
+          17
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          6276.0,
+          72.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.9
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "ab27c88ead0660d2707279efc5c3686380e0d54c329be2e6d068e3336becd870",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 72888,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          62,
+          24
+        ],
+        "end_units": [
+          1,
+          24
+        ],
+        "minute_eight_units": [
+          37,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          627.5,
+          3145.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 14.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3e101d2acf7d0efd34fc4799e118fc9f3292c9864b1851cf8e4fd2bfaf073ba7",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 239,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 239,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 22586,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          8,
+          29
+        ],
+        "end_units": [
+          8,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1062.5,
+          1661.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.97
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "b1462fa4f11e0175e54de7f0c7cbbd54c6b14fe9240f21c09ad6e3542fcbedca",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 41066,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          26,
+          14
+        ],
+        "end_units": [
+          17,
+          1
+        ],
+        "minute_eight_units": [
+          25,
+          8
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          313.0,
+          275.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.31
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "41ac10111da3f90df83f79b1885c73dca605756d4fd90eb40203a47a583caa45",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 25445,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          11,
+          25
+        ],
+        "end_units": [
+          1,
+          19
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          6762.0,
+          162.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.17
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "8b95b721a017f8a6f55c7c718312fb526c1103ce8d0f22299586952ba2060fd8",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 17229,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          36,
+          6
+        ],
+        "end_units": [
+          28,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5742.5,
+          4186.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.3
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "2e8bdff3d84604f61ee30db3ac2f35347bb865f53e1db68485181b2e0d557608",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 341,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 341,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 23158,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          8,
+          36
+        ],
+        "end_units": [
+          7,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3713.75,
+          1246.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.25
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "aa0ed3fad391d463fca6da7107d3a789a68ff21cb81600923e18c4c584f7c83f",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 25743,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          15
+        ],
+        "end_units": [
+          16,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          23.0,
+          481.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.29
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "e0dda7b92b8c7687a5549fd453081cd74a974ffddb815df1b6379707c33df391",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 60854,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          14,
+          24
+        ],
+        "end_units": [
+          0,
+          16
+        ],
+        "minute_eight_units": [
+          5,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          644.0,
+          128.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.89
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "846de8338483f7f09ab6098c268064f2b5136d4130bf7a4e5dc027afd2788e74",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 38557,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          35,
+          17
+        ],
+        "end_units": [
+          0,
+          17
+        ],
+        "minute_eight_units": [
+          17,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          16688.75,
+          1598.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.94
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "de1de0da3afd4d52fa554841f7c5a6edf980406f4b07a9718c7a466e81114198",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 443,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 443,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 36655,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          16,
+          42
+        ],
+        "end_units": [
+          16,
+          0
+        ],
+        "minute_eight_units": [
+          11,
+          29
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3506.25,
+          3101.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.57
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "c84c299f7d7e6c8f91e60d6134ffc5316993cd4804a7a2e1bd1574dee7c880db",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 16668,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          30,
+          13
+        ],
+        "end_units": [
+          19,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          225.0,
+          297.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.04
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3d9d4ecf3cdfa38746f25fa90cacfce7e411ec8875be83a92120d6675644533a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 24587,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          11,
+          21
+        ],
+        "end_units": [
+          1,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          8020.5,
+          223.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.11
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "5e4bb4b9be60fd9bb890965806dc8aff3bf316cf1ef3f114f8ddfe74cc8c9b2a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 31826,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          59,
+          10
+        ],
+        "end_units": [
+          59,
+          0
+        ],
+        "minute_eight_units": [
+          52,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          167.5,
+          14477.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.8
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "f6b8997c1fba62730ca45d9c05dad51ca08619e3e9ef598fe2fdc6b49f9f2b60",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 547,
+        "seconds": null,
+        "wall_seconds": 120,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 547,
+        "map": "maps/skirmish/[p2]Lake (2p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 34070,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          11,
+          41
+        ],
+        "end_units": [
+          11,
+          0
+        ],
+        "minute_eight_units": [
+          8,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          6208.75,
+          2527.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.09
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_sha256": "3bb7120b2a5b0bcc643b90fd70aaa96ea44d0b308be83082b40b2295d6539c2e",
+      "label": "loss"
+    }
+  ]
+}
