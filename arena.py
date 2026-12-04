@@ -39,24 +39,51 @@ def write(path, value):
 def paths():
     lock = read(ROOT / "environment.json")
     local = ROOT / ".local"
-    sdk = local / "toolchains" / lock["jdk"]["folder"] / "bin" / "java.exe"
+    if sys.platform == "win32":
+        jdk, executable, bootstrap = lock["jdk"], "java.exe", r".\bootstrap.ps1"
+    elif sys.platform == "linux":
+        jdk = read(ROOT / "environment-linux.json")["jdk"]
+        executable, bootstrap = "java", "python3 bootstrap_linux.py"
+    else:
+        raise RuntimeError(f"No locked toolchain for {sys.platform}.")
+    sdk = local / "toolchains" / jdk["folder"] / "bin" / executable
     source = local / "upstream" / lock["rwx"]["folder"]
     libraries = source / "desktop" / "build" / "headless" / "lib"
     if not (sdk.is_file() and any(libraries.glob("*.jar"))):
-        raise RuntimeError("Build the headless distribution first with .\\bootstrap.ps1.")
+        raise RuntimeError(f"Build the headless distribution first with {bootstrap}.")
     return sdk, libraries
 
 
 def launch_arguments(directory, *, income=1):
     sdk, libraries = paths()
     source = libraries.parents[3]
+    isolated_home = []
+    if sys.platform == "linux":
+        native_cache = ROOT / ".local" / "skiko-native-cache"
+        native_cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+        # Skiko locks its content-addressed native extraction. Share only that
+        # cache, not game preferences, saves, temporary files or replay data.
+        isolated_home = [f"-Duser.home={directory}", f"-Djava.io.tmpdir={directory}",
+                         f"-Dskiko.data.path={native_cache}"]
     return [
         str(sdk), "-Xms128m", "-Xmx768m", "-Dfile.encoding=UTF-8",
-        "-Djava.awt.headless=true", f"-Dlaunch.dir={directory}",
+        "-Djava.awt.headless=true", f"-Dlaunch.dir={directory}", *isolated_home,
         f"-Drwx.assetsDir={source / 'assets'}",
         f"-Drwai.roomIncome={income}",
         "-cp", str(libraries / "*"), "io.github.rwx.headless.TrainingMain",
     ]
+
+
+def engine_environment(directory):
+    if sys.platform != "linux":
+        return None
+    return {
+        **os.environ,
+        "XDG_DATA_HOME": str(directory / "xdg-data"),
+        "XDG_CACHE_HOME": str(directory / "xdg-cache"),
+        "XDG_CONFIG_HOME": str(directory / "xdg-config"),
+        "XDG_STATE_HOME": str(directory / "xdg-state"),
+    }
 
 
 def run_match(spec, directory):
@@ -76,6 +103,7 @@ def run_match(spec, directory):
     try:
         with (directory / "engine.log").open("wb") as log:
             completed = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
+                                       env=engine_environment(directory),
                                        timeout=spec.get("wall_seconds", 600), check=False)
         if completed.returncode == 0 and engine_result.is_file():
             data = read(engine_result)
@@ -116,7 +144,7 @@ def verify_replay(directory, result, *, inspect=False, trace=False, audit_air=Fa
     log_path = directory / log_name
     with log_path.open("wb") as log:
         completed = subprocess.run(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT,
-                                   timeout=120, check=False)
+                                   env=engine_environment(directory), timeout=120, check=False)
     if completed.returncode != 0:
         return False
     report = log_path.read_text(encoding="utf-8", errors="replace")
@@ -143,10 +171,12 @@ def valid(directory, index):
 
 
 def engine_fingerprint():
-    _, libraries = paths()
+    sdk, libraries = paths()
     digest = hashlib.sha256()
-    lock = ROOT / "environment.json"
-    digest.update(lock.read_bytes())
+    digest.update((ROOT / "environment.json").read_bytes())
+    if sys.platform == "linux":
+        digest.update((ROOT / "environment-linux.json").read_bytes())
+        digest.update((sdk.parents[1] / "release").read_bytes())
     for jar in sorted(libraries.glob("*.jar")):
         digest.update(jar.name.encode())
         with jar.open("rb") as stream:
@@ -353,7 +383,6 @@ def queue_holdout(plan):
 
 @contextmanager
 def coordinator_lock(directory):
-    import msvcrt
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "coordinator.lock").open("a+b") as handle:
         if handle.tell() == 0:
@@ -361,14 +390,17 @@ def coordinator_lock(directory):
             handle.flush()
         handle.seek(0)
         try:
-            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            if os.name == "nt":
+                import msvcrt
+
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
             raise RuntimeError(f"Another coordinator owns {directory}") from error
-        try:
-            yield
-        finally:
-            handle.seek(0)
-            msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        yield
 
 
 def dispatch(directory, plan, workers, deadline, skip_errors=False):

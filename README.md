@@ -1,6 +1,6 @@
 # 铁锈战争超级 AI 训练环境
 
-在独立的 Windows RWX 无头进程里跑本地 AI 对 AI。项目以固定版本的引擎、规则和种子作对照，保留每局的结果与原生回放。
+在独立的 RWX 无头进程里跑本地 AI 对 AI，支持 Windows 和 Linux x86-64。项目以固定版本的引擎、规则和种子作对照，保留每局的结果与原生回放。
 
 ## 当前默认策略
 
@@ -45,6 +45,25 @@ uv run --python 3.12 --offline python arena.py verify-replay --run first --match
 `stop` 停止派发新场次，允许在跑实例完成并写入回放。`resume` 沿用原计划，跳过成功的场次并补跑错误场次。续跑核对引擎与依赖指纹。每次运行可设独立时间预算，单局另设防挂死上限。`verify-replay` 检查原生回放读到结束标记且校验一致。
 
 引擎使用 [固定 RWX-Agent 提交](https://github.com/KKTQawa/RWX-Agent/commit/a3e585da8bc2e11258d2395dbf4806dcfda57df1) 的本地房间、AI 注册与录像实现。版本和校验值见 `environment.json` 与 `upstream-files.tsv`。Windows 上用已校验的 Gradle Wrapper 对应发行包构建 `:desktop:headlessDist`。也可通过 `-RwxArchive` 指定同一提交的 ZIP。安装产物在 `.local/`，每局的配置、结果、回放和进程日志在 `runs/`。
+
+## Linux 无头运行
+
+需要 Linux x86-64、Python 3.12、`curl`、`tar` 和 `unzip`。首次构建下载固定 RWX 源码、Temurin JDK 25.0.5+8、Gradle 9.8.0 和上游 Gradle 依赖。工具链和构建缓存存放在 `.local/`。在支持用户网络命名空间的系统上，可用 `unshare` 在无外部网络接口的环境中运行对局。
+
+```bash
+python3 -B bootstrap_linux.py
+python3 -B arena.py check
+python3 -B arena.py match \
+  --map 'maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx' \
+  --right boom --seed 7 --seconds 1500 --income 2.5 --run linux-fire-bridge-s7
+python3 -B arena.py verify-replay --run linux-fire-bridge-s7
+python3 -B arena.py train --run linux-baseline --workers 2 --hours 0.03
+python3 -B arena.py status --run linux-baseline
+```
+
+Linux 与 Windows 复用同一个引擎提交、策略覆盖层、赛程、结果格式和原生回放入口。Linux JDK 的发布包与 SHA-256 见 `environment-linux.json`。缓存准备后可用 `python3 -B bootstrap_linux.py --offline` 重建。短训练仍使用原计划，时间预算用完后可用 `resume` 继续。Linux 对局结果用独立运行名保存在 `runs/`。
+
+Linux 对局仅共享 `.local/skiko-native-cache/` 中的原生运行时库缓存，偏好、临时文件、存档和回放仍逐局隔离。保留缓存可避免反复解压原生库。
 
 ## 对局口径
 

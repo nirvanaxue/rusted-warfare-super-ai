@@ -1,0 +1,118 @@
+"""Run paired real-engine matches with explicit evidence; never score a timeout."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+import arena
+
+
+def pairs(config, name, candidates, opponents, incomes, seeds, seconds, wall_seconds):
+    for challenger in candidates:
+        for opponent in opponents:
+            if challenger == opponent:
+                continue
+            for map_path in config[name]:
+                for seed in seeds:
+                    for income in incomes:
+                        for side in (0, 1):
+                            policies = [challenger, opponent] if side == 0 else [opponent, challenger]
+                            spec = arena.spec(map_path, *policies, seed, seconds, income=income)
+                            spec["wall_seconds"] = wall_seconds
+                            yield {"challenger": challenger, "opponent": opponent, "side": side, "spec": spec}
+
+
+def classify(result, challenger_side, replay_ok):
+    if result.get("status") != "valid" or not replay_ok:
+        return "invalid"
+    if result.get("outcome") == "win" and result.get("winner") in (0, 1):
+        return "win" if result["winner"] == challenger_side else "loss"
+    if result.get("outcome") in ("timeout", "draw"):
+        return result["outcome"]
+    return "invalid"
+
+
+def execute(directory, entry):
+    spec = entry["spec"]
+    result = arena.run_match(spec, directory)
+    verified = False
+    digest = None
+    if result["status"] == "valid":
+        try:
+            verified = arena.verify_replay(directory, result)
+            with (directory / result["replay"]).open("rb") as raw:
+                digest = hashlib.file_digest(raw, "sha256").hexdigest()
+        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            result["replay_error"] = str(exc)
+    return {**entry, "result": result, "verified_replay": verified,
+            "replay_sha256": digest, "label": classify(result, entry["side"], verified)}
+
+
+def summarize(rows):
+    groups, blocks = {}, {}
+    for row in rows:
+        key = (row["challenger"], row["opponent"])
+        groups.setdefault(key, Counter())[row["label"]] += 1
+        s = row["spec"]
+        key = (*key, s["map"], s["seed"], s.get("income", 1))
+        blocks.setdefault(key, {})[row["side"]] = row["label"]
+    complete = Counter()
+    for key, sides in blocks.items():
+        if set(sides) == {0, 1} and not {"invalid", "timeout"}.intersection(sides.values()):
+            complete[key[:2]] += 1
+    return [{"challenger": a, "opponent": b, "matched_blocks_with_two_verdicts": complete[a, b],
+             **{k: counter[k] for k in ("win", "loss", "draw", "timeout", "invalid")}}
+            for (a, b), counter in groups.items()]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--split", choices=("development", "holdout"), default="development")
+    parser.add_argument("--candidate", action="append", required=True)
+    parser.add_argument("--opponent", action="append", required=True)
+    parser.add_argument("--income", action="append", type=float)
+    parser.add_argument("--seed", action="append", type=int)
+    parser.add_argument("--seconds", type=int, help="Diagnostic cap; omit for native verdicts")
+    parser.add_argument("--wall-seconds", type=int, default=300)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
+    opt = parser.parse_args()
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", opt.run):
+        parser.error("unsafe run name")
+    if opt.wall_seconds <= 0 or (opt.seconds is not None and not 0 < opt.seconds <= 7200):
+        parser.error("invalid time limit")
+    if opt.income and any(not 0.1 <= x <= 100 for x in opt.income):
+        parser.error("invalid income")
+    if opt.split == "holdout" and opt.seed:
+        parser.error("holdout seeds are frozen")
+    if any(len(set(x)) != len(x) for x in (opt.candidate, opt.opponent, opt.income or [], opt.seed or [])):
+        parser.error("duplicate conditions")
+    cfg = arena.read(arena.ROOT / "training.json")
+    seeds = cfg["holdout_seeds"] if opt.split == "holdout" else opt.seed or cfg["seeds"]
+    plan = list(pairs(cfg, opt.split, opt.candidate, opt.opponent, opt.income or [1.0, 2.5],
+                      seeds, opt.seconds, opt.wall_seconds))
+    if not plan:
+        parser.error("no eligible pairs")
+    directory = (arena.RUNS / opt.run).resolve()
+    directory.mkdir(parents=True, exist_ok=False)
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=arena.ROOT, text=True).strip()
+    manifest = {"head": head, "engine": arena.engine_fingerprint(), "split": opt.split, "plan": plan}
+    arena.write(directory / "duel-plan.json", manifest)
+    with ThreadPoolExecutor(max_workers=opt.workers) as pool:
+        fs = [pool.submit(execute, directory / f"match-{i:04d}", entry) for i, entry in enumerate(plan)]
+        rows = [f.result() for f in fs]
+    evidence = {**manifest, "plan": None, "summary": summarize(rows), "matches": rows}
+    evidence.pop("plan")
+    arena.write(directory / "duel-results.json", evidence)
+    print(json.dumps(evidence["summary"], ensure_ascii=False))
+    return int(any(row["label"] == "invalid" for row in rows))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

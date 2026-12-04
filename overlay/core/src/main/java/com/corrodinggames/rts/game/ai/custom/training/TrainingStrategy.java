@@ -264,6 +264,7 @@ public final class TrainingStrategy implements AiStrategy {
 
     public static int policyCode(String policy) {
         if (policy.equals("impossible")) return 13;
+        if (ArenaAllocator.accepts(policy)) return ArenaAllocator.CODE;
         Profile.parse(policy);
         return CODE;
     }

@@ -80,8 +80,13 @@ $entry = '                com.corrodinggames.rts.game.ai.custom.training.Trainin
 if (-not $catalogContent.Contains($entry)) {
     $anchor = '                CustomHighAiStrategy.definition(),'
     if (-not $catalogContent.Contains($anchor)) { throw 'Custom AI catalog differs from the pinned source' }
-    [IO.File]::WriteAllText($catalog, $catalogContent.Replace($anchor, $entry + "`n" + $anchor))
+    $catalogContent = $catalogContent.Replace($anchor, $entry + "`n" + $anchor)
 }
+$arenaEntry = '                com.corrodinggames.rts.game.ai.custom.training.ArenaAllocator.definition(),'
+if (-not $catalogContent.Contains($arenaEntry)) {
+    $catalogContent = $catalogContent.Replace($entry, $arenaEntry + "`n" + $entry)
+}
+[IO.File]::WriteAllText($catalog, $catalogContent)
 $env:JAVA_HOME = $jdk
 $env:GRADLE_USER_HOME = Join-Path $local 'gradle-home'
 Push-Location -LiteralPath $source
