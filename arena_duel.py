@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import uuid
 
 import arena
 
@@ -29,6 +30,58 @@ def pairs(config, name, candidates, opponents, incomes, seeds, seconds, wall_sec
                             spec = arena.spec(map_path, *policies, seed, seconds, income=income)
                             spec["wall_seconds"] = wall_seconds
                             yield {"challenger": challenger, "opponent": opponent, "side": side, "spec": spec}
+
+
+def interleave_conditions(plan):
+    """Schedule identical map/seat conditions together across challengers."""
+    by_condition = {}
+    for entry in plan:
+        spec = entry["spec"]
+        key = (entry["opponent"], spec["map"], spec["seed"], spec.get("income", 1))
+        by_condition.setdefault(key, []).append(entry)
+    return [entry for group in by_condition.values() for entry in group]
+
+
+def execution_fingerprint():
+    fingerprint = hashlib.sha256()
+    for path in (arena.ROOT / "arena.py", Path(__file__).resolve()):
+        fingerprint.update(path.name.encode("utf-8"))
+        fingerprint.update(path.read_bytes())
+    return fingerprint.hexdigest()
+
+
+def resume_rows(directory, plan):
+    """Trust only immutable finished rows with their original replay bytes."""
+    completed = {}
+    pending = []
+    for index, entry in enumerate(plan):
+        work = directory / f"match-{index:04d}"
+        record = work / "duel-row.json"
+        if not record.is_file():
+            if work.exists():
+                pending.append(work)
+            continue
+        row = arena.read(record)
+        if any(row.get(k) != v for k, v in entry.items()) or row.get("label") not in (
+                "win", "loss", "draw", "timeout", "invalid"):
+            raise ValueError(f"Saved row no longer matches slot {index}")
+        if row.get("verified_replay") or row.get("replay_sha256"):
+            rel = Path(row["result"]["replay"])
+            replay = (work / rel).resolve()
+            if not replay.is_relative_to(work.resolve()) or not replay.is_file():
+                raise ValueError(f"Original replay missing for slot {index}")
+            with replay.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != row["replay_sha256"]:
+                    raise ValueError(f"Original replay bytes changed for slot {index}")
+        completed[index] = row
+    # Keep interrupted runs out of the eventual replay directory, but preserve
+    # their incomplete raw files for diagnosis. Never rewrite completed rows.
+    if pending:
+        archive = directory / "interrupted" / uuid.uuid4().hex
+        archive.mkdir(parents=True, exist_ok=False)
+        for work in pending:
+            work.rename(archive / work.name)
+    return completed
 
 
 def classify(result, challenger_side, replay_ok):
@@ -147,6 +200,8 @@ def main():
     parser.add_argument("--wall-seconds", type=int, default=300)
     parser.add_argument("--deadline",help="Optional timezone-qualified absolute cutoff for simulation, not game scoring")
     parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
+    parser.add_argument("--interleave", action="store_true", help="Compare arms within each condition before starting the next")
+    parser.add_argument("--resume", action="store_true", help="Resume an interrupted run with the exact plan, engine and harness")
     opt = parser.parse_args()
     deadline=None
     if opt.deadline:
@@ -184,20 +239,37 @@ def main():
                       seeds, opt.seconds, opt.wall_seconds))
     if not plan:
         parser.error("no eligible pairs")
+    if opt.interleave:
+        plan = interleave_conditions(plan)
     # Same .local lock as the build; no rebuild can replace JARs during a batch.
     with arena.coordinator_lock(arena.ROOT / ".local"):
         directory = (arena.RUNS / opt.run).resolve()
-        directory.mkdir(parents=True, exist_ok=False)
+        if not opt.resume:
+            directory.mkdir(parents=True, exist_ok=False)
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=arena.ROOT, text=True).strip()
         with opt.config.open("rb") as cfg_file:
             config_hash = hashlib.file_digest(cfg_file,"sha256").hexdigest()
         manifest = {"head": head, "engine": arena.engine_fingerprint(), "config_sha256": config_hash,
-                    "split": opt.split, "plan": plan, "project_deadline": opt.deadline}
-        arena.write(directory / "duel-plan.json", manifest)
+                    "split": opt.split, "plan": plan, "project_deadline": opt.deadline,
+                    "harness_sha256": execution_fingerprint(), "interleave": opt.interleave}
+        done = {}
+        if opt.resume:
+            saved = arena.read(directory / "duel-plan.json")
+            if any(saved.get(k) != v for k, v in manifest.items() if k!="head"):
+                parser.error("run can only resume with the same frozen plan, engine, harness and deadline")
+            if (directory / "duel-results.json").exists():
+                parser.error("this run already has completed results; it will not be rerun")
+            manifest = saved
+            head = saved["head"]
+            try:
+                done = resume_rows(directory,plan)
+            except (OSError, ValueError, KeyError) as error:
+                parser.error(str(error))
+        else:
+            arena.write(directory / "duel-plan.json", manifest)
         with ThreadPoolExecutor(max_workers=opt.workers) as pool:
             fs = {pool.submit(execute, directory / f"match-{i:04d}", entry, deadline): i
-                  for i, entry in enumerate(plan)}
-            done = {}
+                  for i, entry in enumerate(plan) if i not in done}
             for f in as_completed(fs):
                 i = fs[f]
                 row = f.result()
