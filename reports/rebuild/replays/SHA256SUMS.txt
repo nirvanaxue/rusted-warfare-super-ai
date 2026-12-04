@@ -5,3 +5,4 @@ e8c5558b79e22f5855987f6efe47767cc4a2a62f82b5ec17b2ec2db275dbbdb8  reports/rebuil
 aebe1010f152a456dc987b1b3143898d60527fc47a608cda93b049da76dccfec  reports/rebuild/replays/transfer-islands-hover-0002.replay
 ddadb006bba8c069d112cceaea7327a1e076fcff29409d40adc7a8d90483e02d  reports/rebuild/replays/portfolio-control-air-loss-0000.replay
 2fc3a99747e0fc0798977669ccee399f7feaada09b01c8f0e66699a354690526  reports/rebuild/replays/portfolio-dual-line-air-win-0002.replay
+98dafb169d3439e0ee03e250afe133f8e44c503d47968aed898b079547627ed7  reports/rebuild/replays/island-supply-shore-win-0002.replay.gz
