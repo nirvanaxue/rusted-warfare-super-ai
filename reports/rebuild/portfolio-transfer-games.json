@@ -1,0 +1,3026 @@
+{
+  "head": "4a5b8c5d1f76e4a8d767f803262da7ca97d516d1",
+  "engine": "172ea5d88c115f389511b3cf3131414aa85809d7b8458c33f535e9d68d01951e",
+  "config_sha256": "d6d894bf30357247c648bb6d8f61f8e4a1f7b38781bae800464ce693027e356d",
+  "split": "holdout",
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "harness_sha256": "5b2aae411538b03ab67516eae60de44031d3935e1bfc1177969504d8a415840d",
+  "interleave": true,
+  "summary": [
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+loss": 1,
+        "loss+win": 1,
+        "win+win": 2
+      },
+      "win": 5,
+      "loss": 3,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+win": 1,
+        "win+win": 3
+      },
+      "win": 7,
+      "loss": 1,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "matched_blocks_with_two_verdicts": 3,
+      "pair_patterns": {
+        "unresolved": 1,
+        "win+win": 3
+      },
+      "win": 6,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 2
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "unresolved": 2,
+        "win+win": 2
+      },
+      "win": 4,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 4
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "matched_blocks_with_two_verdicts": 3,
+      "pair_patterns": {
+        "loss+loss": 1,
+        "loss+win": 1,
+        "unresolved": 1,
+        "win+win": 1
+      },
+      "win": 3,
+      "loss": 4,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 1
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "matched_blocks_with_two_verdicts": 3,
+      "pair_patterns": {
+        "loss+win": 3,
+        "unresolved": 1
+      },
+      "win": 3,
+      "loss": 4,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 1
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 111169,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          102,
+          35
+        ],
+        "end_units": [
+          98,
+          21
+        ],
+        "minute_eight_units": [
+          23,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          332.0,
+          664.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.91
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "f3808b9885f64fc3a590489008e10dd8a6939ba4fe32fc6c6f5e5af645588bcd",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 71150,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          26,
+          75
+        ],
+        "end_units": [
+          0,
+          72
+        ],
+        "minute_eight_units": [
+          8,
+          37
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          240.0,
+          419.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.74
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "cd4de177c3ef0325339c67a0500b781d3ee04330208e0ca7d882d98390ec92d6",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 52924,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          63,
+          27
+        ],
+        "end_units": [
+          54,
+          0
+        ],
+        "minute_eight_units": [
+          33,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          360.0,
+          450.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.99
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "0116018e0c492e1f9b79d4f288595e45a43e099a523774b9d241d9be79cd9133",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 82953,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          101
+        ],
+        "end_units": [
+          3,
+          99
+        ],
+        "minute_eight_units": [
+          5,
+          42
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          151.5,
+          57.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 13.77
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "6129e080bb0ef05227061e851f569003cdd4e6f9aae2bbaeda3f56d6065c4e9e",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 52649,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          190,
+          45
+        ],
+        "end_units": [
+          190,
+          1
+        ],
+        "minute_eight_units": [
+          93,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          280.0,
+          1080.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 11.82
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "37e74d8029e55e6663ec5a90ca2d255a76e79161680411e9d3a82fcc48434e49",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 23774,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          25,
+          18
+        ],
+        "end_units": [
+          16,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3891.25,
+          30963.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.7
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "c189651e72ed092381b717d65a71996464cfc4984b244b47c49e1753baa72103",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 52341,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          173,
+          42
+        ],
+        "end_units": [
+          173,
+          0
+        ],
+        "minute_eight_units": [
+          97,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          122.5,
+          1571.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.19
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "1a0512597792480cbb006eb5ca61dcac683ec325c5f97ea2b3a91de33e27a5e1",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 79741,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          41,
+          100
+        ],
+        "end_units": [
+          0,
+          95
+        ],
+        "minute_eight_units": [
+          7,
+          39
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2002.5,
+          113342.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.63
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "1a414ef78a22d9f6edb899dbc2cb1a00b091fa39c75b8dc9d12e2b895498fcc9",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 14115,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          15,
+          35
+        ],
+        "end_units": [
+          14,
+          25
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          220.0,
+          259.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.09
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "29802cfd916bcc3dedcc6facb85d3c3659bc9b27c3876a092fb63f57852d523f",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18153,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          47,
+          15
+        ],
+        "end_units": [
+          35,
+          6
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          143.5,
+          536.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.99
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "829e8ccd851fcc595db9e69e667736adbeff2f75d3c2c1394971c817964380ba",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 51383,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          42,
+          80
+        ],
+        "end_units": [
+          12,
+          76
+        ],
+        "minute_eight_units": [
+          40,
+          24
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          343.0,
+          29.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.75
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "f9a2810bd92e0a50307954276fe68752bf82a9412dc16fb9d0809c7cd932188b",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 17008,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          12,
+          26
+        ],
+        "end_units": [
+          0,
+          19
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          67.0,
+          262.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.99
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "383a5ea613edc84eb13f21a27c5e6d0a88aa5904fb735470dcb117b9e4395204",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18505,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          64,
+          17
+        ],
+        "end_units": [
+          63,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          212.5,
+          5142.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.1
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "c590f35fe5542877bcac26f544fbd5cff8892d634c79e2df51cd108b6218b453",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 23993,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          18,
+          77
+        ],
+        "end_units": [
+          2,
+          77
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5022.5,
+          398.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.51
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "9f7ce899a61ec485cc5b7534adfddea6ecba0cfc6276cf16ce24eaa8fd63f0c8",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 30517,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          82,
+          18
+        ],
+        "end_units": [
+          61,
+          14
+        ],
+        "minute_eight_units": [
+          76,
+          14
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          233.75,
+          1388.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.18
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "e642b07e14eabe733f7b0a88e3e9b5cdf0e848591221879fc6b80b1015d8bb5d",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 24994,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          18,
+          70
+        ],
+        "end_units": [
+          5,
+          64
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1022.5,
+          173.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "5ef4eee97af862697540291cf717a2365c753a4316e2e0796d53740b07f869c5",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 102996,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          211,
+          42
+        ],
+        "end_units": [
+          211,
+          0
+        ],
+        "minute_eight_units": [
+          133,
+          32
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          393.75,
+          74538.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 23.81
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "2119f3889a49127f53f216da8ce05dcfaa5a1d2e63941e1aad3d89d07ccd1ec2",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 75858,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          46,
+          150
+        ],
+        "end_units": [
+          0,
+          118
+        ],
+        "minute_eight_units": [
+          32,
+          102
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          58457.5,
+          57546.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 16.47
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "39a46fceb653d39797af0737495161be91ea4a44d7cf4e7c3a0ed4a026505f6a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 89917,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          284,
+          47
+        ],
+        "end_units": [
+          271,
+          0
+        ],
+        "minute_eight_units": [
+          126,
+          32
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          348.75,
+          54587.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 25.34
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 82960
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "c0bcc2dff044fb6bc530a0f2fb4fc39449edcc6e07631b7d48b47eb1292f7d0f",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 28790,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          35,
+          8
+        ],
+        "end_units": [
+          32,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          227.5,
+          497.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.04
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "98125d93b36cbf1fa14654c5849035192f1047c18560ae267ee0fdf14183ba15",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 26468,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          27
+        ],
+        "end_units": [
+          0,
+          25
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          583.0,
+          221.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.89
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "e58ac9b736cbe03e1fbc5058a821fbc2fa8f9df5fbdfd893c7cfaffe23c23d0a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 26535,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          35,
+          10
+        ],
+        "end_units": [
+          31,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          154.5,
+          470.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.04
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "d9e360d240913649a6a87a4bf048e587a84939d997105a9ddc593e714f45fac3",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 38777,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          19,
+          27
+        ],
+        "end_units": [
+          1,
+          23
+        ],
+        "minute_eight_units": [
+          7,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          57.0,
+          68.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.41
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "d78873e9eda5f466c3f80b9a2f6221c5ee1125b8e55b84b3d90be574d67fb241",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 21893,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          60,
+          8
+        ],
+        "end_units": [
+          59,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4291.25,
+          18196.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.85
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "821976019139fdd4915dc7e3686b16235d3b8c9b496d2c1abe45dde91ca0804c",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 19384,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          8,
+          82
+        ],
+        "end_units": [
+          1,
+          81
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          17292.5,
+          132.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.47
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "a289c74aa6b5d16d015ec5330d7f57bf615c02ab0cfb697ba48f37d15f263522",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 34290,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          114,
+          17
+        ],
+        "end_units": [
+          115,
+          1
+        ],
+        "minute_eight_units": [
+          85,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          146.25,
+          27073.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.19
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "b342f7f437aa8c767da3212568b0383752d08c8cb2ef9f64fb7f67d071fbae22",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 22981,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          70
+        ],
+        "end_units": [
+          0,
+          71
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          17251.25,
+          132.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.97
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "8176b47d0f986adb825478061c85bf9508955c6d86387f2105e58a0d8d74e49b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 162484,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          120,
+          45
+        ],
+        "end_units": [
+          54,
+          4
+        ],
+        "minute_eight_units": [
+          45,
+          17
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          390.0,
+          257.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 27.15
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "46ef1b0594f832ccb1ddcb01dbda5c7f4a1e215b658865eebbc3ffe0dab0dffd",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 132486,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          29,
+          77
+        ],
+        "end_units": [
+          0,
+          77
+        ],
+        "minute_eight_units": [
+          17,
+          45
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          319.0,
+          240.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 14.41
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "ab152568d24c5264c646b42a2517c6217e7eeb0ac491347a003942addde4620b",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 308321,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          133,
+          95
+        ],
+        "end_units": [
+          1,
+          94
+        ],
+        "minute_eight_units": [
+          41,
+          18
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          162.5,
+          1120.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 61.88
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "c8cc4e49d703e33c70719a563835451e04e11c1e9244be6f562241a3e6460d90",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 136754,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          99
+        ],
+        "end_units": [
+          6,
+          99
+        ],
+        "minute_eight_units": [
+          18,
+          41
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          303.5,
+          377.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 17.2
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "fa22d7a043ae6520e4a8f0486d721407cd9b894bf5e919724c258bc6b63f405a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 167895,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          300,
+          140
+        ],
+        "end_units": [
+          2,
+          133
+        ],
+        "minute_eight_units": [
+          133,
+          57
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          876.25,
+          15498.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 73.54
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 56400
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "bb506b77fb314a1c3a03fbda6305f04e1e76985ed2c2ccf6b9aec44bee674d01",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 139736,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          135,
+          121
+        ],
+        "end_units": [
+          133,
+          0
+        ],
+        "minute_eight_units": [
+          48,
+          54
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          22978.75,
+          11451.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 28.02
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "97003e486c799dc62c8e7e5cb51083a88103c4edc4bd823b409225233bf8dbdf",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 116394,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          143,
+          138
+        ],
+        "end_units": [
+          132,
+          0
+        ],
+        "minute_eight_units": [
+          58,
+          52
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          21013.75,
+          597.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 30.65
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "db157b6a21e63c31d43a5cdbf764518ed35e19b2e7e2248b225d8d9784301df2",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 201962,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          37,
+          79
+        ],
+        "end_units": [
+          0,
+          79
+        ],
+        "minute_eight_units": [
+          33,
+          16
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          326.5,
+          1336.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 17.12
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "5b8759d48e1c7a3bc72d2d740e724da4adb9f00528eefa31633394aaf470086f",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 134643,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          64,
+          36
+        ],
+        "end_units": [
+          59,
+          0
+        ],
+        "minute_eight_units": [
+          16,
+          26
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1836.0,
+          2715.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.97
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "24d41f146aa942fb3ffe8ebfa227dd195e69785c9dd939c310d06c5e6ab3b8c5",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 147545,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          31,
+          67
+        ],
+        "end_units": [
+          0,
+          67
+        ],
+        "minute_eight_units": [
+          27,
+          12
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          401.5,
+          271.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.42
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "22ed03648c49ae2aa7fdeafebfffec05615feecd773e3148814dcdd8e51f92c2",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 93667,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          22,
+          32
+        ],
+        "end_units": [
+          7,
+          26
+        ],
+        "minute_eight_units": [
+          13,
+          22
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          282.5,
+          45.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.37
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "8f0d30b12d98e3110a19cb5031cd85d4f8bd171833bf41374193dfcecbd9bd61",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 46874,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          70,
+          27
+        ],
+        "end_units": [
+          53,
+          2
+        ],
+        "minute_eight_units": [
+          56,
+          14
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          218.75,
+          2216.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.53
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "dd3c49f94629529615ebfc3a6fac0c08903c96f082705cd55e460f2fa73241f6",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 77850,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          102,
+          76
+        ],
+        "end_units": [
+          98,
+          0
+        ],
+        "minute_eight_units": [
+          29,
+          49
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          3711.25,
+          160.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 16.19
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "dab96a0c8a3580c7d63ba39d1bb9bc730cb9f9c628b02c53cc8aa1efefcba052",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 85461,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          67,
+          105
+        ],
+        "end_units": [
+          0,
+          104
+        ],
+        "minute_eight_units": [
+          44,
+          17
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          806.25,
+          5072.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 18.12
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "2e5968e2f6145b2b3ec68cc674cee500e9788e6b62f3ac68b0393aa34fa4bdb8",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 2011,
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 71843,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          27,
+          66
+        ],
+        "end_units": [
+          2,
+          60
+        ],
+        "minute_eight_units": [
+          5,
+          40
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          592.5,
+          360.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.12
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "75dceaaa06813ec98e5674dec2274d35d451a2da78a9397859d61f1fab3b57c0",
+      "label": "win"
+    }
+  ]
+}

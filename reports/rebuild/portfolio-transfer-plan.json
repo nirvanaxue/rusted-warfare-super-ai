@@ -1,0 +1,803 @@
+{
+  "head": "4a5b8c5d1f76e4a8d767f803262da7ca97d516d1",
+  "engine": "172ea5d88c115f389511b3cf3131414aa85809d7b8458c33f535e9d68d01951e",
+  "config_sha256": "d6d894bf30357247c648bb6d8f61f8e4a1f7b38781bae800464ce693027e356d",
+  "split": "holdout",
+  "plan": [
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "air-raid"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "air-raid",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "rush"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "rush",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "rush",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p6]Shore to Shore (6p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "arena-portfolio",
+          "impossible"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-portfolio",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Two Sides (8p).tmx",
+        "policies": [
+          "impossible",
+          "arena-portfolio"
+        ],
+        "seed": 2011,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    }
+  ],
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "harness_sha256": "5b2aae411538b03ab67516eae60de44031d3935e1bfc1177969504d8a415840d",
+  "interleave": true
+}
