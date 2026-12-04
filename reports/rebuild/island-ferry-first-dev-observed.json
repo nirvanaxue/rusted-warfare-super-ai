@@ -1,0 +1,525 @@
+{
+  "baseline": "arena-portfolio-island-ferry",
+  "candidate": "arena-portfolio-island-ferry-first",
+  "policy_projection": "observations only; never score unresolved games",
+  "mine_delta_frequency": {
+    "0": 4
+  },
+  "pairs": [
+    {
+      "case": [
+        "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        2621,
+        1,
+        "impossible",
+        0
+      ],
+      "baseline": {
+        "index": 0,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {},
+        "mines": {
+          "samples": 30,
+          "last_sample_tick": 104400,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 43200,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 2,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {
+          "upgrade": 1,
+          "abort": 1
+        },
+        "mines": {
+          "samples": 34,
+          "last_sample_tick": 118800,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 39600,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 318.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 252.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 5,
+            "credits": 408.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 11,
+            "credits": 342.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 15,
+            "credits": 138.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 72.0,
+            "visible_enemies": 10
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 15,
+            "credits": 408.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 13,
+            "credits": 342.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 2,
+            "credits": 138.0,
+            "visible_enemies": 2
+          },
+          "candidate": {
+            "ready_armed": 21,
+            "credits": 72.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
+      "descriptive_peak_delta": 0
+    },
+    {
+      "case": [
+        "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        2621,
+        1,
+        "impossible",
+        1
+      ],
+      "baseline": {
+        "index": 1,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {},
+        "mines": {
+          "samples": 32,
+          "last_sample_tick": 111600,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 25200,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 3,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "20",
+          "20",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {
+          "upgrade": 1,
+          "abort": 1
+        },
+        "mines": {
+          "samples": 30,
+          "last_sample_tick": 104400,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 32400,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 11,
+            "credits": 436.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 5,
+            "credits": 236.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 16,
+            "credits": 76.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 326.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 3,
+            "credits": 256.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 20,
+            "credits": 56.0,
+            "visible_enemies": 5
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 1,
+            "credits": 76.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 9,
+            "credits": 326.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 11,
+            "credits": 256.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 3,
+            "credits": 56.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
+      "descriptive_peak_delta": 0
+    },
+    {
+      "case": [
+        "maps/skirmish/[p8]Random Islands (8p).tmx",
+        2621,
+        1,
+        "impossible",
+        0
+      ],
+      "baseline": {
+        "index": 4,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "16",
+          "16",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {},
+        "mines": {
+          "samples": 106,
+          "last_sample_tick": 378000,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 10800,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 6,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "16",
+          "16",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {
+          "upgrade": 1,
+          "abort": 1
+        },
+        "mines": {
+          "samples": 60,
+          "last_sample_tick": 212400,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 18000,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 342.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 276.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 9,
+            "credits": 432.0,
+            "visible_enemies": 6
+          },
+          "candidate": {
+            "ready_armed": 11,
+            "credits": 366.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 8,
+            "credits": 162.0,
+            "visible_enemies": 5
+          },
+          "candidate": {
+            "ready_armed": 5,
+            "credits": 96.0,
+            "visible_enemies": 7
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 15,
+            "credits": 432.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 5,
+            "credits": 366.0,
+            "visible_enemies": 7
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 21,
+            "credits": 162.0,
+            "visible_enemies": 7
+          },
+          "candidate": {
+            "ready_armed": 13,
+            "credits": 96.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
+      "descriptive_peak_delta": 0
+    },
+    {
+      "case": [
+        "maps/skirmish/[p8]Random Islands (8p).tmx",
+        2621,
+        1,
+        "impossible",
+        1
+      ],
+      "baseline": {
+        "index": 5,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "16",
+          "16",
+          "true"
+        ],
+        "island_orders": {
+          "reserve": 1,
+          "build": 1
+        },
+        "bridge_orders": {},
+        "ferry_orders": {},
+        "mines": {
+          "samples": 39,
+          "last_sample_tick": 136800,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 7200,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "candidate": {
+        "index": 7,
+        "native_label": "loss",
+        "public_topology": [
+          "1",
+          "16",
+          "16",
+          "true"
+        ],
+        "island_orders": {},
+        "bridge_orders": {},
+        "ferry_orders": {
+          "upgrade": 1,
+          "abort": 1
+        },
+        "mines": {
+          "samples": 44,
+          "last_sample_tick": 154800,
+          "max_finished_mines": 1,
+          "first_second_mine_sample_tick": null,
+          "first_third_mine_sample_tick": null,
+          "first_visible_enemy_building_sample_tick": 10800,
+          "first_ready_hover_engineer_sample_tick": null,
+          "ready_mines_at_ten_minutes": 1
+        }
+      },
+      "shared_comparison_tick": 36000,
+      "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 334.0,
+            "visible_enemies": 4
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 276.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 7,
+            "credits": 424.0,
+            "visible_enemies": 6
+          },
+          "candidate": {
+            "ready_armed": 9,
+            "credits": 366.0,
+            "visible_enemies": 5
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 12,
+            "credits": 154.0,
+            "visible_enemies": 2
+          },
+          "candidate": {
+            "ready_armed": 17,
+            "credits": 96.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 8,
+            "credits": 424.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 15,
+            "credits": 366.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 18,
+            "credits": 154.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 3,
+            "credits": 96.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
+      "descriptive_peak_delta": 0
+    }
+  ]
+}
