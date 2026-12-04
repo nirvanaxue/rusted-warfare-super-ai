@@ -1,0 +1,7 @@
+{
+  "development": ["maps/skirmish/[p4]Desert (4p).tmx", "maps/skirmish/[p6]Valley Pass (6p).tmx"],
+  "holdout": ["maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx", "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx"],
+  "seeds": [1301, 1423],
+  "holdout_seeds": [1549, 1607],
+  "incomes": [1, 2.5]
+}
