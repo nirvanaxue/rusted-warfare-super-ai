@@ -1,0 +1,115 @@
+{
+  "candidate": "arena-intercept",
+  "baseline": "arena-amphibious",
+  "opponent": "air-raid",
+  "paired_seat_transitions": {
+    "win->win": 6,
+    "loss->loss": 1,
+    "loss->win": 1
+  },
+  "planned_blocks": 4,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 1549,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    },
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 1549,
+      "two_seats_complete": true,
+      "mean_delta": 0.5
+    },
+    {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 1549,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    },
+    {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 1549,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 1549,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 1549,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 1549,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 1549,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 1549,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 1549,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 1549,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 1549,
+      "side": 1,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 | 击败别的强对手了吗？ | [等收入原版行为 impossible](secondary-resolved-native-1.json)：两张开发图，简单候选 1 胜 7 负；[额外对照](secondary-native-controls-1.json)含未决，不能排成统一榜 |
 | 分组扩张、纯侦察和集合分别有效吗？ | [逐步实测](../../docs/PROGRESS.md)保留正反证据；多种实现没有晋升，不凭下单数量和时长判定强弱 |
 | 地形驱动的悬浮兵能否过水并提升成绩？ | [新图 32 局](amphibious-transfer-summary.md)：候选 11 胜 0 负 5 未核验；Islands 8 战全胜、Coastline 仍不确定。[Ice Island](amphibious-ice-contrast.json) 开关未触发，16 局对照不变。 |
-| 对方出空军时，补防空有用吗？ | [原生 48 局对照](airguard-summary.md)：拦截版有改善信号，但未确认两场翻盘由拦截机造成；静态版无提升。 |
+| 对方出空军时，补防空有用吗？ | [开发结果](airguard-summary.md)有局部收益；[32 局新图](airguard-transfer-summary.md)只翻一场空袭对局，未达到晋升阈值。 |
 | 训练会自行把预算换到更难对手吗？ | [原生联赛 16 局](league-summary.md)：跑通先覆盖、再适应；同时发现同构策略会虚占困难对手席位。 |
 
 - [可下载的原生回放](replays/)含确定的好局与败局，附 SHA-256；不是原版游戏安装包。

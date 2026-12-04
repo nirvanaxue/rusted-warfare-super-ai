@@ -1,0 +1,392 @@
+[
+  {
+    "match": 16,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "impossible"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "invalid",
+    "log_present": true,
+    "first_accepted_order": [
+      17100,
+      "factory",
+      1
+    ],
+    "accepted_orders": {
+      "factory": 2,
+      "interceptor": 35
+    }
+  },
+  {
+    "match": 17,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "impossible",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      12875,
+      "factory",
+      1
+    ],
+    "accepted_orders": {
+      "factory": 3,
+      "interceptor": 14
+    }
+  },
+  {
+    "match": 18,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "impossible"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      9450,
+      "interceptor",
+      1
+    ],
+    "accepted_orders": {
+      "interceptor": 129
+    }
+  },
+  {
+    "match": 19,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "impossible",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      13175,
+      "interceptor",
+      1
+    ],
+    "accepted_orders": {
+      "interceptor": 144
+    }
+  },
+  {
+    "match": 20,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "impossible"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 21,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "impossible",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 22,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "impossible"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      10075,
+      "interceptor",
+      1
+    ],
+    "accepted_orders": {
+      "interceptor": 100
+    }
+  },
+  {
+    "match": 23,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "impossible",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": [
+      9375,
+      "interceptor",
+      1
+    ],
+    "accepted_orders": {
+      "interceptor": 26
+    }
+  },
+  {
+    "match": 24,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "air-raid"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      10775,
+      "factory",
+      3
+    ],
+    "accepted_orders": {
+      "factory": 1,
+      "interceptor": 11
+    }
+  },
+  {
+    "match": 25,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "air-raid",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      9975,
+      "factory",
+      4
+    ],
+    "accepted_orders": {
+      "factory": 22,
+      "interceptor": 18
+    }
+  },
+  {
+    "match": 26,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "air-raid"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      4500,
+      "factory",
+      3
+    ],
+    "accepted_orders": {
+      "factory": 1,
+      "interceptor": 14
+    }
+  },
+  {
+    "match": 27,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+      "policies": [
+        "air-raid",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      3925,
+      "factory",
+      3
+    ],
+    "accepted_orders": {
+      "factory": 1,
+      "interceptor": 12
+    }
+  },
+  {
+    "match": 28,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "air-raid"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 29,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "air-raid",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0
+    },
+    "label": "loss",
+    "log_present": true,
+    "first_accepted_order": null,
+    "accepted_orders": {}
+  },
+  {
+    "match": 30,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "arena-intercept",
+        "air-raid"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      7425,
+      "interceptor",
+      1
+    ],
+    "accepted_orders": {
+      "interceptor": 13
+    }
+  },
+  {
+    "match": 31,
+    "policy": "arena-intercept",
+    "case": {
+      "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+      "policies": [
+        "air-raid",
+        "arena-intercept"
+      ],
+      "seed": 1549,
+      "seconds": null,
+      "wall_seconds": 155,
+      "peace_seconds": 0,
+      "income": 2.5
+    },
+    "label": "win",
+    "log_present": true,
+    "first_accepted_order": [
+      7500,
+      "interceptor",
+      2
+    ],
+    "accepted_orders": {
+      "interceptor": 11
+    }
+  }
+]

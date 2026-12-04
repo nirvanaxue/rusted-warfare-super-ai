@@ -1,0 +1,537 @@
+{
+  "head": "f93fe6847b2d30f580faffa8e8aee086fdb74b82",
+  "engine": "dde30ec071a65cdff3b1b2e24c14817ffd400db97c64e76207de678a1bbad485",
+  "config_sha256": "9bb0a54055e826af61f7d0e8b6a3fe7168ada1f0ca43711d8d3b6c01983a825d",
+  "split": "holdout",
+  "plan": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      }
+    }
+  ],
+  "project_deadline": "2026-12-04T10:00:00Z"
+}

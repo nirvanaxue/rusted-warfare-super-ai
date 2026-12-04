@@ -1,0 +1,2125 @@
+{
+  "head": "f93fe6847b2d30f580faffa8e8aee086fdb74b82",
+  "engine": "dde30ec071a65cdff3b1b2e24c14817ffd400db97c64e76207de678a1bbad485",
+  "config_sha256": "9bb0a54055e826af61f7d0e8b6a3fe7168ada1f0ca43711d8d3b6c01983a825d",
+  "split": "holdout",
+  "project_deadline": "2026-12-04T10:00:00Z",
+  "summary": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "loss+loss": 2,
+        "unresolved": 2
+      },
+      "win": 1,
+      "loss": 5,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 2
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+win": 2,
+        "win+win": 2
+      },
+      "win": 6,
+      "loss": 2,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "matched_blocks_with_two_verdicts": 3,
+      "pair_patterns": {
+        "loss+loss": 3,
+        "unresolved": 1
+      },
+      "win": 1,
+      "loss": 6,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 1
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "loss+win": 1,
+        "win+win": 3
+      },
+      "win": 7,
+      "loss": 1,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 0
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 213490,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          430,
+          139
+        ],
+        "end_units": [
+          0,
+          120
+        ],
+        "minute_eight_units": [
+          64,
+          16
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          541452.0,
+          98898.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 127.7
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 75280
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "fc9c0d527900ee1e1924c1fe0f98f3248e56176f93218dfc2cbb165bc0b86fdb",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 34267,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          8,
+          85
+        ],
+        "end_units": [
+          0,
+          86
+        ],
+        "minute_eight_units": [
+          0,
+          57
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          198.5,
+          2377.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.26
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "459853e65c6dfea264ba958f2ad098875a5f0eb17e7739c041b7b983622c2a64",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 61327,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          142,
+          125
+        ],
+        "end_units": [
+          1,
+          121
+        ],
+        "minute_eight_units": [
+          105,
+          81
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          586340.0,
+          478707.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 19.68
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "3e068675467a475da86635daec827b6f0aa6bc4231cabc9176869ba330923c45",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 155.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 131749,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          21,
+          73
+        ],
+        "end_units": [
+          0,
+          71
+        ],
+        "minute_eight_units": [
+          9,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          109.5,
+          1269.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 11.82
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "5a7409edb6b9f9dea951fe8f995772b12608f1fcecebfba0cde62641a39b71a1",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 109662,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          67,
+          25
+        ],
+        "end_units": [
+          58,
+          4
+        ],
+        "minute_eight_units": [
+          21,
+          15
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1615.0,
+          704.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.44
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "3f3072245a6c74b22ecd8a422d9ef46081621afb2776f99ea9db905853002abe",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 63890,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          44,
+          76
+        ],
+        "end_units": [
+          0,
+          74
+        ],
+        "minute_eight_units": [
+          11,
+          22
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          296.25,
+          3061.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.36
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "39266eb59a367c0575f397b3a185d897320eebdf59e225ee90e587b202918f50",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 66234,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          89,
+          63
+        ],
+        "end_units": [
+          88,
+          0
+        ],
+        "minute_eight_units": [
+          30,
+          48
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4958.75,
+          5733.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 10.85
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "8530d9b170129bbde8e43c50d43c4a4fc3d0e00cf4b9b634cfe8f7f9cb9add22",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 15986,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          24,
+          11
+        ],
+        "end_units": [
+          20,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          1263.0,
+          677.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.6
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "1df8abbcf13db22ca2ca7f8111bfd158b2a2cd8352ed8023a964a33ecb4e4119",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 19087,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          12,
+          44
+        ],
+        "end_units": [
+          0,
+          39
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          320.5,
+          1144.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.76
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "456ad994806cba52b2c3407bf9657aa58cee0be19523c5642cce7ee2ae84c36e",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 15854,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          56,
+          14
+        ],
+        "end_units": [
+          55,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          7531.25,
+          10310.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.35
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "8acbbad52a45e03329f156dd4529e32cdf043531cb296bd831c49c1d62ce851d",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 18031,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          16,
+          59
+        ],
+        "end_units": [
+          0,
+          55
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          11392.5,
+          7943.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.47
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "7edce05bfdc7a45090206f10c7db76d58abd999e52562cd0be39c53de179769e",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 106714,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          19,
+          144
+        ],
+        "end_units": [
+          9,
+          143
+        ],
+        "minute_eight_units": [
+          9,
+          56
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          145.5,
+          3391.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.48
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "feb3a8f2eba57728559dea2f6de12d93505848c780b482ccf291f8c80a438217",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 19264,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          41,
+          20
+        ],
+        "end_units": [
+          23,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          167.0,
+          409.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 3.39
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "d114624969065f7e9deddfc57e33085cf71cfdc69553c77a193fb753e34c4542",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 66211,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          30,
+          157
+        ],
+        "end_units": [
+          1,
+          157
+        ],
+        "minute_eight_units": [
+          16,
+          57
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          543.75,
+          28736.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.63
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "f9b3cdea4f1f4d58b5f4bc92710224571ac0b842e0ee1adfc489c567e995ffa5",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-amphibious"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 39844,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          37,
+          32
+        ],
+        "end_units": [
+          5,
+          22
+        ],
+        "minute_eight_units": [
+          6,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          27696.25,
+          240.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.76
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "ad6adb6e32719f457522e8775d6ca2a0bfccd604f24a9ed047b8bc8ca699e2ad",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 89180,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          335,
+          18
+        ],
+        "end_units": [
+          335,
+          1
+        ],
+        "minute_eight_units": [
+          47,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4259.0,
+          149.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 22.14
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 77520
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "1045fcd4918b8135af5fb2d7d2fbd991f4a6e832d932652ab64f298551bed809",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 42253,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          11,
+          99
+        ],
+        "end_units": [
+          0,
+          99
+        ],
+        "minute_eight_units": [
+          4,
+          50
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          132.5,
+          2072.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.72
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "9e53ca98756dd85d4639c94384acddb8e2781b4dae9d48d96f87338ca021a847",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 70325,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          196,
+          124
+        ],
+        "end_units": [
+          0,
+          114
+        ],
+        "minute_eight_units": [
+          127,
+          36
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          730546.25,
+          267000.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 22.13
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "5ff344476adfd73cf442823f205a4c6db5ab26663b8ced784ad2194b4b15563e",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 87651,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          101,
+          226
+        ],
+        "end_units": [
+          101,
+          1
+        ],
+        "minute_eight_units": [
+          17,
+          108
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          410738.75,
+          974976.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 28.42
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "e10ee9d3c71b2e8d3d8ee9c4a3dd5edd6e5c0a6a83eb2b6179ca085e6817f774",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 178312,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          52
+        ],
+        "end_units": [
+          0,
+          52
+        ],
+        "minute_eight_units": [
+          7,
+          19
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          102.0,
+          1529.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.08
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "f4edb377a44641998de31c03ae2f255814f201c62cbdcc924a4520b9ee1c6b35",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 149130,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          90,
+          26
+        ],
+        "end_units": [
+          89,
+          0
+        ],
+        "minute_eight_units": [
+          7,
+          21
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          506.5,
+          2734.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 12.14
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "f91ebcbc138c8e5e23dff2da714378dc43e9fc50342151a8967355a9752865d4",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "impossible"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 96131,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          43,
+          105
+        ],
+        "end_units": [
+          1,
+          105
+        ],
+        "minute_eight_units": [
+          17,
+          11
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          640.0,
+          3186.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 15.22
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "86b614b9bd9cefbc6daff16dcd6eff3a499f594a08fd9b506d81c07102b28c3d",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "impossible",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "impossible",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 134786,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          97,
+          210
+        ],
+        "end_units": [
+          97,
+          0
+        ],
+        "minute_eight_units": [
+          13,
+          37
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2876.25,
+          2237.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 48.79
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "70b9db74dd36b644b3f23560295847ab4b2facada98ede395f6871a50845dd7e",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 32002,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          94,
+          11
+        ],
+        "end_units": [
+          95,
+          1
+        ],
+        "minute_eight_units": [
+          69,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          344.0,
+          56.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.38
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "997a0e25399999ec76a0acbf93968ed74fd3406e935f92eef09a7f9576318988",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 39393,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          11,
+          148
+        ],
+        "end_units": [
+          0,
+          148
+        ],
+        "minute_eight_units": [
+          2,
+          65
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          495.0,
+          433.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.02
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "60a224ef7c78871ca89c57b81e0ce90c5ff9741571a28c766d3a5d6e24fc3245",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 23180,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          124,
+          14
+        ],
+        "end_units": [
+          120,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          4522.5,
+          18726.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.36
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "33bd14ca724c69916abe36690189350767ea11a16645e53e5e5fe5f67f5330b2",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Nuclear war (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 20044,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          2
+        ],
+        "peak_units": [
+          16,
+          90
+        ],
+        "end_units": [
+          0,
+          90
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          10235.0,
+          805.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.48
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "8c4bca17f4e6e9a36de890fb0a69e4f364a26c94bd6255a67807268fca80de4c",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 106714,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          19,
+          144
+        ],
+        "end_units": [
+          9,
+          143
+        ],
+        "minute_eight_units": [
+          9,
+          56
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          145.5,
+          3391.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 14.98
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "33452bb554e3022c05333b7558373b812dc4869d6e01dfa4019897f36aa898c5",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 19264,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          41,
+          20
+        ],
+        "end_units": [
+          23,
+          4
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          167.0,
+          409.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.08
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "68a1c834932a3d0fa43b2fd8bc4c68d2bdc46d5f9efe2f317f08ece367507a2a",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "arena-intercept",
+          "air-raid"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 20342,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          59,
+          24
+        ],
+        "end_units": [
+          58,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          722.5,
+          12087.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.9
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "a61dc854d1a6cc0689f27ddaf507a66eb551ccb24ace5e9864aa69ae963566af",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "air-raid",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "policies": [
+          "air-raid",
+          "arena-intercept"
+        ],
+        "seed": 1549,
+        "seconds": null,
+        "wall_seconds": 155,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1549,
+        "map": "maps/skirmish/[p4]Ice Lake (4p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 30021,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          24,
+          66
+        ],
+        "end_units": [
+          0,
+          62
+        ],
+        "minute_eight_units": [
+          1,
+          64
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          24221.25,
+          2562.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.3
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "actual_wall_guard_seconds": 155,
+      "replay_sha256": "f24ef0e23801bc33189d345c5afbe8296c038958d10bab4b622f515e5f25410d",
+      "label": "win"
+    }
+  ]
+}
