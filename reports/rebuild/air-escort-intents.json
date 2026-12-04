@@ -1,0 +1,207 @@
+[
+  {
+    "match": 0,
+    "seed": 29,
+    "label": "loss",
+    "first": [
+      33360,
+      1,
+      1,
+      0
+    ],
+    "sampled_orders": 118,
+    "attack_orders": 91,
+    "cover_orders": 552,
+    "maximum_ready": 10
+  },
+  {
+    "match": 1,
+    "seed": 29,
+    "label": "loss",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 2,
+    "seed": 29,
+    "label": "invalid",
+    "first": [
+      8880,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 239,
+    "attack_orders": 244,
+    "cover_orders": 755,
+    "maximum_ready": 10
+  },
+  {
+    "match": 3,
+    "seed": 29,
+    "label": "loss",
+    "first": [
+      10640,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 31,
+    "attack_orders": 22,
+    "cover_orders": 27,
+    "maximum_ready": 3
+  },
+  {
+    "match": 4,
+    "seed": 73,
+    "label": "loss",
+    "first": [
+      54800,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 76,
+    "attack_orders": 30,
+    "cover_orders": 125,
+    "maximum_ready": 5
+  },
+  {
+    "match": 5,
+    "seed": 73,
+    "label": "win",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 6,
+    "seed": 73,
+    "label": "invalid",
+    "first": [
+      7760,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 143,
+    "attack_orders": 97,
+    "cover_orders": 746,
+    "maximum_ready": 10
+  },
+  {
+    "match": 7,
+    "seed": 73,
+    "label": "win",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 8,
+    "seed": 29,
+    "label": "loss",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 9,
+    "seed": 29,
+    "label": "win",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 10,
+    "seed": 29,
+    "label": "loss",
+    "first": [
+      10160,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 11,
+    "attack_orders": 4,
+    "cover_orders": 15,
+    "maximum_ready": 3
+  },
+  {
+    "match": 11,
+    "seed": 29,
+    "label": "loss",
+    "first": [
+      11920,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 33,
+    "attack_orders": 3,
+    "cover_orders": 48,
+    "maximum_ready": 2
+  },
+  {
+    "match": 12,
+    "seed": 73,
+    "label": "loss",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 13,
+    "seed": 73,
+    "label": "win",
+    "first": null,
+    "sampled_orders": 0,
+    "attack_orders": 0,
+    "cover_orders": 0,
+    "maximum_ready": 0
+  },
+  {
+    "match": 14,
+    "seed": 73,
+    "label": "loss",
+    "first": [
+      10320,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 26,
+    "attack_orders": 8,
+    "cover_orders": 31,
+    "maximum_ready": 2
+  },
+  {
+    "match": 15,
+    "seed": 73,
+    "label": "loss",
+    "first": [
+      10960,
+      1,
+      0,
+      1
+    ],
+    "sampled_orders": 14,
+    "attack_orders": 3,
+    "cover_orders": 11,
+    "maximum_ready": 1
+  }
+]
