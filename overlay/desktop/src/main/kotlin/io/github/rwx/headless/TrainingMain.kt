@@ -80,12 +80,12 @@ object TrainingMain {
         require(seed in 1..1_000_000_000 && seconds in 0..7_200)
         require(if (seconds == 0) peaceSeconds == 0 else peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
-        if (roleFixture == "cohort-contact") {
-            require(seconds in 1..90 && setOf(left, right) == setOf("arena-cohort-drill", "arena-allocator-drill")) {
-                "Contact fixture is diagnostic-only and requires the two frozen drill policies"
-            }
-        } else {
-            require(!left.endsWith("-drill") && !right.endsWith("-drill"))
+        when (roleFixture) {
+            "cohort-contact" -> require(seconds in 1..90 &&
+                setOf(left, right) == setOf("arena-cohort-drill", "arena-allocator-drill"))
+            "air-escort-contact" -> require(seconds in 1..90 &&
+                setOf(left, right) == setOf("arena-escort-drill", "arena-intercept-drill"))
+            else -> require(!left.endsWith("-drill") && !right.endsWith("-drill"))
         }
         System.setProperty("rwai.policy.0", left)
         System.setProperty("rwai.policy.1", right)
