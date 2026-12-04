@@ -42,6 +42,24 @@ def interleave_conditions(plan):
     return [entry for group in by_condition.values() for entry in group]
 
 
+def balanced_prefix(plan):
+    """Round-robin full mirrored blocks across map/opponent strata."""
+    by_condition={}
+    for entry in plan:
+        s=entry["spec"]
+        key=(entry["opponent"],s["map"],s["seed"],s.get("income",1))
+        by_condition.setdefault(key,[]).append(entry)
+    strata={}
+    for key, block in by_condition.items():
+        strata.setdefault(key[:2],[]).append(block)
+    result=[]
+    for layer in range(max((len(q) for q in strata.values()),default=0)):
+        for queue in strata.values():
+            if layer<len(queue):
+                result.extend(queue[layer])
+    return result
+
+
 def execution_fingerprint():
     fingerprint = hashlib.sha256()
     for path in (arena.ROOT / "arena.py", Path(__file__).resolve()):
@@ -202,6 +220,8 @@ def main():
     parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
     parser.add_argument("--progress-audit", action="store_true", help="Log read-only native snapshots before an external cutoff")
     parser.add_argument("--interleave", action="store_true", help="Compare arms within each condition before starting the next")
+    parser.add_argument("--balanced-prefix", action="store_true",
+                        help="Keep each mirrored block intact and round-robin map/opponent strata before the next layer")
     parser.add_argument("--resume", action="store_true", help="Resume an interrupted run with the exact plan, engine and harness")
     opt = parser.parse_args()
     deadline=None
@@ -240,7 +260,9 @@ def main():
                       seeds, opt.seconds, opt.wall_seconds))
     if not plan:
         parser.error("no eligible pairs")
-    if opt.interleave:
+    if opt.balanced_prefix:
+        plan = balanced_prefix(plan)
+    elif opt.interleave:
         plan = interleave_conditions(plan)
     if opt.progress_audit:
         for entry in plan:
@@ -260,7 +282,8 @@ def main():
             stamp=None
         manifest = {"head": head, "engine": engine, "engine_source_attestation":stamp, "config_sha256": config_hash,
                     "split": opt.split, "plan": plan, "project_deadline": opt.deadline,
-                    "harness_sha256": execution_fingerprint(), "interleave": opt.interleave}
+                    "harness_sha256": execution_fingerprint(), "interleave": opt.interleave,
+                    "balanced_prefix": opt.balanced_prefix}
         done = {}
         if opt.resume:
             saved = arena.read(directory / "duel-plan.json")

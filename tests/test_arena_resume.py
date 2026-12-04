@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import arena
-from arena_duel import interleave_conditions, pairs, resume_rows
+from arena_duel import balanced_prefix, interleave_conditions, pairs, resume_rows
 
 
 class ResumeTests(unittest.TestCase):
@@ -14,6 +14,18 @@ class ResumeTests(unittest.TestCase):
         self.assertEqual([a["challenger"] for a in order[:4]],["x","x","y","y"])
         self.assertEqual([a["side"] for a in order[:4]],[0,1,0,1])
         self.assertTrue(all(a["spec"]["map"]=="m" and "income" not in a["spec"] for a in order[:4]))
+
+    def test_make_an_interrupted_prefix_informative_across_opponents(self):
+        original=list(pairs({"holdout":["m","n"]},"holdout",["a","b"],["y","z"],[1,2.5],[99],None,110))
+        ordered=balanced_prefix(original)
+        self.assertCountEqual(original,ordered)
+        self.assertEqual([(ordered[i]["opponent"], ordered[i]["spec"]["map"]) for i in range(0,16,4)],
+                         [("y","m"),("y","n"),("z","m"),("z","n")])
+        for i in range(0,len(ordered),4):
+            block=ordered[i:i+4]
+            self.assertEqual([(x["challenger"],x["side"]) for x in block],
+                             [("a",0),("a",1),("b",0),("b",1)])
+        self.assertTrue(all("income" not in x["spec"] for x in ordered[:16]))
 
     def test_keep_completed_and_archive_only_interrupted(self):
         plan=list(pairs({"development":["m"]},"development",["x"],["z"],[1],[17],None,110))
