@@ -52,7 +52,7 @@ final class ArenaIslandBridge {
         if(factories.isEmpty()) {abandoned=true;return false;}
         for(var factory:factories) {
             var selected=factory.getUnitAction(worker);
-            if(selected==null) continue;
+            if(selected==null || selected.isAiDisabled(factory) || selected.isNotAvailable(factory)) continue;
             if(factory instanceof FactoryQueueInterface f && !f.dy()) return true;
             if(c.credits()<selected.getPrice().a()+350) return true;
             if(c.orders().tryProduceUnit(worker,factory)) {
