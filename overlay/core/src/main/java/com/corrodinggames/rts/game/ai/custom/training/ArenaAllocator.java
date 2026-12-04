@@ -28,6 +28,7 @@ public final class ArenaAllocator implements AiStrategy {
     private ArenaTempo tempo;
     private ArenaAirEscort escort;
     private ArenaIslandSupply islandSupply;
+    private ArenaIslandBridge islandBridge;
     private boolean focus, economy, drill, investor, recovery, maintenance, hadFactory, beam, mix, resolved, supply, hoverAccess;
     private boolean antiAirBuilding, antiAirFlight, antiAirScout, openingPortfolio;
     private int airThreatUntil;
@@ -41,7 +42,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island", "arena-portfolio-island-bridge").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -87,8 +88,11 @@ public final class ArenaAllocator implements AiStrategy {
             var at = own.stream().filter(u->u.r().l()).findFirst().orElse(home);
             if(at!=null)hoverAccess=ArenaMobility.preferHover(at.posX,at.posY,deposits,c.team().teamId);
         }
-        if (hoverAccess && mode.equals("arena-portfolio-island"))
+        if (hoverAccess && mode.startsWith("arena-portfolio-island"))
             islandSupply=new ArenaIslandSupply(hx,hy,deposits);
+        if (hoverAccess && mode.equals("arena-portfolio-island-bridge")
+                && ArenaMobility.landApproaches(hx,hy,deposits)<=1)
+            islandBridge=new ArenaIslandBridge(hx,hy);
     }
 
     private static double dist(float x, float y, float a, float b) {
@@ -365,6 +369,10 @@ public final class ArenaAllocator implements AiStrategy {
         UnitType extractor = AiUnits.extractorT1();
         // Read the published room setting, not the opponent's economy.
         double incomeMultiplier = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
+        if (islandBridge!=null && islandBridge.budget(c,own,visible,airAlert)) {
+            nextSpend=c.tick()+45;
+            return;
+        }
         if (islandSupply!=null) {
             if (airAlert) islandSupply.abort(c);
             else if (islandSupply.spend(c,own,visible,extractor,incomeMultiplier)) {
@@ -528,7 +536,7 @@ public final class ArenaAllocator implements AiStrategy {
         if (c.tick() < moveAfter) return;
         moveAfter = c.tick() + 90;
         var army = c.ownUnits().stream().filter(ArenaAllocator::fighter)
-                .filter(u -> !u.canNotBeGivenOrdersByPlayer()).toList();
+                .filter(u -> !u.canNotBeGivenOrdersByPlayer() && (islandBridge==null || !islandBridge.isBridgeWorker(u))).toList();
         if (army.isEmpty()) return;
         var foes = c.visibleEnemies();
         if (escort != null) army = escort.assign(c, army, foes);

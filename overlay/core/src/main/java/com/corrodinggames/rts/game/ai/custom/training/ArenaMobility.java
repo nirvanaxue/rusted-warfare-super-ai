@@ -26,6 +26,11 @@ final class ArenaMobility {
         return false;
     }
 
+    static long landApproaches(float x,float y,List<PointF> points) {
+        short land=region(x,y,UnitMovementType.LAND);
+        return points.stream().filter(q->hasApproach(q,land,UnitMovementType.LAND)).count();
+    }
+
     static boolean preferHover(float x,float y,List<PointF> points,int team) {
         short land=region(x,y,UnitMovementType.LAND);
         short hover=region(x,y,UnitMovementType.HOVER);
