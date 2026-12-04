@@ -1,0 +1,90 @@
+[
+  {
+    "index": 0,
+    "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "income": 1,
+    "side": 0,
+    "land_reachable_sites": 2,
+    "hover_reachable_sites": 20,
+    "public_sites": 20,
+    "hover_selected": true,
+    "native_outcome": "win"
+  },
+  {
+    "index": 1,
+    "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "income": 1,
+    "side": 1,
+    "land_reachable_sites": 2,
+    "hover_reachable_sites": 20,
+    "public_sites": 20,
+    "hover_selected": true,
+    "native_outcome": "win"
+  },
+  {
+    "index": 2,
+    "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "income": 2.5,
+    "side": 0,
+    "land_reachable_sites": 2,
+    "hover_reachable_sites": 20,
+    "public_sites": 20,
+    "hover_selected": true,
+    "native_outcome": "win"
+  },
+  {
+    "index": 3,
+    "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+    "income": 2.5,
+    "side": 1,
+    "land_reachable_sites": 2,
+    "hover_reachable_sites": 20,
+    "public_sites": 20,
+    "hover_selected": true,
+    "native_outcome": "win"
+  },
+  {
+    "index": 4,
+    "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+    "income": 1,
+    "side": 0,
+    "land_reachable_sites": 12,
+    "hover_reachable_sites": 14,
+    "public_sites": 14,
+    "hover_selected": false,
+    "native_outcome": "win"
+  },
+  {
+    "index": 5,
+    "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+    "income": 1,
+    "side": 1,
+    "land_reachable_sites": 12,
+    "hover_reachable_sites": 14,
+    "public_sites": 14,
+    "hover_selected": false,
+    "native_outcome": "loss"
+  },
+  {
+    "index": 6,
+    "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+    "income": 2.5,
+    "side": 0,
+    "land_reachable_sites": 12,
+    "hover_reachable_sites": 14,
+    "public_sites": 14,
+    "hover_selected": false,
+    "native_outcome": "loss"
+  },
+  {
+    "index": 7,
+    "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+    "income": 2.5,
+    "side": 1,
+    "land_reachable_sites": 12,
+    "hover_reachable_sites": 14,
+    "public_sites": 14,
+    "hover_selected": false,
+    "native_outcome": "loss"
+  }
+]

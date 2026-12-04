@@ -1,0 +1,115 @@
+{
+  "candidate": "arena-amphibious",
+  "baseline": "arena-resolved",
+  "opponent": "land-mech-room:6:5:500:900",
+  "paired_seat_transitions": {
+    "loss->win": 4,
+    "win->win": 1,
+    "loss->loss": 3
+  },
+  "planned_blocks": 4,
+  "paired_blocks": [
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 61,
+      "two_seats_complete": true,
+      "mean_delta": 1.0
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 61,
+      "two_seats_complete": true,
+      "mean_delta": 1.0
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "income": 1,
+      "seed": 61,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "income": 2.5,
+      "seed": 61,
+      "two_seats_complete": true,
+      "mean_delta": 0.0
+    }
+  ],
+  "seats": [
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 61,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "income": 1,
+      "seed": 61,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 61,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Beach landing (2p) [by hxyy].tmx",
+      "income": 2.5,
+      "seed": 61,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "win",
+      "delta": 1
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "income": 1,
+      "seed": 61,
+      "side": 0,
+      "baseline": "win",
+      "candidate": "win",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "income": 1,
+      "seed": 61,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "income": 2.5,
+      "seed": 61,
+      "side": 0,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    },
+    {
+      "map": "maps/skirmish/[p2]Big Island (2p).tmx",
+      "income": 2.5,
+      "seed": 61,
+      "side": 1,
+      "baseline": "loss",
+      "candidate": "loss",
+      "delta": 0
+    }
+  ]
+}
