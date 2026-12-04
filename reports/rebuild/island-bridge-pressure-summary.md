@@ -14,3 +14,5 @@ Isle Ring / Random Islands，2511 和 2531，双方 1× 同收入、换位。地
 [等收入预登记](island-bridge-pressure-plan.json) · [原生逐局结果](island-bridge-pressure-results.json) · [配对胜负](island-bridge-pressure-contrast.json) · [按共同游戏时间量的完工矿与工人](island-bridge-pressure-observed.json)
 
 同场可复看：[普通矿位版的胜局](replays/island-pressure-baseline-random-win-0004.replay.gz) vs [储蓄版的败局](replays/island-pressure-bridge-random-loss-0006.replay.gz)。都是 Random Islands、2511、出生位 0、等收入 impossible；两份解压后均与原裁判计算的 SHA-256 相符。它们是预登记配对内的一个明显反例，不代表全部地图。
+
+在预定的共同时间窗口补查现金和已完工可移动战斗单位：Random Islands 四个配对的第 8 游戏分钟，普通版→储蓄版分别为 16→5、8→4、21→6、14→11 支。两个版本在第 2 分钟的数值相近：10→10、9→10、10→10、9→10。这个模式与「为可能用不上的科技压低常规战斗兵力」一致，但兵力也是交战伤亡的结果，不单靠采样归因于生产。[按共同时间的原生裁判观察](island-bridge-pressure-observed.json)保存全部八对、五个固定锚点；不把全队兵数冒称本岛防守强度，也不计未完工订单。

@@ -38,6 +38,25 @@ def known_mines_at_shared_time(ours, theirs, ceiling=36000):
     return tick,ours[tick]-theirs[tick]
 
 
+def budget_samples(samples, side):
+    """Completed armed bodies, not purchases or a position-specific defense score."""
+    out = {}
+    for sample in samples:
+        team = next(x for x in sample["teams"] if x["side"] == side)
+        arms = team.get("armed_by_mobility")
+        if arms is not None and "credits" in team and "visible_enemy_units" in team:
+            out[sample["tick"]] = {"ready_armed": sum(arms.values()),
+                                   "credits": team["credits"],
+                                   "visible_enemies": team["visible_enemy_units"]}
+    return out
+
+
+def paired_budget_samples(ours, theirs):
+    minutes = (2, 3, 5, 8, 10)
+    return [{"game_minute": m, "baseline": theirs[m * 3600], "candidate": ours[m * 3600]}
+            for m in minutes if m * 3600 in ours and m * 3600 in theirs]
+
+
 def compare(ours, theirs):
     return (ours["max_finished_mines"]-theirs["max_finished_mines"]) if ours is not None and theirs is not None else None
 
@@ -54,6 +73,7 @@ def main():
     results=arena.read(root/"duel-results.json")["matches"]
     cases={}
     timelines={}
+    budget_timelines={}
     for index,row in enumerate(results):
         if row["challenger"] not in (args.baseline,args.candidate):
             continue
@@ -73,6 +93,7 @@ def main():
             sample["tick"]: next(x["finished_mines"] for x in sample["teams"] if x["side"]==side)
             for sample in progress
         }
+        budget_timelines[key,row["challenger"]]=budget_samples(progress,side)
         cases[key][row["challenger"]]={
             "index":index,"native_label":row["label"],
             "public_topology":list(geometry.groups()) if geometry else None,
@@ -86,6 +107,8 @@ def main():
                                               timelines.get((k,args.baseline),{}))
         out.append({"case":k,"baseline":a,"candidate":b,"shared_comparison_tick":tick,
                     "observed_mine_delta":delta,
+                    "budget_comparison":paired_budget_samples(budget_timelines.get((k,args.candidate),{}),
+                                                              budget_timelines.get((k,args.baseline),{})),
                     "descriptive_peak_delta":compare(b["mines"],a["mines"]) if a and b else None})
     summary=Counter(str(x["observed_mine_delta"]) for x in out)
     print(json.dumps({"baseline":args.baseline,"candidate":args.candidate,

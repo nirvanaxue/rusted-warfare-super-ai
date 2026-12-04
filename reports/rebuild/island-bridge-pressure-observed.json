@@ -64,6 +64,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 318.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 318.0,
+            "visible_enemies": 4
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 4,
+            "credits": 408.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 4,
+            "credits": 658.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 14,
+            "credits": 138.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 7,
+            "credits": 126.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 4,
+            "credits": 408.0,
+            "visible_enemies": 6
+          },
+          "candidate": {
+            "ready_armed": 21,
+            "credits": 126.0,
+            "visible_enemies": 4
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 6,
+            "credits": 138.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 126.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
       "descriptive_peak_delta": 0
     },
     {
@@ -127,6 +194,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 2,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 436.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 436.0,
+            "visible_enemies": 4
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 15,
+            "credits": 76.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 76.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 9,
+            "credits": 256.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 11,
+            "credits": 956.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 5,
+            "credits": 76.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 8,
+            "credits": 354.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 15,
+            "credits": 256.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 16,
+            "credits": 274.0,
+            "visible_enemies": 8
+          }
+        }
+      ],
       "descriptive_peak_delta": 4
     },
     {
@@ -185,6 +319,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 342.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 342.0,
+            "visible_enemies": 1
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 15,
+            "credits": 432.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 3,
+            "credits": 82.0,
+            "visible_enemies": 5
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 8,
+            "credits": 162.0,
+            "visible_enemies": 2
+          },
+          "candidate": {
+            "ready_armed": 3,
+            "credits": 262.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 16,
+            "credits": 432.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 5,
+            "credits": 82.0,
+            "visible_enemies": 1
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 8,
+            "credits": 162.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 15,
+            "credits": 262.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
       "descriptive_peak_delta": 0
     },
     {
@@ -243,6 +444,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 9,
+            "credits": 334.0,
+            "visible_enemies": 3
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 334.0,
+            "visible_enemies": 2
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 6,
+            "credits": 424.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 374.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 11,
+            "credits": 154.0,
+            "visible_enemies": 10
+          },
+          "candidate": {
+            "ready_armed": 5,
+            "credits": 104.0,
+            "visible_enemies": 3
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 8,
+            "credits": 424.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 4,
+            "credits": 374.0,
+            "visible_enemies": 1
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 4,
+            "credits": 154.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 11,
+            "credits": 104.0,
+            "visible_enemies": 2
+          }
+        }
+      ],
       "descriptive_peak_delta": 0
     },
     {
@@ -306,6 +574,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 318.0,
+            "visible_enemies": 3
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 318.0,
+            "visible_enemies": 5
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 6,
+            "credits": 408.0,
+            "visible_enemies": 1
+          },
+          "candidate": {
+            "ready_armed": 3,
+            "credits": 658.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 4,
+            "credits": 138.0,
+            "visible_enemies": 2
+          },
+          "candidate": {
+            "ready_armed": 4,
+            "credits": 1394.0,
+            "visible_enemies": 3
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 20,
+            "credits": 408.0,
+            "visible_enemies": 7
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 383.0,
+            "visible_enemies": 4
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 138.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 20,
+            "credits": 113.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
       "descriptive_peak_delta": 1
     },
     {
@@ -364,6 +699,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 11,
+            "credits": 436.0,
+            "visible_enemies": 4
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 436.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 8,
+            "credits": 76.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 15,
+            "credits": 526.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 6,
+            "credits": 256.0,
+            "visible_enemies": 8
+          },
+          "candidate": {
+            "ready_armed": 7,
+            "credits": 356.0,
+            "visible_enemies": 2
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 6,
+            "credits": 76.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 176.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 14,
+            "credits": 256.0,
+            "visible_enemies": 5
+          },
+          "candidate": {
+            "ready_armed": 9,
+            "credits": 356.0,
+            "visible_enemies": 4
+          }
+        }
+      ],
       "descriptive_peak_delta": 0
     },
     {
@@ -425,6 +827,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 10,
+            "credits": 342.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 342.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 12,
+            "credits": 432.0,
+            "visible_enemies": 10
+          },
+          "candidate": {
+            "ready_armed": 13,
+            "credits": 282.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 5,
+            "credits": 162.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 462.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 21,
+            "credits": 432.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 282.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 4,
+            "credits": 162.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 4,
+            "credits": 462.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
       "descriptive_peak_delta": 0
     },
     {
@@ -483,6 +952,73 @@
       },
       "shared_comparison_tick": 36000,
       "observed_mine_delta": 0,
+      "budget_comparison": [
+        {
+          "game_minute": 2,
+          "baseline": {
+            "ready_armed": 9,
+            "credits": 334.0,
+            "visible_enemies": 3
+          },
+          "candidate": {
+            "ready_armed": 10,
+            "credits": 334.0,
+            "visible_enemies": 1
+          }
+        },
+        {
+          "game_minute": 3,
+          "baseline": {
+            "ready_armed": 7,
+            "credits": 424.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 274.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 5,
+          "baseline": {
+            "ready_armed": 2,
+            "credits": 154.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 454.0,
+            "visible_enemies": 6
+          }
+        },
+        {
+          "game_minute": 8,
+          "baseline": {
+            "ready_armed": 14,
+            "credits": 424.0,
+            "visible_enemies": 0
+          },
+          "candidate": {
+            "ready_armed": 11,
+            "credits": 274.0,
+            "visible_enemies": 0
+          }
+        },
+        {
+          "game_minute": 10,
+          "baseline": {
+            "ready_armed": 11,
+            "credits": 154.0,
+            "visible_enemies": 10
+          },
+          "candidate": {
+            "ready_armed": 6,
+            "credits": 454.0,
+            "visible_enemies": 0
+          }
+        }
+      ],
       "descriptive_peak_delta": 0
     }
   ]
