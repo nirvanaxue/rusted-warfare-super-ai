@@ -1,0 +1,1749 @@
+{
+  "head": "b467c06cf436460e9c9f63cfed9d2ea4870fcaf4",
+  "engine": "a01e916c52860f6a35f6716be89730559a4f31deea8bb0e18d406ec409ccafd9",
+  "config_sha256": "458be817603e83d8ed51f0fc8ec9d52c4d8fbbe384fcf41129a89ec7716b7401",
+  "split": "holdout",
+  "summary": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 4,
+      "pair_patterns": {
+        "unresolved": 4,
+        "win+win": 4
+      },
+      "win": 11,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 5
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "matched_blocks_with_two_verdicts": 2,
+      "pair_patterns": {
+        "loss+loss": 2,
+        "unresolved": 6
+      },
+      "win": 0,
+      "loss": 8,
+      "draw": 0,
+      "timeout": 0,
+      "invalid": 8
+    }
+  ],
+  "matches": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 77817,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          18,
+          12
+        ],
+        "end_units": [
+          10,
+          1
+        ],
+        "minute_eight_units": [
+          5,
+          2
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          348.5,
+          508.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.79
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "7c7afd331016ed078a924ff7e17d0d5a71ebeb27ed5189fb360b76d10b981313",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 22002,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          19
+        ],
+        "end_units": [
+          0,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          817.5,
+          62.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.32
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "286774ea79d2100ba9dd29dcfbcb4bbacbb3243165d59f9b2dfbafbfe7d482a9",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 18428,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          58,
+          13
+        ],
+        "end_units": [
+          57,
+          0
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          2.5,
+          12092.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.95
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "aebe1010f152a456dc987b1b3143898d60527fc47a608cda93b049da76dccfec",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 14401,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          16,
+          40
+        ],
+        "end_units": [
+          0,
+          37
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          9375.0,
+          320.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.7
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "18b53186f17b8c940d6e0464ca133db32317cf6ceae0d7e4be0a0688982b8e33",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 43937,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          26,
+          11
+        ],
+        "end_units": [
+          21,
+          1
+        ],
+        "minute_eight_units": [
+          7,
+          2
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          272.5,
+          890.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.42
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "f8eefac9cb80273781f3e8491f22942c04ccbc9c14e3d2615168bfd7149f7a85",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 38953,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          11,
+          24
+        ],
+        "end_units": [
+          1,
+          19
+        ],
+        "minute_eight_units": [
+          6,
+          16
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          305.0,
+          197.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.09
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "005e6b6e1f8732a86f53a1a86800fae13675d0538d6d7b88cf7c660a10c685cd",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 11377,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          23,
+          9
+        ],
+        "end_units": [
+          16,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          511.25,
+          6313.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.79
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "f4819dde5ae087dd6326999107369c692a22c8b2631b065dcdf3092ae9806aac",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 23069,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          10,
+          70
+        ],
+        "end_units": [
+          0,
+          69
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          24732.5,
+          382.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 6.53
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "3450e3bfc842dc2b9a9cb5432fe3a012cc320a84929912da7bac71a14d2c4657",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 51362,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          61,
+          31
+        ],
+        "end_units": [
+          58,
+          0
+        ],
+        "minute_eight_units": [
+          37,
+          13
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          178.0,
+          433.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.78
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "ba5e9c6c2501403635d84c83e5c64c3487aaa26184bf8c2ac8b95a3e9899d08a",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.04
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 47633,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          193,
+          19
+        ],
+        "end_units": [
+          193,
+          0
+        ],
+        "minute_eight_units": [
+          112,
+          7
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          93.75,
+          17213.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.71
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "3af7bdc1c8b16c7082fc536c1ea4bdcf978a11ab75acb37d198e3b3e5078af61",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.05
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 90126,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          90,
+          43
+        ],
+        "end_units": [
+          85,
+          32
+        ],
+        "minute_eight_units": [
+          44,
+          32
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          172.0,
+          319.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 9.95
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "1cd346417472cb02745cbbf227a9d715013d5ec55030d98ec15bf88b4e8ab212",
+      "label": "win"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-amphibious",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 115437,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          475,
+          22
+        ],
+        "end_units": [
+          473,
+          0
+        ],
+        "minute_eight_units": [
+          110,
+          12
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          318.75,
+          39055.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 47.02
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 64075
+      },
+      "replay_sha256": "7c3ea2d33e518eb604b7b6dd9ba3f321818589c8dc1591940d53a681e8eca84e",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-amphibious"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 35191,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          37,
+          63
+        ],
+        "end_units": [
+          2,
+          47
+        ],
+        "minute_eight_units": [
+          27,
+          33
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          19626.25,
+          16888.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.0
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "af79da1a1218fabe95d0b7b8554f712c728828976292df08cdf609d5ecffcfb3",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 63055,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          45,
+          161
+        ],
+        "end_units": [
+          29,
+          23
+        ],
+        "minute_eight_units": [
+          13,
+          91
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          29471.25,
+          3592.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.67
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "9d53628c4cc25d853b2ba1eb9cef34cc83892cb930a20d26085d5f61632f80ca",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 366720,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          17,
+          579
+        ],
+        "end_units": [
+          0,
+          571
+        ],
+        "minute_eight_units": [
+          0,
+          10
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          161463.5,
+          1354.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 87.37
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 152480
+      },
+      "replay_sha256": "eb4c6f9d7266333a39c5654e52e633c4737891a8224871cb7b1c5867242e684c",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 345876,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          46,
+          408
+        ],
+        "end_units": [
+          29,
+          62
+        ],
+        "minute_eight_units": [
+          6,
+          31
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          129.5,
+          975.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 78.55
+      },
+      "verified_replay": false,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "checksum_divergence",
+        "first_mismatch_tick": 200640
+      },
+      "replay_sha256": "f1c9257c0c37324fd15f3613b4e6f89ac23c2145ee78cfca4dea818be10e92bd",
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 23718,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          29,
+          35
+        ],
+        "end_units": [
+          9,
+          9
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          17577.5,
+          11633.75
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 4.2
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "ea5ea4c7585a22c7244548ec73881dee0711dbab5570245561a58190467ce8dd",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p4]Islands (4p).tmx",
+        "outcome": "win",
+        "winner": 0,
+        "ticks": 66432,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          70,
+          170
+        ],
+        "end_units": [
+          58,
+          20
+        ],
+        "minute_eight_units": [
+          13,
+          91
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          28663.75,
+          3162.5
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.84
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "03181b6eaa66d936fb7d26c1cf7ce8745a73685f82ae31e4225de30d6e9a0642",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 37259,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          47,
+          82
+        ],
+        "end_units": [
+          1,
+          75
+        ],
+        "minute_eight_units": [
+          34,
+          62
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          249.0,
+          1196.5
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 7.29
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "96a28b44bf727d21081f64dade82240b52b5f9ecee90bd4924d77a9e1839d80c",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1181,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 29163,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          33,
+          65
+        ],
+        "end_units": [
+          0,
+          65
+        ],
+        "minute_eight_units": [
+          2,
+          64
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          320.0,
+          12295.0
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.23
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "e857f77c42c5a93b37bdca7d8e057eeb28466c74d134c3270143b172d19b0426",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1181,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.04
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 40009,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          60,
+          100
+        ],
+        "end_units": [
+          1,
+          94
+        ],
+        "minute_eight_units": [
+          43,
+          73
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          270.0,
+          986.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 8.07
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "a9deeca594c2498c0c1f296ca9f2166225943e3bfb1c86c90bcbefca9fe3636a",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.03
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 0,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "arena-resolved",
+          "land-mech-room:6:5:500:900"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "seed": 1193,
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "outcome": "win",
+        "winner": 1,
+        "ticks": 17415,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          1
+        ],
+        "peak_units": [
+          33,
+          62
+        ],
+        "end_units": [
+          26,
+          38
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          130.0,
+          8456.25
+        ],
+        "fog": "line-of-sight",
+        "income": 2.5,
+        "peace_seconds": 0,
+        "termination": "native",
+        "status": "valid",
+        "wall_seconds": 5.3
+      },
+      "verified_replay": true,
+      "engine_contract": true,
+      "replay_verification_detail": {
+        "state": "verified"
+      },
+      "replay_sha256": "77ab2cd9dd2f410eda33ddd7637f8e736f65ae0eb46a253627adcb065cf135b0",
+      "label": "loss"
+    },
+    {
+      "challenger": "arena-resolved",
+      "opponent": "land-mech-room:6:5:500:900",
+      "side": 1,
+      "spec": {
+        "map": "maps/skirmish/[p8]Coastline (8p) [by hxyy].tmx",
+        "policies": [
+          "land-mech-room:6:5:500:900",
+          "arena-resolved"
+        ],
+        "seed": 1193,
+        "seconds": null,
+        "wall_seconds": 108,
+        "peace_seconds": 0,
+        "income": 2.5
+      },
+      "result": {
+        "status": "error",
+        "reason": "wall-clock deadline exceeded",
+        "wall_seconds": 108.02
+      },
+      "verified_replay": false,
+      "engine_contract": false,
+      "replay_verification_detail": {
+        "state": "no_native_result",
+        "reason": "wall-clock deadline exceeded"
+      },
+      "replay_sha256": null,
+      "label": "invalid"
+    }
+  ]
+}
