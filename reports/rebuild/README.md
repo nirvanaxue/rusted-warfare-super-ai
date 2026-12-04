@@ -11,6 +11,7 @@
 | 地形驱动的悬浮兵能否过水并提升成绩？ | [新图 32 局](amphibious-transfer-summary.md)：候选 11 胜 0 负 5 未核验；Islands 8 战全胜、Coastline 仍不确定。[Ice Island](amphibious-ice-contrast.json) 开关未触发，16 局对照不变。 |
 | 对方出空军时，补防空有用吗？ | [开发结果](airguard-summary.md)有局部收益；[32 局新图](airguard-transfer-summary.md)只翻一场空袭对局，未达到晋升阈值。 |
 | 训练会自行把预算换到更难对手吗？ | [原生联赛 16 局](league-summary.md)：跑通先覆盖、再适应；同时发现同构策略会虚占困难对手席位。 |
+| 卖掉所有开局余钱出地面兵是最优吗？ | [双产线开局开发测试](portfolio-summary.md)：对空袭由 0–8 变 5–3，快攻仍 8–0；未知地图验证另计。 |
 
 - [可下载的原生回放](replays/)含确定的好局与败局，附 SHA-256；不是原版游戏安装包。
 - [运行说明及可选真人练习 CLI](../../README.md)；未验收真人、GUI 实机或 Steam 原版兼容。
