@@ -1,0 +1,37 @@
+{
+  "diagnostic_only": true,
+  "first_durable_row_sha256_before_stop": "6ad9d1c276a376793ec002e651d3344ae9ef76863257088a7601f82890a89257",
+  "first_durable_row_sha256_after_resume": "6ad9d1c276a376793ec002e651d3344ae9ef76863257088a7601f82890a89257",
+  "first_replay_sha256": "432444b4d0f6856a6f6e3e782b893e21f5cd4006c7e1a959cc7f2d91cbf1b962",
+  "interrupted_second_fixture_separated": true,
+  "matches": 8,
+  "verified_replays": 8,
+  "development_summary": [
+    {
+      "challenger": "arena-amphibious",
+      "opponent": "rush",
+      "matched_blocks_with_two_verdicts": 0,
+      "pair_patterns": {
+        "unresolved": 2
+      },
+      "win": 0,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 4,
+      "invalid": 0
+    },
+    {
+      "challenger": "arena-intercept",
+      "opponent": "rush",
+      "matched_blocks_with_two_verdicts": 0,
+      "pair_patterns": {
+        "unresolved": 2
+      },
+      "win": 0,
+      "loss": 0,
+      "draw": 0,
+      "timeout": 4,
+      "invalid": 0
+    }
+  ]
+}
