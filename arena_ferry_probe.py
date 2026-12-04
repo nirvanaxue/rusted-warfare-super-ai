@@ -11,6 +11,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",required=True)
     p.add_argument("--deadline",required=True)
+    p.add_argument("--full-cycle",action="store_true")
     opt=p.parse_args()
     try:
         end=datetime.fromisoformat(opt.deadline.replace("Z","+00:00"))
@@ -33,8 +34,8 @@ def main():
             for side in (0,1):
                 budget=min(60,(end.timestamp()-time.time())/2)
                 policy="arena-allocator-drill"
-                spec=arena.spec(map_name,policy,policy,2551,90,budget)
-                spec["role_fixture"]=f"ferry-crossing-{side}"
+                spec=arena.spec(map_name,policy,policy,2551,150 if opt.full_cycle else 90,budget)
+                spec["role_fixture"]=f"ferry-{'mine' if opt.full_cycle else 'crossing'}-{side}"
                 d=out/f"map-{i}-seat-{side}"
                 result=arena.run_match(spec,d) if budget>=3 else {"status":"not_started"}
                 witness=result.get("ferry_fixture")
@@ -44,11 +45,15 @@ def main():
                         replay=arena.verify_replay(d,result)
                     with (d/result["replay"]).open("rb") as raw:
                         result["replay_sha256"]=file_digest(raw,"sha256").hexdigest()
+                engine_log=d/"engine.log"
+                if not witness and engine_log.is_file():
+                    result["end_of_engine_log"]=engine_log.read_text(errors="replace").splitlines()[-12:]
                 cases.append({"map":map_name,"side":side,"fixture":witness,"observational_replay_verified":replay,
                               "spec":spec,"engine_result":result})
                 arena.write(out/"ferry.json",{"kind":"not_competitive","engine":engine,
                                              "build":attestation,"cases":cases})
-    return int(not all(x["fixture"] and x["fixture"].get("crossing_observed")
+    key="full_cycle_observed" if opt.full_cycle else "crossing_observed"
+    return int(not all(x["fixture"] and x["fixture"].get(key)
                        and x["observational_replay_verified"] for x in cases))
 
 

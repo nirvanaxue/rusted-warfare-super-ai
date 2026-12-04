@@ -14,3 +14,7 @@ be69411ac6309f0c390440b723d972b3fa98bb26964d5e354dc2b6380a0c9c29  ferry-controll
 588558691ed168c6184f84da6973d90a6f83232541d86e22caa0382fbe575f36  ferry-controlled-map-0-seat-1.replay.gz
 a889d2e82963ad20ce06739b93d8f8db1a9615ded1acace2938e1b6ba6b8fb7b  ferry-controlled-map-1-seat-0.replay.gz
 316a766362324e98ac610c02ec086bbe1d3b7dea687e3f28435d049384fd5223  ferry-controlled-map-1-seat-1.replay.gz
+e95286d26a7036f2e45787044386623f16a68339c853db4e961040fc2103643b  ferry-mine-cycle-map-0-seat-0.replay.gz
+e3b12b6b4040b0e0af815ff6a94a432668f878942f6db65bf2629ba6356c68f9  ferry-mine-cycle-map-0-seat-1.replay.gz
+2e7a5809336c2b43a2f5d97d2854b76d31e299088756f7113643e2542e9ecedd  ferry-mine-cycle-map-1-seat-0.replay.gz
+f241289744938d144e5b0980dcfd1b1433d4888d83a2a1f272a0e94952361230  ferry-mine-cycle-map-1-seat-1.replay.gz

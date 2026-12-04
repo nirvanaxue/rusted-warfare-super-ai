@@ -7,3 +7,11 @@
 下一步不要直接让家里唯一工人离岛：等独立的采购与护卫预算能成立，或先增加备用工人。可把运输任务做成可取消的状态机，原生装载成功才出发，目标浮现威胁则撤退，靠浮桥可达与同岸工人路径共同选落点。不继承昂贵的无限储蓄。
 
 [逐次观测和源码指纹](ferry-crossing-r1.json) · [Isle Ring 原生回放](replays/ferry-controlled-map-0-seat-0.replay.gz) · [Random Islands 原生回放](replays/ferry-controlled-map-1-seat-1.replay.gz)
+
+## 进一步证实：不是只会坐船，也确实从 T1 买船、登陆、建成矿
+
+第二组夹具预放的是 **T1 陆厂和普通工人**，不预放船或矿井，不加钱。实际走升级（2,000）→原生购买悬浮艇（600）→装载、跨水、卸下→先获得矿址周围视野→原生建造（700）。两图两边全部完成，按同一游戏时钟在第 **81–91.5 秒**观测到外岸矿完工，四回放都核验。三个原生订单实际报价合计 **3,300**，仍不含预置的陆厂和工人。这不是代表真实开局赢得了 90 秒矿，夹具不承担敌人、防守或从无厂开局的机会成本。
+
+复验命令：`python3 arena_ferry_probe.py --full-cycle --run ferry-mine-cycle-copy --deadline <带时区的时间>`。
+
+[订单、完工记录和实际构建](ferry-mine-cycle-r1.json) · [带完整购买和建矿的原生样本](replays/ferry-mine-cycle-map-1-seat-1.replay.gz)

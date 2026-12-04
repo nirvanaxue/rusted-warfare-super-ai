@@ -1,0 +1,453 @@
+{
+  "kind": "not_competitive",
+  "engine": "8501ae91a3a2206fab1e6806f149b8fa43953b6873a63c3aee214ef5e08475f3",
+  "build": {
+    "engine": "8501ae91a3a2206fab1e6806f149b8fa43953b6873a63c3aee214ef5e08475f3",
+    "applied_overlay": {
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/AirCover.java": "b5648b1c062dee07f5e9cbc29c95f03be16c8af0e405c2981451b99f22b1a028",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaAirEscort.java": "fc833395a22d5daae31684289a3f243eacd48f1979346f29aff63e71ac9726ef",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaAllocator.java": "3783c22535bdf40fccfff089b23dc97d37fcb4f2dd19042c527ed5ed26cf653a",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaCohort.java": "d6419927186194516dc19a449969181ae0dfa89958fc37d8cdcc3fdfa3e728ed",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaIslandBridge.java": "576a82bc530370a2ad3878d9652be59d2a55dae2e90195bb27d96900ed91abb1",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaIslandSupply.java": "f55bc9cabe4d0ccb91de1dc5d1f6174d59109c9855e429a422ce9c0f7c574fdc",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaMobility.java": "05946c1b020b882ac91327571b0813501cf6bd288a0a0d98c7d1c19422765627",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaOpeningPortfolio.java": "dc2cf9b9bfe66bf34e1c720a237416f365c367242f98be404c9d0b4d98771610",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaOpeningSearch.java": "d71f8da7a42bcf13f111ec6f6fdd6f2da8ef10bc6cd5aea04d64a8b34ba2c6d6",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaRecon.java": "312061bd53dc4b55b7648c072f5ceca660fd07109dc2bbfafcf4a64dca0a0b59",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ArenaTempo.java": "1ea490e8c1279790dae301c8f013a9c956e6ecb22624b4157a80d283db14ec4b",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CombatMatchup.java": "8dfe757a4658cdf9362a4f1e266c72b36ec3d13b5a83a335a58adfcbbceb41cd",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CombinedArmsProduction.java": "3eb08ea6e4b1769d9ae3ec313ae49a65b54c16509f7cf160ce5458cc9f205a1b",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CombinedArmsTactics.java": "b42ef5257b988eaf92837cf8cb20c6e796d2cea138cd17476d47a69a94b003d8",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/FieldService.java": "b164c00a0c50639d10021a9778f8d4d8cce90e42884d5ba33070372bfcdfa3dc",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/ForwardClaim.java": "0e15b9d018b687166f7f39c93cb5f8b78c6c3ba1e52352b08780e98238bf8ce3",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LandBreach.java": "143b5f25893de1de77c91fc69164d59aa3390806cfe0910b6af6c667072a7d4a",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LandNavigation.java": "289f28bc0fff96cb7a229c5f8cfe923afc305d2ea3fee5fd71e01752d98e2654",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LandSurvey.java": "c57dc75f9fb1c918e3d523e67902086f3c1c2381c39c73bf4d729f0296705228",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/LaserStandoff.java": "7726a21615f0965a6ce83f0164de9d171a64d46b063eb59fcab5d8f86a5e5061",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechAdvance.java": "53696bc1ae126d068ad20169b6beb1f90f8d45aa702ad48e17c9f6dbdb0baa8d",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechFactoryAssignment.java": "1051ab967b3ee7e722cbe743723ce5468e28de8459829479677c2cebc48534b8",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechOpeningAudit.java": "de07dc5512173541b17bfd52c1e061ed27bcb0c9993b653a73559bb15c44f0ec",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechPlaybook.java": "1c41cdea1d13ef1ac0d70f82bf00ef75bc6bf70364360888babac4eff3b22fe2",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/MechPlaybookCombat.java": "33c500ba224cfbfccb35d7b5e32c3fdd39fe32bd733b8af36f954080799fad4a",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/SiegeEscort.java": "638d262062badafdd7364f6c99ccde47c16da2ec55e3f2930efb05959e5a2481",
+      "core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/TrainingStrategy.java": "5d1e43c38abcd0dc974ea3e8655e69029c5ef5ada453f448de8361839dc2342c",
+      "desktop/src/main/kotlin/io/github/rwx/LocalPlayMain.kt": "5edbe0d4f31e07e3d2f540b7d6d63653e47594c622aa93189287d714d28d1f96",
+      "desktop/src/main/kotlin/io/github/rwx/headless/AirOutcomeAudit.kt": "1806a563b4aadac2f390477911f81c90680d8df823b8759eabf94f4f473d3cbe",
+      "desktop/src/main/kotlin/io/github/rwx/headless/AirTimingAudit.kt": "c252aaea2078c3a9caaa3d1eb6ca7e239d37ca7eee4d05e54d477a5b9845ea2f",
+      "desktop/src/main/kotlin/io/github/rwx/headless/ApproachReplayAudit.kt": "9b841a4a39e1bbc51b9d16dd85f17b986d45d610fbc396330e853e443fd2b235",
+      "desktop/src/main/kotlin/io/github/rwx/headless/FerryProbe.kt": "b9f19f17ab92bd0469a0dfae1bf46f24e8ec40d84b3aba829d0b64a9701d84b9",
+      "desktop/src/main/kotlin/io/github/rwx/headless/MineVisionAudit.kt": "07df9d9623ecdea53380e69e838ff38cb47a463b4f7c699f695e58367365020c",
+      "desktop/src/main/kotlin/io/github/rwx/headless/ProgressAudit.kt": "89fc520dafb9e2695ab90318b51223fa8f55ba20ad561e9c4bf083a407821619",
+      "desktop/src/main/kotlin/io/github/rwx/headless/RoleFixture.kt": "8119f1bbac14531622a546419334be4a289930f6bf3457cf987f71f5c8b017b5",
+      "desktop/src/main/kotlin/io/github/rwx/headless/SiegeReplayAudit.kt": "1d8e71915b944f61dbf7cabe7f4fbff6ce7d99f6cf22c0532283e72661a49a4e",
+      "desktop/src/main/kotlin/io/github/rwx/headless/TrainingMain.kt": "b7a81e58cf81230fdb0c0dec9e5cea126041b0606509c5707813d0020f0d5eb3"
+    },
+    "native_registry_sha256": "a77a9215cc20138f7a8f2df8016bed5bb069686ad7299cdfeb1fbf93d7c9096c"
+  },
+  "cases": [
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "side": 0,
+      "fixture": {
+        "diagnostic_only": true,
+        "side": 0,
+        "initial_land_component": 7,
+        "destination_land_component": 10,
+        "direct_land_reachable": false,
+        "hovercraft_native_price": 600,
+        "destination_x": 1550.0,
+        "destination_y": 1825.0,
+        "loaded_observed_tick": 3150,
+        "unload_order_tick": 4050,
+        "worker_on_other_shore_tick": 4140,
+        "crossing_observed": true,
+        "started_with_t1_land_factory": true,
+        "upgrade_order_tick": 0,
+        "ferry_purchase_order_tick": 2520,
+        "extractor_order_tick": 4230,
+        "extractor_finished_tick": 5490,
+        "upgrade_native_action_price": 2000,
+        "ferry_native_action_price": 600,
+        "extractor_native_action_price": 700,
+        "full_cycle_observed": true
+      },
+      "observational_replay_verified": true,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "arena-allocator-drill",
+          "arena-allocator-drill"
+        ],
+        "seed": 2551,
+        "seconds": 150,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-0"
+      },
+      "engine_result": {
+        "seed": 2551,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "timeout",
+        "ticks": 9000,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          1
+        ],
+        "peak_units": [
+          3,
+          1
+        ],
+        "end_units": [
+          3,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5454.0,
+          8050.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-0",
+        "ferry_fixture": {
+          "diagnostic_only": true,
+          "side": 0,
+          "initial_land_component": 7,
+          "destination_land_component": 10,
+          "direct_land_reachable": false,
+          "hovercraft_native_price": 600,
+          "destination_x": 1550.0,
+          "destination_y": 1825.0,
+          "loaded_observed_tick": 3150,
+          "unload_order_tick": 4050,
+          "worker_on_other_shore_tick": 4140,
+          "crossing_observed": true,
+          "started_with_t1_land_factory": true,
+          "upgrade_order_tick": 0,
+          "ferry_purchase_order_tick": 2520,
+          "extractor_order_tick": 4230,
+          "extractor_finished_tick": 5490,
+          "upgrade_native_action_price": 2000,
+          "ferry_native_action_price": 600,
+          "extractor_native_action_price": 700,
+          "full_cycle_observed": true
+        },
+        "status": "valid",
+        "wall_seconds": 2.09,
+        "replay_sha256": "f92bd0f3947b4f4dcf0a25c85ec3d4535428f4172ff6b190b0b524939a3ae792"
+      }
+    },
+    {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "side": 1,
+      "fixture": {
+        "diagnostic_only": true,
+        "side": 1,
+        "initial_land_component": 8,
+        "destination_land_component": 9,
+        "direct_land_reachable": false,
+        "hovercraft_native_price": 600,
+        "destination_x": 1617.1752,
+        "destination_y": 1097.1752,
+        "loaded_observed_tick": 3150,
+        "unload_order_tick": 3600,
+        "worker_on_other_shore_tick": 3690,
+        "crossing_observed": true,
+        "started_with_t1_land_factory": true,
+        "upgrade_order_tick": 0,
+        "ferry_purchase_order_tick": 2520,
+        "extractor_order_tick": 3780,
+        "extractor_finished_tick": 4860,
+        "upgrade_native_action_price": 2000,
+        "ferry_native_action_price": 600,
+        "extractor_native_action_price": 700,
+        "full_cycle_observed": true
+      },
+      "observational_replay_verified": true,
+      "spec": {
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "policies": [
+          "arena-allocator-drill",
+          "arena-allocator-drill"
+        ],
+        "seed": 2551,
+        "seconds": 150,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-1"
+      },
+      "engine_result": {
+        "seed": 2551,
+        "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+        "outcome": "timeout",
+        "ticks": 9000,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          2
+        ],
+        "peak_units": [
+          1,
+          3
+        ],
+        "end_units": [
+          1,
+          3
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          8050.0,
+          5582.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-1",
+        "ferry_fixture": {
+          "diagnostic_only": true,
+          "side": 1,
+          "initial_land_component": 8,
+          "destination_land_component": 9,
+          "direct_land_reachable": false,
+          "hovercraft_native_price": 600,
+          "destination_x": 1617.1752,
+          "destination_y": 1097.1752,
+          "loaded_observed_tick": 3150,
+          "unload_order_tick": 3600,
+          "worker_on_other_shore_tick": 3690,
+          "crossing_observed": true,
+          "started_with_t1_land_factory": true,
+          "upgrade_order_tick": 0,
+          "ferry_purchase_order_tick": 2520,
+          "extractor_order_tick": 3780,
+          "extractor_finished_tick": 4860,
+          "upgrade_native_action_price": 2000,
+          "ferry_native_action_price": 600,
+          "extractor_native_action_price": 700,
+          "full_cycle_observed": true
+        },
+        "status": "valid",
+        "wall_seconds": 2.19,
+        "replay_sha256": "4f5e5627c0e4ed4adcad51d8af2fd32caea7f9e9f97369b00d00111fbbb443cb"
+      }
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "side": 0,
+      "fixture": {
+        "diagnostic_only": true,
+        "side": 0,
+        "initial_land_component": 19,
+        "destination_land_component": 16,
+        "direct_land_reachable": false,
+        "hovercraft_native_price": 600,
+        "destination_x": 2145.0,
+        "destination_y": 1210.0,
+        "loaded_observed_tick": 3150,
+        "unload_order_tick": 4140,
+        "worker_on_other_shore_tick": 4230,
+        "crossing_observed": true,
+        "started_with_t1_land_factory": true,
+        "upgrade_order_tick": 0,
+        "ferry_purchase_order_tick": 2520,
+        "extractor_order_tick": 4320,
+        "extractor_finished_tick": 5490,
+        "upgrade_native_action_price": 2000,
+        "ferry_native_action_price": 600,
+        "extractor_native_action_price": 700,
+        "full_cycle_observed": true
+      },
+      "observational_replay_verified": true,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "arena-allocator-drill",
+          "arena-allocator-drill"
+        ],
+        "seed": 2551,
+        "seconds": 150,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-0"
+      },
+      "engine_result": {
+        "seed": 2551,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "timeout",
+        "ticks": 9000,
+        "replay": "replays/match.replay",
+        "start_units": [
+          2,
+          1
+        ],
+        "peak_units": [
+          3,
+          1
+        ],
+        "end_units": [
+          3,
+          1
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          5454.0,
+          8050.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-0",
+        "ferry_fixture": {
+          "diagnostic_only": true,
+          "side": 0,
+          "initial_land_component": 19,
+          "destination_land_component": 16,
+          "direct_land_reachable": false,
+          "hovercraft_native_price": 600,
+          "destination_x": 2145.0,
+          "destination_y": 1210.0,
+          "loaded_observed_tick": 3150,
+          "unload_order_tick": 4140,
+          "worker_on_other_shore_tick": 4230,
+          "crossing_observed": true,
+          "started_with_t1_land_factory": true,
+          "upgrade_order_tick": 0,
+          "ferry_purchase_order_tick": 2520,
+          "extractor_order_tick": 4320,
+          "extractor_finished_tick": 5490,
+          "upgrade_native_action_price": 2000,
+          "ferry_native_action_price": 600,
+          "extractor_native_action_price": 700,
+          "full_cycle_observed": true
+        },
+        "status": "valid",
+        "wall_seconds": 2.34,
+        "replay_sha256": "4f1532ba00c6e582a647c586dd458db38892644c392989e552acc286457d53d2"
+      }
+    },
+    {
+      "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+      "side": 1,
+      "fixture": {
+        "diagnostic_only": true,
+        "side": 1,
+        "initial_land_component": 7,
+        "destination_land_component": 13,
+        "direct_land_reachable": false,
+        "hovercraft_native_price": 600,
+        "destination_x": 1362.8248,
+        "destination_y": 457.17514,
+        "loaded_observed_tick": 3150,
+        "unload_order_tick": 3690,
+        "worker_on_other_shore_tick": 3780,
+        "crossing_observed": true,
+        "started_with_t1_land_factory": true,
+        "upgrade_order_tick": 0,
+        "ferry_purchase_order_tick": 2520,
+        "extractor_order_tick": 3870,
+        "extractor_finished_tick": 5040,
+        "upgrade_native_action_price": 2000,
+        "ferry_native_action_price": 600,
+        "extractor_native_action_price": 700,
+        "full_cycle_observed": true
+      },
+      "observational_replay_verified": true,
+      "spec": {
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "policies": [
+          "arena-allocator-drill",
+          "arena-allocator-drill"
+        ],
+        "seed": 2551,
+        "seconds": 150,
+        "wall_seconds": 60,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-1"
+      },
+      "engine_result": {
+        "seed": 2551,
+        "map": "maps/skirmish/[p8]Random Islands (8p).tmx",
+        "outcome": "timeout",
+        "ticks": 9000,
+        "replay": "replays/match.replay",
+        "start_units": [
+          1,
+          2
+        ],
+        "peak_units": [
+          1,
+          3
+        ],
+        "end_units": [
+          1,
+          3
+        ],
+        "start_credits": [
+          4000.0,
+          4000.0
+        ],
+        "starting_visible_enemies": [
+          0,
+          0
+        ],
+        "end_credits": [
+          8050.0,
+          5550.0
+        ],
+        "fog": "line-of-sight",
+        "income": 1,
+        "peace_seconds": 0,
+        "role_fixture": "ferry-mine-1",
+        "ferry_fixture": {
+          "diagnostic_only": true,
+          "side": 1,
+          "initial_land_component": 7,
+          "destination_land_component": 13,
+          "direct_land_reachable": false,
+          "hovercraft_native_price": 600,
+          "destination_x": 1362.8248,
+          "destination_y": 457.17514,
+          "loaded_observed_tick": 3150,
+          "unload_order_tick": 3690,
+          "worker_on_other_shore_tick": 3780,
+          "crossing_observed": true,
+          "started_with_t1_land_factory": true,
+          "upgrade_order_tick": 0,
+          "ferry_purchase_order_tick": 2520,
+          "extractor_order_tick": 3870,
+          "extractor_finished_tick": 5040,
+          "upgrade_native_action_price": 2000,
+          "ferry_native_action_price": 600,
+          "extractor_native_action_price": 700,
+          "full_cycle_observed": true
+        },
+        "status": "valid",
+        "wall_seconds": 2.28,
+        "replay_sha256": "68d099cead4524ade08e60108ca273759c5230c32c6787c9a2c527b8d96813a5"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package io.github.rwx.headless
 
 import com.corrodinggames.rts.game.PlayerTeam
+import com.corrodinggames.rts.game.ai.custom.util.AiUnits
 import com.corrodinggames.rts.game.units.BaseUnit
 import com.corrodinggames.rts.game.units.OrderableUnit
 import com.corrodinggames.rts.game.units.UnitMovementType
@@ -19,31 +20,114 @@ import kotlin.math.hypot
  */
 internal class FerryProbe private constructor(
     private val engine: GameEngine, private val team: PlayerTeam,
-    private val carrier: OrderableUnit, private val worker: OrderableUnit,
+    private var carrier: OrderableUnit?, private val worker: OrderableUnit,
+    private val factory: OrderableUnit?, private val deposit: PointF,
     private val landing: PointF, private val initialLand: Short, private val targetLand: Short,
 ) {
     private var next = 0
     private var loaded: Int? = null
     private var unloaded: Int? = null
     private var received: Int? = null
+    private var upgradeOrder: Int? = null
+    private var shipOrder: Int? = null
+    private var mineOrder: Int? = null
+    private var mined: Int? = null
+    private var upgradePrice: Int? = null
+    private var shipPrice: Int? = null
+    private var minePrice: Int? = null
 
     private fun command(unit: OrderableUnit): Command =
         engine.commandController.newCommandForTeam(team).also { it.addUnitToCommand(unit) }
 
+    private fun mineVisible(): Boolean {
+        val map = engine.tileMap
+        val fog = team.fogOfWarData ?: return false
+        if (!map.fogEnabled) return false
+        for (dx in -45..45 step 15) for (dy in -45..45 step 15) {
+            map.setCursorTileIndexFromWorldPoint(deposit.x + dx, deposit.y + dy)
+            val x = map.cursorTileX
+            val y = map.cursorTileY
+            if (x !in fog.indices || y !in fog[x].indices || fog[x][y] >= 5) return false
+        }
+        return true
+    }
+
+    private fun orderFerry(tick: Int) {
+        val plant = factory ?: return
+        if (plant.isDead) return
+        if (plant.upgradeLevel < 2) {
+            if (upgradeOrder != null) return
+            val action = plant.validateActionId(plant.cm()) ?: return
+            if (action.canAfford(plant, false)) {
+                upgradePrice = action.getPrice().a()
+                command(plant).setActionId(action.getActionId())
+                upgradeOrder = tick
+            }
+            return
+        }
+        val unit = BaseUnit.getGlobalUnitList().filterIsInstance<OrderableUnit>()
+            .firstOrNull { it.team === team && it.r() == UnitTypeEnum.hovercraft &&
+                it.buildProgress >= 1f && !it.isDead }
+        if (unit != null) {
+            carrier = unit
+            return
+        }
+        if (shipOrder != null) return
+        val action = plant.getUnitAction(UnitTypeEnum.hovercraft) ?: return
+        if (action.canAfford(plant, false)) {
+            shipPrice = action.getPrice().a()
+            command(plant).setActionId(action.getActionId())
+            shipOrder = tick
+        }
+    }
+
+    private fun orderMine(tick: Int) {
+        if (factory == null || mined != null) return
+        val extractor = AiUnits.extractorT1() ?: return
+        val exists = BaseUnit.getGlobalUnitList().any {
+            it.team === team && it.r() == extractor && !it.isDead && it.buildProgress >= 1f &&
+                hypot(it.posX-deposit.x,it.posY-deposit.y) < 45f
+        }
+        if (exists) {
+            mined = tick
+            return
+        }
+        if (mineOrder != null || !mineVisible()) return
+        val action = worker.findActionForUnitType(extractor, true) ?: return
+        if (action.canAfford(worker, false)) {
+            minePrice = action.getPrice().a()
+            if (action.usesActionTarget())
+                command(worker).setActionTarget(action.getActionId(), deposit, null)
+            else
+                command(worker).setBuildTarget(deposit.x, deposit.y, extractor, action.getQueueSize())
+            mineOrder = tick
+        }
+    }
+
     fun sample(tick: Int) {
-        if (tick < next || received != null || carrier.isDead || worker.isDead) return
+        if (tick < next || worker.isDead) return
         next = tick + 90
-        if (worker.transportContainer === carrier) {
+        if (received != null) {
+            orderMine(tick)
+            return
+        }
+        val craft = carrier
+        if (craft == null) {
+            orderFerry(tick)
+            return
+        }
+        if (craft.isDead) return
+        if (worker.transportContainer === craft) {
             if (loaded == null) loaded = tick
-            if (hypot(carrier.posX - landing.x, carrier.posY - landing.y) > 25f) {
-                command(carrier).setMoveTarget(landing.x, landing.y)
-            } else if (!carrier.isTransportUnloadingActive) {
-                command(carrier).setClearExistingOrders()
-                command(carrier).setActionId(carrier.unloadActionId)
+            if (hypot(craft.posX - landing.x, craft.posY - landing.y) > 25f) {
+                command(craft).setMoveTarget(landing.x, landing.y)
+            } else if (!craft.isTransportUnloadingActive) {
+                command(craft).setClearExistingOrders()
+                command(craft).setActionId(craft.unloadActionId)
                 if (unloaded == null) unloaded = tick
             }
         } else if (loaded == null) {
-            command(worker).setLoadIntoTarget(carrier)
+            command(worker).setLoadIntoTarget(craft)
         } else if (GameViewUtils.b(worker.posX, worker.posY, UnitMovementType.LAND) == targetLand) {
             received = tick
         }
@@ -62,10 +146,20 @@ internal class FerryProbe private constructor(
         unloaded?.let { put("unload_order_tick", it) }
         received?.let { put("worker_on_other_shore_tick", it) }
         put("crossing_observed", received != null)
+        put("started_with_t1_land_factory", factory != null)
+        upgradeOrder?.let { put("upgrade_order_tick", it) }
+        shipOrder?.let { put("ferry_purchase_order_tick", it) }
+        mineOrder?.let { put("extractor_order_tick", it) }
+        mined?.let { put("extractor_finished_tick", it) }
+        upgradePrice?.let { put("upgrade_native_action_price", it) }
+        shipPrice?.let { put("ferry_native_action_price", it) }
+        minePrice?.let { put("extractor_native_action_price", it) }
+        if (factory != null) put("full_cycle_observed", mined != null && received != null &&
+            shipOrder != null && upgradeOrder != null)
     }
 
     companion object {
-        fun prepare(engine: GameEngine, team: PlayerTeam): FerryProbe {
+        fun prepare(engine: GameEngine, team: PlayerTeam, mineCycle: Boolean = false): FerryProbe {
             val land = UnitMovementType.LAND
             val hover = UnitMovementType.HOVER
             val home = BaseUnit.getGlobalUnitList().first {
@@ -98,8 +192,9 @@ internal class FerryProbe private constructor(
                                 listOf(-32f, 0f, 32f).any { y -> GameViewUtils.b(dest.x+x, dest.y+y, land) != dst }
                             }) continue
                         val builder = RoleFixture.spawn(engine, UnitTypeEnum.builder, team, PointF(start.x+16f,start.y)) as OrderableUnit
-                        val craft = RoleFixture.spawn(engine, UnitTypeEnum.hovercraft, team, start) as OrderableUnit
-                        return FerryProbe(engine, team, craft, builder, dest, l, dst)
+                        val craft = if (!mineCycle) RoleFixture.spawn(engine, UnitTypeEnum.hovercraft, team, start) as OrderableUnit else null
+                        val plant = if (mineCycle) RoleFixture.spawn(engine, UnitTypeEnum.landFactory, team, start) as OrderableUnit else null
+                        return FerryProbe(engine, team, craft, builder, plant, mine, dest, l, dst)
                     }
                 }
             }

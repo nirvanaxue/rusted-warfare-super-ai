@@ -80,10 +80,10 @@ object TrainingMain {
         require(seed in 1..1_000_000_000 && seconds in 0..7_200)
         require(if (seconds == 0) peaceSeconds == 0 else peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
-        val ferrySide = if (roleFixture in setOf("ferry-crossing-0", "ferry-crossing-1"))
+        val ferrySide = if (roleFixture?.matches(Regex("ferry-(crossing|mine)-[01]")) == true)
             roleFixture?.last()?.digitToInt() else null
         when (roleFixture) {
-            "ferry-crossing-0", "ferry-crossing-1" -> require(seconds in 1..90 &&
+            "ferry-crossing-0", "ferry-crossing-1", "ferry-mine-0", "ferry-mine-1" -> require(seconds in 1..150 &&
                 left == "arena-allocator-drill" && right == "arena-allocator-drill")
             "cohort-contact" -> require(seconds in 1..90 &&
                 setOf(left, right) == setOf("arena-cohort-drill", "arena-allocator-drill"))
@@ -133,7 +133,7 @@ object TrainingMain {
         check(teams.all { it.spectatorEnergyFactor == 1f } && network.roomSettings.incomeMultiplier == income) {
             "Both teams must use the requested room income"
         }
-        val ferry = ferrySide?.let { FerryProbe.prepare(engine, teams[it]) }
+        val ferry = ferrySide?.let { FerryProbe.prepare(engine, teams[it], roleFixture?.startsWith("ferry-mine-") == true) }
         if (roleFixture != null && ferry == null) RoleFixture.prepare(roleFixture, engine, teams[0], teams[1])
         // The caller-driven upstream headless backend advertises itself as a
         // dedicated server and skips local auto-recording. Open the same native

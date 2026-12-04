@@ -7,3 +7,7 @@ b75a44cb4ba8a813c7efd159e814dc07a292a7e91173ed120074503291ee17fb  island-pressur
 745f45dc44b09fd41e35c288418c663747d37e17a1e1ffd9dfea24d7ccbcd50d  ferry-controlled-map-0-seat-1.replay.gz
 ad81d9ad9fba4bdb309bf1f4cc46134f05153a0152b3171aebba8ef6a76a3441  ferry-controlled-map-1-seat-0.replay.gz
 7b3bed14de3eb2b22c6eaf352bf7a3bd628224c58b719abe85c905c8fca26b42  ferry-controlled-map-1-seat-1.replay.gz
+f92bd0f3947b4f4dcf0a25c85ec3d4535428f4172ff6b190b0b524939a3ae792  ferry-mine-cycle-map-0-seat-0.replay.gz
+4f5e5627c0e4ed4adcad51d8af2fd32caea7f9e9f97369b00d00111fbbb443cb  ferry-mine-cycle-map-0-seat-1.replay.gz
+4f1532ba00c6e582a647c586dd458db38892644c392989e552acc286457d53d2  ferry-mine-cycle-map-1-seat-0.replay.gz
+68d099cead4524ade08e60108ca273759c5230c32c6787c9a2c527b8d96813a5  ferry-mine-cycle-map-1-seat-1.replay.gz
