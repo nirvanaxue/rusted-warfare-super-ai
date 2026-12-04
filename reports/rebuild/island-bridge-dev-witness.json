@@ -1,0 +1,80 @@
+{
+  "scope": "one observed mechanism witness, not a full scoreboard",
+  "native_match": {
+    "challenger": "arena-portfolio-island-bridge",
+    "opponent": "rush",
+    "side": 0,
+    "spec": {
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "policies": [
+        "arena-portfolio-island-bridge",
+        "rush"
+      ],
+      "seed": 2243,
+      "seconds": null,
+      "wall_seconds": 130,
+      "peace_seconds": 0,
+      "progress_audit": true
+    },
+    "result": {
+      "seed": 2243,
+      "map": "maps/skirmish/[p8]Isle Ring (8p).tmx",
+      "outcome": "win",
+      "winner": 0,
+      "ticks": 71305,
+      "replay": "replays/match.replay",
+      "start_units": [
+        1,
+        1
+      ],
+      "peak_units": [
+        76,
+        50
+      ],
+      "end_units": [
+        71,
+        0
+      ],
+      "minute_eight_units": [
+        25,
+        34
+      ],
+      "start_credits": [
+        4000.0,
+        4000.0
+      ],
+      "starting_visible_enemies": [
+        0,
+        0
+      ],
+      "end_credits": [
+        287.0,
+        735.0
+      ],
+      "fog": "line-of-sight",
+      "income": 1,
+      "peace_seconds": 0,
+      "termination": "native",
+      "status": "valid",
+      "wall_seconds": 10.45
+    },
+    "verified_replay": true,
+    "engine_contract": true,
+    "replay_verification_detail": {
+      "state": "verified"
+    },
+    "actual_wall_guard_seconds": 130,
+    "replay_sha256": "41c6e6058618a7d6480742a9baa2437cd3632521c587bd4d5259e4dcc478ee6f",
+    "label": "win"
+  },
+  "mine_observations": {
+    "samples": 20,
+    "last_sample_tick": 68400,
+    "max_finished_mines": 5,
+    "first_second_mine_sample_tick": 21600,
+    "first_third_mine_sample_tick": 25200,
+    "first_visible_enemy_building_sample_tick": 50400,
+    "first_ready_hover_engineer_sample_tick": 18000,
+    "ready_mines_at_ten_minutes": 5
+  }
+}
