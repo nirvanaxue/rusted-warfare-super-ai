@@ -13,13 +13,15 @@ import java.util.List;
 final class ArenaIslandFerry {
     private final PointF home;
     private final List<PointF> deposits;
+    private final boolean earlyWindow;
     private record Landing(PointF mine, PointF drop, short region) {}
     private Landing landing;
     private PointF pickup;
     private OrderableUnit plant, craft, worker;
     private int opened=-1,next;
     private boolean closed, orderedShip, orderedWorker, reached, returning;
-    ArenaIslandFerry(float x,float y,List<PointF> deposits) {
+    ArenaIslandFerry(float x,float y,List<PointF> deposits,boolean earlyWindow) {
+        this.earlyWindow=earlyWindow;
         home=new PointF(x,y);
         this.deposits=deposits;
     }
@@ -66,8 +68,8 @@ final class ArenaIslandFerry {
         int tick=c.tick();
         next=tick+90;
         if(opened<0) {
-            if(tick<1700 || tick>6600 || airAlert || danger(home,visible,540)) return false;
-            if(own.stream().noneMatch(u->u.r().p() && u.buildProgress>=1)) return false;
+            if(tick<(earlyWindow?550:1700) || tick>6600 || airAlert || danger(home,visible,540)) return false;
+            if(!earlyWindow && own.stream().noneMatch(u->u.r().p() && u.buildProgress>=1)) return false;
             plant=own.stream().filter(u->u.r()==UnitTypeEnum.landFactory && u.buildProgress>=1
                     && u instanceof FactoryQueueInterface q && q.dy())
                     .filter(u->d(u.posX,u.posY,home)<420).findFirst().orElse(null);

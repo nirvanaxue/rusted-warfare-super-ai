@@ -43,7 +43,7 @@ public final class ArenaAllocator implements AiStrategy {
     private final Map<PointF,Integer> supplyCooldown = new IdentityHashMap<>();
 
     static boolean accepts(String name) {
-        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island", "arena-portfolio-island-bridge", "arena-portfolio-island-bridge-cash", "arena-portfolio-island-ferry").contains(name);
+        return Set.of("arena-allocator", "arena-no-focus", "arena-fixed-economy", "arena-cohort", "arena-allocator-drill", "arena-cohort-drill", "arena-investor", "arena-rebuild", "arena-maintain", "arena-beam", "arena-mix", "arena-resolved", "arena-supply", "arena-recon", "arena-tempo", "arena-amphibious", "arena-intercept", "arena-flak", "arena-scout-screen", "arena-escort", "arena-intercept-drill", "arena-escort-drill", "arena-portfolio", "arena-portfolio-escort", "arena-portfolio-island", "arena-portfolio-island-bridge", "arena-portfolio-island-bridge-cash", "arena-portfolio-island-ferry", "arena-portfolio-island-ferry-first").contains(name);
     }
 
     public static AiDefinition definition() {
@@ -94,9 +94,9 @@ public final class ArenaAllocator implements AiStrategy {
         if (hoverAccess && mode.startsWith("arena-portfolio-island-bridge")
                 && ArenaMobility.landApproaches(hx,hy,deposits)<=1)
             islandBridge=new ArenaIslandBridge(hx,hy,mode.endsWith("-cash"));
-        if (hoverAccess && mode.equals("arena-portfolio-island-ferry")
+        if (hoverAccess && mode.startsWith("arena-portfolio-island-ferry")
                 && ArenaMobility.landApproaches(hx,hy,deposits)<=1)
-            islandFerry=new ArenaIslandFerry(hx,hy,deposits);
+            islandFerry=new ArenaIslandFerry(hx,hy,deposits,mode.endsWith("-first"));
     }
 
     private static double dist(float x, float y, float a, float b) {

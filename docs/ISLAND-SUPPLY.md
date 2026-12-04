@@ -44,3 +44,5 @@ python3 arena_duel.py --config training-island-ferry-dev.json --run ferry-dev-co
   --opponent rush --opponent impossible --income 1 --seed 2621 --workers 4 \
   --wall-seconds 120 --balanced-prefix --progress-audit --deadline <带时区的截止时间>
 ```
+
+首版未在任何局拿到真实运输订单后，另做单变量诊断 `arena-portfolio-island-ferry-first`：只让「T1 已完工、现在付得起升级、当前没有已见近敌」的真实升级订单更早和机场竞争，不再硬等首矿完工；**仍不预锁资源、不增加工人或信用、不放宽后续守军/安全条件**。固定首版同图同种子 2621，只对等收入原版，首版 vs 早机会，共8局，再把是否启动和是否到矿分开。不用于晋升或旧图外泛化。
