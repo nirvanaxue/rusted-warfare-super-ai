@@ -1,0 +1,79 @@
+"""Matched native expansion evidence, separate from the native win/loss verdict."""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import json
+import re
+
+import arena
+from arena_stalemate_probe import read_progress
+
+
+def mine_observations(samples, side):
+    if not samples:
+        return None
+    def team(sample):
+        return next(x for x in sample["teams"] if x["side"]==side)
+    def earliest(f):
+        return next((x["tick"] for x in samples if f(team(x))),None)
+    return {
+        "samples":len(samples),
+        "last_sample_tick":samples[-1]["tick"],
+        "max_finished_mines":max(team(x)["finished_mines"] for x in samples),
+        "first_second_mine_sample_tick":earliest(lambda s:s["finished_mines"]>=2),
+        "first_third_mine_sample_tick":earliest(lambda s:s["finished_mines"]>=3),
+        "first_visible_enemy_building_sample_tick":earliest(lambda s:s["visible_enemy_buildings"]>0),
+        "ready_mines_at_ten_minutes":next(
+            (team(x)["finished_mines"] for x in samples if x["tick"]==36000),None),
+    }
+
+
+def compare(ours, theirs):
+    return (ours["max_finished_mines"]-theirs["max_finished_mines"]) if ours is not None and theirs is not None else None
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--run",required=True)
+    p.add_argument("--baseline",required=True)
+    p.add_argument("--candidate",required=True)
+    args=p.parse_args()
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+",args.run) or args.baseline==args.candidate:
+        p.error("invalid run or policies")
+    root=arena.RUNS/args.run
+    results=arena.read(root/"duel-results.json")["matches"]
+    cases={}
+    for index,row in enumerate(results):
+        if row["challenger"] not in (args.baseline,args.candidate):
+            continue
+        d=root/f"match-{index:04d}"
+        side=row["side"]
+        log=d/"engine.log"
+        txt=log.read_text(errors="replace") if log.is_file() else ""
+        geometry=re.search(fr"RWAI_MOBILITY team={side} land=(\d+) hover=(\d+) sites=(\d+) prefer=(true|false)",txt)
+        events=Counter(re.findall(fr"RWAI_ISLAND_JOB team={side} tick=\d+ order=([a-z_]+)",txt))
+        spec=row["spec"]
+        key=(spec["map"],spec["seed"],spec.get("income",1),row["opponent"],side)
+        if row["challenger"] in cases.setdefault(key,{}):
+            raise ValueError(f"duplicate paired condition {key}")
+        cases[key][row["challenger"]]={
+            "index":index,"native_label":row["label"],
+            "public_topology":list(geometry.groups()) if geometry else None,
+            "island_orders":events,
+            "mines":mine_observations(read_progress(d/"native-progress.jsonl"),side),
+        }
+    out=[]
+    for k,v in cases.items():
+        a,b=v.get(args.baseline),v.get(args.candidate)
+        out.append({"case":k,"baseline":a,"candidate":b,"observed_mine_delta":
+                    compare(b["mines"],a["mines"]) if a and b else None})
+    summary=Counter(str(x["observed_mine_delta"]) for x in out)
+    print(json.dumps({"baseline":args.baseline,"candidate":args.candidate,
+                      "policy_projection":"observations only; never score unresolved games",
+                      "mine_delta_frequency":summary,
+                      "pairs":out},ensure_ascii=False,indent=2))
+    return int(not out)
+
+
+if __name__=="__main__":
+    raise SystemExit(main())
