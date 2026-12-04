@@ -49,12 +49,26 @@ def ask(cli, port, *args):
     return reply
 
 
-def prepare(directory, muted, income, policy=None):
+def bundled_maps(assets):
+    base=assets/"maps"/"skirmish"
+    return sorted(p.relative_to(assets).as_posix() for p in base.glob("*.tmx")
+                  if p.is_file() and not p.is_symlink())
+
+
+def practice_map(assets, requested=None):
+    wanted=requested or MAP
+    if "/" not in wanted:
+        wanted="maps/skirmish/"+wanted
+    if wanted not in bundled_maps(assets):
+        raise ValueError("Choose an exact built-in filename or asset path from the maps command")
+    return wanted
+
+
+def prepare(directory, muted, income, policy=None, requested_map=None):
     sdk, libraries = arena.paths()
     cli = cli_module(libraries)
     assets = libraries.parents[3] / "assets"
-    if not (assets / MAP).is_file():
-        raise FileNotFoundError(assets / MAP)
+    map_path=practice_map(assets,requested_map)
     name = directory.name
     directory.mkdir(parents=True, exist_ok=False)
     (directory / "preferences.toml").write_text(
@@ -78,7 +92,7 @@ def prepare(directory, muted, income, policy=None):
         process = subprocess.Popen(command, cwd=directory, stdin=subprocess.DEVNULL,
                                    stdout=output, stderr=subprocess.STDOUT,
                                    **process_options())
-    manifest = {"run": name, "pid": process.pid, "map": MAP, "policy": policy,
+    manifest = {"run": name, "pid": process.pid, "map": map_path, "policy": policy,
                 "human_side": 0, "ai_side": 1, "ai_difficulty": int(difficulty), "engine_fingerprint": arena.engine_fingerprint(),
                 "state": "starting"}
     arena.write(directory / "play.json", manifest)
@@ -98,7 +112,7 @@ def prepare(directory, muted, income, policy=None):
         raise RuntimeError(f"Could not identify the human's starting slot:\n{players}")
     for seat in spawns[1:]:
         ask(cli, port, "rwx-battleroom-set-player", "--player", seat, "--kick")
-    ask(cli, port, "rwx-battleroom-select-map", "--name", MAP)
+    selected=ask(cli, port, "rwx-battleroom-select-map", "--name", map_path).strip()
     ask(cli, port, "rwx-battleroom-settings", "--income", f"{income:.1f}", "--credits", "default",
         "--fog", "los", "--revealedMap", "false", "--startUnits", "1", "--noNukes", "false",
         "--sharedControl", "false", "--aiDifficulty", difficulty)
@@ -107,7 +121,8 @@ def prepare(directory, muted, income, policy=None):
     room = ask(cli, port, "rwx-battleroom-show", "--player", "--currentMap", "--settings")
     replay = ask(cli, port, "rwx-game-replay-status")
     seats = re.findall(r"\| 阵营 ([AB]) \| 出生点 (\d+)", room)
-    if (seats != [("A", "1"), ("B", "2")] or "Fire Bridge" not in room
+    if (seats != [("A", "1"), ("B", "2")] or not selected.startswith("当前地图：")
+            or selected not in (line.strip() for line in room.splitlines())
             or f"(--income): {income:.1f}" not in room or "armedForNextMatch: true" not in replay):
         raise RuntimeError(f"Unexpected lobby or unarmed replay:\n{room}\n{replay}")
     manifest.update(state="ready", rules={"income": income, "starting_credits": 4000, "fog": "line-of-sight",
@@ -158,21 +173,31 @@ def verify(directory, filename):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("start", "status", "verify"))
+    parser.add_argument("command", choices=("start", "status", "verify", "maps"))
     parser.add_argument("--run", default=datetime.now().strftime("duel-%Y%m%d-%H%M%S"))
     parser.add_argument("--income", type=float, default=1.0)
     parser.add_argument("--smoke", action="store_true", help="Start the desktop with sounds muted")
     parser.add_argument("--replay")
+    parser.add_argument("--map",help="Exact built-in filename or asset path for the practice match")
     parser.add_argument("--policy", choices=sorted(ARENA_POLICIES),
                         help="Optional experimental opponent; omit for the frozen champion")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run):
         parser.error("Use a filename-safe run name")
     directory = RUN_ROOT / args.run
+    if args.command == "maps":
+        for m in bundled_maps(arena.paths()[1].parents[3] / "assets"):
+            print(m)
+        return 0
+    if args.map and args.command != "start":
+        parser.error("--map applies only to start")
     if args.command == "start":
         if not 0.1 <= args.income <= 100 or args.income != round(args.income, 1):
             parser.error("Income must be 0.1–100 with at most one decimal digit")
-        prepare(directory, args.smoke, args.income, args.policy)
+        try:
+            prepare(directory, args.smoke, args.income, args.policy, args.map)
+        except ValueError as error:
+            parser.error(str(error))
         return 0
     if args.command == "verify":
         if not args.replay:

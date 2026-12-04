@@ -99,3 +99,5 @@ python3 arena_duel.py --run layout-a --candidate arena-allocator \
 命令只搭一个本地练习房，使用独立数据目录；**请在房间里自己开始对局**。
 省略 `--policy` 仍是历史冠军。不开公网房、不碰 Steam 安装。
 当前只验证了命令参数映射和默认选择，Linux/Windows GUI 实机入口未验收。
+
+想换到本轮复验的水图或其他内置地图，先运行 `python play_local.py maps`，将列出的精确文件名或路径放入 `start --map "…"`。不传选项仍使用 Fire Bridge，旧默认冠军也仍保留。地图列表和参数校验已跑通；桌面真人实机与 Steam 兼容未验证。
