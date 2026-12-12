@@ -1,0 +1,227 @@
+{
+  "tested_build": "9562fb6d4acf350ae2f31da3538c3f96e510bd7edd3ea888b0cc103c397b24c6",
+  "policy": "crimson:6:5:500:900",
+  "unchanged_default": "land-mech-room:6:5:500:900",
+  "campaigns": {
+    "crimson-duel-final": {
+      "report": "runs/crimson-duel-final/report.json",
+      "income": 2.5,
+      "seconds": 1200,
+      "seed": 27143,
+      "policies": {
+        "crimson:6:5:500:900": {
+          "outcomes": {
+            "win": 20
+          },
+          "count": 20,
+          "replay_ok": 20,
+          "replay_failures": [],
+          "median_winning_time_seconds": 383.2,
+          "both_sides": true,
+          "maps": [
+            "bridge"
+          ],
+          "opponents": [
+            "air-feint",
+            "air-raid",
+            "boom",
+            "delayed-air-raid",
+            "ground-rush",
+            "guard",
+            "impossible",
+            "mixed",
+            "old",
+            "rush"
+          ]
+        }
+      }
+    },
+    "crimson-holdout-final": {
+      "report": "runs/crimson-holdout-final/report.json",
+      "income": 2.5,
+      "seconds": 1350,
+      "seed": 27823,
+      "policies": {
+        "crimson:6:5:500:900": {
+          "outcomes": {
+            "win": 30
+          },
+          "count": 30,
+          "replay_ok": 30,
+          "replay_failures": [],
+          "median_winning_time_seconds": 487.2,
+          "both_sides": true,
+          "maps": [
+            "big",
+            "crossing",
+            "valley"
+          ],
+          "opponents": [
+            "air-raid",
+            "boom",
+            "impossible",
+            "old",
+            "rush"
+          ]
+        }
+      }
+    },
+    "crimson-standard-final": {
+      "report": "runs/crimson-standard-final/report.json",
+      "income": 1,
+      "seconds": 1500,
+      "seed": 28151,
+      "policies": {
+        "crimson:6:5:500:900": {
+          "outcomes": {
+            "win": 20
+          },
+          "count": 20,
+          "replay_ok": 20,
+          "replay_failures": [],
+          "median_winning_time_seconds": 824.9,
+          "both_sides": true,
+          "maps": [
+            "bridge",
+            "lake"
+          ],
+          "opponents": [
+            "air-raid",
+            "boom",
+            "impossible",
+            "old",
+            "rush"
+          ]
+        }
+      }
+    },
+    "crimson-paired-final": {
+      "report": "runs/crimson-paired-final/report.json",
+      "income": 2.5,
+      "seconds": 1200,
+      "seed": 28277,
+      "policies": {
+        "crimson:6:5:500:900": {
+          "outcomes": {
+            "win": 24
+          },
+          "count": 24,
+          "replay_ok": 24,
+          "replay_failures": [],
+          "median_winning_time_seconds": 413.9,
+          "both_sides": true,
+          "maps": [
+            "bridge",
+            "cold",
+            "hills"
+          ],
+          "opponents": [
+            "air-raid",
+            "boom",
+            "impossible",
+            "rush"
+          ]
+        },
+        "land-mech-room:6:5:500:900": {
+          "outcomes": {
+            "timeout": 4,
+            "win": 20
+          },
+          "count": 24,
+          "replay_ok": 24,
+          "replay_failures": [],
+          "median_winning_time_seconds": 429.2,
+          "both_sides": true,
+          "maps": [
+            "bridge",
+            "cold",
+            "hills"
+          ],
+          "opponents": [
+            "air-raid",
+            "boom",
+            "impossible",
+            "rush"
+          ]
+        }
+      }
+    },
+    "crimson-island-final": {
+      "report": "runs/crimson-island-final/report.json",
+      "income": 2.5,
+      "seconds": 1350,
+      "seed": 28421,
+      "policies": {
+        "crimson:6:5:500:900": {
+          "outcomes": {
+            "win": 2
+          },
+          "count": 2,
+          "replay_ok": 2,
+          "replay_failures": [],
+          "median_winning_time_seconds": 254.0,
+          "both_sides": true,
+          "maps": [
+            "beach"
+          ],
+          "opponents": [
+            "boom"
+          ]
+        },
+        "land-mech-room:6:5:500:900": {
+          "outcomes": {
+            "win": 2
+          },
+          "count": 2,
+          "replay_ok": 2,
+          "replay_failures": [],
+          "median_winning_time_seconds": 254.0,
+          "both_sides": true,
+          "maps": [
+            "beach"
+          ],
+          "opponents": [
+            "boom"
+          ]
+        }
+      }
+    }
+  },
+  "desktop_smoke": {
+    "replay": {
+      "ticks": 57,
+      "game_millis": 912,
+      "commands": 2,
+      "resyncs": 0,
+      "native_verified": true
+    },
+    "rules": {
+      "income": 2.5,
+      "starting_credits": 4000,
+      "fog": "line-of-sight",
+      "peace_seconds": 0,
+      "initial_units": 1
+    }
+  },
+  "land_wins_by_income": {
+    "2.5": 74,
+    "1": 20
+  },
+  "dev_early_aa": {
+    "run": "crimson-flank",
+    "outcomes": {
+      "win": 10,
+      "loss": 1,
+      "timeout": 1
+    },
+    "separate_development_build": true
+  },
+  "sources": {
+    "overlay/core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/TrainingStrategy.java": "7d53764fd18937a47d1295e3805fa8493f5787da97eff9d724b2840165ef8f53",
+    "overlay/core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CrimsonEconomy.java": "4c058d7400dbe8e33aaf36a4d260bab5bab7f147be0e22f756da3e3ee9d2bea8",
+    "overlay/core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/CrimsonForce.java": "50a3377f3b96b9630979722c69269d06a44aef0bbc6169c4a1f54aef351cea62",
+    "play_local.py": "5d8211e3942f697d222cf9e0125193d7908839799a036c4773bf9ef8a46e8853",
+    "crimson_benchmark.py": "46298de7e8f07db1e76c7160c0297dc1b8331dc026dd230865654b1b08464e52",
+    "赤潮对战.cmd": "08036d2cfd3872e55af648762b3fd8dca658137b12d366cfd7d685faf8a9b379"
+  }
+}

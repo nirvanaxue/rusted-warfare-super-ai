@@ -1,8 +1,36 @@
-# 铁锈战争超级 AI 训练环境
+# 铁锈战争超级 AI · 赤潮 Crimson Tide
 
-在独立的 Windows RWX 无头进程里跑本地 AI 对 AI。项目以固定版本的引擎、规则和种子作对照，保留每局的结果与原生回放。
+**train-v0.1.5** 提供真人挑战版赤潮和本地 AI 对战测试。赤潮在高收入局用轻型飞机侦察、工兵分路抢矿，再用机枪和激光机甲推进。双方使用相同的房间收入倍率，赤潮根据本队视野、已侦察的建筑位置和静态地形行动。
 
-## 当前默认策略
+## 在 Windows 上挑战赤潮
+
+使用独立 RWX 战役室，Steam 游戏和模组保持原样。源码包需要先构建，准备 PowerShell 7、Git、GitHub CLI 和 uv。在项目根目录执行以下命令。首次构建会获取锁定的上游引擎、JDK 和 Gradle。
+
+```powershell
+uv python install 3.12
+.\bootstrap.ps1
+.\赤潮对战.cmd
+```
+
+以后双击 [赤潮对战.cmd](赤潮对战.cmd) 即可重开。看到红方 **AI 2 - Crimson Tide** 后点「开始游戏」。默认地图为 Fire Bridge，绿方玩家出生点 1，红方 AI 出生点 2，双方各 4,000 起资、2.5 倍收入、视线迷雾。支持用 `play_local.py start --crimson --income 1` 改为一倍收入。未加 `--crimson` 时沿用 `champion.json` 的训练基线。
+
+### 录像与赛后复盘
+
+启动器会为下一局开启原生录像。需要自动收尾和复盘时，可在 PowerShell 中用以下命令代替双击启动器。每局使用不同的目录名。最后一条命令会等待本局结束，请保留终端并在结算后给它几秒钟保存录像。
+
+```powershell
+$run = Get-Date -Format 'duel-yyyyMMdd-HHmmss'
+uv run --offline --python 3.12 python -X utf8 play_local.py start --crimson --income 2.5 --run $run
+uv run --offline --python 3.12 python -X utf8 watch_duel.py --run $run
+```
+
+原生录像在 `runs/human/<局名>/replays/`，复盘在 `review/duel-review.md`。复盘先验证录像，再提取双方指令、矿位视野与部分建筑损失。符合条件的高收入对局会在隔离进程中比较首批轻型飞机的不同数量上限，最多跑 8 场短局。结果只保存在本机，实战参数保持不变。
+
+### 测试范围
+
+本机四组陆图测试中，赤潮共取得 94 胜，包含双方换边和不同收入。另一次预先部署防空的开发对照为 10 胜、1 负、1 超时。每批使用单个种子，固定脚本的赛果无法预测真人胜率。详见 [测试报告与复测命令](reports/crimson-20261212.md) 和 [汇总数据](reports/crimson-20261212.json)。
+
+## 保留的训练基线
 
 `train-v0.1.4` 默认使用 `land-mech-room:6:5:500:900`。实际房规为 2.5 倍时启用机甲推进，侦察接上机甲会合、分路护卫和持续集火。其余倍率沿用第四轮 `land-guarded`。两档均从开局正常交战，定版逐局核对了一倍快攻和水图。 [第五轮定版报告](reports/round-05-mech-advance.json)
 

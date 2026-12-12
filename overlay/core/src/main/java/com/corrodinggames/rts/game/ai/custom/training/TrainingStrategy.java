@@ -57,7 +57,7 @@ public final class TrainingStrategy implements AiStrategy {
         LAND_COMBINED_GROUND, LAND_COMBINED_AIR, LAND_COMBINED_DROP, LAND_COMBINED_REACTIVE,
         LAND_COMBINED_SURVEY, LAND_COMBINED_REVISIT, LAND_COMBINED_CLEANUP, LAND_COMBINED_FORT_TECH,
         LAND_COMBINED_BREACH, LAND_COMBINED_BREACH_LASER, LAND_PLAYER_MECH, LAND_PLAYER_MECH_ADVANCE, LAND_MECH_ROOM,
-        RUSH, GROUND_RUSH, BOOM, AIR_RAID, DELAYED_AIR_RAID, AIR_FEINT
+        CRIMSON, RUSH, GROUND_RUSH, BOOM, AIR_RAID, DELAYED_AIR_RAID, AIR_FEINT
     }
 
     private record Profile(Mode mode, int attackSize, int expansion, int reserve, int siege) {
@@ -160,6 +160,7 @@ public final class TrainingStrategy implements AiStrategy {
                 case "land-player-mech" -> Mode.LAND_PLAYER_MECH;
                 case "land-player-mech-advance" -> Mode.LAND_PLAYER_MECH_ADVANCE;
                 case "land-mech-room" -> Mode.LAND_MECH_ROOM;
+                case "crimson" -> Mode.CRIMSON;
                 default -> throw new IllegalArgumentException("Unknown training policy: " + text);
             };
             return new Profile(mode, values[0], values[1], values[2], values[3]);
@@ -208,6 +209,8 @@ public final class TrainingStrategy implements AiStrategy {
     private LandNavigation navigation;
     private LandSurvey landSurvey;
     private MechPlaybook mechPlaybook;
+    private CrimsonEconomy crimson;
+    private CrimsonForce force;
     private LandBreach landBreach;
     private LaserStandoff laserStandoff;
     private FieldService fieldService;
@@ -259,6 +262,9 @@ public final class TrainingStrategy implements AiStrategy {
     private int lastMobileThreat;
 
     public static AiDefinition definition() {
+        if (Boolean.getBoolean("rwai.crimsonLobby")) {
+            return AiDefinition.custom(CODE, ID, "Crimson Tide", "超级 AI · 赤潮", TrainingStrategy::new);
+        }
         return AiDefinition.custom(CODE, ID, "Super AI (training)", "超级 AI（训练）", TrainingStrategy::new);
     }
 
@@ -276,7 +282,7 @@ public final class TrainingStrategy implements AiStrategy {
     @Override
     public void onStart(AiContext context, boolean restored) {
         int team = context.team().teamId;
-        profile = Profile.parse(System.getProperty("rwai.policy." + team, DEFAULT));
+        profile = Profile.parse(System.getProperty("rwai.policy." + team, System.getProperty("rwai.defaultPolicy", DEFAULT)));
         if (profile.mode == Mode.LAND_MECH_ROOM) {
             float income = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
             Mode selected = income == 2.5f ? Mode.LAND_PLAYER_MECH_ADVANCE : Mode.LAND_GUARDED;
@@ -336,7 +342,13 @@ public final class TrainingStrategy implements AiStrategy {
             System.out.printf("RWAI_SIEGE team=%d island_opening=%s connected_pools=%d/%d land_marks=%d/%d%n",
                     team, islandOpening, connectedPools, pools.size(), connected, inland);
         }
-        if (playerMech() && AiUnits.mechFactory() != null) {
+        if (profile.mode == Mode.CRIMSON && AiUnits.mechFactory() != null) {
+            PointF center = new PointF(map.getWorldWidth() * .5f, map.getWorldHeight() * .5f);
+            crimson = new CrimsonEconomy(home, center, pools);
+            force = new CrimsonForce(home, center, pools, landmarks);
+            System.out.printf("RWAI_CRIMSON team=%d income=%.1f%n", team,
+                    GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier);
+        } else if (playerMech() && AiUnits.mechFactory() != null) {
             PointF center = new PointF(map.getWorldWidth() * .5f, map.getWorldHeight() * .5f);
             MechAdvance advance = profile.mode == Mode.LAND_PLAYER_MECH_ADVANCE ? new MechAdvance(home, center, landmarks) : null;
             mechPlaybook = new MechPlaybook(home, pools, center, advance);
@@ -375,6 +387,14 @@ public final class TrainingStrategy implements AiStrategy {
     @Override
     public void onEconomy(AiContext context, float elapsedFrames) {
         List<OrderableUnit> own = context.ownUnits();
+        if (crimson != null) {
+            List<BaseUnit> visible = context.visibleEnemies();
+            crimson.update(context, own, visible);
+            if (context.tick() >= peaceTicks) {
+                force.update(context, own.stream().filter(TrainingStrategy::combat).toList(), visible);
+            }
+            return;
+        }
         if (mechPlaybook != null) {
             mechPlaybook.economy(context, own, context.visibleEnemies());
             return;
@@ -613,7 +633,7 @@ public final class TrainingStrategy implements AiStrategy {
     }
 
     private boolean guardedLand() {
-        return profile.mode == Mode.LAND_GUARDED || playerMech() || routesOpening() || usesAirRelief()
+        return profile.mode == Mode.LAND_GUARDED || profile.mode == Mode.CRIMSON || playerMech() || routesOpening() || usesAirRelief()
                 || usesMatchups() || preparesLand() || usesBarrage() || usesContactFire() || usesOutpost()
                 || usesSpecialists() || usesRecon() || usesFlank() || usesLocalRally() || usesMechs()
                 || profile.mode == Mode.LAND_FIELD_SERVICE || usesHoverScout()
@@ -1347,6 +1367,7 @@ public final class TrainingStrategy implements AiStrategy {
 
     @Override
     public void onTactics(AiContext context, float elapsedFrames) {
+        if (crimson != null) return;
         List<OrderableUnit> own = context.ownUnits();
         List<OrderableUnit> army = own.stream().filter(TrainingStrategy::combat).toList();
         List<BaseUnit> visible = context.visibleEnemies();

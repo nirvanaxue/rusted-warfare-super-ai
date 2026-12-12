@@ -13,6 +13,7 @@ import time
 import arena
 
 MAP = "maps/skirmish/[p2]Fire Bridge (2p) [by uber].tmx"
+CRIMSON = "crimson:6:5:500:900"
 RUN_ROOT = arena.RUNS / "human"
 
 
@@ -31,7 +32,7 @@ def ask(cli, port, *args):
     return reply
 
 
-def prepare(directory, muted, income):
+def prepare(directory, muted, income, *, crimson=False):
     sdk, libraries = arena.paths()
     cli = cli_module(libraries)
     assets = libraries.parents[3] / "assets"
@@ -46,12 +47,13 @@ def prepare(directory, muted, income):
         encoding="utf-8",
     )
     port_file = directory / "rwx.port"
-    policy = arena.default_policy()
+    policy = CRIMSON if crimson else arena.default_policy()
     command = [
         str(sdk), "-Xms128m", "-Xmx2g", "-Dfile.encoding=UTF-8",
         "--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow",
         "-Drwx.cli.terminal=false", f"-Drwx.assetsDir={assets}",
         f"-Drwai.policy.1={policy}", "-Drwai.peaceTicks=0",
+        *(["-Drwai.crimsonLobby=true", f"-Drwai.defaultPolicy={policy}"] if crimson else []),
         "-cp", str(libraries / "*"), "io.github.rwx.LocalPlayMain",
         "--window", "--render-backend=skia", "--no-steam", "--rwx-cli", f"--data-dir={directory}", f"--cli-port-file={port_file}",
     ]
@@ -89,6 +91,7 @@ def prepare(directory, muted, income):
     replay = ask(cli, port, "rwx-game-replay-status")
     seats = re.findall(r"\| 阵营 ([AB]) \| 出生点 (\d+)", room)
     if (seats != [("A", "1"), ("B", "2")] or "Fire Bridge" not in room
+            or (crimson and not re.search(r"AI 2 - [^\n]*(?:Crimson Tide|赤潮)", room))
             or f"(--income): {income:.1f}" not in room or "armedForNextMatch: true" not in replay):
         raise RuntimeError(f"Unexpected lobby or unarmed replay:\n{room}\n{replay}")
     manifest.update(state="ready", rules={"income": income, "starting_credits": 4000, "fog": "line-of-sight",
@@ -143,6 +146,7 @@ def main():
     parser.add_argument("--run", default=datetime.now().strftime("duel-%Y%m%d-%H%M%S"))
     parser.add_argument("--income", type=float, default=1.0)
     parser.add_argument("--smoke", action="store_true", help="Start the desktop with sounds muted")
+    parser.add_argument("--crimson", action="store_true", help="Play against Crimson Tide in a separate lobby")
     parser.add_argument("--replay")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run):
@@ -151,7 +155,7 @@ def main():
     if args.command == "start":
         if not 0.1 <= args.income <= 100 or args.income != round(args.income, 1):
             parser.error("Income must be 0.1–100 with at most one decimal digit")
-        prepare(directory, args.smoke, args.income)
+        prepare(directory, args.smoke, args.income, crimson=args.crimson)
         return 0
     if args.command == "verify":
         if not args.replay:
