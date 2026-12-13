@@ -99,6 +99,7 @@ if (-not $java.Contains($water)) {
     $rebuild = "`n            if (gameEngine.currentTick == 0) {`n                $water`n            }"
     [IO.File]::WriteAllText($reader, $java.Replace($loadSave, $loadSave + $rebuild))
 }
+Invoke-Checked 'uv' @('run','--python','3.12','--offline','python',(Join-Path $root 'prepare_map.py'),$source)
 $env:JAVA_HOME = $jdk
 $env:GRADLE_USER_HOME = Join-Path $local 'gradle-home'
 Push-Location -LiteralPath $source

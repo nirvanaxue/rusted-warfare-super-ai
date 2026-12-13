@@ -24,6 +24,7 @@ final class TidePlan {
     final PointF home;
     final PointF center;
     final List<PointF> pools;
+    final MapPreview.Opening opening;
     final LandNavigation route = new LandNavigation();
     final UnitType jet = AiUnits.amphibiousJet();
     final UnitType fighter = AiUnits.resolve("c_interceptor","interceptor");
@@ -76,6 +77,12 @@ final class TidePlan {
         this.home = home;
         this.center = center;
         this.pools = pools;
+        opening = com.corrodinggames.rts.gameFramework.GameEngine.getInstance()
+                .tileMap.crimsonPreview.opening(home, pools);
+        int adjusted = 0;
+        for (float cost : opening.adjustments()) if (cost != 0) adjusted++;
+        System.out.printf("TIDE_BRIEF team=%d candidates=%d adjusted=%d%n",
+                team, opening.candidates().size(), adjusted);
         this.islands = islands;
         style = System.getProperty("tide.style." + team, "balanced");
     }

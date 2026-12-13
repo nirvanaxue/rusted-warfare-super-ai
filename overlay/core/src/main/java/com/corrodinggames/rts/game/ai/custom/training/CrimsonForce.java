@@ -59,7 +59,7 @@ final class CrimsonForce {
         this.home = home;
         this.center = center;
         this.pools = pools;
-        // A scouting hypothesis from the map bounds, never a read of the other spawn.
+        // These are scouting waypoints only. No occupant is inferred or added to known.
         farSide = new PointF(2 * center.x - home.x, 2 * center.y - home.y);
         flight = plan == null ? null : new TideFlight(plan, airSearch, visited, farSide);
         column = plan == null ? null : new TideColumn(plan, routes);
@@ -88,6 +88,9 @@ final class CrimsonForce {
             routes.observe(c, search);
             for (PointF p : search) if (routes.visible(c, p)) visited.put(p, tick);
             for (PointF p : airSearch) if (routes.visible(c, p)) visited.put(p, tick);
+            if (plan != null) {
+                for (PointF p : plan.opening.candidates()) if (routes.visible(c, p)) visited.put(p, tick);
+            }
             known.entrySet().removeIf(e -> routes.visible(c, e.getValue().at)
                     && seen.stream().noneMatch(v -> v.objectId == e.getKey()));
         }
@@ -277,8 +280,16 @@ final class CrimsonForce {
         if (goal != null && now < deadline && !routes.visible(c, goal) && distance(point(lead), goal) > 130)
             return goal;
         if (goal != null) visited.put(goal, now);
+        // Only divert an unengaged column when the first pass has failed to locate a base.
+        PointF scout = plan == null || spottedBase || now < 12000 || now - lastContact < 1800
+                ? null : plan.opening.candidates().stream()
+                .filter(q -> !visited.containsKey(q) && !routes.visible(c, q)
+                        && LandNavigation.reachesNear(c, lead, q, 160))
+                .min(Comparator.comparingDouble(q -> distance(point(lead), q))).orElse(null);
         if (!crossed && !visited.containsKey(center) && LandNavigation.reachesNear(c, lead, center, 160)) {
             goal = center;
+        } else if (scout != null) {
+            goal = scout;
         } else if (!spottedBase && !visited.containsKey(farSide) && LandNavigation.reachesNear(c, lead, farSide, 160)) {
             goal = farSide;
         } else {

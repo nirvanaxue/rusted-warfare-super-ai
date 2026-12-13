@@ -304,6 +304,15 @@ final class TideFlight {
                     - (mine?620:0) - .36*age;
             if (score<low) { low=score;best=q; }
         }
+        // Finish the initial mineral sweep before committing a wing to empty possible spawns.
+        if (tick >= 12000 && known.isEmpty() && !p.baseThreat()) {
+            for (PointF q : p.opening.candidates()) {
+                if (survey.containsKey(q) || p.route.visible(c,q) || distance(q,head)<130
+                        || !canDive && p.noFly(q,85)) continue;
+                double score=.72*distance(head,q)-4350;
+                if (score<low) { low=score;best=q; }
+            }
+        }
         for (PointF q:known) {
             if (!p.route.visible(c,q) && (canDive || !p.noFly(q,55))) {
                 double score=.68*distance(head,q)-(canDive ? 6500 : 2550);

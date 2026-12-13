@@ -22,7 +22,7 @@ $env:JAVA_HOME = Join-Path $root '.local/toolchains/jdk-25.0.5'
 $env:GRADLE_USER_HOME = Join-Path $root '.local/gradle-home'
 $gradle = Join-Path $root '.local/toolchains/gradle-9.8.0/bin/gradle.bat'
 $tools = Join-Path $env:ANDROID_HOME 'build-tools/36.0.0'
-Set-Location .local/ct16/rwx
+Set-Location .local/ct17/rwx
 & $gradle --max-workers=4 :android:assembleRelease
 Set-Location ..
 uv run --offline --python 3.12 python -X utf8 compact.py

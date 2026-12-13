@@ -296,6 +296,8 @@ final class CrimsonEconomy {
                 boolean secured = paths.visible(c, s.at);
                 if (depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
                 double cost = d + .26 * depth + (secured ? -160 : 0);
+                // Secure local production first, then break close expansion decisions by travel time.
+                if (plan != null && now < 9000 && mines.size() >= 2) cost += .45 * plan.opening.mineCost(s.at);
                 if (claims + mines.size() == 2 && !secured) cost -= Math.min(1000f, distance(s.at, center)) * .80;
                 if (plan != null && plan.recentlyLost(s.at)) cost -= secured ? 440 : 140;
                 if (cost < score) {

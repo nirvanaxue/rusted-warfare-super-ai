@@ -5,7 +5,7 @@ import json
 
 root=Path(__file__).resolve().parent
 old=root/'.local/ct15/rwx'
-out=root/'.local/ct16/rwx'
+out=root/'.local/ct17/rwx'
 java='core/src/main/java/com/corrodinggames/rts/game/ai/'
 source=root/'overlay'/java/'custom/training'
 app="core/src/main/kotlin/io/github/rwx/"
@@ -46,8 +46,14 @@ catalog=java+'custom/CustomAiCatalog.java'
 registered=(core/catalog).read_text(encoding='utf8')
 assert registered.count("TrainingStrategy.duelDefinition(")==2
 write(catalog,registered)
-change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 10601'),
-    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.1.6"')])
+for part in ('map/TileMap.java', 'map/MapTile.java', 'map/MapObject.java', 'GameLogic.java'):
+    rel = 'core/src/main/java/com/corrodinggames/rts/game/' + part
+    data = (core / rel).read_bytes()
+    if b'crimsonPreview' not in data:
+        raise RuntimeError("Run bootstrap.ps1 to install the public map reader first")
+    write(rel, data)
+change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 10701'),
+    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.1.7"')])
 change(app+'ui/model/MainMenuViewModel.kt',[
     ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "赤潮 II · 1.5×" }),\n    CrimsonFair({ "赤潮 II · 同经济" }),'),
     ('        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.SinglePlayer)\n        add(MainMenuAction.WatchReplay)',
