@@ -66,6 +66,10 @@ final class TideIndustry {
             System.out.printf("TIDE team=%d tick=%d cash=%.0f mines=%d builders=%d front=%d jets=%d interceptors=%d towers=%d seenAir=%d lost=%d%n",
                     c.team().teamId,t,cash,mines.size(),builders,p.front,p.jetCount,p.interceptors,p.towerCount,p.airCount,p.lostCount());
         }
+        if (p.maritime || island && incomeBoom(mines, t)) {
+            coastal(c,own,seen,workers,free,mines,hubs,hangars);
+            return;
+        }
         if (t>=nextWorker && builders<needed && (builders<2 || !alert && (rich || t>4000)
                 && cash>=(builders<3 ? 900 : 1750))) {
             if (make(c,hubs,AiUnits.builder()) || hubs.isEmpty() && (make(c,plants,AiUnits.builder())
@@ -102,7 +106,12 @@ final class TideIndustry {
         // Fast scouts and a combat air patrol. Stop buying fragile scouts after an actual interception.
         int scoutsWanted=armorStart ? 0 : p.style.equals("escort") ? 2 : 4;
         int patrolWanted=p.style.equals("escort") || island ? 2 : 1;
+        if (rich && !p.shortList) {
+            scoutsWanted=0;
+            patrolWanted=1;
+        }
         if (!hangars.isEmpty() && !hasAir && !alert && t<5100) {
+            if (!p.shortList && patrols<1 && make(c,hangars,p.fighter)) {patrols++;return;}
             if (patrols<patrolWanted && (scouts>=2 || p.aircraft() || p.style.equals("escort"))
                     && make(c,hangars,p.fighter)) {patrols++;return;}
             if (scouts<scoutsWanted && p.groundedAA()==0 && !p.aircraft() && make(c,hangars,light)) {
@@ -116,6 +125,8 @@ final class TideIndustry {
 
         boolean airTech=airStart || p.aircraft() || p.front>=1;
         if (airTech && !hasAir && upgradeHangar(c,hangars)) return;
+        if (!p.shortList && hasAir && p.aircraft() && p.interceptors<2 && t<9800
+                && make(c,hangars,AiUnits.heavyInterceptor())) return;
         boolean needGround=!island && !alert && t>7700 && p.front==0 && !airFocus;
         if (hasAir && p.jetCount==0 && (rich || island || p.raid()) && (!needGround || p.strikeCount>=3)
                 && make(c,hangars,p.jet)) return;
@@ -123,6 +134,13 @@ final class TideIndustry {
                 && p.jetCount<Math.max(3,p.strikeCount) && make(c,hangars,AiUnits.heavyInterceptor())) return;
         if (cash>=1650 && !mines.isEmpty() && (!alert || net>1)
                 && (rich || net>0 || p.crisis) && improve(c,mines,seen,false)) return;
+        if (island && p.jetCount>=1 && !alert && p.incomeCount>=2 && t>5100
+                && p.pools.size()>p.incomeCount+1) {
+            if (shoreEconomy(c,own,free,workers,seen,Math.max(2,net))) return;
+            if (AiUnits.count(own,AiUnits.combatEngineer())==0 && cash<3500 && !p.raid()
+                    && own.stream().anyMatch(u->u.r()==AiUnits.landFactory() && idle(u)
+                        && u.getUpgradeLevel()>=2)) return;
+        }
         if (island && p.jetCount>=2 && !alert) {
             if (shoreEconomy(c,own,free,workers,seen,net)) return;
             if (AiUnits.count(own,AiUnits.combatEngineer())==0 && t>6100 && p.airCount<3 && cash<3600
@@ -225,6 +243,110 @@ final class TideIndustry {
         }
     }
 
+    private boolean scaled;
+    private boolean incomeBoom(List<OrderableUnit> mines, int tick) {
+        if (mines.size()>=8 && tick>15000) scaled=true;
+        if (mines.size()<5) scaled=false;
+        return scaled;
+    }
+
+    // Scale production after securing the local deposits or establishing multiple colonies.
+    private void coastal(AiContext c,List<OrderableUnit> own,List<BaseUnit> seen,
+                         List<OrderableUnit> workers,List<OrderableUnit> free,List<OrderableUnit> mines,
+                         List<OrderableUnit> hubs,List<OrderableUnit> hangars) {
+        int t=c.tick(), income=mines.size();
+        double cash=c.credits();
+        int builders=AiUnits.count(own,AiUnits.builder());
+        int engineers=AiUnits.count(own,AiUnits.combatEngineer());
+        int heavy=AiUnits.count(own,AiUnits.heavyInterceptor());
+        int blimps=AiUnits.count(own,ship);
+        int strike=p.jetCount+blimps;
+        int t2=(int)mines.stream().filter(m->m.r()!=AiUnits.extractorT1()).count();
+        int t3=(int)mines.stream().filter(m->m.r()!=AiUnits.extractorT1() && m.r()!=AiUnits.extractorT2()).count();
+        int pending=p.mines.size()-income;
+        boolean tech=hangars.stream().anyMatch(u->ready(u) && u.getUpgradeLevel()>=2);
+        boolean airBuild=building(workers,AiUnits.airFactory());
+        boolean active=p.baseThreat() || p.raid() || p.navalPressure();
+        boolean opening=income<Math.min(8,p.nearby) && t<5000;
+        boolean wantAir=hangars.isEmpty() && !airBuild;
+        List<OrderableUnit> land=own.stream().filter(u->u.r()==AiUnits.landFactory()).toList();
+        int goal=Math.min(7,3+income/4);
+        if (t>=nextWorker && builders<goal && (builders<3 || cash>1100 && income>=3)
+                && (make(c,hubs,AiUnits.builder()) || hubs.isEmpty() && make(c,land,AiUnits.builder()))) {
+            nextWorker=t+280;
+            return;
+        }
+        if (wantAir && (income>=2 || active || t>2400) && site(c,free,seen,AiUnits.airFactory())) return;
+        if (t>=nextDefense && (p.raid() || p.baseThreat()) && !free.isEmpty() && cash>=650) {
+            nextDefense=t+160;
+            PointF at=p.distress==null ? p.home : p.distress;
+            if (base.defend(c,own,workers,free,seen,at,p.raid())) return;
+        }
+        if (!tech && (patrols==0 || p.raid() && p.interceptors<3)
+                && make(c,hangars,p.fighter)) { patrols++; return; }
+        if (opening && income<5 && !active) return;
+        if (opening && cash<1100+pending*380 && !p.baseThreat()) return;
+        if (!tech && (income>=5 || t>=3300) && upgradeHangar(c,hangars)) return;
+        if (hangars.size()<2 && !airBuild && income>=5 && cash>=1500 && site(c,free,seen,AiUnits.airFactory())) return;
+        if (income>=4 && cash>=1700 && (t2*2<income || t>8000 && income>=p.nearby)
+                && (!active || heavy>0 || t2<3) && improve(c,mines,seen,false)) return;
+        if (t>=nextRepair && !free.isEmpty()) {
+            nextRepair=t+95;
+            if (base.assist(c,free,own,seen)) return;
+        }
+        if (tech && heavy<2 && make(c,hangars,AiUnits.heavyInterceptor())) return;
+        if (tech && p.jetCount==0 && make(c,hangars,p.jet)) return;
+        boolean expand=income<p.pools.size();
+        if (expand && income>=5 && land.isEmpty() && !building(workers,AiUnits.landFactory())
+                && site(c,free,seen,AiUnits.landFactory())) return;
+        if (expand && engineers<Math.min(6,2+income/5)) {
+            for (OrderableUnit f:land) {
+                if (!idle(f)) continue;
+                if (f.getUpgradeLevel()==1 && c.orders().tryUpgrade(f,null)) return;
+                if (f.getUpgradeLevel()>=2 && make(c,List.of(f),AiUnits.combatEngineer())) return;
+            }
+            if (land.size()<2 && !building(workers,AiUnits.landFactory()) && income>=10
+                    && cash>=3000 && site(c,free,seen,AiUnits.landFactory())) return;
+        }
+        if (income>=5 && !tech && t<6600 && cash<2400) return;
+        if (tech && heavy<2 && cash<1400 && !p.baseThreat()) return;
+        if (cash>1700 && improve(c,mines,seen,false)) return;
+        int desired=Math.min(14,2+income/3+t3/3+(cash>=12500?3:0));
+        if (hangars.size()<desired && !airBuild && cash>=1800 && site(c,free,seen,AiUnits.airFactory())) return;
+        if (cash>=1600 && upgradeHangar(c,hangars)) return;
+        if (income>=6 && cash>=3800 && t3<Math.max(2,income/3) && improve(c,mines,seen,true)) return;
+        int escorts=Math.min(35,Math.max(3+strike/2,3+(int)(1.35*p.observedAir())));
+        if (tech && (heavy<3 || heavy<escorts && (p.aircraft() || strike>=3))
+                && make(c,hangars,AiUnits.heavyInterceptor())) return;
+        if (t>3800 && (income>=6 || p.navalPressure()) && cash>1800
+                && harbor(c,own,free,workers,seen,p.navalPressure())) return;
+        if (tech && strike<4 && make(c,hangars,p.jet)) return;
+        boolean secure=heavy>=3 && strike>=4 && !p.baseThreat();
+        if (secure && expand && engineers<2 && income>=6 && cash<3500 && !p.raid()
+                && land.stream().anyMatch(f->idle(f) && f.getUpgradeLevel()>=2)) return;
+        if (secure && cash<4100 && t3*3<2*income && !p.raid() && t2>t3
+                && mines.stream().anyMatch(m->idle(m) && m.r()==AiUnits.extractorT2()
+                        && !MechPlaybook.dangerous(seen,point(m),80))) return;
+        if (cash>=4000 && improve(c,mines,seen,true)) return;
+        if (cash>=12800 && t>7300 && breakthrough(c,own,workers,free,seen)) return;
+        if (secure && !active && cash<3900 && blimps<p.jetCount/2 && blimps<14
+                && hangars.stream().anyMatch(h->idle(h) && h.getUpgradeLevel()>=2)) return;
+        if (tech && blimps<Math.min(25,2+p.jetCount) && make(c,hangars,ship)) return;
+        if (tech && p.jetCount<32 && make(c,hangars,p.jet)) return;
+        if (cash>=4600 && tech && heavy<Math.min(35,escorts+6) && make(c,hangars,AiUnits.heavyInterceptor())) return;
+        if (cash>=5500 && AiUnits.count(own,UnitTypeEnum.heavyHoverTank)<18
+                && make(c,land,UnitTypeEnum.heavyHoverTank)) return;
+        if (!free.isEmpty() && cash>=6800 && t>=nextSupport && !building(workers,AiUnits.fabricatorT1())) {
+            if (base.upgrade(c,own,AiUnits.fabricatorT1(),AiUnits.fabricatorT2())
+                    || base.upgrade(c,own,AiUnits.fabricatorT2(),AiUnits.fabricatorT3())) return;
+            if (AiUnits.count(own,AiUnits.fabricatorT3())<10 && site(c,free,seen,AiUnits.fabricatorT1())) {
+                nextSupport=t+440;
+                return;
+            }
+        }
+        if (cash>2300 && t>=nextSite && !free.isEmpty() && !p.baseThreat()) outpost(c,own,free,workers,seen,mines);
+    }
+
     private boolean breakthrough(AiContext c,List<OrderableUnit> own,List<OrderableUnit> crew,
                                  List<OrderableUnit> free,List<BaseUnit> seen) {
         UnitType lab=UnitTypeEnum.experimentalLandFactory;
@@ -282,7 +404,8 @@ final class TideIndustry {
         for (OrderableUnit factory:factories) {
             if (!idle(factory)) continue;
             if (factory.getUpgradeLevel()==1 && c.orders().tryUpgrade(factory,null)) return true;
-            if (factory.getUpgradeLevel()>=2 && AiUnits.count(own,AiUnits.combatEngineer())<(p.incomeCount<3 ? 2 : 1)
+            int needs=Math.min(5,Math.min(2+p.incomeCount/6, Math.max(1,p.pools.size()-p.incomeCount)));
+            if (factory.getUpgradeLevel()>=2 && AiUnits.count(own,AiUnits.combatEngineer())<needs
                     && make(c,List.of(factory),AiUnits.combatEngineer())) return true;
             if (power>4 && c.credits()>4600 && AiUnits.count(own,com.corrodinggames.rts.game.units.UnitTypeEnum.heavyHoverTank)<17
                     && make(c,List.of(factory),com.corrodinggames.rts.game.units.UnitTypeEnum.heavyHoverTank)) return true;

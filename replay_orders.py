@@ -84,6 +84,7 @@ def command(payload, types):
         result["action_point"] = list(fields(data, "ff"))
     result["action_target_id"] = value(data, "q")
     result["action_id"] = utf(data)
+    result["keep_build_queue"] = value(data, "?")
     result.update(queued=queued, stop=stop)
     return result
 

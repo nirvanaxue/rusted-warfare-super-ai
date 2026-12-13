@@ -1,6 +1,7 @@
 package com.corrodinggames.rts.game.ai.custom.training;
 
 import com.corrodinggames.rts.game.ai.custom.util.AiUnits;
+import com.corrodinggames.rts.game.ai.custom.util.AiMapGraph;
 import com.corrodinggames.rts.game.ai.strategy.AiContext;
 import com.corrodinggames.rts.game.units.BaseUnit;
 import com.corrodinggames.rts.game.units.OrderableUnit;
@@ -65,6 +66,15 @@ final class TidePlan {
     record Sight(PointF at, int tick, float reach, boolean aa, boolean tower, boolean building) {}
 
     final boolean islands;
+    final int nearby;
+    final boolean cluster;
+    final boolean maritime;
+    final boolean shortList;
+    private int lastSurface = -10000;
+    private int lastAirfield = -10000;
+    private int recentAir;
+    int observedAir() { return now-lastAirfield<4800 ? Math.max(recentAir,airPeak) : airPeak; }
+    boolean navalPressure() { return now-lastSurface<4600; }
     final String style;
     int lostCount() { return lost.size(); }
     int groundedAA() {
@@ -85,6 +95,18 @@ final class TidePlan {
                 team, opening.candidates().size(), adjusted);
         this.islands = islands;
         style = System.getProperty("tide.style." + team, "balanced");
+        var map=com.corrodinggames.rts.gameFramework.GameEngine.getInstance().tileMap;
+        nearby=(int)pools.stream().filter(q->distance(home,q)<590f
+                && (AiMapGraph.sameRegion(home.x,home.y,q.x+map.tileWorldSizeX,q.y,UnitMovementType.LAND)
+                || AiMapGraph.sameRegion(home.x,home.y,q.x-map.tileWorldSizeX,q.y,UnitMovementType.LAND)
+                || AiMapGraph.sameRegion(home.x,home.y,q.x,q.y+map.tileWorldSizeY,UnitMovementType.LAND)
+                || AiMapGraph.sameRegion(home.x,home.y,q.x,q.y-map.tileWorldSizeY,UnitMovementType.LAND))).count();
+        cluster=nearby>=5;
+        maritime=cluster && islands;
+        // A short list of potential land starts makes early scouting and harassment affordable.
+        shortList=!islands && !cluster && !opening.candidates().isEmpty() && opening.candidates().size()<=3;
+        System.out.printf("TIDE_OPENING team=%d scoutFirst=%s%n",team,shortList);
+        System.out.printf("TIDE_TERRAIN team=%d local=%d island=%s%n",team,nearby,islands);
     }
 
     static boolean airborne(BaseUnit e) { return e.getMovementType() == UnitMovementType.AIR; }
@@ -129,6 +151,7 @@ final class TidePlan {
         airCount = strikeCount = groundCount = meleeCount = towerCount = 0;
         for (BaseUnit e : seen) {
             boolean air = airborne(e);
+            if (e.getMovementType()==UnitMovementType.WATER || e.r()==AiUnits.seaFactory()) lastSurface=now;
             boolean anti = hitsAir(e);
             boolean structure = e.r().isBuildingUnit();
             boolean attack = hitsGround(e);
@@ -156,6 +179,11 @@ final class TidePlan {
         if (airCount>0) prevAir = now;
         if (now - prevAir > 2100) airPeak = 0;
         airPeak = Math.max(airPeak,airCount);
+        if (now-lastAirfield>4800) recentAir=0;
+        if (airCount>0 || seen.stream().anyMatch(u->u.r()==AiUnits.airFactory())) {
+            lastAirfield=now;
+            recentAir=Math.max(recentAir,airCount);
+        }
         distress = mines.stream().filter(m -> m.currentHealth < .90f*m.maxHealth && ready(m)
                         || seen.stream().anyMatch(e -> distance(point(m),point(e)) < 365
                             && (worker(e) || hitsGround(e))))

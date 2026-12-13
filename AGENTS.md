@@ -7,6 +7,13 @@
 - 先查 `git status --short`、`champion.json`、对应的 `reports/` 和 `runs/<run>/status.json`。若已有任务在跑，从原赛程和指纹接手，避免重复启动或中途换构建。
 - 每次收尾记录可重复的证据、未通过的门槛和接下来优先验证的机制。下一步写清使用的对照和判断标准，方便下一次直接接手。
 
+## 正式版本发布
+
+- 用户已授权每个正式版本都发布到原私有 GitHub 仓库 `nirvanaxue/rusted-warfare-super-ai`。今后定版后在同一轮完成发布和远端核对，给出 Release 链接。用户另有指示时以最新指示为准。试验候选和未完成的构建留在本地。
+- 先提交该版源码和报告，保留原有标签与旧版附件。安卓包沿用赤潮签名，在复核包名、版本号和签名后，把安装包 SHA-256 写入对应报告的 `android_sha256` 字段。将中文发布说明放在 `.local` 下，运行 `uv run --offline --python 3.12 python -X utf8 publish.py <版本号> --apk <签名APK路径> --notes <发布说明路径> --title <标题>`。可先加 `--check-only` 进行本地检查。
+- `publish.py` 调用 `backup.py` 同步已提交的文件树和 `train-v<版本号>` 标签，随后创建 GitHub Release，上传签名 APK、源码 ZIP、测试报告和 SHA256SUMS.txt。中断后先查远端状态，用相同提交和附件重试。核对 main、标签、最新版和附件摘要。只有桌面源码的正式版本也要创建对应 Release，附上该版构建与报告链接。
+- 原始游戏安装包、真人回放、指令记录、日志、签名密钥及凭据留在本机。签名后的赤潮 APK 仅作为 Release 附件发布。
+
 ## 当前训练方向
 
 - 已核对本机 1.15 的 131 个单位配置、52 个原生枚举入口及项目的原生产线记录，并结合玩家攻略恢复同规则对照。 [全单位与对战打法](reports/vanilla-1.15-units-and-tactics.md)
@@ -134,4 +141,4 @@ uv run --python 3.12 --offline python arena.py verify-replay --run round-03-scre
 - `arena.py` 提供 `check`、`match`、`train`、`status`、`stop`、`resume` 和 `verify-replay`。暂停会让在跑对局结束，续跑会按原计划跳过有效场次并补跑错误。第三轮复现用 `train --config training-screened.json --run round-03-repeat --workers 4 --hours 8`。
 - 第五轮用 `audit_land_openings.py` 复盘历史常规回放，用 `opening_benchmark.py` 运行开发和正式配对。配置、构建指纹与轮次目录见第五轮汇总。
 - 策略改在 `overlay/core/src/main/java/com/corrodinggames/rts/game/ai/custom/training/TrainingStrategy.java`。无头开局、胜负和回放采样在 `overlay/desktop/src/main/kotlin/io/github/rwx/headless/TrainingMain.kt`。引擎改完后用 `./bootstrap.ps1` 重建。上游固定在 `a3e585da8bc2e11258d2395dbf4806dcfda57df1`，使用项目 JDK 25 和 `:desktop:headlessDist`。 [构建和命令](README.md)
-- 验证完新版本后，用 `uv run --python 3.12 --offline python backup.py --tag <新标签>` 备份已提交的 Git 树。核对远端标签、文件树和策略配置。备份内容是源码、版本锁、训练配置和汇总报告。原始回放、日志、凭据、游戏文件和本机依赖保留在本机。
+- 正式发布遵循上方「正式版本发布」。需要单独同步已提交的 Git 树时，用 `uv run --python 3.12 --offline python backup.py --tag <新标签>`，并核对远端标签、文件树和策略配置。

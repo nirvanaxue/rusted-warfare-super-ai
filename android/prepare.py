@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
 BASE = LOCAL / "ct15" / "rwx"
-VERSION = "ct17"
+VERSION = "ct18"
 DEST = LOCAL / VERSION
 UP = LOCAL / "upstream" / json.loads((ROOT / "environment.json").read_text())["rwx"]["folder"]
 SOURCE_SHA = "60e05a1fd3d8de493521cfeffaca1a7e66082335de994a68bc711f9930903287"

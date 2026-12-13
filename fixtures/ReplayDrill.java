@@ -101,7 +101,22 @@ final class ReplayDrill {
                     if (type==null) continue;
                     PointF build=type==AiUnits.extractorT1()?pools.stream()
                             .min(Comparator.comparingDouble(q->MechPlaybook.distance(q,dest))).orElse(dest):dest;
-                    c.command(units).setBuildTarget(build.x,build.y,type,1);break;
+                    var issue=c.command(units);
+                    issue.isQueued=row.length>8 && row[8].equals("1");
+                    issue.isInstantCommand=row.length>9 && row[9].equals("1");
+                    issue.setBuildTarget(build.x,build.y,type,1);break;
+                }
+                case "loadInto": {
+                    BaseUnit transport=target(own,id,true);
+                    if (transport==null) continue;
+                    var passengers=Arrays.stream(units).filter(u -> u!=transport).toArray(OrderableUnit[]::new);
+                    if (passengers.length==0) continue;
+                    c.command(passengers).setLoadIntoTarget(transport);break;
+                }
+                case "patrol": {
+                    var issue=c.command(units);
+                    issue.isQueued=row.length>8 && row[8].equals("1");
+                    issue.setPatrolTarget(dest.x,dest.y);break;
                 }
                 case "attack": {
                     BaseUnit enemy=target(c.visibleEnemies(),id,false);

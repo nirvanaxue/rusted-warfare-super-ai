@@ -99,7 +99,10 @@ final class CrimsonEconomy {
         List<OrderableUnit> hubs = own.stream().filter(u -> u.r() == AiUnits.commandCenter()).toList();
         if (plan != null) {
             plan.observe(c, own, seen, mines);
-            if (expand(c, workers, mines, seen, plan.front + plan.jetCount, plan.baseThreat())) return;
+            boolean runway=plan.maritime && income.size()>=2 && now<2900
+                    && !building(workers,AiUnits.airFactory()) && AiUnits.count(own,AiUnits.airFactory())==0
+                    && workers.stream().anyMatch(CrimsonEconomy::free);
+            if (!runway && expand(c, workers, mines, seen, plan.front + plan.jetCount, plan.baseThreat())) return;
             List<OrderableUnit> idle = workers.stream().filter(CrimsonEconomy::free)
                     .filter(w -> sites.stream().noneMatch(s -> s.worker == w.objectId)).toList();
             industry.update(c, own, seen, workers, idle, plants, income, hubs);
@@ -276,12 +279,18 @@ final class CrimsonEconomy {
             if (approach != null) paths.march(c, List.of(w), approach, false);
         }
 
-        if (now < nextDispatch || alarm && !mines.isEmpty()) return false;
-        nextDispatch = now + 50;
+        boolean cluster=plan!=null && plan.cluster;
+        if (now < nextDispatch || alarm && !mines.isEmpty() && !cluster) return false;
+        nextDispatch = now + (cluster ? 25 : 50);
         int claims = (int) sites.stream().filter(s -> s.worker >= 0).count();
         int limit = plan != null ? (now < 1450 ? 1 : army == 0 ? plan.rich ? 4 : 3 : 14)
                 : now < 1450 ? 1 : army == 0 ? (rich ? 4 : 2) : 10;
-        if (claims >= 3 || claims + mines.size() >= limit) return false;
+        if (plan!=null && !plan.islands && !plan.shortList && !alarm) {
+            limit=now<1500 ? (plan.nearby>=2 ? Math.min(3,plan.nearby) : 2) : now<3000 ? 4 : 14;
+        }
+        if (cluster) limit=plan.maritime ? sites.size() : Math.max(limit,plan.nearby);
+        if (plan!=null && plan.islands && mines.size()>=3 && now>6000) limit=sites.size();
+        if (claims >= (cluster ? 7 : 3) || claims + mines.size() >= limit) return false;
         Site best = null;
         OrderableUnit lead = null;
         double score = Double.MAX_VALUE;
@@ -290,15 +299,21 @@ final class CrimsonEconomy {
             for (Site s : sites) {
                 if (s.worker >= 0 || s.retry > now || s.occupied || plan != null && plan.contested(s.at)
                         || mines.stream().anyMatch(m -> distance(point(m), s.at) < 38f)
-                        || danger(seen, s.at, 145f) || !LandNavigation.reachesNear(c, w, s.at, 75f)) continue;
+                        || danger(seen, s.at, 145f) || !LandNavigation.reachesNear(c, w, s.at, 75f)
+                        && !(cluster && LandNavigation.reachesNear(c,w,s.at,20))) continue;
                 float d = distance(point(w), s.at);
                 float depth = distance(home, s.at);
+                if (plan!=null && !plan.islands && !plan.shortList && now<1450 && depth>925) continue;
                 boolean secured = paths.visible(c, s.at);
-                if (depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
+                boolean explorer=plan!=null && plan.islands && w.r()==AiUnits.combatEngineer();
+                if (alarm && depth>540 && !explorer) continue;
+                if (!explorer && depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
                 double cost = d + .26 * depth + (secured ? -160 : 0);
+                if (explorer && depth<580 && distance(home,point(w))<600) cost+=1500;
+                if (cluster && depth<590 && !explorer) cost-=360;
                 // Secure local production first, then break close expansion decisions by travel time.
                 if (plan != null && now < 9000 && mines.size() >= 2) cost += .45 * plan.opening.mineCost(s.at);
-                if (claims + mines.size() == 2 && !secured) cost -= Math.min(1000f, distance(s.at, center)) * .80;
+                if (!cluster && claims + mines.size() == 2 && !secured) cost -= Math.min(1000f, distance(s.at, center)) * .80;
                 if (plan != null && plan.recentlyLost(s.at)) cost -= secured ? 440 : 140;
                 if (cost < score) {
                     lead = w;
@@ -309,6 +324,7 @@ final class CrimsonEconomy {
         }
         if (best == null) return false;
         PointF target = MechPlaybook.reachableNear(c, lead, best.at, seen, 75f);
+        if (target==null && cluster) target=MechPlaybook.reachableNear(c,lead,best.at,seen,20f);
         if (target == null || !seen.isEmpty() && paths.sampledRoute(lead, target, now).stream()
                 .anyMatch(p -> danger(seen, p, 70))) {
             best.retry = now + 1100;

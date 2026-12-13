@@ -185,8 +185,20 @@ final class TideFlight {
         return p.mines.stream().map(MechPlaybook::point).min(Comparator.comparingDouble(q -> distance(q,p.center))).orElse(p.home);
     }
 
+    private PointF observedHub;
+    private int hubSeen;
     private void strike(AiContext c,List<OrderableUnit> wing,List<BaseUnit> seen,PointF station,List<PointF> known) {
         int tick=c.tick();
+        if (p.islands) {
+            if (observedHub!=null && (p.route.visible(c,observedHub) || tick-hubSeen>7800)) observedHub=null;
+            for (BaseUnit e:seen) {
+                if (e.r()==AiUnits.commandCenter()) {
+                    observedHub=point(e);
+                    hubSeen=tick;
+                    break;
+                }
+            }
+        }
         List<OrderableUnit> core=wing.stream().filter(u->u.r()!=light && u.currentHealth>.25*u.maxHealth).toList();
         OrderableUnit lead=(core.isEmpty()?wing:core).stream()
                 .max(Comparator.comparingDouble(u->distance(point(u),p.home)+(u.r()==p.jet?420:0))).orElse(wing.getFirst());
@@ -194,6 +206,11 @@ final class TideFlight {
         int close=(int)wing.stream().filter(u->gap(u,lead)<430 && u.r()!=light).count();
         if (close>=4 || core.size()>=8 && close>=3) commitUntil=tick+1120;
         boolean canDive=core.size()>=3 && tick<commitUntil;
+        boolean finish=observedHub!=null && canDive && core.size()>=12 && !p.baseThreat();
+        if (finish) {
+            raidGoal=observedHub;
+            raidUntil=tick+950;
+        }
         if (core.size()>=4 && !canDive && tick>regroupUntil+420 && !p.baseThreat()) {
             rally=point(core.stream().min(Comparator.comparingDouble(u->Math.abs(distance(point(u),head)-285))).orElse(lead));
             regroupUntil=tick+620;
@@ -216,6 +233,7 @@ final class TideFlight {
                     -(d*.59) - Math.min(300,(e.currentHealth+e.shield)*.12);
             if (canDive && building) score+=e.r()==AiUnits.commandCenter()?1380:aa?1020:factory(e)?950:330;
             if (canDive && raidGoal!=null && distance(point(e),raidGoal)<220) score+=530;
+            if (finish && e.r()==AiUnits.commandCenter()) score+=3800;
             if (canDive && !building && !aa && !worker(e)) score-=420;
             if (score>best) {best=score;choice=e;}
         }
@@ -223,7 +241,7 @@ final class TideFlight {
             focus=choice.objectId;
             targetMemo=point(choice);
             targetExpiry=tick+(choice.r().isBuildingUnit()?2200:245);
-            if (choice.r().isBuildingUnit() && (raidGoal==null || hitsAir(choice) || choice.r()==AiUnits.commandCenter())) {
+            if (!finish && choice.r().isBuildingUnit() && (raidGoal==null || hitsAir(choice) || choice.r()==AiUnits.commandCenter())) {
                 raidGoal=targetMemo;
                 raidUntil=tick+2450;
             }
@@ -248,6 +266,10 @@ final class TideFlight {
                 if (risk<closest) {closest=risk;threat=e;}
             }
             if (recovery.containsKey(u.objectId) && !(canDive && u.r()==p.jet)) {move(c,u,p.home,75);continue;}
+            if (finish && !lightPlane && distance(point(u),observedHub)>450) {
+                move(c,u,observedHub,85);
+                continue;
+            }
             if (forming && !lightPlane && distance(point(u),rally)>170 && closest>55) {
                 move(c,u,rally,70);
                 continue;
