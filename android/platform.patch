@@ -1,0 +1,636 @@
+diff --git a/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.java b/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.java
+--- a/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.java
++++ b/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.java
+@@ -17,6 +17,40 @@
+ /* JADX INFO: renamed from: com.corrodinggames.rts.gameFramework.ba */
+ /* JADX INFO: loaded from: game-lib.jar:com/corrodinggames/rts/gameFramework/ba.class */
+ public class ReplayEngine {
++    private File mobileOutput;
++    private File mobileDestination;
++
++    /** Publish a closed copy while the original remains appendable for Continue. */
++    public void checkpointLocalRecording() {
++        synchronized (this.M) {
++            if (!isRecording() || replayWriter == null || mobileOutput == null) return;
++            GameEngine g = GameEngine.getInstance();
++            final int tick = g.currentTick, millis = g.gameTimeMillis;
++            final int count = recordedCommandCount, resyncs = recordedResyncCount;
++            final File src = mobileOutput, dest = mobileDestination;
++            final File stage = new File(dest.getParentFile(), dest.getName() + ".tmp");
++            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
++            replayWriter.checkpoint(() -> {
++                try {
++                    gameOutputStream.flushAllBuffers();
++                    java.nio.file.Files.copy(src.toPath(), stage.toPath(),
++                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
++                    try (DataOutputStream stream = new DataOutputStream(new FileOutputStream(stage, true))) {
++                        ReplayWriter.writeTrailer(new GameOutputStream(stream), tick, millis, count, resyncs);
++                    }
++                    java.nio.file.Files.move(stage.toPath(), dest.toPath(),
++                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
++                } catch (Exception error) {
++                    GameEngine.log("Crimson replay checkpoint", error);
++                } finally {
++                    done.countDown();
++                }
++            });
++            try { done.await(2, java.util.concurrent.TimeUnit.SECONDS); }
++            catch (InterruptedException ex) { Thread.currentThread().interrupt(); }
++        }
++    }
++
+     public static boolean b = true;
+     public static boolean c = true;
+     public static boolean d = false;
+@@ -254,6 +288,7 @@
+     /* JADX WARN: Finally extract failed */
+     public void e() {
+         synchronized (this.M) {
++            boolean publish = false;
+             try {
+                 try {
+                     if (this.replayWriter != null) {
+@@ -263,6 +298,7 @@
+                         } catch (InterruptedException e2) {
+                             e2.printStackTrace();
+                         }
++                        publish = this.replayWriter.complete && mobileOutput != null;
+                         this.P = false;
+                         this.replayWriter = null;
+                         this.writerThread = null;
+@@ -274,6 +310,8 @@
+                         this.bufferedOutput.close();
+                         this.fileOutput.flush();
+                         this.fileOutput.close();
++                        if (publish) java.nio.file.Files.move(mobileOutput.toPath(), mobileDestination.toPath(),
++                                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                     }
+                     this.fileOutput = null;
+                     this.bufferedOutput = null;
+@@ -289,6 +327,8 @@
+                 this.isStopped = false;
+                 this.P = false;
+                 this.isReplaying = false;
++                mobileOutput = null;
++                mobileDestination = null;
+                 this.replayFilePath = null;
+                 this.i = 0;
+                 this.checksumCounter = 0;
+@@ -448,9 +488,6 @@
+             this.N = true;
+             a("Loading replay initial save");
+             gameEngine.gameSaver.readSaveFromStream(this.gameInputStream, false, false, false);
+-            if (gameEngine.currentTick == 0) {
+-                gameEngine.pathfindingEngine.a(com.corrodinggames.rts.game.units.UnitMovementType.WATER).a((OrderableUnit) null);
+-            }
+             com.corrodinggames.rts.game.ai.custom.micro.MicroRuntime.replayLoaded();
+             this.N = false;
+             this.gameInputStream.d("gamesave");
+@@ -504,7 +541,8 @@
+     }
+ 
+     private void aInternal(boolean z, boolean allowLocalRecording) {
+-        boolean localRequested = allowLocalRecording && requestLocalReplayRecording;
++        boolean localRequested = allowLocalRecording &&
++                (requestLocalReplayRecording || GameEngine.getInstance().networkEngine.singleplayerServer);
+         if (GameEngine.isPCOrIOSVersion) {
+             if (!GameEngine.isReplayRecordingEnabledOnPCOrIOS) {
+                 return;
+@@ -523,9 +561,9 @@
+         // Keep the arm armed while z is set (menu background / save / replay load) so it survives
+         // until the real match starts.
+         if (localRequested && !z && !this.N && !this.isReplaying && !this.P) {
+-            d("[local] " + gameEngine.getCurrentMapName()
+-                    + " [v" + gameEngine.getVersionString() + "] ("
+-                    + Utility.formatCurrentDate("d MMM yyyy HH.mm.ss") + ").replay");
++            String title = gameEngine.getCurrentMapName().replaceAll("[^a-zA-Z0-9_ -]+", "_");
++            if (title.length() > 48) title = title.substring(0,48);
++            d("CT_" + Utility.formatCurrentDate("yyyyMMdd_HHmmss_SSS") + "_" + title + ".replay");
+             if (isRecording()) requestLocalReplayRecording = false;
+         }
+     }
+@@ -582,6 +620,11 @@
+         this.replayFilePath = str;
+         try {
+             File fileA = a(str, true);
++            if (str.startsWith("CT_") && str.endsWith(".replay")) {
++                mobileDestination = fileA;
++                mobileOutput = new File(fileA.getParentFile(), fileA.getName() + ".part");
++                fileA = mobileOutput;
++            }
+             this.fileOutput = FileHelper.openOutputStream(fileA, false);
+             if (this.fileOutput == null) {
+                 b("Failed to create replay file at:" + fileA.getAbsolutePath());
+diff --git a/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayWriter.java b/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayWriter.java
+--- a/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayWriter.java
++++ b/core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayWriter.java
+@@ -31,6 +31,14 @@
+ 
+     /* JADX INFO: renamed from: h */
+     boolean stopped = false;
++    boolean complete;
++
++    /** Insert a barrier in the recorder's FIFO, after every issued command to date. */
++    synchronized void checkpoint(Runnable action) {
++        if (!running || stopped) return;
++        commandQueue.add(action);
++        notifyAll();
++    }
+ 
+     /* JADX INFO: renamed from: i */
+     public ConcurrentLinkedQueue commandQueue = new ConcurrentLinkedQueue();
+@@ -81,7 +89,7 @@
+ 
+     private synchronized void b() {
+         try {
+-            if (this.running) {
++            if (this.running && this.commandQueue.isEmpty()) {
+                 wait();
+             }
+         } catch (InterruptedException e) {
+@@ -91,9 +99,14 @@
+     @Override // java.lang.Runnable
+     public void run() {
+         GameEngine.setupUncaughtExceptionHandler();
+-        while (this.running) {
++        while (this.running || !this.commandQueue.isEmpty()) {
+             if (this.commandQueue.size() > 0) {
+-                ReplayCommand replayCommand = (ReplayCommand) this.commandQueue.remove();
++                Object item = this.commandQueue.remove();
++                if (item instanceof Runnable checkpoint) {
++                    checkpoint.run();
++                    continue;
++                }
++                ReplayCommand replayCommand = (ReplayCommand) item;
+                 try {
+                     if (replayCommand.command != null) {
+                         this.k.gameOutputStream.startBlock("rc");
+@@ -154,20 +167,8 @@
+             }
+         }
+         try {
+-            this.k.gameOutputStream.startBlock("wait");
+-            this.k.gameOutputStream.writeInt(this.stopFrame);
+-            this.k.gameOutputStream.endBlock("wait");
+-            this.k.gameOutputStream.startBlock("end");
+-            this.k.gameOutputStream.endBlock("end");
+-            this.k.gameOutputStream.startBlock("endReplayMetaData");
+-            this.k.gameOutputStream.writeByte(0);
+-            this.k.gameOutputStream.writeInt(this.stopFrame);
+-            this.k.gameOutputStream.writeInt(this.stopGameTime);
+-            this.k.gameOutputStream.writeInt(this.d);
+-            this.k.gameOutputStream.writeInt(this.e);
+-            this.k.gameOutputStream.writeStringUTF("{frames:" + this.stopFrame + ",time:" + this.stopGameTime + ",commandCount:" + this.d + ",resyncCount:" + this.e + "}");
+-            this.k.gameOutputStream.endBlock("endReplayMetaData");
+-            this.k.gameOutputStream.flushAllBuffers();
++            writeTrailer(this.k.gameOutputStream, stopFrame, stopGameTime, d, e);
++            complete = true;
+             ReplayEngine.a("Background writer stopping");
+             ReplayEngine.a("Remainding commands: " + this.commandQueue.size());
+             ReplayEngine.a("last command: " + this.lastCommandFrame);
+@@ -178,4 +179,22 @@
+             throw new RuntimeException(e2);
+         }
+     }
++
++    static void writeTrailer(com.corrodinggames.rts.gameFramework.network.GameOutputStream out,
++                             int frame, int millis, int count, int resyncs) throws IOException {
++            out.startBlock("wait");
++            out.writeInt(frame);
++            out.endBlock("wait");
++            out.startBlock("end");
++            out.endBlock("end");
++            out.startBlock("endReplayMetaData");
++            out.writeByte(0);
++            out.writeInt(frame);
++            out.writeInt(millis);
++            out.writeInt(count);
++            out.writeInt(resyncs);
++            out.writeStringUTF("{frames:" + frame + ",time:" + millis + ",commandCount:" + count + ",resyncCount:" + resyncs + "}");
++            out.endBlock("endReplayMetaData");
++            out.flushAllBuffers();
++    }
+ }
+diff --git a/core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java b/core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java
+--- a/core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java
++++ b/core/src/main/java/com/corrodinggames/rts/gameFramework/ui/GameUI.java
+@@ -4097,6 +4097,8 @@
+         clearCurrentAction();
+         GameEngine gameEngine = GameEngine.getInstance();
+         gameEngine.hasWonGame = true;
++        if (gameEngine.replayEngine.isRecording() && gameEngine.networkEngine.singleplayerServer)
++            gameEngine.replayEngine.e();
+         gameEngine.gameStatistics.c();
+         if (gameEngine.gameTimeMillis < 1500 && gameEngine.gameUI.editorOrBuilder != null) {
+             gameEngine.isContinuingAfterGameEnd = true;
+@@ -4110,6 +4112,8 @@
+         clearCurrentAction();
+         GameEngine gameEngine = GameEngine.getInstance();
+         gameEngine.hasLostGame = true;
++        if (gameEngine.replayEngine.isRecording() && gameEngine.networkEngine.singleplayerServer)
++            gameEngine.replayEngine.e();
+         gameEngine.gameStatistics.c();
+         this.endGameScreen.update(0.0f);
+         this.endGameScreen.loadStats();
+diff --git a/core/src/main/kotlin/io/github/rwx/app/ActionRouter.kt b/core/src/main/kotlin/io/github/rwx/app/ActionRouter.kt
+--- a/core/src/main/kotlin/io/github/rwx/app/ActionRouter.kt
++++ b/core/src/main/kotlin/io/github/rwx/app/ActionRouter.kt
+@@ -63,6 +63,11 @@
+             is MainMenuOutcome.Navigate -> {
+                 if (action == MainMenuAction.Continue && outcome.screen == AppScreen.InGame) {
+                     resumeRwGame()
++                } else if (action == MainMenuAction.CrimsonDuel) {
++                    val enter: () -> Unit = {
++                        if (battleRoomController.prepareCrimsonDuel()) navigator.navigateTo(AppScreen.BattleRoom)
++                    }
++                    if (canResume()) showStartNewGameDialog(enter) else enter()
+                 } else if (action == MainMenuAction.Sandbox) {
+                     if (canResume()) {
+                         showStartNewGameDialog {
+diff --git a/core/src/main/kotlin/io/github/rwx/app/BattleRoomController.kt b/core/src/main/kotlin/io/github/rwx/app/BattleRoomController.kt
+--- a/core/src/main/kotlin/io/github/rwx/app/BattleRoomController.kt
++++ b/core/src/main/kotlin/io/github/rwx/app/BattleRoomController.kt
+@@ -119,6 +119,35 @@
+         showUnavailableDialog("Unable to prepare battle room")
+     }
+ 
++    fun prepareCrimsonDuel(): Boolean {
++        val mode = LevelSelectMode.Skirmish
++        val map = levelSelectViewModelFactory.create(mode).items()
++            .firstOrNull { it.fileName.contains("Fire Bridge", ignoreCase = true) }
++        if (map == null) {
++            showUnavailableDialog("未找到 Fire Bridge 地图")
++            return false
++        }
++        beginRoom()
++        selectedMode = mode
++        selectedMap = map
++        returnScreen = AppScreen.MainMenu
++        val rules = GameRoomSettings().apply {
++            aiDifficulty = com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.CODE
++            startingCredits = 0
++            startingUnits = 1
++            fogMode = 2
++            revealedMap = false
++            incomeMultiplier = 2.5f
++        }
++        if (prepareLocalSinglePlayerRoom(BattleRoomLaunchConfig(
++                sandbox = false, aiPlayerCount = 1,
++                room = BattleRoomCoreConfig(mapPath = map.mapAssetPath, options = rules)
++        ))) return true
++        roomOpen = false
++        showUnavailableDialog("赤潮战役室准备失败")
++        return false
++    }
++
+     fun prepareSandboxGame(): Boolean {
+         val map = selectSandboxMap() ?: selectDefaultMap()
+         if (map == null) {
+diff --git a/core/src/main/kotlin/io/github/rwx/app/SessionActions.kt b/core/src/main/kotlin/io/github/rwx/app/SessionActions.kt
+--- a/core/src/main/kotlin/io/github/rwx/app/SessionActions.kt
++++ b/core/src/main/kotlin/io/github/rwx/app/SessionActions.kt
+@@ -22,6 +22,7 @@
+     private val onQuit: () -> Unit,
+ ) {
+     fun exitRwGameToMainMenu() {
++        gameSession.checkpointDuel()
+         warmupController.clear()
+         pendingStartController.clear()
+         navigateTo(AppScreen.MainMenu)
+diff --git a/core/src/main/kotlin/io/github/rwx/session/GameSession.kt b/core/src/main/kotlin/io/github/rwx/session/GameSession.kt
+--- a/core/src/main/kotlin/io/github/rwx/session/GameSession.kt
++++ b/core/src/main/kotlin/io/github/rwx/session/GameSession.kt
+@@ -1372,6 +1372,12 @@
+         }
+     }
+ 
++    fun checkpointDuel() {
++        synchronized(gameLock) {
++            gameEngine?.replayEngine?.checkpointLocalRecording()
++        }
++    }
++
+     open fun discardRunningGame() {
+         stopLinkedRoom?.invoke()
+         releaseLinkedRoom()
+@@ -1398,6 +1404,7 @@
+         clearInputState()
+         synchronized(gameLock) {
+             gameEngine?.let { engine ->
++                if (engine.replayEngine?.isRecording == true) engine.replayEngine.e()
+                 runCatching { engine.networkEngine?.disconnectNetworking("exited") }
+                 engine.hasLoadedLevel = false
+                 engine.isMenuBackgroundMap = false
+diff --git a/core/src/main/kotlin/io/github/rwx/ui/MainMenuNavigation.kt b/core/src/main/kotlin/io/github/rwx/ui/MainMenuNavigation.kt
+--- a/core/src/main/kotlin/io/github/rwx/ui/MainMenuNavigation.kt
++++ b/core/src/main/kotlin/io/github/rwx/ui/MainMenuNavigation.kt
+@@ -29,7 +29,7 @@
+         MainMenuAction.Continue -> MainMenuOutcome.Navigate(AppScreen.InGame)
+         MainMenuAction.SinglePlayer -> MainMenuOutcome.NavigateToLevelSelect()
+         MainMenuAction.WatchReplay -> MainMenuOutcome.Navigate(AppScreen.ReplaySelect)
+-        MainMenuAction.Sandbox -> MainMenuOutcome.Navigate(AppScreen.BattleRoom)
++        MainMenuAction.CrimsonDuel, MainMenuAction.Sandbox -> MainMenuOutcome.Navigate(AppScreen.BattleRoom)
+         MainMenuAction.Multiplayer,
+         MainMenuAction.P2PMultiplayer -> MainMenuOutcome.Navigate(AppScreen.Multiplayer)
+ 
+diff --git a/core/src/main/kotlin/io/github/rwx/ui/model/MainMenuViewModel.kt b/core/src/main/kotlin/io/github/rwx/ui/model/MainMenuViewModel.kt
+--- a/core/src/main/kotlin/io/github/rwx/ui/model/MainMenuViewModel.kt
++++ b/core/src/main/kotlin/io/github/rwx/ui/model/MainMenuViewModel.kt
+@@ -8,8 +8,9 @@
+  */
+ enum class MainMenuAction(val text: () -> String) {
+     Continue({ I18n.mainmenu.`continue`() }),
++    CrimsonDuel({ "赤潮挑战 · 1v1" }),
+     SinglePlayer({ I18n.mainmenu.singlePlayer() }),
+-    WatchReplay({ I18n.mainmenu.watchReplay() }),
++    WatchReplay({ "回放与分享" }),
+     Sandbox({ I18n.singleplayer.sandbox() }),
+     Multiplayer({ I18n.mainmenu.multiplayer() }),
+     P2PMultiplayer({ I18n.mainmenu.p2pMultiplayer() }),
+@@ -42,6 +43,7 @@
+     /** Builds the primary launcher items shown inside the scrollable menu. */
+     fun primaryItems(conditions: MainMenuConditions): List<MainMenuItem> = buildList {
+         if (conditions.canResume) add(MainMenuAction.Continue)
++        add(MainMenuAction.CrimsonDuel)
+         add(MainMenuAction.SinglePlayer)
+         add(MainMenuAction.WatchReplay)
+         add(MainMenuAction.Sandbox)
+@@ -71,6 +73,7 @@
+     private val MainMenuAction.badge: String
+         get() = when (this) {
+             MainMenuAction.Continue -> "GO"
++            MainMenuAction.CrimsonDuel -> "1V1"
+             MainMenuAction.SinglePlayer -> "SP"
+             MainMenuAction.WatchReplay -> "REP"
+             MainMenuAction.Sandbox -> "SAN"
+diff --git a/android/src/main/AndroidManifest.xml b/android/src/main/AndroidManifest.xml
+--- a/android/src/main/AndroidManifest.xml
++++ b/android/src/main/AndroidManifest.xml
+@@ -17,13 +17,18 @@
+             android:allowBackup="false"
+             android:hardwareAccelerated="true"
+             android:icon="@mipmap/ic_launcher"
+-            android:label="RWX"
++            android:label="铁锈战争 · 赤潮"
+             android:largeHeap="true"
+             android:roundIcon="@mipmap/ic_launcher_round"
+             android:supportsRtl="true"
+             android:theme="@android:style/Theme.Material.NoActionBar"
+             android:usesCleartextTraffic="true">
+         <uses-library android:name="org.apache.http.legacy" android:required="false"/>
++        <provider android:name="androidx.core.content.FileProvider"
++                android:authorities="${applicationId}.replay"
++                android:exported="false" android:grantUriPermissions="true">
++            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/replay_paths"/>
++        </provider>
+         <service
+                 android:name="io.github.rwx.MapSimulationService"
+                 android:exported="false"
+diff --git a/android/src/main/kotlin/io/github/rwx/MainActivity.kt b/android/src/main/kotlin/io/github/rwx/MainActivity.kt
+--- a/android/src/main/kotlin/io/github/rwx/MainActivity.kt
++++ b/android/src/main/kotlin/io/github/rwx/MainActivity.kt
+@@ -42,9 +42,15 @@
+     private var pendingStoragePickerResult: ((ExternalStorageSelection?) -> Unit)? = null
+     private var pendingFilePickerResult: ((PlatformFileSelection?) -> Unit)? = null
+     private var applicationExitRequested: Boolean = false
++    private val replayExport = ReplayExport(this)
++    override fun onSaveInstanceState(outState: Bundle) {
++        outState.putString("crimson.pending", replayExport.pending)
++        super.onSaveInstanceState(outState)
++    }
+ 
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
++        replayExport.pending = savedInstanceState?.getString("crimson.pending")
+         val bridge = get<PlatformBridge>()
+         bridge.filePickerHost = this
+         val selectedGameSession = get<GameSession>()
+@@ -61,6 +67,7 @@
+         composeOverlay = AndroidComposeOverlay(
+             initialState = AppUiState(composeEnabled = true, loading = LoadingUiState()),
+             hostFactory = { onDispose -> createAndroidComposeHost(composeView, onDispose) },
++            exportReplay = replayExport::send,
+         )
+         gameSession.attach(this, root, composeView)
+         this.composeView = composeView
+diff --git a/android/src/main/kotlin/io/github/rwx/ReplayExport.kt b/android/src/main/kotlin/io/github/rwx/ReplayExport.kt
+new file mode 100644
+--- /dev/null
++++ b/android/src/main/kotlin/io/github/rwx/ReplayExport.kt
+@@ -0,0 +1,82 @@
++package io.github.rwx
++
++import android.content.ClipData
++import android.content.Intent
++import android.widget.Toast
++import androidx.activity.ComponentActivity
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.core.content.FileProvider
++import androidx.lifecycle.lifecycleScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++import java.io.File
++import java.io.RandomAccessFile
++
++/** Export just the selected, completed native replay. No storage permission or background upload. */
++internal class ReplayExport(private val host: ComponentActivity) {
++    var pending: String? = null
++
++    private fun notice(message: String) = Toast.makeText(host, message, Toast.LENGTH_LONG).show()
++
++    private fun recording(name: String): File {
++        val root = File(requireNotNull(host.getExternalFilesDir(null)), "replays").canonicalFile
++        val file = File(root, name).canonicalFile
++        require(name == file.name && name.endsWith(".replay", true) && file.parentFile == root && file.isFile)
++        RandomAccessFile(file, "r").use { stream ->
++            require(stream.readUTF() == "rustedWarfareReplay")
++            val tail = ByteArray(minOf(4096L, stream.length()).toInt())
++            stream.seek(stream.length() - tail.size)
++            stream.readFully(tail)
++            val marker = "endReplayMetaData"
++            val last = String(tail, Charsets.ISO_8859_1).lastIndexOf(marker)
++            require(last >= 9 && last + marker.length + 4 <= tail.size)
++            val offset = stream.length() - tail.size + last + marker.length
++            stream.seek(offset)
++            require(offset + 4 + stream.readInt() == stream.length())
++        }
++        return file
++    }
++
++    private val destination = host.registerForActivityResult(
++        ActivityResultContracts.CreateDocument("application/octet-stream")
++    ) { uri ->
++        val name = pending
++        pending = null
++        if (uri != null && name != null) host.lifecycleScope.launch {
++            val result = runCatching {
++                withContext(Dispatchers.IO) {
++                    val source = recording(name)
++                    requireNotNull(host.contentResolver.openOutputStream(uri, "w")).use { sink ->
++                        source.inputStream().use { input -> check(input.copyTo(sink) == source.length()) }
++                    }
++                }
++            }
++            notice(if (result.isSuccess) "回放已保存" else "保存失败，请选择其他位置")
++        }
++    }
++
++    fun send(name: String, share: Boolean) {
++        val file = runCatching { recording(name) }.getOrNull()
++        if (file == null) {
++            notice("回放未写完或文件已损坏，请先结束对局")
++            return
++        }
++        runCatching {
++            if (share) {
++                val uri = FileProvider.getUriForFile(host, host.packageName + ".replay", file)
++                val send = Intent(Intent.ACTION_SEND).apply {
++                    type = "application/octet-stream"
++                    putExtra(Intent.EXTRA_STREAM, uri)
++                    putExtra(Intent.EXTRA_TITLE, name)
++                    clipData = ClipData.newRawUri(name, uri)
++                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
++                }
++                host.startActivity(Intent.createChooser(send, "分享回放"))
++            } else {
++                pending = name
++                destination.launch(name)
++            }
++        }.onFailure { pending = null; notice("无法打开系统分享或文件选择器，请尝试另一种导出方式") }
++    }
++}
+diff --git a/android/src/main/res/xml/replay_paths.xml b/android/src/main/res/xml/replay_paths.xml
+new file mode 100644
+--- /dev/null
++++ b/android/src/main/res/xml/replay_paths.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<paths xmlns:android="http://schemas.android.com/apk/res/android">
++    <external-files-path name="replays" path="replays/"/>
++</paths>
+diff --git a/ui/src/androidMain/kotlin/io/github/rwx/ui/AndroidComposeOverlay.kt b/ui/src/androidMain/kotlin/io/github/rwx/ui/AndroidComposeOverlay.kt
+--- a/ui/src/androidMain/kotlin/io/github/rwx/ui/AndroidComposeOverlay.kt
++++ b/ui/src/androidMain/kotlin/io/github/rwx/ui/AndroidComposeOverlay.kt
+@@ -69,6 +69,7 @@
+     initialState: AppUiState,
+     hostFactory: (onDispose: () -> Unit) -> PlatformComposeHost,
+     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
++    private val exportReplay: ((String, Boolean) -> Unit)? = null,
+ ) : PlatformComposeHost {
+     private val mainHandler = Handler(Looper.getMainLooper())
+ 
+@@ -86,6 +87,7 @@
+             AndroidOverlayContent(
+                 state = snapshot,
+                 onMenuAction = { session?.dispatchMenuAction(it) },
++                exportReplay = exportReplay,
+                 onSettingsAction = { session?.dispatchSettingsAction(it) },
+                 onBack = { session?.dispatchUiBack() },
+                 onLevelSelectAction = { revision, action -> session?.dispatchLevelSelectAction(revision, action) },
+@@ -188,6 +190,7 @@
+     onModsAction: (Long, ModsAction) -> Unit = { _, _ -> },
+     onResourceBrowserAction: (Long, ResourceBrowserAction) -> Unit = { _, _ -> },
+     onReplaySelectAction: (Long, ReplaySelectAction) -> Unit = { _, _ -> },
++    exportReplay: ((String, Boolean) -> Unit)? = null,
+     onModWindowAction: (Long, ModWindowAction) -> Unit = { _, _ -> },
+ ) {
+     val screenStateHolder = rememberSaveableStateHolder()
+@@ -251,7 +254,7 @@
+                                 ResourceBrowserScreen(browser, onAction = { if (state.canInteractWithScreen) onResourceBrowserAction(browser.revision, it) }, enableAnimations = state.enableAnimations)
+                             }
+                             AppScreen.ReplaySelect -> state.replaySelect?.let { replays ->
+-                                ReplaySelectScreen(replays, onAction = { if (state.canInteractWithScreen) onReplaySelectAction(replays.revision, it) }, enableAnimations = state.enableAnimations)
++                                ReplaySelectScreen(replays, onExport = exportReplay, onAction = { if (state.canInteractWithScreen) onReplaySelectAction(replays.revision, it) }, enableAnimations = state.enableAnimations)
+                             }
+                             AppScreen.ModWindow -> state.modWindow?.let { window ->
+                                 ModWindowScreen(window, onAction = { if (state.canInteractWithScreen) onModWindowAction(window.revision, it) })
+diff --git a/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/MainMenuScreen.kt b/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/MainMenuScreen.kt
+--- a/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/MainMenuScreen.kt
++++ b/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/MainMenuScreen.kt
+@@ -441,7 +441,7 @@
+ private val MainMenuAction.menuIcon: Icon
+     get() = when (this) {
+         MainMenuAction.Continue -> Icon.Continue
+-        MainMenuAction.SinglePlayer -> Icon.Map
++        MainMenuAction.CrimsonDuel, MainMenuAction.SinglePlayer -> Icon.Map
+         MainMenuAction.WatchReplay -> Icon.Replay
+         MainMenuAction.Sandbox -> Icon.Sandbox
+         MainMenuAction.Multiplayer,
+diff --git a/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/ReplaySelectScreen.kt b/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/ReplaySelectScreen.kt
+--- a/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/ReplaySelectScreen.kt
++++ b/ui/src/commonMain/kotlin/io/github/rwx/ui/screen/ReplaySelectScreen.kt
+@@ -37,6 +37,7 @@
+ fun ReplaySelectScreen(
+     state: ReplaySelectUiState,
+     onAction: (ReplaySelectAction) -> Unit,
++    onExport: ((String, Boolean) -> Unit)? = null,
+     enableAnimations: Boolean = true,
+ ) {
+     var filter by rememberSaveable { mutableStateOf("") }
+@@ -88,7 +89,7 @@
+                     ) {
+                         itemsIndexed(visible, key = { index, _ -> replayKeys[index] }) { _, indexed ->
+                             Box(Modifier.then(if (enableAnimations) Modifier.animateItem() else Modifier).then(Modifier.itemAppear(enableAnimations))) {
+-                                ReplayCard(indexed.index, indexed.value, enableAnimations) { onAction(ReplaySelectAction.SelectReplay(indexed.value)) }
++                                ReplayCard(indexed.index, indexed.value, enableAnimations, onExport) { onAction(ReplaySelectAction.SelectReplay(indexed.value)) }
+                             }
+                         }
+                     }
+@@ -99,7 +100,8 @@
+ }
+ 
+ @Composable
+-private fun ReplayCard(index: Int, replay: ReplayEntry, enableAnimations: Boolean = true, onClick: () -> Unit) {
++private fun ReplayCard(index: Int, replay: ReplayEntry, enableAnimations: Boolean,
++                       onExport: ((String, Boolean) -> Unit)?, onClick: () -> Unit) {
+     val palette = LocalColorScheme.current.palette
+     Column(
+         Modifier.fillMaxWidth().heightIn(min = 68.dp)
+@@ -116,5 +118,12 @@
+             Text(replay.modifiedAt, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+             Text(replay.sizeLabel, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+         }
++        if (onExport != null) {
++            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
++                Button(onClick = onClick, modifier = Modifier.testTag("play-replay:$index")) { Text("播放") }
++                OutlinedButton(onClick = { onExport(replay.fileName, true) }, modifier = Modifier.testTag("share-replay:$index")) { Text("分享") }
++                OutlinedButton(onClick = { onExport(replay.fileName, false) }, modifier = Modifier.testTag("save-replay:$index")) { Text("另存为") }
++            }
++        }
+     }
+ }
+diff --git a/android/build.gradle.kts b/android/build.gradle.kts
+--- a/android/build.gradle.kts
++++ b/android/build.gradle.kts
+@@ -61,15 +61,15 @@
+     testOptions.unitTests.isIncludeAndroidResources = true
+ 
+     defaultConfig {
+-        applicationId = project.group.toString()
++        applicationId = "io.github.rwx.crimson"
+         minSdk = 28
+         //noinspection EditedTargetSdkVersion
+         targetSdk = 37
+-        versionCode = releaseVersionCode
+-        versionName = project.version.toString()
++        versionCode = 10501
++        versionName = "1.15-CT-0.1.5"
+         ndk {
+             //noinspection ChromeOsAbiSupport
+-            abiFilters += listOf("arm64-v8a")
++            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+         }
+     }
+ 
+@@ -86,8 +86,8 @@
+ 
+     buildTypes {
+         getByName("release") {
+-            isMinifyEnabled = true
+-            isShrinkResources = true
++            isMinifyEnabled = false
++            isShrinkResources = false
+             proguardFiles(
+                 getDefaultProguardFile("proguard-android-optimize.txt"),
+                 "proguard-rules.pro",

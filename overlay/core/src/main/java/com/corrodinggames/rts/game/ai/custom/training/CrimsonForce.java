@@ -50,12 +50,19 @@ final class CrimsonForce {
     private final List<PointF> airSearch = new ArrayList<>();
     private boolean launched;
 
-    CrimsonForce(PointF home, PointF center, List<PointF> pools, List<PointF> landmarks) {
+    private final TidePlan plan;
+    private final TideFlight flight;
+    private final TideColumn column;
+
+    CrimsonForce(PointF home, PointF center, List<PointF> pools, List<PointF> landmarks, TidePlan plan) {
+        this.plan = plan;
         this.home = home;
         this.center = center;
         this.pools = pools;
         // A scouting hypothesis from the map bounds, never a read of the other spawn.
         farSide = new PointF(2 * center.x - home.x, 2 * center.y - home.y);
+        flight = plan == null ? null : new TideFlight(plan, airSearch, visited, farSide);
+        column = plan == null ? null : new TideColumn(plan, routes);
         search = new ArrayList<>(landmarks);
         search.add(farSide);
         search.add(new PointF(home.x, farSide.y));
@@ -100,7 +107,8 @@ final class CrimsonForce {
         OrderableUnit lead = ground.stream().max(Comparator.comparingDouble(u ->
                 distance(point(u), home) + (u.r() == laser || u.r() == AiUnits.mechMinigun() ? 300 : 0))).orElse(null);
         List<BaseUnit> incursions = seen.stream().filter(e -> e instanceof OrderableUnit u && u.canAttackSurfaceUnits()
-                && u.canAttack() && distance(point(e), home) < 470).toList();
+                && u.canAttack() && distance(point(e), home) < 470 && (plan==null || !TidePlan.airborne(e)
+                || ground.stream().anyMatch(g->g.canAttackFlyingUnits()))).toList();
         PointF station = lead == null ? home : point(lead);
         if (lead != null) {
             PointF push = objective(c, lead);
@@ -112,11 +120,23 @@ final class CrimsonForce {
                 nextScout = tick + 600;
                 chooseScout(c, ground, guards, push);
             }
+            if (column!=null) column.organize(c,ground,seen,guards,push,lead);
             for (OrderableUnit u : ground) {
                 PointF dest = guards.contains(u) ? point(incursions.getFirst())
                         : u.objectId == scoutId && scoutGoal != null && ground.size() >= 4 ? scoutGoal : push;
+                if (column!=null && !guards.contains(u)) {
+                    if (column.recover(c,u,seen)) continue;
+                    dest=column.destination(c,u,dest);
+                }
                 engage(c, u, seen, dest);
             }
+        }
+        if (flight != null) {
+            if (army.stream().anyMatch(u->u.getMovementType()==UnitMovementType.WATER)) {
+                navy(c,army,seen);
+            }
+            flight.control(c,army,seen,station,known.values().stream().map(Contact::at).toList());
+            return;
         }
         sortie(c, army, seen);
         for (OrderableUnit u : army) {
@@ -131,6 +151,42 @@ final class CrimsonForce {
                 if (u.getMovementType() == UnitMovementType.AIR) fly(c, u, rally);
                 else move(c, u, rally, false);
             }
+        }
+    }
+
+    private int nextSea;
+    private PointF coast;
+    private void navy(AiContext c, List<OrderableUnit> army, List<BaseUnit> seen) {
+        for (OrderableUnit u:army) {
+            if (u.getMovementType()!=UnitMovementType.WATER) continue;
+            PointF here=point(u);
+            BaseUnit enemy=seen.stream().filter(e->u.canAttackUnitType(e) && (u.isWithinEngagementRange(e)
+                    || LandNavigation.reachesNear(c,u,point(e),u.getEngagementRange(e)*.85f)))
+                    .min(Comparator.comparingDouble(e->distance(here,point(e))-(u.isWithinEngagementRange(e)?1000:0)
+                            -(e.r()==AiUnits.seaFactory()?300:0) - (e.canAttack()?140:0))).orElse(null);
+            if (enemy!=null) {
+                attack(c,u,enemy);
+                continue;
+            }
+            if (c.tick()>=nextSea || coast==null || !c.canReach(u,coast.x,coast.y)) {
+                nextSea=c.tick()+700;
+                List<PointF> locations=new ArrayList<>();
+                for (Contact e:known.values()) locations.add(e.at);
+                locations.addAll(pools);
+                locations.addAll(search);
+                PointF next=null;
+                double best=Double.POSITIVE_INFINITY;
+                for (PointF candidate:locations) {
+                    PointF near=MechPlaybook.reachableNear(c,u,candidate,List.of(),175);
+                    if (near==null) continue;
+                    double score=distance(here,near)-.62*distance(home,near)
+                            +(routes.visible(c,candidate)?1150:0) + .23*visited.getOrDefault(candidate,-1200)
+                            -(known.values().stream().anyMatch(e -> e.at==candidate)?2400:0);
+                    if (score<best) { best=score;next=near; }
+                }
+                coast=next;
+            }
+            if (coast!=null) routes.march(c,List.of(u),coast,true);
         }
     }
 
@@ -272,6 +328,7 @@ final class CrimsonForce {
                     + (e.objectId == targetId ? 110 : 0) + (e.r() == AiUnits.builder() ? 190 : 0)
                     + (e.r() == AiUnits.mechMinigun() || e.r() == laser ? 260 : 0)
                     + (u.attackTarget == e ? 65 : 0) - .65 * gap - Math.min(290, (e.currentHealth + e.shield) * .15);
+            if (column!=null) score+=column.priority(u,e,inRange);
             if (score > best) {
                 best = score;
                 selected = e;

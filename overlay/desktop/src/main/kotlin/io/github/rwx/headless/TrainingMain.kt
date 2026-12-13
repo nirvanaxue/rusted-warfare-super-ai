@@ -76,7 +76,8 @@ object TrainingMain {
         val income = System.getProperty("rwai.roomIncome", "1").toFloat()
         require(income in 0.1f..100f) { "Invalid room income multiplier" }
         val roleFixture = args.getOrNull(6)
-        require(seed in 1..1_000_000_000 && seconds in 1..7_200)
+        // Some local Android lobbies initialize the recorded deterministic seed to zero.
+        require(seed in 0..1_000_000_000 && seconds in 1..7_200)
         require(peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
         System.setProperty("rwai.policy.0", left)
@@ -118,8 +119,16 @@ object TrainingMain {
             "Map, fog, or seed did not initialize as requested"
         }
         check(teams.all { it.getTeamUnitCountInt() > 0 }) { "Both sides need starting units on this map" }
-        check(teams.all { it.spectatorEnergyFactor == 1f } && network.roomSettings.incomeMultiplier == income) {
-            "Both teams must use the requested room income"
+        val rates = teams.map { it.spectatorEnergyFactor }
+        val expectedRates = listOf(left, right).map { policy ->
+            when (policy) {
+                "crimson-ii-plus", "crimson-ref-plus" -> 1.5f
+                "native-max" -> 3.7f
+                else -> 1f
+            }
+        }
+        check(rates == expectedRates && network.roomSettings.incomeMultiplier == income) {
+            "Unexpected team income factors $rates or room income"
         }
         if (roleFixture != null) RoleFixture.prepare(roleFixture, engine, teams[0], teams[1])
         // The caller-driven upstream headless backend advertises itself as a
@@ -134,6 +143,7 @@ object TrainingMain {
         val replayFile = engine.replayEngine.a(replayName, false)
         val startUnits = teams.map { it.getTeamUnitCountInt() }
         val startCredits = teams.map { it.credits }
+        var openingCredits = emptyList<Double>()
         val startingVisibleEnemies = teams.map { AiContext(it).visibleEnemies().size }
         val peaks = startUnits.toMutableList()
         var teamAtMinuteEight: List<Int>? = null
@@ -142,6 +152,7 @@ object TrainingMain {
         while (engine.currentTick < deadline && teams.none { defeated(it) || it.isTeamVictory }) {
             val previous = engine.currentTick
             session.step()
+            if (engine.currentTick == 20) openingCredits = teams.map { it.credits }
             idle = if (engine.currentTick == previous) idle + 1 else 0
             check(idle < 3_600) { "Simulation stopped advancing at tick ${engine.currentTick}" }
             if (engine.currentTick % 120 == 0) {
@@ -182,6 +193,10 @@ object TrainingMain {
             put("end_units", intArray(endingUnits))
             teamAtMinuteEight?.let { put("minute_eight_units", intArray(it)) }
             put("start_credits", moneyArray(startCredits))
+            if (rates.any { it != 1f } || left.startsWith("crimson-ii") || right.startsWith("crimson-ii")) {
+                put("team_income_factors", moneyArray(rates.map { it.toDouble() }))
+                put("tick20_credits", moneyArray(openingCredits))
+            }
             put("starting_visible_enemies", intArray(startingVisibleEnemies))
             put("end_credits", moneyArray(endingCredits))
             put("fog", "line-of-sight")

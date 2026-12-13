@@ -25,7 +25,27 @@ import java.util.SplittableRandom;
 /** All enemy contacts originate from the acting team's line of sight. */
 public final class TrainingStrategy implements AiStrategy {
     public static final int CODE = 90;
+    public static final int TIDE = 91;
+    public static final int TIDE_PLUS = 92;
     private static final String ID = "rwai.training.v1";
+    private final String stableId;
+    private final boolean next;
+
+    public TrainingStrategy() { this(ID, false); }
+
+    private TrainingStrategy(String id, boolean next) {
+        this.stableId = id;
+        this.next = next;
+    }
+
+    /** Persist the difficulty in saves and replays. Only this AI's regular income is scaled. */
+    public static AiDefinition duelDefinition(boolean plus) {
+        String id = plus ? "rwai.crimson2.plus" : "rwai.crimson2.equal";
+        String rate = plus ? "1.5x" : "1x";
+        return AiDefinition.custom(plus ? TIDE_PLUS : TIDE, id, "Crimson II (" + rate + ")",
+                "赤潮 II（收入 " + rate + "）", () -> new TrainingStrategy(id, true))
+                .withIncomeMultiplier(plus ? 1.5f : 1f);
+    }
     private static final String DEFAULT = "adaptive:3:5:650:900";
     private static final float POOL_RADIUS = 36f;
     private static final float EXPLORED_RADIUS = 200f;
@@ -270,19 +290,26 @@ public final class TrainingStrategy implements AiStrategy {
 
     public static int policyCode(String policy) {
         if (policy.equals("impossible")) return 13;
+        if (policy.equals("crimson-ii")) return TIDE;
+        if (policy.equals("crimson-ii-plus") || policy.equals("crimson-ref-plus")) return TIDE_PLUS;
+        if (policy.equals("rwx-high")) return 4;
+        if (policy.equals("rwx-s")) return 7;
+        if (policy.equals("native-max")) return 3;
         Profile.parse(policy);
         return CODE;
     }
 
     @Override
     public String id() {
-        return ID;
+        return stableId;
     }
 
     @Override
     public void onStart(AiContext context, boolean restored) {
         int team = context.team().teamId;
-        profile = Profile.parse(System.getProperty("rwai.policy." + team, System.getProperty("rwai.defaultPolicy", DEFAULT)));
+        String requested = System.getProperty("rwai.policy." + team, System.getProperty("rwai.defaultPolicy", DEFAULT));
+        boolean upgraded = next && !requested.equals("crimson-ref-plus");
+        profile = Profile.parse(next ? "crimson:6:5:500:900" : requested);
         if (profile.mode == Mode.LAND_MECH_ROOM) {
             float income = GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier;
             Mode selected = income == 2.5f ? Mode.LAND_PLAYER_MECH_ADVANCE : Mode.LAND_GUARDED;
@@ -336,7 +363,11 @@ public final class TrainingStrategy implements AiStrategy {
             }
             islandOpening = homeLandGroup > 0 && pools.size() >= 2 && connectedPools * 2 <= pools.size()
                     && connected * 3 < inland * 2;
-            if (islandOpening && (improvesLandEconomy() || improvesLandSiege())) {
+            // Sparse islands can supply many of the 25 land samples while most mines
+            // are across the channel. Evaluate deposit access independently of that grid.
+            if (upgraded && homeLandGroup > 0 && pools.size() >= 4 && connectedPools * 5 <= pools.size() * 2)
+                islandOpening = true;
+            if (islandOpening && !upgraded && (improvesLandEconomy() || improvesLandSiege())) {
                 profile = new Profile(Mode.SCREENED, profile.attackSize, profile.expansion, profile.reserve, profile.siege);
             }
             System.out.printf("RWAI_SIEGE team=%d island_opening=%s connected_pools=%d/%d land_marks=%d/%d%n",
@@ -344,8 +375,11 @@ public final class TrainingStrategy implements AiStrategy {
         }
         if (profile.mode == Mode.CRIMSON && AiUnits.mechFactory() != null) {
             PointF center = new PointF(map.getWorldWidth() * .5f, map.getWorldHeight() * .5f);
-            crimson = new CrimsonEconomy(home, center, pools);
-            force = new CrimsonForce(home, center, pools, landmarks);
+            TidePlan plan = upgraded ? new TidePlan(home, center, pools, islandOpening, team) : null;
+            crimson = new CrimsonEconomy(home, center, pools, plan);
+            force = new CrimsonForce(home, center, pools, landmarks, plan);
+            System.out.printf("TIDE_RULES team=%d code=%d upgraded=%s rate=%.2f%n", team,
+                    context.definition().code(), upgraded, context.team().getSpectatorEnergyFactor());
             System.out.printf("RWAI_CRIMSON team=%d income=%.1f%n", team,
                     GameEngine.getInstance().networkEngine.roomSettings.incomeMultiplier);
         } else if (playerMech() && AiUnits.mechFactory() != null) {

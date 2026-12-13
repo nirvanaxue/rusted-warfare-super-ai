@@ -10,3 +10,9 @@ __pycache__/
 *.log
 *.jar
 /.env
+*.apk
+*.jks
+*.keystore
+*.p12
+*.dpapi
+*.idsig

@@ -1,0 +1,183 @@
+package com.corrodinggames.rts.game.ai.custom.training;
+
+import com.corrodinggames.rts.game.ai.custom.util.AiUnits;
+import com.corrodinggames.rts.game.ai.strategy.AiContext;
+import com.corrodinggames.rts.game.units.BaseUnit;
+import com.corrodinggames.rts.game.units.OrderableUnit;
+import com.corrodinggames.rts.game.units.UnitCommandType;
+import com.corrodinggames.rts.game.units.UnitMovementType;
+import com.corrodinggames.rts.game.units.UnitType;
+import io.github.rwx.geometry.PointF;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.corrodinggames.rts.game.ai.custom.training.MechPlaybook.distance;
+import static com.corrodinggames.rts.game.ai.custom.training.MechPlaybook.point;
+
+/** Per-team situation model. Enemy memory consists of immutable observations, never live references. */
+final class TidePlan {
+    final PointF home;
+    final PointF center;
+    final List<PointF> pools;
+    final LandNavigation route = new LandNavigation();
+    final UnitType jet = AiUnits.amphibiousJet();
+    final UnitType fighter = AiUnits.resolve("c_interceptor","interceptor");
+    final UnitType laser = AiUnits.resolve("mechLaser");
+    final UnitType shield = AiUnits.resolve("mechHeavyMissile");
+    private final Map<Long, Sight> sightings = new LinkedHashMap<>();
+    private final Map<PointF, Integer> lost = new LinkedHashMap<>();
+    private List<PointF> lastMines = List.of();
+    private int lastRaid = -10000;
+    private int lastFighter = -10000;
+    private int lastArmor = -10000;
+    private int lastTower = -10000;
+    private int lastBaseAttack = -10000;
+    private int lastObservation;
+    private int prevAir;
+    private int airPeak;
+    private int now;
+    int airCount;
+    int strikeCount;
+    int meleeCount;
+    int groundCount;
+    int towerCount;
+    int jetCount;
+    int guns;
+    int lasers;
+    int front;
+    int interceptors;
+    int incomeCount;
+    boolean rich;
+    boolean crisis;
+    PointF distress;
+    PointF workshop;
+    PointF raid;
+    int raidTick;
+    List<OrderableUnit> mines = List.of();
+    List<OrderableUnit> army = List.of();
+
+    record Sight(PointF at, int tick, float reach, boolean aa, boolean tower, boolean building) {}
+
+    final boolean islands;
+    final String style;
+    int lostCount() { return lost.size(); }
+    int groundedAA() {
+        int n = 0;
+        for (Sight s : sightings.values()) if (s.aa && now-s.tick<2250) n++;
+        return n;
+    }
+
+    TidePlan(PointF home, PointF center, List<PointF> pools, boolean islands, int team) {
+        this.home = home;
+        this.center = center;
+        this.pools = pools;
+        this.islands = islands;
+        style = System.getProperty("tide.style." + team, "balanced");
+    }
+
+    static boolean airborne(BaseUnit e) { return e.getMovementType() == UnitMovementType.AIR; }
+    static boolean hitsGround(BaseUnit e) {
+        return e instanceof OrderableUnit a && a.canAttack() && a.canAttackSurfaceUnits();
+    }
+    static boolean hitsAir(BaseUnit e) {
+        return e instanceof OrderableUnit a && a.canAttack() && a.canAttackFlyingUnits();
+    }
+    static boolean ready(BaseUnit e) { return e.buildProgress >= 1f; }
+    static boolean worker(BaseUnit e) { return e.r() == AiUnits.builder() || e.r().l() && !e.r().isBuildingUnit(); }
+
+    void observe(AiContext c, List<OrderableUnit> own, List<BaseUnit> seen, List<OrderableUnit> allMines) {
+        now = c.tick();
+        rich = c.team().getEconomyMultiplier() * c.team().getSpectatorEnergyFactor() >= 1.0f;
+        mines = allMines;
+        workshop=own.stream().filter(u->u.r()==AiUnits.repairBay() && ready(u))
+                .findFirst().map(MechPlaybook::point).orElse(null);
+        army = own.stream().filter(u -> !u.r().isBuildingUnit() && ready(u) && u.canAttack()
+                && u.canExecuteMovementCommands()).toList();
+        guns = AiUnits.count(own,AiUnits.mechMinigun());
+        lasers = AiUnits.count(own,laser);
+        front = guns + lasers + AiUnits.count(own,AiUnits.mechFlame());
+        jetCount = AiUnits.count(own,jet);
+        interceptors = AiUnits.countBoth(own,fighter,AiUnits.heavyInterceptor());
+        incomeCount = (int) mines.stream().filter(TidePlan::ready).count();
+        for (PointF site : lastMines) {
+            if (mines.stream().noneMatch(u -> distance(point(u),site) < 36)) {
+                lost.put(site,now);
+            }
+        }
+        lastMines = mines.stream().map(MechPlaybook::point).toList();
+        lost.entrySet().removeIf(e -> now-e.getValue()>6500 || lastMines.stream().anyMatch(p -> distance(e.getKey(),p)<36));
+        if (now - lastObservation >= 100) {
+            lastObservation = now;
+            sightings.entrySet().removeIf(entry -> {
+                Sight s = entry.getValue();
+                return now - s.tick > (s.building ? 6600 : 950) || route.visible(c,s.at)
+                        && seen.stream().noneMatch(e -> e.objectId==entry.getKey());
+            });
+        }
+        airCount = strikeCount = groundCount = meleeCount = towerCount = 0;
+        for (BaseUnit e : seen) {
+            boolean air = airborne(e);
+            boolean anti = hitsAir(e);
+            boolean structure = e.r().isBuildingUnit();
+            boolean attack = hitsGround(e);
+            if (air && e.canAttack()) {
+                airCount++;
+                if (attack) strikeCount++;
+                if (anti) lastFighter = now;
+            }
+            if (!air && attack && !structure) {
+                groundCount++;
+                if (e.r().c() < 1800) meleeCount++;
+                if (e.r().c() >= 3000) lastArmor = now;
+            }
+            if (structure && attack && e.r() != AiUnits.commandCenter()) {
+                towerCount++;
+                lastTower = now;
+            }
+            if (structure || attack || anti) {
+                float range = e instanceof OrderableUnit armed ? armed.m() : 0;
+                sightings.put(e.objectId, new Sight(point(e), now, range, anti && !air, structure && attack, structure));
+            }
+            if (attack && distance(point(e),home)<500) lastBaseAttack = now;
+        }
+        if (strikeCount>0) lastRaid = now;
+        if (airCount>0) prevAir = now;
+        if (now - prevAir > 2100) airPeak = 0;
+        airPeak = Math.max(airPeak,airCount);
+        distress = mines.stream().filter(m -> m.currentHealth < .90f*m.maxHealth && ready(m)
+                        || seen.stream().anyMatch(e -> distance(point(m),point(e)) < 365
+                            && (worker(e) || hitsGround(e))))
+                .min(Comparator.comparingDouble(m -> distance(point(m),home) + m.currentHealth*.15))
+                .map(MechPlaybook::point).orElse(null);
+        if (distress!=null) {
+            raid=distress;
+            raidTick=now;
+        }
+        if (now-raidTick>420) raid=null;
+        crisis = now-lastBaseAttack<570 || incomeCount<2 && now>8800;
+    }
+
+    boolean aircraft() { return now - lastFighter < 2350 || now-lastRaid < 2700; }
+    boolean raid() { return now - lastRaid < 2000; }
+    boolean armor() { return now - lastArmor < 1800; }
+    boolean siege() { return now - lastTower < 2600; }
+    boolean baseThreat() { return now - lastBaseAttack < 470; }
+    int airPeak() { return airPeak; }
+    boolean recentlyLost(PointF p) { return lost.keySet().stream().anyMatch(q -> distance(p,q)<40); }
+    boolean contested(PointF p) {
+        return sightings.values().stream().anyMatch(s -> s.tower && distance(p,s.at)<s.reach+55);
+    }
+    boolean noFly(PointF p, float margin) {
+        for (Sight s:sightings.values()) {
+            if (!s.aa) continue;
+            float dx=p.x-s.at.x,dy=p.y-s.at.y,r=s.reach+margin;
+            if (r>0 && dx*dx+dy*dy<r*r) return true;
+        }
+        return false;
+    }
+}

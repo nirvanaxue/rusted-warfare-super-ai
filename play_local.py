@@ -32,12 +32,12 @@ def ask(cli, port, *args):
     return reply
 
 
-def prepare(directory, muted, income, *, crimson=False):
+def prepare(directory, muted, income, *, crimson=False, tide=None, map_name=MAP):
     sdk, libraries = arena.paths()
     cli = cli_module(libraries)
     assets = libraries.parents[3] / "assets"
-    if not (assets / MAP).is_file():
-        raise FileNotFoundError(assets / MAP)
+    if map_name not in {"maps/skirmish/" + p.name for p in (assets/"maps/skirmish").glob("*.tmx")}:
+        raise FileNotFoundError(map_name)
     name = directory.name
     directory.mkdir(parents=True, exist_ok=False)
     (directory / "preferences.toml").write_text(
@@ -48,12 +48,15 @@ def prepare(directory, muted, income, *, crimson=False):
     )
     port_file = directory / "rwx.port"
     policy = CRIMSON if crimson else arena.default_policy()
+    difficulty = {"equal":"91", "plus":"92"}.get(tide, "90")
+    if tide:
+        policy = "crimson-ii-plus" if tide == "plus" else "crimson-ii"
     command = [
         str(sdk), "-Xms128m", "-Xmx2g", "-Dfile.encoding=UTF-8",
         "--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow",
         "-Drwx.cli.terminal=false", f"-Drwx.assetsDir={assets}",
-        f"-Drwai.policy.1={policy}", "-Drwai.peaceTicks=0",
-        *(["-Drwai.crimsonLobby=true", f"-Drwai.defaultPolicy={policy}"] if crimson else []),
+        *([] if tide else [f"-Drwai.policy.1={policy}"]), "-Drwai.peaceTicks=0",
+        *(["-Drwai.crimsonLobby=true", f"-Drwai.defaultPolicy={CRIMSON}"] if crimson or tide else []),
         "-cp", str(libraries / "*"), "io.github.rwx.LocalPlayMain",
         "--window", "--render-backend=skia", "--no-steam", "--rwx-cli", f"--data-dir={directory}", f"--cli-port-file={port_file}",
     ]
@@ -61,7 +64,7 @@ def prepare(directory, muted, income, *, crimson=False):
         process = subprocess.Popen(command, cwd=directory, stdin=subprocess.DEVNULL,
                                    stdout=output, stderr=subprocess.STDOUT,
                                    creationflags=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP)
-    manifest = {"run": name, "pid": process.pid, "map": MAP, "policy": policy,
+    manifest = {"run": name, "pid": process.pid, "map": map_name, "policy": policy,
                 "human_side": 0, "ai_side": 1, "engine_fingerprint": arena.engine_fingerprint(),
                 "state": "starting"}
     arena.write(directory / "play.json", manifest)
@@ -81,21 +84,23 @@ def prepare(directory, muted, income, *, crimson=False):
         raise RuntimeError(f"Could not identify the human's starting slot:\n{players}")
     for seat in spawns[1:]:
         ask(cli, port, "rwx-battleroom-set-player", "--player", seat, "--kick")
-    ask(cli, port, "rwx-battleroom-select-map", "--name", MAP)
+    ask(cli, port, "rwx-battleroom-select-map", "--name", map_name)
     ask(cli, port, "rwx-battleroom-settings", "--income", f"{income:.1f}", "--credits", "default",
         "--fog", "los", "--revealedMap", "false", "--startUnits", "1", "--noNukes", "false",
-        "--sharedControl", "false", "--aiDifficulty", "90")
-    ask(cli, port, "rwx-battleroom-add-ai", "--difficulty", "90")
+        "--sharedControl", "false", "--aiDifficulty", difficulty)
+    ask(cli, port, "rwx-battleroom-add-ai", "--difficulty", difficulty)
     ask(cli, port, "rwx-battleroom-set-player", "--player", "2", "--switch", "B")
     room = ask(cli, port, "rwx-battleroom-show", "--player", "--currentMap", "--settings")
     replay = ask(cli, port, "rwx-game-replay-status")
     seats = re.findall(r"\| 阵营 ([AB]) \| 出生点 (\d+)", room)
-    if (seats != [("A", "1"), ("B", "2")] or "Fire Bridge" not in room
+    if (seats != [("A", "1"), ("B", "2")] or (map_name == MAP and "Fire Bridge" not in room)
+            or (tide and (f"({difficulty})" not in room or "II" not in room))
             or (crimson and not re.search(r"AI 2 - [^\n]*(?:Crimson Tide|赤潮)", room))
             or f"(--income): {income:.1f}" not in room or "armedForNextMatch: true" not in replay):
         raise RuntimeError(f"Unexpected lobby or unarmed replay:\n{room}\n{replay}")
     manifest.update(state="ready", rules={"income": income, "starting_credits": 4000, "fog": "line-of-sight",
-                                          "peace_seconds": 0, "initial_units": 1},
+                                          "peace_seconds": 0, "initial_units": 1,
+                                          "ai_income_factor": 1.5 if tide=="plus" else 1.0},
                     room=room, replay_armed=True)
     arena.write(directory / "play.json", manifest)
     print(directory, room, replay, sep="\n", flush=True)
@@ -146,7 +151,11 @@ def main():
     parser.add_argument("--run", default=datetime.now().strftime("duel-%Y%m%d-%H%M%S"))
     parser.add_argument("--income", type=float, default=1.0)
     parser.add_argument("--smoke", action="store_true", help="Start the desktop with sounds muted")
-    parser.add_argument("--crimson", action="store_true", help="Play against Crimson Tide in a separate lobby")
+    opponent = parser.add_mutually_exclusive_group()
+    opponent.add_argument("--crimson", action="store_true", help="Play against Crimson Tide in a separate lobby")
+    opponent.add_argument("--tide", choices=["equal","plus"], help="Crimson II with regular or 1.5x AI income")
+    parser.add_argument("--map", default=MAP, help="Built-in skirmish map, or unique fragment of its file name")
+    parser.add_argument("--choose-map", action="store_true", help="Pick a map by number before opening the lobby")
     parser.add_argument("--replay")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run):
@@ -155,7 +164,20 @@ def main():
     if args.command == "start":
         if not 0.1 <= args.income <= 100 or args.income != round(args.income, 1):
             parser.error("Income must be 0.1–100 with at most one decimal digit")
-        prepare(directory, args.smoke, args.income, crimson=args.crimson)
+        maps = ["maps/skirmish/" + p.name for p in (arena.paths()[1].parents[3]/"assets/maps/skirmish").glob("*.tmx")]
+        matches = [m for m in maps if args.map.casefold() in m.casefold()]
+        if args.choose_map:
+            maps.sort()
+            for i, filename in enumerate(maps, 1):
+                print(f"{i:2}  {Path(filename).stem}")
+            selection = input("Map number [Enter = Fire Bridge]: ").strip()
+            if selection:
+                if not selection.isdecimal() or not 1 <= int(selection) <= len(maps):
+                    parser.error("Select a number from the map list")
+                matches = [maps[int(selection)-1]]
+        if len(matches) != 1:
+            parser.error("Use a unique map name. Matches: " + ", ".join(matches))
+        prepare(directory, args.smoke, args.income, crimson=args.crimson, tide=args.tide, map_name=matches[0])
         return 0
     if args.command == "verify":
         if not args.replay:

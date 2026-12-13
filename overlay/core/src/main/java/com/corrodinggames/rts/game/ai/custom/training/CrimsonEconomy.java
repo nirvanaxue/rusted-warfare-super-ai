@@ -51,7 +51,12 @@ final class CrimsonEconomy {
     private boolean earlyScreen;
     private final UnitType scoutShip = AiUnits.resolve(AiUnits.LIGHT_GUNSHIP);
 
-    CrimsonEconomy(PointF home, PointF center, List<PointF> deposits) {
+    private final TidePlan plan;
+    private final TideIndustry industry;
+
+    CrimsonEconomy(PointF home, PointF center, List<PointF> deposits, TidePlan plan) {
+        this.plan = plan;
+        industry = plan == null ? null : new TideIndustry(plan, this);
         this.home = home;
         this.center = center;
         sites = deposits.stream().map(Site::new).toList();
@@ -60,7 +65,7 @@ final class CrimsonEconomy {
     private static boolean mine(BaseUnit u) { return u.r().p() || u.r() == AiUnits.extractorT1(); }
     private static boolean plant(BaseUnit u) { return u.r() == AiUnits.mechFactory() || u.r() == AiUnits.mechFactoryT2(); }
     private static boolean ready(BaseUnit u) { return u.buildProgress >= 1f; }
-    private static boolean idle(OrderableUnit u) {
+    static boolean idle(OrderableUnit u) {
         return ready(u) && u instanceof FactoryQueueInterface queue && queue.dy();
     }
     private static boolean free(OrderableUnit u) {
@@ -70,7 +75,7 @@ final class CrimsonEconomy {
         var target = wp.getTargetUnit();
         return target == null || ready(target) && target.currentHealth >= target.maxHealth * .99f;
     }
-    private static boolean building(List<OrderableUnit> crew, UnitType type) {
+    static boolean building(List<OrderableUnit> crew, UnitType type) {
         return crew.stream().anyMatch(w -> {
             var wp = w.getCurrentWaypoint();
             return wp != null && wp.getCommandType() == UnitCommandType.build && wp.getBuildUnitType() == type;
@@ -86,11 +91,20 @@ final class CrimsonEconomy {
 
     void update(AiContext c, List<OrderableUnit> own, List<BaseUnit> seen) {
         int now = c.tick();
-        List<OrderableUnit> workers = own.stream().filter(u -> u.r() == AiUnits.builder() && ready(u)).toList();
+        List<OrderableUnit> workers = own.stream().filter(u -> (u.r() == AiUnits.builder()
+                || plan != null && u.r() == AiUnits.combatEngineer()) && ready(u)).toList();
         List<OrderableUnit> plants = own.stream().filter(CrimsonEconomy::plant).toList();
         List<OrderableUnit> mines = own.stream().filter(CrimsonEconomy::mine).toList();
         List<OrderableUnit> income = mines.stream().filter(CrimsonEconomy::ready).toList();
         List<OrderableUnit> hubs = own.stream().filter(u -> u.r() == AiUnits.commandCenter()).toList();
+        if (plan != null) {
+            plan.observe(c, own, seen, mines);
+            if (expand(c, workers, mines, seen, plan.front + plan.jetCount, plan.baseThreat())) return;
+            List<OrderableUnit> idle = workers.stream().filter(CrimsonEconomy::free)
+                    .filter(w -> sites.stream().noneMatch(s -> s.worker == w.objectId)).toList();
+            industry.update(c, own, seen, workers, idle, plants, income, hubs);
+            return;
+        }
         int guns = AiUnits.count(own, AiUnits.mechMinigun());
         int lasers = AiUnits.count(own, laser);
         int army = guns + lasers;
@@ -265,7 +279,8 @@ final class CrimsonEconomy {
         if (now < nextDispatch || alarm && !mines.isEmpty()) return false;
         nextDispatch = now + 50;
         int claims = (int) sites.stream().filter(s -> s.worker >= 0).count();
-        int limit = now < 1450 ? 1 : army == 0 ? (rich ? 4 : 2) : 10;
+        int limit = plan != null ? (now < 1450 ? 1 : army == 0 ? plan.rich ? 4 : 3 : 14)
+                : now < 1450 ? 1 : army == 0 ? (rich ? 4 : 2) : 10;
         if (claims >= 3 || claims + mines.size() >= limit) return false;
         Site best = null;
         OrderableUnit lead = null;
@@ -273,7 +288,7 @@ final class CrimsonEconomy {
         for (OrderableUnit w : workers) {
             if (!free(w) || sites.stream().anyMatch(s -> s.worker == w.objectId)) continue;
             for (Site s : sites) {
-                if (s.worker >= 0 || s.retry > now || s.occupied
+                if (s.worker >= 0 || s.retry > now || s.occupied || plan != null && plan.contested(s.at)
                         || mines.stream().anyMatch(m -> distance(point(m), s.at) < 38f)
                         || danger(seen, s.at, 145f) || !LandNavigation.reachesNear(c, w, s.at, 75f)) continue;
                 float d = distance(point(w), s.at);
@@ -282,6 +297,7 @@ final class CrimsonEconomy {
                 if (depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
                 double cost = d + .26 * depth + (secured ? -160 : 0);
                 if (claims + mines.size() == 2 && !secured) cost -= Math.min(1000f, distance(s.at, center)) * .80;
+                if (plan != null && plan.recentlyLost(s.at)) cost -= secured ? 440 : 140;
                 if (cost < score) {
                     lead = w;
                     best = s;
@@ -309,7 +325,7 @@ final class CrimsonEconomy {
         return false;
     }
 
-    private boolean assist(AiContext c, List<OrderableUnit> available, List<OrderableUnit> own, List<BaseUnit> seen) {
+    boolean assist(AiContext c, List<OrderableUnit> available, List<OrderableUnit> own, List<BaseUnit> seen) {
         for (OrderableUnit w : available) {
             OrderableUnit target = own.stream().filter(u -> u != w && (!ready(u) || u.currentHealth < .93f * u.maxHealth)
                             && distance(point(w), point(u)) < (ready(u) ? 190 : 160) && w.canRepairTarget(u)
@@ -335,7 +351,7 @@ final class CrimsonEconomy {
         return false;
     }
 
-    private boolean defend(AiContext c, List<OrderableUnit> own, List<OrderableUnit> workers,
+    boolean defend(AiContext c, List<OrderableUnit> own, List<OrderableUnit> workers,
                            List<OrderableUnit> available, List<BaseUnit> seen, PointF site, boolean air) {
         UnitType tower = air ? AiUnits.antiAirTurret() : AiUnits.turretT1();
         if (tower == null || building(workers, tower)) return false;
@@ -348,7 +364,7 @@ final class CrimsonEconomy {
         return place(c, available, seen, site, tower, 330f);
     }
 
-    private boolean place(AiContext c, List<OrderableUnit> available, List<BaseUnit> seen,
+    boolean place(AiContext c, List<OrderableUnit> available, List<BaseUnit> seen,
                           PointF at, UnitType type, float radius) {
         if (type == null || c.tick() < nextPlacement || c.credits() < type.c()) return false;
         List<OrderableUnit> local = new ArrayList<>(available);
@@ -375,7 +391,7 @@ final class CrimsonEconomy {
         return false;
     }
 
-    private boolean upgrade(AiContext c, List<OrderableUnit> own, UnitType from, UnitType to) {
+    boolean upgrade(AiContext c, List<OrderableUnit> own, UnitType from, UnitType to) {
         if (to == null) return false;
         for (OrderableUnit u : own) {
             if (u.r() == from && idle(u) && c.orders().tryUpgrade(u, to)) {
@@ -387,7 +403,7 @@ final class CrimsonEconomy {
         return false;
     }
 
-    private static boolean make(AiContext c, List<OrderableUnit> plants, UnitType type) {
+    static boolean make(AiContext c, List<OrderableUnit> plants, UnitType type) {
         if (type == null || c.credits() < type.c()) return false;
         for (OrderableUnit p : plants) {
             if (idle(p) && c.orders().tryProduceUnit(type, p)) {

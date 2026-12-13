@@ -82,6 +82,23 @@ if (-not $catalogContent.Contains($entry)) {
     if (-not $catalogContent.Contains($anchor)) { throw 'Custom AI catalog differs from the pinned source' }
     [IO.File]::WriteAllText($catalog, $catalogContent.Replace($anchor, $entry + "`n" + $anchor))
 }
+$catalogContent = Get-Content -Raw -LiteralPath $catalog
+$nextClass = 'com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy'
+$next = "                $nextClass.duelDefinition(false),`n                $nextClass.duelDefinition(true),"
+if (-not $catalogContent.Contains("$nextClass.duelDefinition(false)")) {
+    [IO.File]::WriteAllText($catalog, $catalogContent.Replace($entry, $entry + "`n" + $next))
+}
+# Map loading computes clearance before a replay has restored its initial buildings.
+# GameSaver refreshes building costs but omits the water clearance field.
+$reader = Join-Path $source 'core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.java'
+$java = Get-Content -LiteralPath $reader -Raw
+$water = 'gameEngine.pathfindingEngine.a(com.corrodinggames.rts.game.units.UnitMovementType.WATER).a((OrderableUnit) null);'
+if (-not $java.Contains($water)) {
+    $loadSave = 'gameEngine.gameSaver.readSaveFromStream(this.gameInputStream, false, false, false);'
+    if (-not $java.Contains($loadSave)) { throw 'Unexpected replay reader version' }
+    $rebuild = "`n            if (gameEngine.currentTick == 0) {`n                $water`n            }"
+    [IO.File]::WriteAllText($reader, $java.Replace($loadSave, $loadSave + $rebuild))
+}
 $env:JAVA_HOME = $jdk
 $env:GRADLE_USER_HOME = Join-Path $local 'gradle-home'
 Push-Location -LiteralPath $source

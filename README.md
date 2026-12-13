@@ -1,5 +1,24 @@
 # 铁锈战争超级 AI · 赤潮 Crimson Tide
 
+## 赤潮 II · 0.1.6
+
+[下载安装包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.6) · [安卓构建说明](android/README.md) · [对照结果](reports/tide-v016.md)
+
+在 Android 9 及以上设备，下载 Release 中的 APK 即可安装。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
+
+安卓主菜单的「赤潮 II · 1.5×」和「赤潮 II · 同经济」都先选地图，再开 1 对 1 战役室。默认房间基础收入 2.5 倍，挑战档仅将赤潮收入乘 1.5，双方起资各 4,000。旧版 AI 编号 90 保留，91 和 92 分别对应同经济和挑战档。使用独立的编号让原生回放能恢复收入规则。
+
+Windows 可双击 [赤潮II对战.cmd](赤潮II对战.cmd) 选难度和地图。也可在构建后使用以下命令。
+
+```powershell
+uv run --offline --python 3.12 python -X utf8 play_local.py start --tide plus --income 2.5 --choose-map
+uv run --offline --python 3.12 python -X utf8 play_local.py start --tide equal --income 2.5 --map "Big Island"
+```
+
+[49 图测试记录](reports/tide-v016.md) 和 [分局结果](reports/tide-v016.json) 区分同经济、挑战档和额外压力测试。实际策略只读己方单位、可见敌军、侦察记忆与静态地形。复盘练习用的 `fixtures/ReplayDrill.java` 只在本地测试编译时加载，可选的 `.local/drill.tsv` 和真人录像不随项目分发。
+
+## 旧版入口与兼容性
+
 **train-v0.1.5** 提供真人挑战版赤潮和本地 AI 对战测试。赤潮在高收入局用轻型飞机侦察、工兵分路抢矿，再用机枪和激光机甲推进。双方使用相同的房间收入倍率，赤潮根据本队视野、已侦察的建筑位置和静态地形行动。
 
 ## 在 Windows 上挑战赤潮
