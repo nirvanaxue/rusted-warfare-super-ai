@@ -24,6 +24,7 @@ import static com.corrodinggames.rts.game.ai.custom.training.TidePlan.*;
 /** Intercept raids near an asset, and rotate strike groups through unobserved resource corridors. */
 final class TideFlight {
     private final TidePlan p;
+    private final TideAirLanes lanes;
     private final List<PointF> marks;
     private final Map<PointF,Integer> survey;
     private final Map<Long,Integer> nextOrder=new HashMap<>();
@@ -53,6 +54,7 @@ final class TideFlight {
 
     TideFlight(TidePlan plan,List<PointF> marks,Map<PointF,Integer> surveyed,PointF far) {
         p=plan;
+        lanes=new TideAirLanes(plan);
         this.marks=marks;
         survey=surveyed;
         this.far=far;
@@ -83,6 +85,12 @@ final class TideFlight {
             previous.keySet().retainAll(nextOrder.keySet());
             recovery.entrySet().removeIf(e -> e.getValue()<tick);
         }
+        // Preserve column support on open land. Naval contacts or an actual fleet also qualify
+        // mixed maps where most resource sites are connected by land.
+        boolean routed=(p.islands && !p.maritime && p.accessible>=2
+                || p.navalPressure() && p.groundedAA()>=2
+                || p.islands && p.groundedAA()>=3 && p.jetCount>=3)
+                && lanes.direct(this,c,army,seen);
         List<OrderableUnit> wing=army.stream().filter(u -> airborne(u) && u.canAttackSurfaceUnits()).toList();
         List<BaseUnit> planes=seen.stream().filter(e -> airborne(e) && !e.isDead).toList();
         if (!planes.isEmpty()) contact=tick;
@@ -90,6 +98,7 @@ final class TideFlight {
         for (OrderableUnit u:army) {
             if (u.canAttackSurfaceUnits()) continue;
             boolean flying=airborne(u);
+            if (flying && routed || u.getMovementType()==UnitMovementType.WATER) continue;
             BaseUnit target=planes.stream().filter(u::canAttackUnitType)
                     .filter(e -> u.isWithinEngagementRange(e) || (flying || gap(u,e)<350)
                             && (assetDistance(e)<540 || gap(u,e)<470 || distance(point(e),spear)<410)
@@ -123,6 +132,7 @@ final class TideFlight {
                 if (site!=null) move(c,u,site,120);
             }
         }
+        if (routed) return;
         if (seen.stream().anyMatch(e->factory(e) || worker(e) || bank(e) || e.r()==AiUnits.commandCenter())) lastIndustry=tick;
         if (!wing.isEmpty()) {
             List<OrderableUnit> core=wing;
@@ -355,7 +365,7 @@ final class TideFlight {
         return best;
     }
 
-    private void move(AiContext c, OrderableUnit u,PointF dest,int tolerance) {
+    void move(AiContext c, OrderableUnit u,PointF dest,int tolerance) {
         if (dest==null) return;
         int now=c.tick();
         var wp=u.getCurrentWaypoint();
@@ -380,7 +390,7 @@ final class TideFlight {
         nextOrder.put(u.objectId,now+(airborne(u)?48:150));
     }
 
-    private void fire(AiContext c, OrderableUnit u,BaseUnit e) {
+    void fire(AiContext c, OrderableUnit u,BaseUnit e) {
         var wp=u.getCurrentWaypoint();
         if (wp!=null && wp.getCommandType()==UnitCommandType.attack && wp.getTargetUnit()==e) return;
         c.orders().attack(e,u);

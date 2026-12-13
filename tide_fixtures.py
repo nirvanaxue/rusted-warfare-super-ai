@@ -14,11 +14,15 @@ def build_drill(directory):
 
 def reference(dest):
     """Compile archived policies under separate names. No reference code enters the mobile build."""
-    archive=arena.ROOT/'.local/release-train-v0.1.7/Crimson-Tide-II-v0.1.7-source.zip'
+    baseline=os.environ.get('TIDE_REFERENCE','ref17')
+    versions={'ref17':('0.1.7','acb1cbd75d3b3ed094f5d9402155d2e2083863ad063cfc41d6f8e9a348862f92'),
+              'ref18':('0.1.8','f543880d45d1c549b9a9a83c0b92e17f8e7c559ba5494e1d4c7e59f36afb3433')}
+    version,expected=versions[baseline]
+    archive=arena.ROOT/f'.local/release-train-v{version}/Crimson-Tide-II-v{version}-source.zip'
     if not archive.exists():
         return False
-    if hashlib.sha256(archive.read_bytes()).hexdigest()!='acb1cbd75d3b3ed094f5d9402155d2e2083863ad063cfc41d6f8e9a348862f92':
-        raise ValueError('Bad 0.1.7 source archive')
+    if hashlib.sha256(archive.read_bytes()).hexdigest()!=expected:
+        raise ValueError(f'Bad {version} source archive')
     names=['CrimsonEconomy','CrimsonForce','TideIndustry','TidePlan','TideColumn','TideFlight']
     with zipfile.ZipFile(archive) as z:
         for cls in names:
@@ -75,4 +79,5 @@ def inject(dest):
         }
         if (crimson != null) {''')
         sub('if (crimson != null) return;', 'if (crimson != null || referenceEconomy!=null) return;')
+        s=s.replace('"ref17"', '"'+os.environ.get('TIDE_REFERENCE','ref17')+'"')
     path.write_text(s,encoding='utf8')

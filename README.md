@@ -1,8 +1,10 @@
 # 铁锈战争超级 AI · 赤潮 Crimson Tide
 
-## 赤潮 II · 0.1.8
+## 赤潮 II · 0.1.9
 
-[下载 0.1.8](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.8) · [本版复盘与对照](reports/tide-v018.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
+[下载 0.1.9](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.9) · [本版复盘与对照](reports/tide-v019.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
+
+0.1.9 会检查海岸和海域连通性，选择合适的位置派工建造船厂。空中部队根据侦察到的防区、近期损失和矿区威胁重新选路，选择绕行、分队、集结或回防。海图开局随本地可达矿量调整。
 
 0.1.8 会统计基地附近能够步行抵达的矿位。资源密集的岛屿会分派多名建造者抢矿，安排空中掩护，再由工程单位向其他岛扩张。普通陆地图则根据可能的出生点数量选择早期侦察或提前发展空军。
 
@@ -10,7 +12,7 @@
 
 多人地图的空位也会列入候选。赤潮只凭己方视野和侦察记忆判断哪一处有人。缺少标准总部标记的自定义地图沿用原有搜索方式。超大地图会跳过耗时的全图路程估算。
 
-在 Android 9 及以上设备，安装 `RW1.15-CrimsonTide-v0.1.8.apk`。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
+在 Android 9 及以上设备，安装 `RW1.15-CrimsonTide-v0.1.9.apk`。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
 
 安卓主菜单的「赤潮 II · 1.5×」和「赤潮 II · 同经济」都先选地图，再开 1 对 1 战役室。默认房间基础收入 2.5 倍，挑战档仅将赤潮收入乘 1.5，双方起资各 4,000。旧版 AI 编号 90 保留，91 和 92 分别对应同经济和挑战档。使用独立的编号让原生回放能恢复收入规则。
 

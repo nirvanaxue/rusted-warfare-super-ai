@@ -19,7 +19,6 @@ import java.util.Map;
 import static com.corrodinggames.rts.game.ai.custom.training.MechPlaybook.distance;
 import static com.corrodinggames.rts.game.ai.custom.training.MechPlaybook.point;
 
-import com.corrodinggames.rts.game.ai.custom.util.AiMapGraph;
 import com.corrodinggames.rts.game.units.UnitTypeEnum;
 import static com.corrodinggames.rts.game.ai.custom.training.CrimsonEconomy.*;
 import static com.corrodinggames.rts.game.ai.custom.training.TidePlan.*;
@@ -28,10 +27,9 @@ import static com.corrodinggames.rts.game.ai.custom.training.TidePlan.*;
 final class TideIndustry {
     private final TidePlan p;
     private final CrimsonEconomy base;
+    final TideFleet fleet;
     private int nextWorker, nextDefense, nextSupport, nextStatus;
     private int scouts, patrols;
-    private int lastHeavy;
-    private int nextHarbor;
     private int nextRepair;
     private int nextSite;
     private final UnitType light = AiUnits.resolve(AiUnits.LIGHT_GUNSHIP);
@@ -40,10 +38,11 @@ final class TideIndustry {
     TideIndustry(TidePlan p, CrimsonEconomy base) {
         this.p=p;
         this.base=base;
+        fleet=new TideFleet(p);
     }
 
     void update(AiContext c, List<OrderableUnit> own, List<BaseUnit> seen, List<OrderableUnit> workers,
-                List<OrderableUnit> free, List<OrderableUnit> plants, List<OrderableUnit> mines,
+                List<OrderableUnit> available, List<OrderableUnit> plants, List<OrderableUnit> mines,
                 List<OrderableUnit> hubs) {
         int t=c.tick();
         double cash=c.credits();
@@ -66,6 +65,23 @@ final class TideIndustry {
             System.out.printf("TIDE team=%d tick=%d cash=%.0f mines=%d builders=%d front=%d jets=%d interceptors=%d towers=%d seenAir=%d lost=%d%n",
                     c.team().teamId,t,cash,mines.size(),builders,p.front,p.jetCount,p.interceptors,p.towerCount,p.airCount,p.lostCount());
         }
+        if (fleet.update(c,own,workers,available,seen)) return;
+        // A one-mine island cannot finance a prolonged contest without a second shore.
+        if (island && p.incomeCount==1 && !alert && t>4900 && p.pools.size()>1
+                && AiUnits.count(own,AiUnits.combatEngineer())==0 && (p.jetCount>0 || t>7500)) {
+            List<OrderableUnit> crew=available.stream().filter(w->!fleet.assigned(w)).toList();
+            if (shoreEconomy(c,own,crew,workers,seen,2)) return;
+            if (cash<3500 && !p.raid() && t%2500<1950
+                    && own.stream().anyMatch(u->u.r()==AiUnits.landFactory() && idle(u))) return;
+        }
+        if (island && !alert && !p.raid() && p.incomeCount>=3 && p.jetCount>=1
+                && t>6700 && t<32000 && cash>0 && p.interceptors+p.jetCount>=2
+                && mines.stream().filter(m->m.r()==AiUnits.extractorT2() && idle(m)
+                        && !MechPlaybook.dangerous(seen,point(m),100)).count()>=Math.max(1,mines.size()/2)) {
+            if (cash>=4000 && improve(c,mines,seen,true)) return;
+            if (cash<4000 && t%2400<1300) return;
+        }
+        List<OrderableUnit> free=available.stream().filter(w->!fleet.assigned(w)).toList();
         if (p.maritime || island && incomeBoom(mines, t)) {
             coastal(c,own,seen,workers,free,mines,hubs,hangars);
             return;
@@ -163,11 +179,6 @@ final class TideIndustry {
         if (!island && hangars.isEmpty() && !building(workers,AiUnits.airFactory())
                 && (p.aircraft() || advanced && (net>=1 || rich && cash>=3900))
                 && site(c,free,seen,AiUnits.airFactory())) return;
-        boolean waterContact = seen.stream().anyMatch(e -> e.getMovementType()==UnitMovementType.WATER ||
-                e.r()==AiUnits.seaFactory());
-        if (waterContact) lastHeavy=t;
-        if ((island || lastHeavy>0 && t-lastHeavy<4100) && net>=2 && cash>=1700
-                && harbor(c,own,free,workers,seen,waterContact)) return;
         if (island && net>=3 && !alert && cash<4200 && p.airCount<3
                 && mines.stream().anyMatch(m -> idle(m) && m.r()==AiUnits.extractorT2()
                     && !MechPlaybook.dangerous(seen,point(m),125))) return;
@@ -318,8 +329,6 @@ final class TideIndustry {
         int escorts=Math.min(35,Math.max(3+strike/2,3+(int)(1.35*p.observedAir())));
         if (tech && (heavy<3 || heavy<escorts && (p.aircraft() || strike>=3))
                 && make(c,hangars,AiUnits.heavyInterceptor())) return;
-        if (t>3800 && (income>=6 || p.navalPressure()) && cash>1800
-                && harbor(c,own,free,workers,seen,p.navalPressure())) return;
         if (tech && strike<4 && make(c,hangars,p.jet)) return;
         boolean secure=heavy>=3 && strike>=4 && !p.baseThreat();
         if (secure && expand && engineers<2 && income>=6 && cash<3500 && !p.raid()
@@ -409,42 +418,6 @@ final class TideIndustry {
                     && make(c,List.of(factory),AiUnits.combatEngineer())) return true;
             if (power>4 && c.credits()>4600 && AiUnits.count(own,com.corrodinggames.rts.game.units.UnitTypeEnum.heavyHoverTank)<17
                     && make(c,List.of(factory),com.corrodinggames.rts.game.units.UnitTypeEnum.heavyHoverTank)) return true;
-        }
-        return false;
-    }
-
-    private boolean harbor(AiContext c,List<OrderableUnit> own,List<OrderableUnit> free,List<OrderableUnit> crew,
-                           List<BaseUnit> seen,boolean hostile) {
-        List<OrderableUnit> docks=own.stream().filter(u->u.r()==AiUnits.seaFactory()).toList();
-        UnitType battleship=AiUnits.resolve("heavyBattleship");
-        UnitType missile=com.corrodinggames.rts.game.units.UnitTypeEnum.missileShip;
-        int fleet=AiUnits.countBoth(own,battleship,missile);
-        for (OrderableUnit dock:docks) {
-            if (!idle(dock)) continue;
-            if (dock.getUpgradeLevel()==1 && c.orders().tryUpgrade(dock,null)) return true;
-            if (fleet>=(hostile?14:7)) continue;
-            if (hostile && AiUnits.count(own,missile)<2 && make(c,List.of(dock),missile)) return true;
-            if (c.credits()>=6000 && make(c,List.of(dock),battleship)) return true;
-            if (p.islands && fleet==0 && p.jetCount>=3 && !p.baseThreat() && p.incomeCount>=2
-                    && dock.getUpgradeLevel()>=2 && c.credits()<6100) return true;
-        }
-        if (c.tick()<nextHarbor || free.isEmpty() || docks.size()>=(hostile && c.credits()>8500?2:1)
-                || building(crew,AiUnits.seaFactory())) return false;
-        nextHarbor=c.tick()+620;
-        for (OrderableUnit w:free) {
-            double dir=Math.atan2(p.center.y-w.posY,p.center.x-w.posX);
-            for (int step=0;step<64;step++) {
-                double angle=dir+(step%16)*Math.PI/8;
-                int r=84+step/16*55;
-                PointF tile=MechFactoryAssignment.constructionPoint(AiUnits.seaFactory(),
-                        w.posX+r*(float)Math.cos(angle),w.posY+r*(float)Math.sin(angle));
-                if (!p.route.visible(c,tile) || AiMapGraph.regionSize(tile.x,tile.y,UnitMovementType.WATER)<600
-                        || MechPlaybook.dangerous(seen,tile,65) || !LandNavigation.reachesNear(c,w,tile,96)) continue;
-                if (c.orders().tryBuildBuilding(AiUnits.seaFactory(),tile.x,tile.y,w)) {
-                    System.out.printf("TIDE_DOCK team=%d tick=%d%n",c.team().teamId,c.tick());
-                    return true;
-                }
-            }
         }
         return false;
     }

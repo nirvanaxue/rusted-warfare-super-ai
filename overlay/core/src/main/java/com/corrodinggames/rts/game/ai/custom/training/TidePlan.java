@@ -67,6 +67,7 @@ final class TidePlan {
 
     final boolean islands;
     final int nearby;
+    final int accessible;
     final boolean cluster;
     final boolean maritime;
     final boolean shortList;
@@ -96,11 +97,13 @@ final class TidePlan {
         this.islands = islands;
         style = System.getProperty("tide.style." + team, "balanced");
         var map=com.corrodinggames.rts.gameFramework.GameEngine.getInstance().tileMap;
-        nearby=(int)pools.stream().filter(q->distance(home,q)<590f
-                && (AiMapGraph.sameRegion(home.x,home.y,q.x+map.tileWorldSizeX,q.y,UnitMovementType.LAND)
+        List<PointF> landPools=pools.stream().filter(q->
+                (AiMapGraph.sameRegion(home.x,home.y,q.x+map.tileWorldSizeX,q.y,UnitMovementType.LAND)
                 || AiMapGraph.sameRegion(home.x,home.y,q.x-map.tileWorldSizeX,q.y,UnitMovementType.LAND)
                 || AiMapGraph.sameRegion(home.x,home.y,q.x,q.y+map.tileWorldSizeY,UnitMovementType.LAND)
-                || AiMapGraph.sameRegion(home.x,home.y,q.x,q.y-map.tileWorldSizeY,UnitMovementType.LAND))).count();
+                || AiMapGraph.sameRegion(home.x,home.y,q.x,q.y-map.tileWorldSizeY,UnitMovementType.LAND))).toList();
+        accessible=landPools.size();
+        nearby=(int)landPools.stream().filter(q->distance(home,q)<590f).count();
         cluster=nearby>=5;
         maritime=cluster && islands;
         // A short list of potential land starts makes early scouting and harassment affordable.
@@ -203,6 +206,7 @@ final class TidePlan {
     boolean siege() { return now - lastTower < 2600; }
     boolean baseThreat() { return now - lastBaseAttack < 470; }
     int airPeak() { return airPeak; }
+    java.util.Collection<Sight> contacts() { return sightings.values(); }
     boolean recentlyLost(PointF p) { return lost.keySet().stream().anyMatch(q -> distance(p,q)<40); }
     boolean contested(PointF p) {
         return sightings.values().stream().anyMatch(s -> s.tower && distance(p,s.at)<s.reach+55);

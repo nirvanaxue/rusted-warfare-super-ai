@@ -295,7 +295,8 @@ final class CrimsonEconomy {
         OrderableUnit lead = null;
         double score = Double.MAX_VALUE;
         for (OrderableUnit w : workers) {
-            if (!free(w) || sites.stream().anyMatch(s -> s.worker == w.objectId)) continue;
+            if (!free(w) || industry!=null && industry.fleet.assigned(w)
+                    || sites.stream().anyMatch(s -> s.worker == w.objectId)) continue;
             for (Site s : sites) {
                 if (s.worker >= 0 || s.retry > now || s.occupied || plan != null && plan.contested(s.at)
                         || mines.stream().anyMatch(m -> distance(point(m), s.at) < 38f)
