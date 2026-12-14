@@ -1,4 +1,4 @@
-"""Back up committed project files to the private project repository via GitHub CLI."""
+"""Back up committed project files to the existing project repository via GitHub CLI."""
 
 import argparse
 import base64
@@ -84,14 +84,22 @@ def commit_files(revision, parent_tree):
     return tree
 
 
-def backup(tag, revision="HEAD"):
-    if not api("")["private"]:
-        raise RuntimeError("Project backup must stay private")
+def check_visibility(public=False):
+    repo = api("")
+    expected = "public" if public else "private"
+    if repo["full_name"] != REPO.removeprefix("repos/") or repo["visibility"] != expected:
+        raise RuntimeError(f"Expected the existing {expected} project repository. Check the target before publishing.")
+
+
+def backup(tag, revision="HEAD", *, public=False):
+    check_visibility(public)
     local_sha = git("rev-parse", revision).decode().strip()
     tree_sha = git("rev-parse", local_sha + "^{tree}").decode().strip()
     branch = "/git/ref/heads/main"
     previous = api(branch, missing_ok=True)
     if previous is None:
+        if public:
+            raise RuntimeError("A public release needs an existing main branch")
         api("/contents/README.md", "PUT", {
             "branch": "main",
             "message": "Initialize private project backup",

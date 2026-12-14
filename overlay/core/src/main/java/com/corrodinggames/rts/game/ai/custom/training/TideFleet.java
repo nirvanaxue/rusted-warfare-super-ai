@@ -173,21 +173,29 @@ final class TideFleet {
         int made=p.incomeCount;
         boolean pressured=p.navalPressure();
         boolean foothold=AiUnits.count(own,AiUnits.combatEngineer())>0;
+        boolean reinforce=p.islands && (p.raid() && p.strikeCount>p.interceptors
+                || p.observedAir()>=4 && p.recentAirLoss>=2 && p.interceptors<3);
+        boolean shortOnWorkers=p.islands && !foothold && made<p.pools.size()
+                && now>6400 && made<4 && p.jetCount>0 && !pressured;
         // Protect early island expansion when home income is scarce or many deposits still need workers.
         if (work==null && !pressured && now<13500 &&
                 (p.maritime && !foothold || p.accessible<=1 && made<2 && !foothold)) return false;
         boolean start=made>=2 && now>=(p.maritime?6250:2450)
                 || made>0 && (pressured || now>5500 && (foothold || now>13500));
         if (!p.islands && !pressured && (made<3 || p.front<2 || c.credits()<4500)) start=false;
+        if (p.islands && (p.dockUnderPressure() || reinforce || shortOnWorkers)) start=false;
         int limit=made>=6 && c.credits()>7000 || pressured && made>=4 && c.credits()>4300 ? 2 : 1;
         if (work!=null || (start && docks.size()<limit && (!p.baseThreat() || pressured)
                 && c.credits()>=(docks.isEmpty()?600:2500))) {
             if (construct(c,docks,workers,free,seen)) return true;
         }
         if (docks.isEmpty() || now<lastLaunch+55) return false;
+        if (shortOnWorkers || reinforce && c.credits()<4800) return false;
         if (p.islands && made==1 && !foothold && !pressured && now<14500) return false;
         int ships=(int)p.army.stream().filter(u->u.getMovementType()==WATER).count();
         int need=Math.min(18,Math.max(2,made+(pressured?4:0)));
+        if (p.islands && !pressured && c.credits()<8500)
+            need=Math.min(need,made<5 ? 1 : 3);
         if (ships>=need) return false;
         boolean subSeen=seen.stream().anyMatch(u->u.getMovementType()==WATER
                 && (u.r()==sub || u.r().v().toLowerCase(Locale.ROOT).contains("submarine")));
@@ -211,7 +219,8 @@ final class TideFleet {
             else if (pressured && ships>=2 && AiUnits.count(own,sub)<1) choice=sub;
             else choice=capital;
             if (choice!=null && make(c,yard,choice)) {lastLaunch=now;saveUntil=0;return true;}
-            if (!p.baseThreat() && !p.raid() && made>=2 && ships<Math.min(4,need)
+            if (!p.baseThreat() && !p.raid() && made>=2 && (!p.islands || foothold || pressured)
+                    && ships<Math.min(4,need)
                     && now>nextSaving && (p.jetCount>=1 || pressured || now>9300)) {
                 saveUntil=now+770;
                 nextSaving=now+1900;

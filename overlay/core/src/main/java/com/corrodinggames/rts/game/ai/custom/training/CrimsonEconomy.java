@@ -269,6 +269,9 @@ final class CrimsonEconomy {
                 continue;
             }
             var order = w.getCurrentWaypoint();
+            if (plan!=null && plan.islands && !plan.maritime && w.r()==AiUnits.combatEngineer()
+                    && distance(s.at,home)<distance(home,center)*1.32 && distance(point(w),s.at)<890)
+                plan.protect(s.at);
             if (order != null && order.getCommandType() == UnitCommandType.build) continue;
             if (paths.visible(c, s.at) && distance(point(w), s.at) < 164f
                     && c.orders().tryBuildBuilding(AiUnits.extractorT1(), s.at.x, s.at.y, w)) {
@@ -311,6 +314,13 @@ final class CrimsonEconomy {
                 if (!explorer && depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
                 double cost = d + .26 * depth + (secured ? -160 : 0);
                 if (explorer && depth<580 && distance(home,point(w))<600) cost+=1500;
+                if (explorer && depth>580 && distance(point(w),home)<700
+                        && plan.pools.size()>14) {
+                    // Send the next engineer to another unclaimed shore, unless a local mine needs replacing.
+                    boolean crossing=sites.stream().anyMatch(a->a.worker>=0 && a.worker!=w.objectId
+                            && distance(a.at,s.at)<500);
+                    if (crossing && !plan.recentlyLost(s.at)) cost+=880;
+                }
                 if (cluster && depth<590 && !explorer) cost-=360;
                 // Secure local production first, then break close expansion decisions by travel time.
                 if (plan != null && now < 9000 && mines.size() >= 2) cost += .45 * plan.opening.mineCost(s.at);

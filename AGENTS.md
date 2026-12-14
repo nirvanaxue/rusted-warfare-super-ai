@@ -9,7 +9,7 @@
 
 ## 正式版本发布
 
-- 用户已授权每个正式版本都发布到原私有 GitHub 仓库 `nirvanaxue/rusted-warfare-super-ai`。今后定版后在同一轮完成发布和远端核对，给出 Release 链接。用户另有指示时以最新指示为准。试验候选和未完成的构建留在本地。
+- 用户已授权每个正式版本都发布到原 GitHub 仓库 `nirvanaxue/rusted-warfare-super-ai`。0.1.10 发布前仓库已公开，用户明确同意按现有公开状态发布 0.1.10，该次发布在命令后加 `--public`，仅检查可见性。保持仓库权限不变。今后定版后在同一轮完成发布和远端核对，给出 Release 链接。用户另有指示时以最新指示为准。试验候选和未完成的构建留在本地。
 - 先提交该版源码和报告，保留原有标签与旧版附件。安卓包沿用赤潮签名，在复核包名、版本号和签名后，把安装包 SHA-256 写入对应报告的 `android_sha256` 字段。将中文发布说明放在 `.local` 下，运行 `uv run --offline --python 3.12 python -X utf8 publish.py <版本号> --apk <签名APK路径> --notes <发布说明路径> --title <标题>`。可先加 `--check-only` 进行本地检查。
 - `publish.py` 调用 `backup.py` 同步已提交的文件树和 `train-v<版本号>` 标签，随后创建 GitHub Release，上传签名 APK、源码 ZIP、测试报告和 SHA256SUMS.txt。中断后先查远端状态，用相同提交和附件重试。核对 main、标签、最新版和附件摘要。只有桌面源码的正式版本也要创建对应 Release，附上该版构建与报告链接。
 - 原始游戏安装包、真人回放、指令记录、日志、签名密钥及凭据留在本机。签名后的赤潮 APK 仅作为 Release 附件发布。

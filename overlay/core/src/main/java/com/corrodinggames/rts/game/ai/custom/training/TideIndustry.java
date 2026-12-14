@@ -32,6 +32,39 @@ final class TideIndustry {
     private int scouts, patrols;
     private int nextRepair;
     private int nextSite;
+    private int nextInvestment;
+    private int savingUntil;
+
+    // Save in short, interruptible windows. Only invest in completed, safe, working mines.
+    private boolean invest(AiContext c,List<OrderableUnit> mines,List<BaseUnit> seen,int power) {
+        int now=c.tick();
+        if (p.baseThreat() || p.distress!=null && p.airCount>0
+                || now<5800 || mines.size()<2 || power<1 || p.strikeCount>p.interceptors+1) return false;
+        int high=0, upgrading=0;
+        OrderableUnit best=null;
+        double low=Double.MAX_VALUE;
+        for (OrderableUnit m:mines) {
+            if (m.r()==AiUnits.extractorT1()) continue;
+            if (m.r()!=AiUnits.extractorT2()) {high++;continue;}
+            if (!idle(m)) {upgrading++;continue;}
+            if (m.currentHealth<.94*m.maxHealth || MechPlaybook.dangerous(seen,point(m),260)) continue;
+            double cost=distance(point(m),p.home);
+            if (cost<low) {best=m;low=cost;}
+        }
+        if (best==null || high+upgrading>=Math.max(1,(mines.size()+1)/2) || upgrading>=2) return false;
+        if (!p.islands && (p.front==0 && p.jetCount<2
+                || p.front<2 && p.groundCount>p.front+1 || p.lostCount()>0 && power<3)) return false;
+        if (c.credits()>=4000 && base.upgrade(c,List.of(best),AiUnits.extractorT2(),AiUnits.extractorT3())) {
+            savingUntil=0;
+            nextInvestment=now+440;
+            return true;
+        }
+        if (now>=nextInvestment && c.credits()>=1250 && c.credits()<4000) {
+            savingUntil=now+1000;
+            nextInvestment=now+1800;
+        }
+        return now<savingUntil && c.credits()<4000;
+    }
     private final UnitType light = AiUnits.resolve(AiUnits.LIGHT_GUNSHIP);
     private final UnitType ship = AiUnits.resolve("missileAirship");
 
@@ -65,9 +98,32 @@ final class TideIndustry {
             System.out.printf("TIDE team=%d tick=%d cash=%.0f mines=%d builders=%d front=%d jets=%d interceptors=%d towers=%d seenAir=%d lost=%d%n",
                     c.team().teamId,t,cash,mines.size(),builders,p.front,p.jetCount,p.interceptors,p.towerCount,p.airCount,p.lostCount());
         }
+        boolean airDanger=p.raid() || p.recentAirLoss>=2 && p.observedAir()>=2;
+        if (island && airDanger && hasAir && p.interceptors<Math.min(14,2+p.observedAir())
+                && (p.interceptors<2 || p.recentAirLoss>=2) && make(c,hangars,AiUnits.heavyInterceptor())) return;
+        if (island && !alert && t>=4950 && t<17200 && p.jetCount+p.interceptors>=1
+                && p.incomeCount>=2 && p.incomeCount<p.pools.size() && p.strikeCount<=p.interceptors) {
+            int goal=p.maritime ? 2 : 1;
+            int count=AiUnits.count(own,AiUnits.combatEngineer());
+            if (count<goal) {
+                for (OrderableUnit w:own) {
+                    if (w.r()!=AiUnits.landFactory() || !idle(w)) continue;
+                    if (w.getUpgradeLevel()==1 && c.orders().tryUpgrade(w,null)) return;
+                    if (w.getUpgradeLevel()>=2) {
+                        if (make(c,List.of(w),AiUnits.combatEngineer())) return;
+                        if (cash<3500 && !p.raid() && t%2200<1850) return;
+                    }
+                }
+            }
+        }
+        if (invest(c,mines,seen,net)) return;
+        if (!island && hasAir && p.aircraft() && p.interceptors<Math.min(4,p.airPeak()+1)
+                && (p.jetCount>0 || p.interceptors==0 && p.raid())
+                && make(c,hangars,AiUnits.heavyInterceptor())) return;
         if (fleet.update(c,own,workers,available,seen)) return;
         // A one-mine island cannot finance a prolonged contest without a second shore.
-        if (island && p.incomeCount==1 && !alert && t>4900 && p.pools.size()>1
+        if (island && p.incomeCount>=1 && p.incomeCount<4
+                && !alert && t>4900 && p.pools.size()>1
                 && AiUnits.count(own,AiUnits.combatEngineer())==0 && (p.jetCount>0 || t>7500)) {
             List<OrderableUnit> crew=available.stream().filter(w->!fleet.assigned(w)).toList();
             if (shoreEconomy(c,own,crew,workers,seen,2)) return;
@@ -136,7 +192,7 @@ final class TideIndustry {
         }
         if (!advanced && (alert || !rich && t<5000) && !island
                 && AiUnits.count(own,AiUnits.mechGun())<(alert?4:1) && make(c,plants,AiUnits.mechGun())) return;
-        if (p.raid() && p.jetCount+screen+p.interceptors<Math.min(3,p.airPeak())
+        if (p.raid() && p.jetCount+screen+p.interceptors<Math.min(!island && !alert ? 1 : 3,p.airPeak())
                 && !advanced && make(c,plants,AiUnits.mechMissile())) return;
 
         boolean airTech=airStart || p.aircraft() || p.front>=1;
@@ -323,10 +379,14 @@ final class TideIndustry {
         if (tech && heavy<2 && cash<1400 && !p.baseThreat()) return;
         if (cash>1700 && improve(c,mines,seen,false)) return;
         int desired=Math.min(14,2+income/3+t3/3+(cash>=12500?3:0));
+        if (t3<3 && heavy<5 && cash<6000) desired=Math.min(desired,4);
         if (hangars.size()<desired && !airBuild && cash>=1800 && site(c,free,seen,AiUnits.airFactory())) return;
         if (cash>=1600 && upgradeHangar(c,hangars)) return;
         if (income>=6 && cash>=3800 && t3<Math.max(2,income/3) && improve(c,mines,seen,true)) return;
         int escorts=Math.min(35,Math.max(3+strike/2,3+(int)(1.35*p.observedAir())));
+        if (p.recentAirLoss==0 && !p.aircraft()) escorts=Math.min(escorts,5+strike/3);
+        if (p.observedAir()>=4 && heavy<Math.min(32,5+p.observedAir())
+                && make(c,hangars,AiUnits.heavyInterceptor())) return;
         if (tech && (heavy<3 || heavy<escorts && (p.aircraft() || strike>=3))
                 && make(c,hangars,AiUnits.heavyInterceptor())) return;
         if (tech && strike<4 && make(c,hangars,p.jet)) return;
@@ -348,7 +408,8 @@ final class TideIndustry {
         if (!free.isEmpty() && cash>=6800 && t>=nextSupport && !building(workers,AiUnits.fabricatorT1())) {
             if (base.upgrade(c,own,AiUnits.fabricatorT1(),AiUnits.fabricatorT2())
                     || base.upgrade(c,own,AiUnits.fabricatorT2(),AiUnits.fabricatorT3())) return;
-            if (AiUnits.count(own,AiUnits.fabricatorT3())<10 && site(c,free,seen,AiUnits.fabricatorT1())) {
+            if (AiUnits.count(own,AiUnits.fabricatorT3())+AiUnits.count(own,AiUnits.fabricatorT2())
+                    +AiUnits.count(own,AiUnits.fabricatorT1())<10 && site(c,free,seen,AiUnits.fabricatorT1())) {
                 nextSupport=t+440;
                 return;
             }

@@ -235,6 +235,9 @@ final class TideAirLanes {
             }
         }
         if (primary.goal==null) return false;
+        boolean screening=p.islands && !p.maritime && p.crossing!=null && exposure(p.crossing)<2.5f;
+        int cover=Math.min(4,1+air.size()/4);
+        int support=0;
         boolean refit=now-lastLoss<560 && strength<3 && losses.size()>=2;
         boolean forming=assembly!=null && now<assembleUntil && strength>=7;
         if (forming && air.stream().filter(u->u.canAttackSurfaceUnits()
@@ -253,6 +256,7 @@ final class TideAirLanes {
             Lane lane=split && i%4==2 && flank.goal!=null ? flank : primary;
             boolean damaged=u.currentHealth<.26f*u.maxHealth || u.r()==airship && u.currentEnergy<1;
             boolean protect=fighter && guard++<Math.max(1,p.interceptors/4);
+            boolean help=screening && (protect || !fighter && support++<cover);
             if (damaged && distance(at,p.home)>420) recovering.put(u.objectId,now+390);
             BaseUnit best=null;
             double high=Double.NEGATIVE_INFINITY;
@@ -262,6 +266,7 @@ final class TideAirLanes {
                 float d=distance(at,q);
                 boolean inRange=u.isWithinEngagementRange(enemy);
                 boolean defense=(hitsGround(enemy)||worker(enemy)) && (d<690 || protect) && closeToHome(enemy);
+                if (help && distance(q,p.crossing)<380 && (hitsGround(enemy)||worker(enemy))) defense=true;
                 if (!inRange && !defense && d>(fighter?490:390)) continue;
                 float risk=riskAt.get(enemy);
                 if (!inRange && !defense && risk>(committed?12:2.8f)) continue;
@@ -282,6 +287,10 @@ final class TideAirLanes {
             }
             if (protect && p.distress!=null && p.raid() && exposure(p.distress)<2.5f) {
                 control.move(c,u,p.distress,80);
+                continue;
+            }
+            if (help) {
+                control.move(c,u,p.crossing,105);
                 continue;
             }
             if (fighter && strength==0 && air.size()<2 && now-lastLoss<500) {

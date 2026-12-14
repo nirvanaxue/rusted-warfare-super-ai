@@ -16,7 +16,8 @@ def reference(dest):
     """Compile archived policies under separate names. No reference code enters the mobile build."""
     baseline=os.environ.get('TIDE_REFERENCE','ref17')
     versions={'ref17':('0.1.7','acb1cbd75d3b3ed094f5d9402155d2e2083863ad063cfc41d6f8e9a348862f92'),
-              'ref18':('0.1.8','f543880d45d1c549b9a9a83c0b92e17f8e7c559ba5494e1d4c7e59f36afb3433')}
+              'ref18':('0.1.8','f543880d45d1c549b9a9a83c0b92e17f8e7c559ba5494e1d4c7e59f36afb3433'),
+              'ref19':('0.1.9','55e85c22faa3cd3a6a186eba0465e216df608d45486809f2feae753b1a9d2902')}
     version,expected=versions[baseline]
     archive=arena.ROOT/f'.local/release-train-v{version}/Crimson-Tide-II-v{version}-source.zip'
     if not archive.exists():
@@ -24,6 +25,8 @@ def reference(dest):
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=expected:
         raise ValueError(f'Bad {version} source archive')
     names=['CrimsonEconomy','CrimsonForce','TideIndustry','TidePlan','TideColumn','TideFlight']
+    if baseline=='ref19':
+        names.extend(['TideFleet','TideAirLanes'])
     with zipfile.ZipFile(archive) as z:
         for cls in names:
             file=next(k for k in z.namelist() if k.endswith('/training/'+cls+'.java'))

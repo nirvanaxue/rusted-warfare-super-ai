@@ -5,7 +5,7 @@ import json
 
 root=Path(__file__).resolve().parent
 old=root/'.local/ct15/rwx'
-out=root/'.local/ct19/rwx'
+out=root/'.local/ct110/rwx'
 java='core/src/main/java/com/corrodinggames/rts/game/ai/'
 source=root/'overlay'/java/'custom/training'
 app="core/src/main/kotlin/io/github/rwx/"
@@ -52,8 +52,8 @@ for part in ('map/TileMap.java', 'map/MapTile.java', 'map/MapObject.java', 'Game
     if b'crimsonPreview' not in data:
         raise RuntimeError("Run bootstrap.ps1 to install the public map reader first")
     write(rel, data)
-change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 10901'),
-    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.1.9"')])
+change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 11001'),
+    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.1.10"')])
 change(app+'ui/model/MainMenuViewModel.kt',[
     ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "赤潮 II · 1.5×" }),\n    CrimsonFair({ "赤潮 II · 同经济" }),'),
     ('        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.SinglePlayer)\n        add(MainMenuAction.WatchReplay)',

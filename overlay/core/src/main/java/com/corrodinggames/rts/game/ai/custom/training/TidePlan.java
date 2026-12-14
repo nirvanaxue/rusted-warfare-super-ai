@@ -77,6 +77,21 @@ final class TidePlan {
     int observedAir() { return now-lastAirfield<4800 ? Math.max(recentAir,airPeak) : airPeak; }
     boolean navalPressure() { return now-lastSurface<4600; }
     final String style;
+    PointF crossing;
+    private int crossingUntil;
+    void protect(PointF q) {
+        if (crossing==null || now>crossingUntil || distance(crossing,q)<150) {
+            crossing=q;
+            crossingUntil=now+540;
+        }
+    }
+    int recentAirLoss;
+    private int previousWing;
+    private int lastAirLoss=-9000;
+    private int dockLosses;
+    private int dockCount;
+    private int lastDockLoss=-9000;
+    boolean dockUnderPressure() {return dockLosses>0 && now-lastDockLoss<3000;}
     int lostCount() { return lost.size(); }
     int groundedAA() {
         int n = 0;
@@ -124,6 +139,7 @@ final class TidePlan {
 
     void observe(AiContext c, List<OrderableUnit> own, List<BaseUnit> seen, List<OrderableUnit> allMines) {
         now = c.tick();
+        if (now>crossingUntil) crossing=null;
         rich = c.team().getEconomyMultiplier() * c.team().getSpectatorEnergyFactor() >= 1.0f;
         mines = allMines;
         workshop=own.stream().filter(u->u.r()==AiUnits.repairBay() && ready(u))
@@ -135,6 +151,22 @@ final class TidePlan {
         front = guns + lasers + AiUnits.count(own,AiUnits.mechFlame());
         jetCount = AiUnits.count(own,jet);
         interceptors = AiUnits.countBoth(own,fighter,AiUnits.heavyInterceptor());
+        if (islands) {
+            int wing=(int)army.stream().filter(TidePlan::airborne).count();
+            if (now-lastAirLoss>1900) recentAirLoss=0;
+            if (wing<previousWing) {
+                lastAirLoss=now;
+                recentAirLoss=Math.min(15,recentAirLoss+previousWing-wing);
+            }
+            previousWing=wing;
+            int yards=AiUnits.count(own,AiUnits.seaFactory());
+            if (now-lastDockLoss>4500) dockLosses=0;
+            if (yards<dockCount) {
+                lastDockLoss=now;
+                dockLosses++;
+            }
+            dockCount=yards;
+        }
         incomeCount = (int) mines.stream().filter(TidePlan::ready).count();
         for (PointF site : lastMines) {
             if (mines.stream().noneMatch(u -> distance(point(u),site) < 36)) {

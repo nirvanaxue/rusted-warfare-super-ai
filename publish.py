@@ -1,4 +1,4 @@
-"""Publish a tested Crimson Android release from the current Git tree to the private repository."""
+"""Publish a tested Crimson Android release to the existing project repository."""
 
 import argparse
 import hashlib
@@ -84,7 +84,7 @@ def upload(release, path):
         release = backup.api(f"/releases/{release['id']}")
 
 
-def publish(version, apk, title, notes, check_only=False):
+def publish(version, apk, title, notes, check_only=False, *, public=False):
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected a numeric x.y.z version")
     tag = "train-v" + version
@@ -94,7 +94,7 @@ def publish(version, apk, title, notes, check_only=False):
     if check_only:
         return
 
-    receipt = backup.backup(tag, revision)
+    receipt = backup.backup(tag, revision, public=public)
     (directory / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf8")
     release = lookup(tag)
     if release is None:
@@ -112,6 +112,7 @@ def publish(version, apk, title, notes, check_only=False):
         if backup.api("/git/ref/" + ref)["object"]["sha"] != receipt["remote_commit"]:
             raise RuntimeError(f"Remote {ref} changed during upload")
     if release["draft"]:
+        backup.check_visibility(public)
         backup.api(f"/releases/{release['id']}", "PATCH", {"draft": False, "make_latest": "true"})
     live = backup.api("/releases/latest")
     if live["id"] != release["id"] or live["tag_name"] != tag or live["draft"] or live["prerelease"]:
@@ -130,5 +131,8 @@ if __name__ == "__main__":
     parser.add_argument("--title", default="赤潮 II")
     parser.add_argument("--notes", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true", help="Package and validate locally without publishing")
+    parser.add_argument("--public", action="store_true",
+                        help="Expect an already-public repository for this release. Does not change visibility.")
     args = parser.parse_args()
-    publish(args.version, args.apk, args.title, args.notes.read_text(encoding="utf-8-sig"), args.check_only)
+    publish(args.version, args.apk, args.title, args.notes.read_text(encoding="utf-8-sig"),
+            args.check_only, public=args.public)

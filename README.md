@@ -1,8 +1,10 @@
 # 铁锈战争超级 AI · 赤潮 Crimson Tide
 
-## 赤潮 II · 0.1.9
+## 赤潮 II · 0.1.10
 
-[下载 0.1.9](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.9) · [本版复盘与对照](reports/tide-v019.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
+[下载 0.1.10](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.10) · [本版复盘与对照](reports/tide-v0110.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
+
+0.1.10 在有安全矿点、前线有兵力时为三级矿短暂留钱，遇到基地威胁会中断储蓄。陆图根据已侦察到的空中威胁补拦截机。海岛开局会给跨海工程单位留预算，避免多名工程单位同时去同一片矿区。小队可在外岛矿区附近临时护送工人，船厂遭破坏后会暂缓重建。
 
 0.1.9 会检查海岸和海域连通性，选择合适的位置派工建造船厂。空中部队根据侦察到的防区、近期损失和矿区威胁重新选路，选择绕行、分队、集结或回防。海图开局随本地可达矿量调整。
 
@@ -12,7 +14,7 @@
 
 多人地图的空位也会列入候选。赤潮只凭己方视野和侦察记忆判断哪一处有人。缺少标准总部标记的自定义地图沿用原有搜索方式。超大地图会跳过耗时的全图路程估算。
 
-在 Android 9 及以上设备，安装 `RW1.15-CrimsonTide-v0.1.9.apk`。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
+在 Android 9 及以上设备，安装 `RW1.15-CrimsonTide-v0.1.10.apk`。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
 
 安卓主菜单的「赤潮 II · 1.5×」和「赤潮 II · 同经济」都先选地图，再开 1 对 1 战役室。默认房间基础收入 2.5 倍，挑战档仅将赤潮收入乘 1.5，双方起资各 4,000。旧版 AI 编号 90 保留，91 和 92 分别对应同经济和挑战档。使用独立的编号让原生回放能恢复收入规则。
 
@@ -23,7 +25,7 @@ uv run --offline --python 3.12 python -X utf8 play_local.py start --tide plus --
 uv run --offline --python 3.12 python -X utf8 play_local.py start --tide equal --income 2.5 --map "Big Island"
 ```
 
-[49 图分局结果](reports/tide-v018.json) 保留试验与定版分组。复盘练习用的 `fixtures/ReplayDrill.java` 只在本地测试编译时加载，可选的 `.local/drill.tsv` 和真人录像不随项目分发。
+[本版分局结果](reports/tide-v0110.json) 区分 49 图换边对照与录像陪练测试。复盘练习用的 `fixtures/ReplayDrill.java` 只在本地测试编译时加载，可选的 `.local/drill.tsv` 和真人录像不随项目分发。
 
 ## 旧版入口与兼容性
 
@@ -116,4 +118,4 @@ uv run --python 3.12 --offline python arena.py verify-replay --run first --match
 
 项目配置、源码、报告和许可随 Git 跟踪。Steam 文件、原始回放、日志、SDK、依赖和本机设置不进入远端。引擎适配遵循上游 AGPL-3.0 许可证。资料库数据归其作者并采用 CC BY 4.0。
 
-在已授权的项目账号下，`uv run --python 3.12 --offline python backup.py --tag env-v0.1` 将已提交的 Git 树备份至私有远端，并验证远端提交和标签。脚本通过已登录的 GitHub CLI 使用 Git 对象 API。
+发布脚本使用已登录的 GitHub CLI。默认检查私有仓库。0.1.10 使用 `publish.py --public` 核对仓库已公开的状态，脚本不会修改仓库可见性。
