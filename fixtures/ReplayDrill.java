@@ -37,15 +37,17 @@ final class ReplayDrill {
             for (String line:lines) {
                 String[] row=line.split("\\t",-1);
                 if (row[0].equals("role")) {
-                    roles.put(Long.parseLong(row[1]),new Role(row[2],Integer.parseInt(row[3]),
+                    roles.put(Long.parseLong(row[1]),new Role(familyName(row[2]),Integer.parseInt(row[3]),
                             Float.parseFloat(row[4]),Float.parseFloat(row[5])));
                 } else commands.add(row);
             }
         } catch (Exception ex) { throw new IllegalArgumentException(ex); }
     }
 
-    private String family(BaseUnit u) {
-        String v=u.r().v();
+    private String family(BaseUnit u) { return familyName(u.r().v()); }
+    private static String familyName(String v) {
+        if (v.startsWith("c_turret_")) return "c_turret_t1";
+        if (v.startsWith("c_antiAirTurret")) return "c_antiAirTurret";
         if (v.startsWith("extractor")) return "extractor";
         if (v.startsWith("mechFactory")) return "mechFactory";
         return v;
@@ -63,7 +65,7 @@ final class ReplayDrill {
         PointF dest=point(r.x,r.y);
         if (!friendly || r.type.equals("extractor") || r.type.contains("turret") || r.type.contains("antiAir")) {
             return present.stream().filter(u->family(u).equals(r.type))
-                    .filter(u->!friendly || d(u,dest)<175)
+                    .filter(u->!friendly || d(u,dest)<(r.type.equals("extractor")?36:42))
                     .min(Comparator.comparingDouble(u->d(u,dest))).orElse(null);
         }
         List<Long> ids=births.getOrDefault(r.type,List.of());

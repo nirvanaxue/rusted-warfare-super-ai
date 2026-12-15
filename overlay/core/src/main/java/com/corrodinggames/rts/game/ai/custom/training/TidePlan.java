@@ -71,6 +71,57 @@ final class TidePlan {
     final boolean cluster;
     final boolean maritime;
     final boolean shortList;
+    final boolean remoteFields;
+    private int fixedSince=-1;
+    private int lastMobile=-10000;
+    private int lastCluster=-10000;
+    private int evidence;
+    private final Map<Long,Sight> fortifications=new LinkedHashMap<>();
+    // Do not slow down against mobile pressure just because static defenses were sighted.
+    boolean standoff() {
+        return !islands && now-lastCluster<5800 && now-lastMobile>2850 && !baseThreat();
+    }
+
+    boolean buildReserve() {
+        return standoff() && now>8100 && (evidence>=4 || incomeCount*3<=accessible
+                || now>17000 && now-lastMobile>4200);
+    }
+
+    boolean emergencyAir() {
+        return !islands && observedAir()>=5 && (raid() || strikeCount>=2);
+    }
+
+    boolean patient() {return standoff() && (evidence>=3 || now-lastMobile>3000);}
+
+    private boolean openHub(PointF q) {
+        for (Sight s:fortifications.values()) if (s.aa && distance(q,s.at)<s.reach+145) return false;
+        return true;
+    }
+    boolean weakHub(PointF q) {return standoff() && jetCount>=3 && openHub(q) && airPeak<=1;}
+    boolean covered(PointF q,float buffer) {
+        for (Sight s:fortifications.values()) if (s.tower && distance(q,s.at)<s.reach+buffer) return true;
+        return false;
+    }
+
+    /** Approach a previously seen position only if the unit can hold outside known coverage. */
+    PointF siegePost(AiContext c, OrderableUnit unit) {
+        PointF best=null;
+        double low=Double.MAX_VALUE;
+        for (Sight target:fortifications.values()) {
+            float reach=unit.m()-18;
+            if (reach<100 || target.tower && target.reach+28>=reach) continue;
+            double toward=Math.atan2(home.y-target.at.y,home.x-target.at.x);
+            for (int i=-4;i<=4;i++) {
+                double angle=toward+i*.34;
+                PointF q=new PointF(target.at.x+reach*(float)Math.cos(angle),
+                        target.at.y+reach*(float)Math.sin(angle));
+                if (covered(q,22) || !c.canReach(unit,q.x,q.y)) continue;
+                double cost=distance(point(unit),q)+.23*distance(q,home);
+                if (cost<low) {low=cost;best=q;}
+            }
+        }
+        return best;
+    }
     private int lastSurface = -10000;
     private int lastAirfield = -10000;
     private int recentAir;
@@ -120,6 +171,8 @@ final class TidePlan {
         accessible=landPools.size();
         nearby=(int)landPools.stream().filter(q->distance(home,q)<590f).count();
         cluster=nearby>=5;
+        remoteFields=!islands && nearby==0 && accessible<=2048 && landPools.stream().anyMatch(a->
+                landPools.stream().anyMatch(b->b!=a && distance(a,b)<300));
         maritime=cluster && islands;
         // A short list of potential land starts makes early scouting and harassment affordable.
         shortList=!islands && !cluster && !opening.candidates().isEmpty() && opening.candidates().size()<=3;
@@ -177,6 +230,11 @@ final class TidePlan {
         lost.entrySet().removeIf(e -> now-e.getValue()>6500 || lastMines.stream().anyMatch(p -> distance(e.getKey(),p)<36));
         if (now - lastObservation >= 100) {
             lastObservation = now;
+            fortifications.entrySet().removeIf(entry -> {
+                Sight q=entry.getValue();
+                return now-q.tick>7800 || route.visible(c,q.at)
+                        && seen.stream().noneMatch(e->e.objectId==entry.getKey());
+            });
             sightings.entrySet().removeIf(entry -> {
                 Sight s = entry.getValue();
                 return now - s.tick > (s.building ? 6600 : 950) || route.visible(c,s.at)
@@ -190,6 +248,11 @@ final class TidePlan {
             boolean anti = hitsAir(e);
             boolean structure = e.r().isBuildingUnit();
             boolean attack = hitsGround(e);
+            if (!structure && attack && distance(point(e),home)<distance(center,home)+300) lastMobile=now;
+            if (structure && e.r()!=AiUnits.commandCenter() && (anti || attack)) {
+                float range=e instanceof OrderableUnit a ? a.m() : 0;
+                fortifications.put(e.objectId,new Sight(point(e),now,range,anti,attack,true));
+            }
             if (air && e.canAttack()) {
                 airCount++;
                 if (attack) strikeCount++;
@@ -210,6 +273,15 @@ final class TidePlan {
             }
             if (attack && distance(point(e),home)<500) lastBaseAttack = now;
         }
+        evidence=fortifications.size();
+        if (!islands && evidence>=2 && fortifications.values().stream().anyMatch(q->q.tower)) {
+            if (fixedSince<0) fixedSince=now;
+            if (evidence>=3 || now-fixedSince>500) {
+                if (now-lastCluster>=5800)
+                    System.out.printf("TIDE_FORT team=%d tick=%d seen=%d%n",c.team().teamId,now,evidence);
+                lastCluster=now;
+            }
+        } else fixedSince=-1;
         if (strikeCount>0) lastRaid = now;
         if (airCount>0) prevAir = now;
         if (now - prevAir > 2100) airPeak = 0;

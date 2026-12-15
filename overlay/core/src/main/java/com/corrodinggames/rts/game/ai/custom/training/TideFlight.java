@@ -87,7 +87,7 @@ final class TideFlight {
         }
         // Preserve column support on open land. Naval contacts or an actual fleet also qualify
         // mixed maps where most resource sites are connected by land.
-        boolean routed=(p.islands && !p.maritime && p.accessible>=2
+        boolean routed=(p.standoff() || p.islands && !p.maritime && p.accessible>=2
                 || p.navalPressure() && p.groundedAA()>=2
                 || p.islands && p.groundedAA()>=3 && p.jetCount>=3)
                 && lanes.direct(this,c,army,seen);

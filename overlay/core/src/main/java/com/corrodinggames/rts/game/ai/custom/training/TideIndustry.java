@@ -33,6 +33,56 @@ final class TideIndustry {
     private int nextRepair;
     private int nextSite;
     private int nextInvestment;
+    private int bankUntil, bankCheck, lastForge;
+    private boolean reserve(AiContext c,int cost) {
+        if (c.credits()>=cost) {bankUntil=0; return false;}
+        if (c.tick()>=bankCheck) {
+            bankUntil=c.tick()+1700;
+            bankCheck=c.tick()+2350;
+        }
+        return c.tick()<bankUntil;
+    }
+
+    private boolean buildUp(AiContext c,List<OrderableUnit> own,List<OrderableUnit> workers,
+                            List<OrderableUnit> free,List<BaseUnit> seen,List<OrderableUnit> mines,
+                            List<OrderableUnit> plants,List<OrderableUnit> hangars) {
+        int t=c.tick();
+        if (!p.buildReserve() || t<4200 || mines.isEmpty() || p.raid() || hangars.isEmpty()) return false;
+        if (p.patient() && p.incomeCount<=2 && p.jetCount<=1
+                && AiUnits.count(own,AiUnits.mechArtillery())<2 && make(c,plants,AiUnits.mechArtillery())) return true;
+        if (p.jetCount==0 && make(c,hangars,p.jet)) return true;
+        if (improve(c,mines,seen,false)) return true;
+        if (mines.stream().anyMatch(m->idle(m) && m.r()==AiUnits.extractorT2() && !p.covered(point(m),170))) {
+            if (reserve(c,4000) || improve(c,mines,seen,true)) return true;
+        }
+        if (p.jetCount<5 && make(c,hangars,p.jet)) return true;
+        if (!plants.isEmpty() && AiUnits.count(own,AiUnits.mechArtillery())<2
+                && make(c,plants,AiUnits.mechArtillery())) return true;
+        if (t<8700 || p.jetCount<2 && !p.patient()) return false;
+        int level3=AiUnits.count(own,AiUnits.fabricatorT3());
+        int level2=AiUnits.count(own,AiUnits.fabricatorT2());
+        int level1=AiUnits.count(own,AiUnits.fabricatorT1());
+        int goal=Math.min(12,2+(t-8700)/3800);
+        if (level3+level2+level1<goal && !free.isEmpty() && !building(workers,AiUnits.fabricatorT1())
+                && t>lastForge+510 && (reserve(c,2200) || site(c,free,seen,AiUnits.fabricatorT1()))) {
+            if (c.credits()>=2200) lastForge=t;
+            return true;
+        }
+        for (OrderableUnit m:mines) {
+            if (m.r()==AiUnits.extractorT3() && idle(m) && !p.covered(point(m),300)
+                    && m.currentHealth>=.98*m.maxHealth && !MechPlaybook.dangerous(seen,point(m),350)
+                    && (reserve(c,8000) || base.upgrade(c,List.of(m),m.r(),AiUnits.extractorT3Overclocked()))) return true;
+        }
+        if (own.stream().anyMatch(u->u.r()==AiUnits.fabricatorT1() && idle(u))
+                && (reserve(c,4400) || base.upgrade(c,own,AiUnits.fabricatorT1(),AiUnits.fabricatorT2()))) return true;
+        if (own.stream().anyMatch(u->u.r()==AiUnits.fabricatorT2() && idle(u))
+                && (reserve(c,7500) || base.upgrade(c,own,AiUnits.fabricatorT2(),AiUnits.fabricatorT3()))) return true;
+        if (level2+level3>=1 && hangars.size()<Math.min(8,2+level2+level3)
+                && !building(workers,AiUnits.airFactory()) && site(c,free,seen,AiUnits.airFactory())) return true;
+        if (hangars.size()>1 && upgradeHangar(c,hangars)) return true;
+        if (p.jetCount<Math.min(26,4+level2*2+level3*3) && make(c,hangars,p.jet)) return true;
+        return false;
+    }
     private int savingUntil;
 
     // Save in short, interruptible windows. Only invest in completed, safe, working mines.
@@ -99,6 +149,16 @@ final class TideIndustry {
                     c.team().teamId,t,cash,mines.size(),builders,p.front,p.jetCount,p.interceptors,p.towerCount,p.airCount,p.lostCount());
         }
         boolean airDanger=p.raid() || p.recentAirLoss>=2 && p.observedAir()>=2;
+        // A defensive opponent can pivot from towers to a large wave. Keep production available.
+        if (p.emergencyAir() && p.interceptors<Math.min(24,2+p.observedAir())) {
+            int capacity=Math.min(6,1+p.observedAir()/3);
+            if (hasAir && make(c,hangars,AiUnits.heavyInterceptor())) return;
+            if (cash>=1800 && upgradeHangar(c,hangars)) return;
+            if (hangars.size()<capacity && !building(workers,AiUnits.airFactory())
+                    && site(c,available,seen,AiUnits.airFactory())) return;
+            if (!hasAir && make(c,hangars,p.fighter)) return;
+            if (screen<3 && make(c,plants,AiUnits.mechMissile())) return;
+        }
         if (island && airDanger && hasAir && p.interceptors<Math.min(14,2+p.observedAir())
                 && (p.interceptors<2 || p.recentAirLoss>=2) && make(c,hangars,AiUnits.heavyInterceptor())) return;
         if (island && !alert && t>=4950 && t<17200 && p.jetCount+p.interceptors>=1
@@ -121,6 +181,7 @@ final class TideIndustry {
                 && (p.jetCount>0 || p.interceptors==0 && p.raid())
                 && make(c,hangars,AiUnits.heavyInterceptor())) return;
         if (fleet.update(c,own,workers,available,seen)) return;
+        if (buildUp(c,own,workers,available,seen,mines,plants,hangars)) return;
         // A one-mine island cannot finance a prolonged contest without a second shore.
         if (island && p.incomeCount>=1 && p.incomeCount<4
                 && !alert && t>4900 && p.pools.size()>1
@@ -142,6 +203,11 @@ final class TideIndustry {
             coastal(c,own,seen,workers,free,mines,hubs,hangars);
             return;
         }
+        if (p.remoteFields && builders<3 && t>=nextWorker && cash>=1250 && t<2000
+                && make(c,hubs,AiUnits.builder())) {
+            nextWorker=t+280;
+            return;
+        }
         if (t>=nextWorker && builders<needed && (builders<2 || !alert && (rich || t>4000)
                 && cash>=(builders<3 ? 900 : 1750))) {
             if (make(c,hubs,AiUnits.builder()) || hubs.isEmpty() && (make(c,plants,AiUnits.builder())
@@ -159,7 +225,7 @@ final class TideIndustry {
         if ((alert || towerRush) && base.defend(c,own,workers,free,seen,p.home,false)) return;
 
         // Protect the first airfield. The second worker can build it while the first takes the mine.
-        if (airStart && !armorStart && hangars.isEmpty() && (!p.mines.isEmpty() || t>=1450)
+        if (airStart && !armorStart && hangars.isEmpty() && (!p.mines.isEmpty() || t>=1450 || p.remoteFields)
                 && !building(workers,AiUnits.airFactory()) && !free.isEmpty() && site(c,free,seen,AiUnits.airFactory())) return;
         if (!alert && rich && t<2900 && !mines.isEmpty() && cash>=1750
                 && base.upgrade(c,mines,AiUnits.extractorT1(),AiUnits.extractorT2())) return;
@@ -183,6 +249,9 @@ final class TideIndustry {
             patrolWanted=1;
         }
         if (!hangars.isEmpty() && !hasAir && !alert && t<5100) {
+            if (p.remoteFields && patrols==0 && make(c,hangars,p.fighter)) {
+                patrols++;return;
+            }
             if (!p.shortList && patrols<1 && make(c,hangars,p.fighter)) {patrols++;return;}
             if (patrols<patrolWanted && (scouts>=2 || p.aircraft() || p.style.equals("escort"))
                     && make(c,hangars,p.fighter)) {patrols++;return;}

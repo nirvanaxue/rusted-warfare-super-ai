@@ -17,7 +17,8 @@ def reference(dest):
     baseline=os.environ.get('TIDE_REFERENCE','ref17')
     versions={'ref17':('0.1.7','acb1cbd75d3b3ed094f5d9402155d2e2083863ad063cfc41d6f8e9a348862f92'),
               'ref18':('0.1.8','f543880d45d1c549b9a9a83c0b92e17f8e7c559ba5494e1d4c7e59f36afb3433'),
-              'ref19':('0.1.9','55e85c22faa3cd3a6a186eba0465e216df608d45486809f2feae753b1a9d2902')}
+              'ref19':('0.1.9','55e85c22faa3cd3a6a186eba0465e216df608d45486809f2feae753b1a9d2902'),
+              'ref110':('0.1.10','b6a7228daf7102ea777e044054a661fd942208f02f0d9e79d6153c601065cd3c')}
     version,expected=versions[baseline]
     archive=arena.ROOT/f'.local/release-train-v{version}/Crimson-Tide-II-v{version}-source.zip'
     if not archive.exists():
@@ -25,13 +26,19 @@ def reference(dest):
     if hashlib.sha256(archive.read_bytes()).hexdigest()!=expected:
         raise ValueError(f'Bad {version} source archive')
     names=['CrimsonEconomy','CrimsonForce','TideIndustry','TidePlan','TideColumn','TideFlight']
-    if baseline=='ref19':
+    if baseline in ('ref19','ref110'):
         names.extend(['TideFleet','TideAirLanes'])
     with zipfile.ZipFile(archive) as z:
         for cls in names:
             file=next(k for k in z.namelist() if k.endswith('/training/'+cls+'.java'))
             old=z.read(file).decode('utf8')
             text=re.sub(r'\b('+ '|'.join(names)+r')\b',lambda m:'Ref'+m[0],old)
+            if baseline=='ref110' and cls=='TideIndustry':
+                shutil.copyfile(arena.ROOT/'fixtures/FortressDrill.java',dest/'FortressDrill.java')
+                anchor='        boolean alert=p.baseThreat();'
+                if text.count(anchor)!=1: raise ValueError('Reference industry hook changed')
+                text=text.replace('final class RefTideIndustry {','final class RefTideIndustry {\n    private final FortressDrill fort=new FortressDrill();')
+                text=text.replace(anchor,anchor+'\n        if (p.style.equals("bastion") && fort.opening(c,p,base,own,seen,workers,available,mines,hubs)) return;')
             (dest/('Ref'+cls+'.java')).write_text(text,'utf8')
     return True
 
@@ -83,4 +90,8 @@ def inject(dest):
         if (crimson != null) {''')
         sub('if (crimson != null) return;', 'if (crimson != null || referenceEconomy!=null) return;')
         s=s.replace('"ref17"', '"'+os.environ.get('TIDE_REFERENCE','ref17')+'"')
+        if os.environ.get('TIDE_REFERENCE')=='ref110':
+            sub('if (policy.equals("ref110")) return TIDE;', 'if (policy.equals("ref110") || policy.equals("bastion")) return TIDE;')
+            sub('if (requested.startsWith("ref110")) {','''if (requested.equals("ref110") || requested.equals("bastion")) {
+                if (requested.equals("bastion")) System.setProperty("tide.style."+team,"bastion");''')
     path.write_text(s,encoding='utf8')

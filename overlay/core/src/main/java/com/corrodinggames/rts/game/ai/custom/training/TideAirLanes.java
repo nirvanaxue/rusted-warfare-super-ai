@@ -166,12 +166,16 @@ final class TideAirLanes {
         for (Mark m:economy.values()) {
             PointF q=m.at;
             float risk=exposure(q);
+            boolean vulnerable=m.value==1250 && p.weakHub(q);
+            if (vulnerable) risk=Math.max(0,risk-5.8f);
             if (avoid!=null && distance(q,avoid)<580) continue;
             if (risk>=(strength<6?3.2:7) && strength<15) continue;
             double score=m.value+.12*distance(p.home,q)-.21*distance(here,q)
                     -(strength>=15?75:235)*risk-(now-m.tick)*.04;
             if (current!=null && distance(q,current)<90) score+=180;
             if (strength>=10 && m.value==1250) score+=780;
+            if (p.standoff() && m.value==1250 && risk<3) score+=1850;
+            if (vulnerable) score+=1500;
             if (score>best) {best=score;target=q;}
         }
         for (PointF q:scouts) {
@@ -181,6 +185,7 @@ final class TideAirLanes {
                     +.058*Math.min(10000,age)-.21*distance(here,q)+.11*distance(p.home,q)
                     -280*exposure(q);
             if (current!=null && distance(q,current)<70) score+=200;
+            if (p.standoff() && p.opening.candidates().contains(q) && !visit.containsKey(q)) score+=1150;
             if (score>best) {best=score;target=q;}
         }
         return target;
@@ -194,7 +199,7 @@ final class TideAirLanes {
         now=c.tick();
         List<OrderableUnit> air=army.stream().filter(TidePlan::airborne).toList();
         observe(c,air,seen);
-        if (air.isEmpty() || !(p.islands || defenses>=2 || losses.size()>=2)) return false;
+        if (air.isEmpty() || !(p.standoff() || p.islands || defenses>=2 || losses.size()>=2)) return false;
         if (p.baseThreat()) return false;
         int strength=(int)air.stream().filter(OrderableUnit::canAttackSurfaceUnits).count();
         boolean split=strength>=7;
@@ -246,6 +251,8 @@ final class TideAirLanes {
             forming=false;
         }
         boolean committed=strength>=8 && !forming && now<pushUntil;
+        boolean hubPush=p.standoff() && economy.values().stream().anyMatch(m->m.value==1250
+                && distance(m.at,primary.goal)<75 && p.weakHub(m.at));
         int guard=0;
         Map<BaseUnit,Float> riskAt=new IdentityHashMap<>();
         for (BaseUnit enemy:seen) riskAt.put(enemy,exposure(point(enemy)));
@@ -267,12 +274,15 @@ final class TideAirLanes {
                 boolean inRange=u.isWithinEngagementRange(enemy);
                 boolean defense=(hitsGround(enemy)||worker(enemy)) && (d<690 || protect) && closeToHome(enemy);
                 if (help && distance(q,p.crossing)<380 && (hitsGround(enemy)||worker(enemy))) defense=true;
-                if (!inRange && !defense && d>(fighter?490:390)) continue;
+                boolean finish=hubPush && !fighter && enemy.r()==AiUnits.commandCenter()
+                        && distance(q,primary.goal)<75 && d<580;
+                if (!inRange && !defense && !finish && d>(fighter?490:390)) continue;
                 float risk=riskAt.get(enemy);
-                if (!inRange && !defense && risk>(committed?12:2.8f)) continue;
+                if (!inRange && !defense && !finish && risk>(committed?12:2.8f)) continue;
                 double score=value(enemy)-.85*d+(defense?1700:0)+(inRange?720:0)
                         +(airborne(enemy) && hitsAir(enemy)?1450:0)+(hitsAir(enemy)?450:0)
                         +(distance(q,lane.goal)<135?600:0)-.13*(enemy.currentHealth+enemy.shield);
+                if (finish) score+=4200;
                 if (committed && !fighter && enemy.r().isBuildingUnit() && distance(q,lane.goal)<380)
                     score+=enemy.r()==AiUnits.commandCenter()?3800:hitsAir(enemy)?2500:1800;
                 if (score>high) {high=score;best=enemy;}
@@ -298,6 +308,7 @@ final class TideAirLanes {
                 continue;
             }
             PointF dest=lane.waypoint(at);
+            if (hubPush && !fighter && lane==primary && distance(at,lane.goal)<430) dest=lane.goal;
             if (forming && lane==primary && distance(at,primary.goal)>360 &&
                     distance(at,assembly)<650 && exposure(assembly)<1.5f) dest=assembly;
             if (committed && lane==primary && distance(at,lane.goal)<660) dest=lane.goal;

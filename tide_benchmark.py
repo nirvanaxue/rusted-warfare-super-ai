@@ -89,7 +89,9 @@ def run(args):
         if classes:a[i+1]=str(classes)+os.pathsep+a[i+1]
         job=jobs[int(directory.name.split('-')[-1])]
         opts=['-XX:ActiveProcessorCount=3','-XX:+UseSerialGC']
-        if args.style:opts.append(f"-Dtide.style.{job['side']}={args.style}")
+        seat=getattr(args,'second_seat',1)
+        opts.append(f"-Drwai.secondSeat={seat}")
+        if args.style:opts.append(f"-Dtide.style.{seat if job['side'] else 0}={args.style}")
         if args.lab:opts.append("-Dtide.drill="+str(root/"drill.tsv"))
         return a[:1]+opts+a[1:]
     def play(index):
@@ -111,8 +113,11 @@ def run(args):
             return dict(row,outcome='error',reason='match validation failed')
         outcome=r['outcome']
         if outcome=='win' and side!=r['winner']:outcome='loss'
-        flags=re.search(rf'RWAI_SIEGE team={side} island_opening=(\w+) connected_pools=(\d+/\d+)',txt)
-        if me.startswith('crimson-ii') and f'TIDE_RULES team={side}' not in txt and (not flags or flags[1]!='true'):
+        seat=getattr(args,'second_seat',1)
+        if seat!=1 and r.get("seats")!=[0,seat]:return dict(row,outcome='error',reason='wrong seats')
+        actual=seat if side else 0
+        flags=re.search(rf'RWAI_SIEGE team={actual} island_opening=(\w+) connected_pools=(\d+/\d+)',txt)
+        if me.startswith('crimson-ii') and f'TIDE_RULES team={actual}' not in txt and (not flags or flags[1]!='true'):
             return dict(row,outcome='error',reason='not activated')
         row.update(outcome=outcome,seconds=round(r['ticks']/60,1),wall=r['wall_seconds'],
                    island=flags[1]=='true' if flags else None,connected=flags[2] if flags else None,
@@ -152,6 +157,7 @@ if __name__=='__main__':
     p.add_argument("--seconds",type=int,default=1100)
     p.add_argument("--seeds",default="40903")
     p.add_argument("--sides",default="0,1")
+    p.add_argument("--second-seat",type=int,default=1,choices=range(1,10))
     p.add_argument("--workers",type=int,default=6)
     p.add_argument("--style",default="")
     for flag in ('verify','trace','source','lab','mirror','audit-fail'):

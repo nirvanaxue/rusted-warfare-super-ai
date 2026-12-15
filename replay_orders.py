@@ -120,7 +120,7 @@ def main():
     args = parser.parse_args()
     data = inspect(args.replay)
     arena.write(args.out, data)
-    for side in (0, 1):
+    for side in sorted({row["team"] for row in data["commands"]}):
         print(side, sum(row["team"] == side for row in data["commands"]))
 
 

@@ -1,8 +1,10 @@
 # 铁锈战争超级 AI · 赤潮 Crimson Tide
 
-## 赤潮 II · 0.1.10
+## 赤潮 II · 0.1.11
 
-[下载 0.1.10](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.10) · [本版复盘与对照](reports/tide-v0110.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
+[下载 0.1.11](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.11) · [本版复盘与对照](reports/tide-v0111.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
+
+0.1.11 在家附近缺矿、陆路可达的矿点又成对分布时，提前派工争夺相邻矿位，同时保留早期空中掩护。侦察到密集防御且一段时间未见机动部队压上时，机群会搜索侧翼。遇到持久封锁，赤潮会调整生产、远程支援和经济升级。若敌方转为集中空袭，优先补充拦截力量。
 
 0.1.10 在有安全矿点、前线有兵力时为三级矿短暂留钱，遇到基地威胁会中断储蓄。陆图根据已侦察到的空中威胁补拦截机。海岛开局会给跨海工程单位留预算，避免多名工程单位同时去同一片矿区。小队可在外岛矿区附近临时护送工人，船厂遭破坏后会暂缓重建。
 
@@ -14,7 +16,7 @@
 
 多人地图的空位也会列入候选。赤潮只凭己方视野和侦察记忆判断哪一处有人。缺少标准总部标记的自定义地图沿用原有搜索方式。超大地图会跳过耗时的全图路程估算。
 
-在 Android 9 及以上设备，安装 `RW1.15-CrimsonTide-v0.1.10.apk`。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
+在 Android 9 及以上设备，安装 `RW1.15-CrimsonTide-v0.1.11.apk`。和旧版赤潮使用相同签名，建议更新前先另存重要回放。每场本地对局会自动录制，回到主菜单点「回放与分享」即可播放、分享或另存为 `.replay` 文件。
 
 安卓主菜单的「赤潮 II · 1.5×」和「赤潮 II · 同经济」都先选地图，再开 1 对 1 战役室。默认房间基础收入 2.5 倍，挑战档仅将赤潮收入乘 1.5，双方起资各 4,000。旧版 AI 编号 90 保留，91 和 92 分别对应同经济和挑战档。使用独立的编号让原生回放能恢复收入规则。
 
@@ -25,7 +27,9 @@ uv run --offline --python 3.12 python -X utf8 play_local.py start --tide plus --
 uv run --offline --python 3.12 python -X utf8 play_local.py start --tide equal --income 2.5 --map "Big Island"
 ```
 
-[本版分局结果](reports/tide-v0110.json) 区分 49 图换边对照与录像陪练测试。复盘练习用的 `fixtures/ReplayDrill.java` 只在本地测试编译时加载，可选的 `.local/drill.tsv` 和真人录像不随项目分发。
+[本版分局结果](reports/tide-v0111.json) 区分 49 图换边对照与录像陪练测试。复盘练习用的 `fixtures/ReplayDrill.java` 和 `fixtures/FortressDrill.java` 只在本地测试编译时加载，真人录像与操作轨迹不随项目分发。
+
+无头测试的 `--second-seat` 使用从零开始的编号。例如地图上的 1 号和 3 号出生位对应 `--second-seat 2`。分局结果中的 side 表示对局双方的顺序，实际出生位由 seats 给出。原生录像复盘会识别非连续的双人出生位。
 
 ## 旧版入口与兼容性
 
@@ -118,4 +122,4 @@ uv run --python 3.12 --offline python arena.py verify-replay --run first --match
 
 项目配置、源码、报告和许可随 Git 跟踪。Steam 文件、原始回放、日志、SDK、依赖和本机设置不进入远端。引擎适配遵循上游 AGPL-3.0 许可证。资料库数据归其作者并采用 CC BY 4.0。
 
-发布脚本使用已登录的 GitHub CLI。默认检查私有仓库。0.1.10 使用 `publish.py --public` 核对仓库已公开的状态，脚本不会修改仓库可见性。
+发布脚本使用已登录的 GitHub CLI。默认检查私有仓库。使用 `publish.py --public` 可核对仓库已公开的状态，脚本不会修改仓库可见性。

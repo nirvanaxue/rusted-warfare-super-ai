@@ -292,6 +292,7 @@ final class CrimsonEconomy {
             limit=now<1500 ? (plan.nearby>=2 ? Math.min(3,plan.nearby) : 2) : now<3000 ? 4 : 14;
         }
         if (cluster) limit=plan.maritime ? sites.size() : Math.max(limit,plan.nearby);
+        if (plan!=null && plan.remoteFields && !alarm && now<3000) limit=workers.size()<3 && now<1500?1:4;
         if (plan!=null && plan.islands && mines.size()>=3 && now>6000) limit=sites.size();
         if (claims >= (cluster ? 7 : 3) || claims + mines.size() >= limit) return false;
         Site best = null;
@@ -313,6 +314,9 @@ final class CrimsonEconomy {
                 if (alarm && depth>540 && !explorer) continue;
                 if (!explorer && depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
                 double cost = d + .26 * depth + (secured ? -160 : 0);
+                if (plan!=null && plan.remoteFields && now<3600 && depth<distance(home,center)*1.18f
+                        && sites.stream().anyMatch(q->q!=s && distance(s.at,q.at)<300))
+                    cost-=claims+mines.size()==1 ? 920:760;
                 if (explorer && depth<580 && distance(home,point(w))<600) cost+=1500;
                 if (explorer && depth>580 && distance(point(w),home)<700
                         && plan.pools.size()>14) {

@@ -130,6 +130,10 @@ final class CrimsonForce {
                 if (column!=null && !guards.contains(u)) {
                     if (column.recover(c,u,seen)) continue;
                     dest=column.destination(c,u,dest);
+                    if (plan.buildReserve() && u.r()==AiUnits.mechArtillery()) {
+                        PointF post=plan.siegePost(c,u);
+                        if (post!=null) dest=post;
+                    }
                 }
                 engage(c, u, seen, dest);
             }
@@ -265,6 +269,16 @@ final class CrimsonForce {
                     int bias = e.getKey() == targetId ? 215 : 0;
                     return distance(point(lead), spot.at) - spot.priority - bias + Math.min(450, (now - spot.tick) * .09);
                 })).orElse(null);
+        if (candidate != null && plan!=null && plan.buildReserve() && plan.covered(candidate.getValue().at,120)
+                && plan.front<4 && plan.groundCount==0) {
+            PointF line=plan.mines.stream().map(MechPlaybook::point)
+                    .filter(q->!plan.covered(q,130) && LandNavigation.reachesNear(c,lead,q,120))
+                    .min(Comparator.comparingDouble(q->distance(q,candidate.getValue().at))).orElse(home);
+            targetId=-1;
+            goal=line;
+            deadline=now+140;
+            return line;
+        }
         if (candidate != null) {
             if (targetId != candidate.getKey()) {
                 targetId = candidate.getKey();
@@ -332,6 +346,8 @@ final class CrimsonForce {
                 advancing = a;
             }
             boolean inRange = u.isWithinEngagementRange(e);
+            if (!inRange && plan!=null && plan.buildReserve() && u.r()==AiUnits.mechArtillery()
+                    && plan.covered(point(e),0)) continue;
             if (!inRange && (gap > u.getEngagementRange(e) + 105
                     || !LandNavigation.reachesNear(c, u, point(e), 145))) continue;
             double score = (inRange ? 540 : 0) + (danger ? mobile ? 860 : 350 : 0)

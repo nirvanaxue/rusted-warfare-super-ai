@@ -81,14 +81,16 @@ object TrainingMain {
         require(peaceSeconds in 0 until seconds)
         require(roleFixture == null || peaceSeconds == 0)
         System.setProperty("rwai.policy.0", left)
-        System.setProperty("rwai.policy.1", right)
+        val secondSeat = System.getProperty("rwai.secondSeat","1").toInt()
+        require(secondSeat in 1..9)
+        System.setProperty("rwai.policy.$secondSeat", right)
         System.setProperty("rwai.seed", seedText)
         System.setProperty("rwai.peaceTicks", (peaceSeconds * 60).toString())
 
         val network = engine.networkEngine
         PlayerTeam.resetTeamRegistry()
         val teams = listOf(left, right).mapIndexed { side, policy ->
-            AIController(side).also {
+            AIController(if (side == 0) 0 else secondSeat).also {
                 it.teamAIDifficultyOverride = TrainingStrategy.policyCode(policy)
                 it.teamColorId = side
                 it.isTeamReady = true
@@ -189,6 +191,7 @@ object TrainingMain {
             put("ticks", ticks)
             put("replay", replayFile.canonicalFile.relativeTo(directory).invariantSeparatorsPath)
             put("start_units", intArray(startUnits))
+            put("seats", intArray(teams.map { it.teamId }))
             put("peak_units", intArray(peaks))
             put("end_units", intArray(endingUnits))
             teamAtMinuteEight?.let { put("minute_eight_units", intArray(it)) }
@@ -297,7 +300,9 @@ object TrainingMain {
     /** Both sides are visible here because this runs only on a completed replay. */
     private class ReplayAudit(private val trace: Boolean) {
         private val snapshots = mutableListOf<JsonObject>()
-        private val bases = (0..1).map { side ->
+        private val seats = BaseUnit.getGlobalUnitList().mapNotNull { it.team?.teamId }
+            .filter { it >= 0 }.distinct().sorted().let { if (it.size==2) it else listOf(0,1) }
+        private val bases = seats.map { side ->
             units(side).firstOrNull { it.r() == UnitTypeEnum.commandCenter }
         }.map { base -> base?.let { Pair(it.posX, it.posY) } }
 
@@ -305,26 +310,27 @@ object TrainingMain {
             snapshots += buildJsonObject {
                 put("tick", tick)
                 put("teams", buildJsonArray {
-                    for (side in 0..1) add(team(side))
+                    for (index in seats.indices) add(team(index))
                 })
             }
         }
 
         fun encode(): String = buildJsonArray { snapshots.forEach { add(it) } }.toString()
 
-        private fun team(side: Int): JsonObject {
+        private fun team(index: Int): JsonObject {
+            val side = seats[index]
             val own = units(side)
             val finished = own.filter { it.buildProgress >= 1f }
             val army = finished.filterIsInstance<OrderableUnit>()
                 .filter { it.canExecuteMovementCommands() && AiUnits.isCombatUnit(it) }
             val artillery = AiUnits.resolve("c_artillery", "artillery")
-            val rival = units(1 - side)
+            val rival = units(seats[1 - index])
             val rivalDefenses = rival.filter {
                 it.buildProgress >= 1f && it.r().isBuildingUnit && it.canAttack()
             }
-            val rivalBase = bases[1 - side]
+            val rivalBase = bases[1 - index]
             val rivalLandGroup = rivalBase?.let { (x, y) -> GameViewUtils.b(x, y, UnitMovementType.LAND) }
-            val ownBase = bases[side]
+            val ownBase = bases[index]
             val ownLandGroup = ownBase?.let { (x, y) -> GameViewUtils.b(x, y, UnitMovementType.LAND) }
             val opponent = PlayerTeam.k(side)
             return buildJsonObject {
@@ -336,6 +342,18 @@ object TrainingMain {
                 put("idle_combat", army.count { it.currentWaypoint == null })
                 put("visible_enemy_units", rival.count { opponent != null && it.d(opponent) && !it.t() })
                 if (trace) {
+                    if (java.lang.Boolean.getBoolean("rwai.auditBuildings")) {
+                        put("structures", buildJsonArray {
+                            for (u in own.filter { it.r().isBuildingUnit }) add(buildJsonObject {
+                                put("id",u.objectId)
+                                put("type",u.r().v())
+                                put("x",u.posX)
+                                put("y",u.posY)
+                                put("hp",u.currentHealth)
+                                put("progress",u.buildProgress)
+                            })
+                        })
+                    }
                     ownBase?.let { (x, y) -> put("base_x", x); put("base_y", y) }
                     put("worker_trace", buildJsonArray {
                         val map = GameEngine.getInstance().tileMap
