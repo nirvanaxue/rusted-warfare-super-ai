@@ -37,8 +37,9 @@ def prepare(version, apk, revision, directory):
 
     summary = directory / f"{report}.md"
     summary.write_bytes(backup.git("show", f"{revision}:reports/{summary.name}"))
-    source = directory / f"Crimson-Tide-II-v{version}-source.zip"
-    prefix = f"Crimson-Tide-II-{version}/"
+    series = "III" if version.startswith("0.2.") else "II"
+    source = directory / f"Crimson-Tide-{series}-v{version}-source.zip"
+    prefix = f"Crimson-Tide-{series}-{version}/"
     entries = {prefix + e["path"]: e["sha"] for e in backup.tracked_files(revision)}
     backup.git("archive", "--format=zip", "--prefix=" + prefix, "--output", str(source), revision)
     with zipfile.ZipFile(source) as archive:

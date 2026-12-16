@@ -1,0 +1,5291 @@
+{
+  "models": {
+    "look0": {
+      "weights": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+      "bytes": 21852
+    },
+    "look1": {
+      "weights": "21d5972687714063de887ea297f08c7f0d9e4594bf4530786d9eb259c528a052",
+      "bytes": 105564
+    },
+    "look111": {
+      "weights": "f3bada137b6ec1921d6d8e47b093e6b9148d129122246269e5029fc13ca6fe93",
+      "bytes": 105564
+    },
+    "projects0": {
+      "weights": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+      "bytes": 23132,
+      "parity": {
+        "actor": "projects0",
+        "sha256": "015a539c7b3dbefa025f2cd72daa98d8cf71ab574a50f7dd4590124faa5887c6",
+        "size": 47349,
+        "obs_width": 65,
+        "hidden": 48,
+        "source": "intent_dev",
+        "source_sha": "e4dcf1fc6a363ec6b8aaf7ef3dd157023fe31c882935635cd89655f7c7f4b03a",
+        "scope": 78367,
+        "types": [
+          "keep",
+          "builder",
+          "fighter",
+          "light",
+          "heavy",
+          "jet",
+          "t2",
+          "t3",
+          "airtech",
+          "aa2",
+          "mine",
+          "airfield",
+          "tower",
+          "aa",
+          "battleship",
+          "engineer",
+          "assist"
+        ],
+        "prior": {
+          "forecast": 2.086162567138672e-07,
+          "action": 6.556510925292969e-07,
+          "value": 0.0,
+          "greedy": 2994
+        },
+        "statistics": {
+          "games": 16,
+          "steps": 4995,
+          "choices": 2994,
+          "requested": 147,
+          "failed": 8,
+          "orders": 138,
+          "outcomes": {
+            "loss": 3,
+            "win": 6,
+            "timeout": 7
+          },
+          "terminal_total": 3.0
+        },
+        "correct": 2994,
+        "illegal": 0,
+        "max_error": 1.430511474609375e-06,
+        "reset_changes": 0,
+        "latency_desktop_us": [
+          41.6,
+          114.89000000000006,
+          221.9120000000001
+        ]
+      }
+    },
+    "projects1": {
+      "weights": "7109eb142f9eb9a8588e7b6120e114dab3ac1d1c713f9e31f04b19cbc4bb6a62",
+      "bytes": 90524,
+      "parity": {
+        "actor": "projects1",
+        "sha256": "15e6e9835e728cdc8f8ab1d5702b2afd6fe03e1382ffae3b8627f053b31759ec",
+        "size": 115192,
+        "obs_width": 65,
+        "hidden": 48,
+        "source": "intent_dev",
+        "source_sha": "e4dcf1fc6a363ec6b8aaf7ef3dd157023fe31c882935635cd89655f7c7f4b03a",
+        "scope": 78367,
+        "types": [
+          "keep",
+          "builder",
+          "fighter",
+          "light",
+          "heavy",
+          "jet",
+          "t2",
+          "t3",
+          "airtech",
+          "aa2",
+          "mine",
+          "airfield",
+          "tower",
+          "aa",
+          "battleship",
+          "engineer",
+          "assist"
+        ],
+        "prior": {
+          "forecast": 2.086162567138672e-07,
+          "action": 3.2782554626464844e-07,
+          "value": 0.0,
+          "greedy": 2718
+        },
+        "statistics": {
+          "games": 16,
+          "steps": 5007,
+          "choices": 2718,
+          "requested": 288,
+          "failed": 4,
+          "orders": 284,
+          "outcomes": {
+            "timeout": 7,
+            "win": 7,
+            "loss": 2
+          },
+          "terminal_total": 5.0
+        },
+        "correct": 2718,
+        "illegal": 0,
+        "max_error": 5.364418029785156e-06,
+        "reset_changes": 288,
+        "latency_desktop_us": [
+          46.1,
+          117.4,
+          261.46399999999977
+        ]
+      }
+    },
+    "trained1": {
+      "weights": "c6a3e59d2a519e9b4d42ad0ac8d4a6fd772ed295d3fe6923ac9752a4a98f89d5",
+      "bytes": 90524
+    },
+    "trained2": {
+      "weights": "3194bf0446027f05ab44e0f50754bd2f6e35226f349a3b1068f0e6acb10e6008",
+      "bytes": 90524,
+      "parity": {
+        "actor": "trained2",
+        "sha256": "75a815b5a5fe4d5325f01336b7540a995e423125325e39a72fbe33bff507046f",
+        "size": 115192,
+        "obs_width": 65,
+        "hidden": 48,
+        "source": "season2_dev",
+        "source_sha": "865984d0c2ba6dcc51f9735b64f1ed860245d4cd790c506cb7658b6520825450",
+        "scope": 78367,
+        "types": [
+          "keep",
+          "builder",
+          "fighter",
+          "light",
+          "heavy",
+          "jet",
+          "t2",
+          "t3",
+          "airtech",
+          "aa2",
+          "mine",
+          "airfield",
+          "tower",
+          "aa",
+          "battleship",
+          "engineer",
+          "assist"
+        ],
+        "prior": {
+          "forecast": 2.086162567138672e-07,
+          "action": 2.421438694000244e-07,
+          "value": 1.862645149230957e-08,
+          "greedy": 3125
+        },
+        "statistics": {
+          "games": 16,
+          "steps": 5007,
+          "choices": 3125,
+          "requested": 301,
+          "failed": 3,
+          "orders": 298,
+          "outcomes": {
+            "timeout": 7,
+            "win": 7,
+            "loss": 2
+          },
+          "terminal_total": 5.0
+        },
+        "correct": 3125,
+        "illegal": 0,
+        "max_error": 2.86102294921875e-06,
+        "reset_changes": 300,
+        "latency_desktop_us": [
+          44.2,
+          117.48999999999988,
+          329.5
+        ]
+      }
+    },
+    "field_m0": {
+      "weights": "2af89bc4731469ea10fdbdd201624b31c88aa3d20c8b7effeef0e40a6a596b44",
+      "bytes": 9632,
+      "parity": {
+        "model": "e43bafacbaa72ae1919a1c6164ce906a40d6ef6e4c66122124a8a4cb13b295fe",
+        "source": "responders",
+        "outputs": [
+          "raid",
+          "economic_loss",
+          "no_outward_pressure",
+          "short_force"
+        ],
+        "episodes": 16,
+        "steps": 2907,
+        "java": 2.1135406491623598e-07,
+        "onnx": 1.7881393432617188e-07
+      }
+    },
+    "field_m1": {
+      "weights": "3f38b73def8fc2ca6008881ebcf8010f5de2f685a01b5aea44ddedeb999df755",
+      "bytes": 40480,
+      "parity": {
+        "model": "3ca87512c62ec4e7cf0e5b9c107556d377878e93a65b9f2fd56f8e04ca6ec366",
+        "source": "responders",
+        "outputs": [
+          "raid",
+          "economic_loss",
+          "no_outward_pressure",
+          "short_force"
+        ],
+        "episodes": 32,
+        "steps": 5501,
+        "java": 3.2613349915111556e-07,
+        "onnx": 6.556510925292969e-07
+      }
+    }
+  },
+  "external": {
+    "lock": {
+      "chosen": "net0",
+      "deltas": {
+        "net0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "net0+release": [
+          -0.10714285714285714,
+          -0.07142857142857142,
+          -0.14285714285714285,
+          -0.10714285714285714
+        ],
+        "net0+release+risk1": [
+          -0.10714285714285714,
+          -0.07142857142857142,
+          -0.14285714285714285,
+          -0.10714285714285714
+        ]
+      },
+      "build": "release1",
+      "engine": "db416cc2d00cd225d4205a3e732f372793c9fb983f2a1576a9d3495682b9e477",
+      "manifest": "ef7e34d72be39386b11a19b51ef9ccf6690e14fc668b9c60096684ff859df8c8",
+      "models": {
+        "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+        "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434"
+      },
+      "data": "f598f9b16fbd9acb72601a6dfa86925399f8c3b2312bd2ce2245fc8122c2928f",
+      "seed": 93617,
+      "deadline": 3600,
+      "normalization": 900,
+      "primary": 1800,
+      "reference": "observe",
+      "rivals": [
+        "v111",
+        "v110"
+      ],
+      "selection": "nonnegative within both references at both endpoints",
+      "target": 0.55,
+      "one_sided_975": 0.5,
+      "minimum_relative": -0.05,
+      "max_added_unresolved": 0.03,
+      "resamples": 10000,
+      "bootstrap_seed": 36191,
+      "assignment": "both sides for every layout variant and opponent"
+    },
+    "decision": {
+      "locked": "624cb47f578808a91543e1bde94cc6244557a95d0774dfc1cd2203087c9dab08",
+      "report": "85b9483f6a0fdf1192cf6b814725b481000febe37b6471ce060342fe53c9ee23",
+      "candidate": "net0",
+      "excluded": [],
+      "results": {
+        "900": {
+          "v111": {
+            "games": 96,
+            "families": 24,
+            "candidate": {
+              "open": 41,
+              "win": 29,
+              "loss": 26
+            },
+            "reference": {
+              "win": 29,
+              "loss": 29,
+              "open": 38
+            },
+            "changed_full_games": 96,
+            "score": [
+              0.515625,
+              0.4635416666666667,
+              0.5729166666666666
+            ],
+            "delta": [
+              0.015625,
+              -0.036458333333333336,
+              0.07291666666666667
+            ],
+            "unresolved_delta": 0.03125,
+            "by_side": {
+              "0": {
+                "open": 24,
+                "win": 11,
+                "loss": 13
+              },
+              "1": {
+                "win": 18,
+                "open": 17,
+                "loss": 13
+              }
+            },
+            "styles": {
+              "valley": 0.59375,
+              "gates": 0.53125,
+              "inlets": 0.625,
+              "causeway": 0.4375,
+              "strait": 0.5,
+              "archipelago": 0.40625
+            },
+            "sensitivity_six_styles": [
+              0.515625,
+              0.453125,
+              0.578125
+            ]
+          },
+          "v110": {
+            "games": 96,
+            "families": 24,
+            "candidate": {
+              "win": 28,
+              "loss": 28,
+              "open": 40
+            },
+            "reference": {
+              "loss": 38,
+              "open": 37,
+              "win": 21
+            },
+            "changed_full_games": 96,
+            "score": [
+              0.5,
+              0.421875,
+              0.5885416666666666
+            ],
+            "delta": [
+              0.08854166666666667,
+              -0.010416666666666666,
+              0.19270833333333334
+            ],
+            "unresolved_delta": 0.03125,
+            "by_side": {
+              "0": {
+                "win": 10,
+                "loss": 16,
+                "open": 22
+              },
+              "1": {
+                "win": 18,
+                "loss": 12,
+                "open": 18
+              }
+            },
+            "styles": {
+              "valley": 0.78125,
+              "gates": 0.5,
+              "inlets": 0.5,
+              "causeway": 0.3125,
+              "strait": 0.5,
+              "archipelago": 0.40625
+            },
+            "sensitivity_six_styles": [
+              0.5,
+              0.390625,
+              0.625
+            ]
+          }
+        },
+        "1800": {
+          "v111": {
+            "games": 96,
+            "families": 24,
+            "candidate": {
+              "loss": 46,
+              "win": 48,
+              "open": 2
+            },
+            "reference": {
+              "win": 47,
+              "loss": 47,
+              "open": 2
+            },
+            "changed_full_games": 96,
+            "score": [
+              0.5104166666666666,
+              0.421875,
+              0.6041666666666666
+            ],
+            "delta": [
+              0.010416666666666666,
+              -0.078125,
+              0.10416666666666667
+            ],
+            "unresolved_delta": 0.0,
+            "by_side": {
+              "0": {
+                "loss": 24,
+                "win": 23,
+                "open": 1
+              },
+              "1": {
+                "win": 25,
+                "loss": 22,
+                "open": 1
+              }
+            },
+            "styles": {
+              "valley": 0.5,
+              "gates": 0.6875,
+              "inlets": 0.6875,
+              "causeway": 0.40625,
+              "strait": 0.40625,
+              "archipelago": 0.375
+            },
+            "sensitivity_six_styles": [
+              0.5104166666666666,
+              0.4114583333333333,
+              0.609375
+            ]
+          },
+          "v110": {
+            "games": 96,
+            "families": 24,
+            "candidate": {
+              "win": 43,
+              "loss": 52,
+              "open": 1
+            },
+            "reference": {
+              "loss": 55,
+              "win": 38,
+              "open": 3
+            },
+            "changed_full_games": 96,
+            "score": [
+              0.453125,
+              0.359375,
+              0.5520833333333334
+            ],
+            "delta": [
+              0.041666666666666664,
+              -0.07291666666666667,
+              0.16145833333333334
+            ],
+            "unresolved_delta": -0.020833333333333332,
+            "by_side": {
+              "0": {
+                "win": 17,
+                "loss": 30,
+                "open": 1
+              },
+              "1": {
+                "win": 26,
+                "loss": 22
+              }
+            },
+            "styles": {
+              "valley": 0.8125,
+              "gates": 0.375,
+              "inlets": 0.4375,
+              "causeway": 0.3125,
+              "strait": 0.40625,
+              "archipelago": 0.375
+            },
+            "sensitivity_six_styles": [
+              0.453125,
+              0.3541666666666667,
+              0.6041666666666666
+            ]
+          }
+        },
+        "3600": {
+          "v111": {
+            "games": 96,
+            "families": 24,
+            "candidate": {
+              "loss": 47,
+              "win": 49
+            },
+            "reference": {
+              "win": 48,
+              "loss": 48
+            },
+            "changed_full_games": 96,
+            "score": [
+              0.5104166666666666,
+              0.4166666666666667,
+              0.6145833333333334
+            ],
+            "delta": [
+              0.010416666666666666,
+              -0.08333333333333333,
+              0.11458333333333333
+            ],
+            "unresolved_delta": 0.0,
+            "by_side": {
+              "0": {
+                "loss": 24,
+                "win": 24
+              },
+              "1": {
+                "win": 25,
+                "loss": 23
+              }
+            },
+            "styles": {
+              "valley": 0.5,
+              "gates": 0.6875,
+              "inlets": 0.6875,
+              "causeway": 0.375,
+              "strait": 0.4375,
+              "archipelago": 0.375
+            },
+            "sensitivity_six_styles": [
+              0.5104166666666666,
+              0.40625,
+              0.6145833333333334
+            ]
+          },
+          "v110": {
+            "games": 96,
+            "families": 24,
+            "candidate": {
+              "win": 44,
+              "loss": 52
+            },
+            "reference": {
+              "loss": 57,
+              "win": 38,
+              "open": 1
+            },
+            "changed_full_games": 96,
+            "score": [
+              0.4583333333333333,
+              0.3645833333333333,
+              0.5625
+            ],
+            "delta": [
+              0.057291666666666664,
+              -0.057291666666666664,
+              0.17708333333333334
+            ],
+            "unresolved_delta": -0.010416666666666666,
+            "by_side": {
+              "0": {
+                "win": 18,
+                "loss": 30
+              },
+              "1": {
+                "win": 26,
+                "loss": 22
+              }
+            },
+            "styles": {
+              "valley": 0.8125,
+              "gates": 0.375,
+              "inlets": 0.4375,
+              "causeway": 0.3125,
+              "strait": 0.4375,
+              "archipelago": 0.375
+            },
+            "sensitivity_six_styles": [
+              0.4583333333333333,
+              0.3541666666666667,
+              0.6041666666666666
+            ]
+          }
+        }
+      },
+      "meets_primary_screen": false
+    },
+    "audited": 384,
+    "peak_units": 145,
+    "commands": 3802451,
+    "profile": {
+      "net0": {
+        "games": 192,
+        "outcomes": {
+          "loss": 99,
+          "win": 93
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 30,
+        "bytime": {
+          "900": {
+            "unresolved": 81,
+            "states": {
+              "fighting": 81
+            },
+            "later": {
+              "loss": 45,
+              "win": 36
+            }
+          },
+          "1800": {
+            "unresolved": 3,
+            "states": {
+              "fighting": 3
+            },
+            "later": {
+              "loss": 1,
+              "win": 2
+            }
+          },
+          "2700": {
+            "unresolved": 3,
+            "states": {
+              "fighting": 3
+            },
+            "later": {
+              "loss": 1,
+              "win": 2
+            }
+          },
+          "3600": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          }
+        }
+      },
+      "observe": {
+        "games": 192,
+        "outcomes": {
+          "win": 86,
+          "loss": 105,
+          "timeout": 1
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 35,
+        "bytime": {
+          "900": {
+            "unresolved": 75,
+            "states": {
+              "fighting": 75
+            },
+            "later": {
+              "loss": 38,
+              "win": 36,
+              "timeout": 1
+            }
+          },
+          "1800": {
+            "unresolved": 5,
+            "states": {
+              "fighting": 5
+            },
+            "later": {
+              "loss": 3,
+              "win": 1,
+              "timeout": 1
+            }
+          },
+          "2700": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "loss": 1,
+              "timeout": 1
+            }
+          },
+          "3600": {
+            "unresolved": 1,
+            "states": {
+              "fighting": 1
+            },
+            "later": {
+              "timeout": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "runs": {
+    "air_dev": {
+      "report": "01c1055839163f3f535d9e93d71a0d36caa1d82df11abac474ada6ff7e8d2aa6",
+      "plan": "f0d8b3fec6b80e98bdd4975cbdfd760983be69894af934d8d1c1fc9da220dc34",
+      "engine": "8e58f587ee6a9a82970ec7e6239934e25d80604d2f527ecfb8fb770a5c748874",
+      "games": 48,
+      "native_first_pass": 48,
+      "verified": 48
+    },
+    "archive_check": {
+      "report": "32742f10214d8aadeb17e812a063b930279b051e4bd81b7049318b4828d11bf9",
+      "plan": "acfd530b1db10664cc20fce5fca61e6b8fe7a42274877b10acc7b7fcca14468c",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 64,
+      "native_first_pass": 64,
+      "verified": 64
+    },
+    "branches": {
+      "report": "e1a9b99fe6f7fd410f593cf93d1a287710189478d88df871cdbfeec509486115",
+      "plan": "a058319d52ab798182a3841473c912b98a288160c146e1ef84b470b7e264d908",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 64,
+      "native_first_pass": 64,
+      "verified": 64
+    },
+    "cap_guard": {
+      "report": "dd275d8af4ca695bd082abd7acc879a87a1547bacfbb954132f3856529537bd2",
+      "plan": "4a241c7bbf4824f69d107633e9b4ee9f80fc3c58e5dd388e29df7c3be0277f2c",
+      "engine": "54a78bc00bac0b4bf846ee390841b1e27f1795bf2d79e67c62be3ef8c5a36a32",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "counter_dev": {
+      "report": "adb2caf762618d55af45a2e173da9d33d08e09582b7b5fa1aff58ecfa42786d1",
+      "plan": "d99702390ccf33219d27efb25101e9a7d67333803c5382adbf2ebe79fb43c0b4",
+      "engine": "3edb3edfb3ee80d8ec9c38b16469b00ace0ee1833abd8f00a2d584a3c6ab33fa",
+      "games": 64,
+      "native_first_pass": 64,
+      "verified": 64
+    },
+    "counter_test": {
+      "report": "f598f9b16fbd9acb72601a6dfa86925399f8c3b2312bd2ce2245fc8122c2928f",
+      "plan": "66b64b7acbc2bf4215a0dcd2a9d2fd0d852bea5d19a492b6dca1c5e28546df34",
+      "engine": "db416cc2d00cd225d4205a3e732f372793c9fb983f2a1576a9d3495682b9e477",
+      "games": 96,
+      "native_first_pass": 96,
+      "verified": 96
+    },
+    "external_eval": {
+      "report": "85b9483f6a0fdf1192cf6b814725b481000febe37b6471ce060342fe53c9ee23",
+      "plan": "1c9785f0e2339e37dd8eede89e8049e36738d8a6f49d68d933f5923b0b366fc6",
+      "engine": "db416cc2d00cd225d4205a3e732f372793c9fb983f2a1576a9d3495682b9e477",
+      "games": 384,
+      "native_first_pass": 384,
+      "verified": 384
+    },
+    "foundation": {
+      "report": "450cf353629f61e64d9285c9dd568e30d8e9c1ec6e663ed129a03afe9994ca81",
+      "plan": "1c66493721b88a66286a6c78399172b63fd1ed2b3e5aad8057b4ae6d4d601799",
+      "engine": "46c633876be6bade77d3a82d9972d4bcff154afcc93f8c75b9fbc11353f82758",
+      "games": 156,
+      "native_first_pass": 156,
+      "verified": 156
+    },
+    "guard_final": {
+      "report": "9792796ef7d13b8b875d7a77c9a3828158107802d6216a13e61fe3eefc683270",
+      "plan": "b4aca985f60b4fa6632849bdffad2f135c9df1a1d908b0251b1abd14342f3c06",
+      "engine": "eb4efecd4410f9f6af9e15032fd538a04824c1edee76c940101c24b5cd52ad07",
+      "games": 32,
+      "native_first_pass": 32,
+      "verified": 32
+    },
+    "guarded_late": {
+      "report": "735417655b68b7329cb4d2cacb8425c9e7fbf320de44472ea4450d7033adb930",
+      "plan": "3a0eecb682b45dd2f35e94353ffe3ae03f786745c402693de8b4ed07a9fe1ece",
+      "engine": "71dd4e7db51b8c33e4efc862c7392826530c1f6bf7c0454e3dcd8e9db3c3f27e",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "idle_final": {
+      "report": "d562e0c41b298ebc504a1a35b89b4d47917090721b97074115ce8b86836c1e13",
+      "plan": "f4a3630b31b345ff8f3751b9efb7dab10f6be450c3a1d4a1040f7128c0845029",
+      "engine": "eb4efecd4410f9f6af9e15032fd538a04824c1edee76c940101c24b5cd52ad07",
+      "games": 16,
+      "native_first_pass": 16,
+      "verified": 16
+    },
+    "idle_fix": {
+      "report": "34b1e606566843a92994f713998c19f1b400f5982dea6588a165eed783ceba83",
+      "plan": "60bcc0c690b0156703936e17a1b1494ad637cbf80bb949002a7bca57f9f6a22c",
+      "engine": "fcda149ee5e5d2c924e6f19989704c552ae9fd32b61d20d7b9e78257e3f953f7",
+      "games": 8,
+      "native_first_pass": 3,
+      "verified": 8
+    },
+    "idle_watch": {
+      "report": "d599e59d95ce2fe7af1879a9bf6dd5b81f9f1d27949882c2533e242f32c8e240",
+      "plan": "505bc6202cc284ca05310f21d078999938c92ad79f4014f374cf52d1abfc59d1",
+      "engine": "54a78bc00bac0b4bf846ee390841b1e27f1795bf2d79e67c62be3ef8c5a36a32",
+      "games": 16,
+      "native_first_pass": 7,
+      "verified": 16
+    },
+    "idle_wave": {
+      "report": "18390797481b508dacc7ed0855600863d1757be143ad48d8af0998a4240dcfa0",
+      "plan": "c65be9a40c326ed07703348eb54221edf28da9cd88d79d06d279aee166b53129",
+      "engine": "1ecd134dbb62f925cb5dff824fa54f034f25f6fa13e9a83f24aeede9bcbf3eca",
+      "games": 8,
+      "native_first_pass": 8,
+      "verified": 8
+    },
+    "intent_dev": {
+      "report": "e4dcf1fc6a363ec6b8aaf7ef3dd157023fe31c882935635cd89655f7c7f4b03a",
+      "plan": "a433a4ab2f91bac748cc2144b4e3eb4ce832365e9573c31a76bed0e7e6a8d442",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 48,
+      "native_first_pass": 48,
+      "verified": 48
+    },
+    "late_huge": {
+      "report": "3ceb63823e471795169a8dbd9a7dacff08e686a4542bef7d924e89855bfe66a4",
+      "plan": "1d63a62c503092d03ea829987fe103fc9765634344cf77b63e52b0a303847a3c",
+      "engine": "a6c1a04e6322902bf7e324619ca7b9fc47d103f3b6b0c418ab5b8c45eb5a474a",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "long_base": {
+      "report": "702b08ce4c61623ad724d0e205e8ac9effcafe9b8f34abbcd6dfffc67ec8e9f4",
+      "plan": "b7cbb03d4f74d30be37601207b2c37227ed941a74c77751b4542e55b061ed0c1",
+      "engine": "cf5a0614c0d21d411c8c7875885352099ad9c91c84550c8f18a1b5ba52d36c91",
+      "games": 48,
+      "native_first_pass": 48,
+      "verified": 48
+    },
+    "long_capital": {
+      "report": "59551627f58474dd18c7dc0679cb33a0e3ca1325aebbaf4013c07421d5936c24",
+      "plan": "decb69a7fde42fc5a433081d29027ec95bf18bb04d1deb839cec4b86abeb9116",
+      "engine": "2453ff55f0afaab4f347c2a0b6fa118f7113bbb442e0b32af09ed22e1c3e889b",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "long_train": {
+      "report": "f23b07acbeec96c854c31fa201b9e84fb3227ba6c976c9660c0006f6a5574707",
+      "plan": "9d788f684693ce832af552f39ec3c515effcc508b33bbba0e56dbb0c323d346c",
+      "engine": "cf5a0614c0d21d411c8c7875885352099ad9c91c84550c8f18a1b5ba52d36c91",
+      "games": 180,
+      "native_first_pass": 180,
+      "verified": 180
+    },
+    "mobilize_final": {
+      "report": "cd253197b6d84e2ea0dfc99ad0f5e26ed7d8b072d0b4a6dfb729661ecbdc8c30",
+      "plan": "33ae99fbc0815daa2156c133abf7509f8e024621083412241b7e62fcd572ceb1",
+      "engine": "eb4efecd4410f9f6af9e15032fd538a04824c1edee76c940101c24b5cd52ad07",
+      "games": 32,
+      "native_first_pass": 32,
+      "verified": 32
+    },
+    "offer_smoke": {
+      "report": "96bffe91e71e7d158817d0eacac0b4e429561d9efab4d4708effc269a12d30a0",
+      "plan": "139b923e1a6ff545cbb44b56930480fe078fc66717dc8394dd084d415b7f81e9",
+      "engine": "13799118ca8ffbf89c9c528ee7d49f9a085d18a2f82a1047374107d2bdcc65ba",
+      "games": 4,
+      "native_first_pass": 4,
+      "verified": 4
+    },
+    "offers_dev": {
+      "report": "e3b992824510820a6fcc6f63c4002c1cb4fd773343ec0e9dc0208014b9b6d940",
+      "plan": "5f0cba49ce8f001b4a8313a8487db1dc4de97cd2f3ee06fe1c553ffab58460a3",
+      "engine": "13799118ca8ffbf89c9c528ee7d49f9a085d18a2f82a1047374107d2bdcc65ba",
+      "games": 112,
+      "native_first_pass": 112,
+      "verified": 112
+    },
+    "offers_train": {
+      "report": "8afb3d485b9b342113fcc1655b993529e8381c4a1d399cb225189730f8edaa55",
+      "plan": "981cd5fa619adcbfd64c97752078dbcd851f6b70ddc7664c9d5cf39368bcfad6",
+      "engine": "13799118ca8ffbf89c9c528ee7d49f9a085d18a2f82a1047374107d2bdcc65ba",
+      "games": 240,
+      "native_first_pass": 240,
+      "verified": 240
+    },
+    "overtime": {
+      "report": "bc40b82f02961309446ff3717700b925444c10c4169a8adebc1ef603544a3f89",
+      "plan": "6e01ea17e54643c0a2de132b5f2e875cbd31700cef0f563d5abab9feee22f8b0",
+      "engine": "cf5a0614c0d21d411c8c7875885352099ad9c91c84550c8f18a1b5ba52d36c91",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "pilot1": {
+      "report": "4a34e92f0ccfd4e0265c847c5b47553ba177b5c46e62853e6b0b2c9c85969320",
+      "plan": "f46e435da081446ed695bea97fdd53df03e27eda10629a89a9ae2238485e0271",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 24,
+      "native_first_pass": 24,
+      "verified": 24
+    },
+    "pilot_compare": {
+      "report": "f546a446315050e71a4b8afb1eb40d33f6a491d8fbb7d5ac50105ae2f5c357e4",
+      "plan": "dcb143bce2abd9be4c491ea79f08eb0f6afa4016141faf94dca9277917abbb3c",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 96,
+      "native_first_pass": 96,
+      "verified": 96
+    },
+    "pilot_long": {
+      "report": "83da538d88a0558edbf4b03ba83a67cd7927a9cabf320ab2e03e82ccf114307f",
+      "plan": "c873358c3589de1ced77f95c3bc84d777b4a212db599c4886c48be1d83af727d",
+      "engine": "e38c79a468fcef0c5bb4c37434d092fcf94573c9e8f0c3f6a1c0b6154e3e70bb",
+      "games": 72,
+      "native_first_pass": 72,
+      "verified": 72
+    },
+    "pilot_response": {
+      "report": "aea43fedbd748cf96bf3dd7f8ae6d67dd0f67ed844de68d8eec57083f00ed025",
+      "plan": "81ffd518b807cc76f41b731b1db396896b7745141bf95afd03ad51a4979cd0f0",
+      "engine": "62e364700b79105f4af3f7988e5ed40e1269b22cff9d068bc971ae333f18d2b7",
+      "games": 48,
+      "native_first_pass": 48,
+      "verified": 48
+    },
+    "placement": {
+      "report": "0329b296be8934e87f54fb833ecd714f6a5a0a9964492e6dac7939381ed6e2db",
+      "plan": "4b396fb37ec7def37aef2971af98034a55ae9c75cf75481bf62f6295005eaf97",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 96,
+      "native_first_pass": 96,
+      "verified": 96
+    },
+    "positioning": {
+      "report": "c0f4d19c44b12528ed91295cef187c2e5facc3d8711275429b8c0f45138b82ac",
+      "plan": "9335df030534aeff6aa78082eafc7b6a07377b4e2416761e42f6c97aac00af5c",
+      "engine": "e92344f42b8ad07483f415d9de9e34e1b36c679a843cf74a0da4a835338b7775",
+      "games": 80,
+      "native_first_pass": 80,
+      "verified": 80
+    },
+    "pressure_check": {
+      "report": "1f07c431b29325b1caec0e7033dfa125ff06e56988a5cc86a12534d055e462bb",
+      "plan": "f46ac545e1c6d946ca03c489f57ddcea62be250d670d57ab169653b33604f574",
+      "engine": "62e364700b79105f4af3f7988e5ed40e1269b22cff9d068bc971ae333f18d2b7",
+      "games": 72,
+      "native_first_pass": 72,
+      "verified": 72
+    },
+    "proof_dev": {
+      "report": "3d7c63a92f7fb80f0661aebb07851613568154381602984c7b349e09464fd8c3",
+      "plan": "2336837f8093199ee6922161ea06887101db3f17195d0bbf2e84f0cbb09f0557",
+      "engine": "907d9a62e9b04d6704fb86ec1d8b5998907d4788fa6c90212f4f29fa64d942d9",
+      "games": 64,
+      "native_first_pass": 64,
+      "verified": 64
+    },
+    "recovery": {
+      "report": "ec0f52adf58c7674e7be7fbde4af53cbcf49be9c8636de1981a72ec94c95fbc2",
+      "plan": "c379f527442c6791bc10f13b3b3b1e18843e2a3ac0c23bfde02e047c7ec466aa",
+      "engine": "e38c79a468fcef0c5bb4c37434d092fcf94573c9e8f0c3f6a1c0b6154e3e70bb",
+      "games": 96,
+      "native_first_pass": 96,
+      "verified": 96
+    },
+    "ref110": {
+      "report": "5f255863915bf843db8b46c1528c0a4376b7a2ed285a2366fdd19e4b4f859ea0",
+      "plan": "667864ea126b33050395928ac387596741519e786661ab0b2fb99de09a7e8ccd",
+      "engine": "46c633876be6bade77d3a82d9972d4bcff154afcc93f8c75b9fbc11353f82758",
+      "games": 78,
+      "native_first_pass": 78,
+      "verified": 78
+    },
+    "reserve_positions": {
+      "report": "49bbffdea8dcd7c1292c37a671ac748cccf6368525aee8fd5b8e1258d9659271",
+      "plan": "6b5ab6f56cf81ad47f3c71aed5ef5cf06f0c969eb4de6213a8310d0eac8776ec",
+      "engine": "eb4efecd4410f9f6af9e15032fd538a04824c1edee76c940101c24b5cd52ad07",
+      "games": 60,
+      "native_first_pass": 60,
+      "verified": 60
+    },
+    "responders": {
+      "report": "fd742dce87dd73e3b7be370fa8a84b5bae63f49b50c0bf90163ba3eb7f9fe7ba",
+      "plan": "50a63218587466ae659452557a9611eee206e7edef2be1379dfe89243673d17b",
+      "engine": "62e364700b79105f4af3f7988e5ed40e1269b22cff9d068bc971ae333f18d2b7",
+      "games": 80,
+      "native_first_pass": 80,
+      "verified": 80
+    },
+    "roles_dev": {
+      "report": "851535d72444597fbac16e0015ea87ff7250ae6405adf203192c37a7f0841b88",
+      "plan": "0867f2b773955d83039b7bce78852e862099b702ace65201e39b66b04cc061c9",
+      "engine": "8e210830b3bb023e5cf101b129f8be94eafb9f5ef1909b50e2ce1c9ff75adb7f",
+      "games": 80,
+      "native_first_pass": 80,
+      "verified": 80
+    },
+    "safe_field": {
+      "report": "728e83046a07c679c01afb9b103f790d3f1925756244f62a2ed47c97670f0782",
+      "plan": "105f4a040c439633b61f7a7cb166574808b50f4fff546f43d3d7f336358efff0",
+      "engine": "fcda149ee5e5d2c924e6f19989704c552ae9fd32b61d20d7b9e78257e3f953f7",
+      "games": 32,
+      "native_first_pass": 32,
+      "verified": 32
+    },
+    "safety_pilot": {
+      "report": "3fdf7c566de387b83e5195d08fcc0837f2851dd311800a068ccfbca10989be0c",
+      "plan": "dc9e32b333aa6ce11e915bcd17be04db79c76c8cafdd953bb08cf622842e7079",
+      "engine": "eb4efecd4410f9f6af9e15032fd538a04824c1edee76c940101c24b5cd52ad07",
+      "games": 48,
+      "native_first_pass": 48,
+      "verified": 48
+    },
+    "season1": {
+      "report": "feed9a0bf2233ad9759b5b5b722c6fe3ef9cba83bfc68807a2b147455390fc6c",
+      "plan": "095dc5ca4e3345b42b278ad2ac686ce1e38a137d8c2e9bade96eafffa1f4d732",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 40,
+      "native_first_pass": 40,
+      "verified": 40
+    },
+    "season1_dev": {
+      "report": "e14c25447f402074641b6f0c093cc1a6a96124c03f1ebeaf622e77b3b6161106",
+      "plan": "a5013e8cf70a10ba60306469e3c4555ca69ad78d96a12e8b265155282d51d5df",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 16,
+      "native_first_pass": 16,
+      "verified": 16
+    },
+    "season2": {
+      "report": "8cc5b9144a66c5585ebc3780e643030bfe380e6d5d934a1cd46efda49fba972a",
+      "plan": "84da360a895070edaba4e0291933a81e264888307285e529e8cf02d9d0eaa115",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 40,
+      "native_first_pass": 40,
+      "verified": 40
+    },
+    "season2_dev": {
+      "report": "865984d0c2ba6dcc51f9735b64f1ed860245d4cd790c506cb7658b6520825450",
+      "plan": "c48045d5e6790021397a8caf2b8c30e6556041a3c873023e91e061d54de93f71",
+      "engine": "974089653f61fc1be172fed1399a3892b4ea32b27d4fafdb4d861da7df418db4",
+      "games": 16,
+      "native_first_pass": 16,
+      "verified": 16
+    },
+    "settle_smoke": {
+      "report": "4d721e99605413a51a6cff0989952f6118aef1929f1a16a858227a210432001c",
+      "plan": "cfb057bf9172bccfd7cadbc04494ee2f95dce9648099b5b449d09dc3eaca29a5",
+      "engine": "907d9a62e9b04d6704fb86ec1d8b5998907d4788fa6c90212f4f29fa64d942d9",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "sparring": {
+      "report": "65ac0ce02403c4337f1a1312abe7a52dadbd84c9a20c7385993707ffcbdfb551",
+      "plan": "e19f43aa3567b8d3345f20466eab556c0dccfd44593a90e645f1fff86229462c",
+      "engine": "db416cc2d00cd225d4205a3e732f372793c9fb983f2a1576a9d3495682b9e477",
+      "games": 60,
+      "native_first_pass": 60,
+      "verified": 60
+    },
+    "test0": {
+      "report": "b4e845f10005334b6a15291895138c6f123c42cb7f7085fbc74c9fe0ea9c6adf",
+      "plan": "7914136a90903d05ddce31885774d304092c1afcaf1b8637cf6ecc0812ebf074",
+      "engine": "46c633876be6bade77d3a82d9972d4bcff154afcc93f8c75b9fbc11353f82758",
+      "games": 2,
+      "native_first_pass": 2,
+      "verified": 2
+    },
+    "tiles": {
+      "report": "ecaab91ee7cf4ef5f4e6258ea0b8aa13e2661da746090e172d89f7011a3f9823",
+      "plan": "c90697704aea2a38a3a3f48b8d57b014bd58173a219c52f3ef4ea9c0d34aac1b",
+      "engine": "5f2a3ab8c6f765c872e0ab1f8013b1ea82d9f28767e28b7d614f226f711e2b35",
+      "games": 8,
+      "native_first_pass": 8,
+      "verified": 8
+    }
+  },
+  "excluded_directories": [
+    "fog0",
+    "pilot0"
+  ],
+  "counts": {
+    "rows": 2840,
+    "first_pass": 2826,
+    "verified": 2840
+  },
+  "diagnostic_only": [
+    "reserveTest",
+    "shelter",
+    "waves",
+    "pilot"
+  ],
+  "replay_writer": {
+    "source": "a9f4857e7f613c8b53c04e152cf0acb7c83c106c319a3a75dd60d6eae5a58c07",
+    "engine": "b1f3091cbe2eaa49028661ac23728539f70f7b981405736869f4d309456ef560",
+    "rows": [
+      {
+        "source": "teachB",
+        "index": 33,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 24802,
+        "control": null
+      },
+      {
+        "source": "teachB",
+        "index": 71,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 32200,
+        "control": null
+      },
+      {
+        "source": "dev_m0",
+        "index": 1,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 3775,
+        "control": null
+      },
+      {
+        "source": "dev_r1",
+        "index": 16,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 11654,
+        "control": null
+      },
+      {
+        "source": "cycle1",
+        "index": 30,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 24802,
+        "control": null
+      },
+      {
+        "source": "teacher1",
+        "index": 73,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 14311,
+        "control": null
+      },
+      {
+        "source": "roll1",
+        "index": 15,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 4645,
+        "control": null
+      },
+      {
+        "source": "roll1",
+        "index": 165,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 6691,
+        "control": null
+      },
+      {
+        "source": "b0dev",
+        "index": 0,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 3485,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 1,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 3485,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 6,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 1157,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 7,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 1157,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 8,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 24802,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 9,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 24802,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 12,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 9761,
+        "control": true
+      },
+      {
+        "source": "b0dev",
+        "index": 13,
+        "same_end": true,
+        "prefix": true,
+        "native": true,
+        "remaining": [
+          "0"
+        ],
+        "commands": 9761,
+        "control": true
+      }
+    ]
+  },
+  "visibility": {
+    "model": "projects0",
+    "policy": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+    "forecast": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+    "rows": [
+      {
+        "map": 3,
+        "until": 3100,
+        "enemy_dispatches": 4,
+        "same": true,
+        "snapshots": 21,
+        "decisions": 14,
+        "applied": 0,
+        "first_difference": null
+      },
+      {
+        "map": 6,
+        "until": 2875,
+        "enemy_dispatches": 4,
+        "same": true,
+        "snapshots": 19,
+        "decisions": 12,
+        "applied": 0,
+        "first_difference": null
+      },
+      {
+        "map": 11,
+        "until": 2425,
+        "enemy_dispatches": 1,
+        "same": true,
+        "snapshots": 16,
+        "decisions": 4,
+        "applied": 1,
+        "first_difference": null
+      },
+      {
+        "map": 12,
+        "until": 1325,
+        "enemy_dispatches": 1,
+        "same": true,
+        "snapshots": 9,
+        "decisions": 2,
+        "applied": 0,
+        "first_difference": null
+      },
+      {
+        "map": 20,
+        "until": 3575,
+        "enemy_dispatches": 10,
+        "same": true,
+        "snapshots": 24,
+        "decisions": 4,
+        "applied": 2,
+        "first_difference": null
+      },
+      {
+        "map": 23,
+        "until": 3550,
+        "enemy_dispatches": 3,
+        "same": true,
+        "snapshots": 24,
+        "decisions": 15,
+        "applied": 0,
+        "first_difference": null
+      },
+      {
+        "map": 38,
+        "until": 3275,
+        "enemy_dispatches": 4,
+        "same": true,
+        "snapshots": 22,
+        "decisions": 9,
+        "applied": 1,
+        "first_difference": null
+      },
+      {
+        "map": 39,
+        "until": 4075,
+        "enemy_dispatches": 2,
+        "same": true,
+        "snapshots": 27,
+        "decisions": 9,
+        "applied": 2,
+        "first_difference": null
+      }
+    ]
+  },
+  "alignment": {
+    "verified": 156,
+    "raw": 38696,
+    "opening": 156,
+    "post_open": 38540,
+    "same_tick": 6214,
+    "by_time": {
+      "50": 6440,
+      "100": 6479,
+      "75": 6541,
+      "125": 6279,
+      "0": 6214,
+      "25": 6587
+    },
+    "orders_per_window": {
+      "2": 6000,
+      "0": 23981,
+      "1": 18805,
+      "3": 1732,
+      "4": 436,
+      "5": 123,
+      "6": 30
+    },
+    "by_type": {
+      "other": [
+        1187,
+        7301
+      ],
+      "builder": [
+        204,
+        1400
+      ],
+      "fighter": [
+        24,
+        167
+      ],
+      "light": [
+        28,
+        125
+      ],
+      "heavy": [
+        1966,
+        12098
+      ],
+      "jet": [
+        816,
+        5143
+      ],
+      "t2": [
+        256,
+        1768
+      ],
+      "t3": [
+        254,
+        1536
+      ],
+      "airtech": [
+        177,
+        928
+      ],
+      "aa2": [
+        31,
+        150
+      ],
+      "mine": [
+        319,
+        1736
+      ],
+      "airfield": [
+        131,
+        1016
+      ],
+      "tower": [
+        123,
+        864
+      ],
+      "aa": [
+        122,
+        813
+      ],
+      "battleship": [
+        19,
+        98
+      ],
+      "engineer": [
+        52,
+        344
+      ],
+      "assist": [
+        505,
+        3053
+      ]
+    }
+  },
+  "cases": {
+    "late_huge": [
+      {
+        "side": 0,
+        "outcome": "timeout",
+        "seconds": 7200.0,
+        "tail": "fighting",
+        "prefix": true,
+        "started": 45,
+        "completed": 45,
+        "causes": {
+          "depleted": 45
+        },
+        "reached": 14,
+        "blocked": 0,
+        "investments": 0
+      },
+      {
+        "side": 1,
+        "outcome": "timeout",
+        "seconds": 7200.0,
+        "tail": "fighting",
+        "prefix": true,
+        "started": 51,
+        "completed": 50,
+        "causes": {
+          "depleted": 50
+        },
+        "reached": 14,
+        "blocked": 0,
+        "investments": 0
+      }
+    ],
+    "guarded_late": [
+      {
+        "side": 0,
+        "outcome": "timeout",
+        "seconds": 7200.0,
+        "tail": "fighting",
+        "prefix": true,
+        "started": 2,
+        "completed": 2,
+        "causes": {
+          "depleted": 2
+        },
+        "reached": 1,
+        "blocked": 1,
+        "investments": 0
+      },
+      {
+        "side": 1,
+        "outcome": "timeout",
+        "seconds": 7200.0,
+        "tail": "fighting",
+        "prefix": true,
+        "started": 2,
+        "completed": 2,
+        "causes": {
+          "depleted": 2
+        },
+        "reached": 1,
+        "blocked": 1,
+        "investments": 0
+      }
+    ],
+    "long_capital": [
+      {
+        "side": 0,
+        "outcome": "timeout",
+        "seconds": 7200.0,
+        "tail": "fighting",
+        "prefix": true,
+        "started": 0,
+        "completed": 0,
+        "causes": {},
+        "reached": 0,
+        "blocked": 0,
+        "investments": 4
+      },
+      {
+        "side": 1,
+        "outcome": "timeout",
+        "seconds": 7200.0,
+        "tail": "fighting",
+        "prefix": true,
+        "started": 0,
+        "completed": 0,
+        "causes": {},
+        "reached": 0,
+        "blocked": 0,
+        "investments": 3
+      }
+    ]
+  },
+  "durations": {
+    "long_base": {
+      "net0": {
+        "games": 16,
+        "outcomes": {
+          "loss": 5,
+          "win": 11
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 50,
+        "bytime": {
+          "900": {
+            "unresolved": 8,
+            "states": {
+              "fighting": 8
+            },
+            "later": {
+              "win": 6,
+              "loss": 2
+            }
+          },
+          "1800": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          },
+          "2700": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          },
+          "3600": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          }
+        }
+      },
+      "net1": {
+        "games": 16,
+        "outcomes": {
+          "win": 8,
+          "loss": 8
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 50,
+        "bytime": {
+          "900": {
+            "unresolved": 7,
+            "states": {
+              "fighting": 7
+            },
+            "later": {
+              "win": 1,
+              "loss": 6
+            }
+          },
+          "1800": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          },
+          "2700": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          },
+          "3600": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          }
+        }
+      },
+      "observe": {
+        "games": 16,
+        "outcomes": {
+          "loss": 8,
+          "win": 8
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 50,
+        "bytime": {
+          "900": {
+            "unresolved": 8,
+            "states": {
+              "fighting": 8
+            },
+            "later": {
+              "win": 4,
+              "loss": 4
+            }
+          },
+          "1800": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "win": 1,
+              "loss": 1
+            }
+          },
+          "2700": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          },
+          "3600": {
+            "unresolved": 0,
+            "states": {},
+            "later": {}
+          }
+        }
+      }
+    },
+    "long_train": {
+      "net0": {
+        "games": 60,
+        "outcomes": {
+          "win": 25,
+          "loss": 31,
+          "timeout": 4
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 45,
+        "bytime": {
+          "900": {
+            "unresolved": 32,
+            "states": {
+              "fighting": 32
+            },
+            "later": {
+              "win": 13,
+              "loss": 15,
+              "timeout": 4
+            }
+          },
+          "1800": {
+            "unresolved": 9,
+            "states": {
+              "fighting": 9
+            },
+            "later": {
+              "timeout": 4,
+              "loss": 3,
+              "win": 2
+            }
+          },
+          "2700": {
+            "unresolved": 6,
+            "states": {
+              "fighting": 6
+            },
+            "later": {
+              "timeout": 4,
+              "loss": 1,
+              "win": 1
+            }
+          },
+          "3600": {
+            "unresolved": 4,
+            "states": {
+              "fighting": 4
+            },
+            "later": {
+              "timeout": 4
+            }
+          }
+        }
+      },
+      "net1": {
+        "games": 60,
+        "outcomes": {
+          "loss": 29,
+          "win": 26,
+          "timeout": 5
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 50,
+        "bytime": {
+          "900": {
+            "unresolved": 33,
+            "states": {
+              "fighting": 33
+            },
+            "later": {
+              "loss": 15,
+              "win": 13,
+              "timeout": 5
+            }
+          },
+          "1800": {
+            "unresolved": 6,
+            "states": {
+              "fighting": 6
+            },
+            "later": {
+              "timeout": 5,
+              "loss": 1
+            }
+          },
+          "2700": {
+            "unresolved": 6,
+            "states": {
+              "fighting": 6
+            },
+            "later": {
+              "timeout": 5,
+              "loss": 1
+            }
+          },
+          "3600": {
+            "unresolved": 5,
+            "states": {
+              "fighting": 5
+            },
+            "later": {
+              "timeout": 5
+            }
+          }
+        }
+      },
+      "observe": {
+        "games": 60,
+        "outcomes": {
+          "loss": 27,
+          "win": 27,
+          "timeout": 6
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 45,
+        "bytime": {
+          "900": {
+            "unresolved": 36,
+            "states": {
+              "fighting": 36
+            },
+            "later": {
+              "loss": 15,
+              "win": 15,
+              "timeout": 6
+            }
+          },
+          "1800": {
+            "unresolved": 6,
+            "states": {
+              "fighting": 6
+            },
+            "later": {
+              "timeout": 6
+            }
+          },
+          "2700": {
+            "unresolved": 6,
+            "states": {
+              "fighting": 6
+            },
+            "later": {
+              "timeout": 6
+            }
+          },
+          "3600": {
+            "unresolved": 6,
+            "states": {
+              "fighting": 6
+            },
+            "later": {
+              "timeout": 6
+            }
+          }
+        }
+      }
+    },
+    "overtime": {
+      "net0": {
+        "games": 2,
+        "outcomes": {
+          "timeout": 2
+        },
+        "opportunity_games": 0,
+        "longest_quiet": 5,
+        "bytime": {
+          "900": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "timeout": 2
+            }
+          },
+          "1800": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "timeout": 2
+            }
+          },
+          "2700": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "timeout": 2
+            }
+          },
+          "3600": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "timeout": 2
+            }
+          },
+          "5400": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "timeout": 2
+            }
+          },
+          "7200": {
+            "unresolved": 2,
+            "states": {
+              "fighting": 2
+            },
+            "later": {
+              "timeout": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "watchdog": {
+    "net0+release": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 15,
+        "win": 17
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.55357,
+        0.44643,
+        0.71429
+      ],
+      "delta": [
+        -0.125,
+        -0.28571,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 23,
+      "issued": 309,
+      "rejects": 11,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          0.5
+        ],
+        "38": [
+          0.75,
+          0.375
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 8,
+            "win": 8
+          },
+          "score": [
+            0.53571,
+            0.39286,
+            0.71429
+          ],
+          "delta": [
+            -0.14286,
+            -0.28571,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 7,
+            "win": 9
+          },
+          "score": [
+            0.57143,
+            0.5,
+            0.71429
+          ],
+          "delta": [
+            -0.10714,
+            -0.25,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 14,
+            "win": 2
+          },
+          "score": [
+            0.14286,
+            0.0,
+            0.42857
+          ],
+          "delta": [
+            -0.5,
+            -0.85714,
+            -0.14286
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 15,
+            "loss": 1
+          },
+          "score": [
+            0.96429,
+            0.89286,
+            1.0
+          ],
+          "delta": [
+            0.25,
+            -0.07143,
+            0.57143
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 15,
+            "win": 17
+          },
+          "score": [
+            0.55357,
+            0.44643,
+            0.71429
+          ],
+          "delta": [
+            -0.125,
+            -0.28571,
+            0.0
+          ]
+        }
+      }
+    },
+    "net0+release+risk1": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 15,
+        "win": 17
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.55357,
+        0.44643,
+        0.71429
+      ],
+      "delta": [
+        -0.125,
+        -0.28571,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 23,
+      "issued": 309,
+      "rejects": 11,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          0.5
+        ],
+        "38": [
+          0.75,
+          0.375
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 8,
+            "win": 8
+          },
+          "score": [
+            0.53571,
+            0.39286,
+            0.71429
+          ],
+          "delta": [
+            -0.14286,
+            -0.28571,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 7,
+            "win": 9
+          },
+          "score": [
+            0.57143,
+            0.5,
+            0.71429
+          ],
+          "delta": [
+            -0.10714,
+            -0.25,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 14,
+            "win": 2
+          },
+          "score": [
+            0.14286,
+            0.0,
+            0.42857
+          ],
+          "delta": [
+            -0.5,
+            -0.85714,
+            -0.14286
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 15,
+            "loss": 1
+          },
+          "score": [
+            0.96429,
+            0.89286,
+            1.0
+          ],
+          "delta": [
+            0.25,
+            -0.07143,
+            0.57143
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 15,
+            "win": 17
+          },
+          "score": [
+            0.55357,
+            0.44643,
+            0.71429
+          ],
+          "delta": [
+            -0.125,
+            -0.28571,
+            0.0
+          ]
+        }
+      }
+    },
+    "net0+watchdog": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 12,
+        "win": 20
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.60714,
+        0.5,
+        0.75
+      ],
+      "delta": [
+        -0.07143,
+        -0.21429,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 6,
+      "issued": 271,
+      "rejects": 15,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          0.5
+        ],
+        "38": [
+          0.75,
+          0.75
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 6,
+            "win": 10
+          },
+          "score": [
+            0.60714,
+            0.5,
+            0.75
+          ],
+          "delta": [
+            -0.07143,
+            -0.21429,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 6,
+            "win": 10
+          },
+          "score": [
+            0.60714,
+            0.5,
+            0.75
+          ],
+          "delta": [
+            -0.07143,
+            -0.21429,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 6,
+            "win": 10
+          },
+          "score": [
+            0.64286,
+            0.28571,
+            0.92857
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 10,
+            "loss": 6
+          },
+          "score": [
+            0.57143,
+            0.28571,
+            0.85714
+          ],
+          "delta": [
+            -0.14286,
+            -0.42857,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 12,
+            "win": 20
+          },
+          "score": [
+            0.60714,
+            0.5,
+            0.75
+          ],
+          "delta": [
+            -0.07143,
+            -0.21429,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "reserve_review": {
+    "net0+reserveTest": {
+      "sorties": 0,
+      "complete_tasks": 0,
+      "arrivals": 0,
+      "contact": 0,
+      "loss": 0,
+      "outgoing_damage": 0,
+      "probes": 0,
+      "games": 8,
+      "with_sortie": 0,
+      "with_contact": 0,
+      "mean_dry_seconds": 788.75,
+      "results": {
+        "timeout": 8
+      }
+    },
+    "net0+reserveTest+release": {
+      "sorties": 159,
+      "complete_tasks": 156,
+      "arrivals": 77,
+      "contact": 142,
+      "loss": 29,
+      "outgoing_damage": 1149194,
+      "probes": 239,
+      "games": 8,
+      "with_sortie": 6,
+      "with_contact": 6,
+      "mean_dry_seconds": 347.5,
+      "results": {
+        "timeout": 7,
+        "win": 1
+      }
+    },
+    "net0+reserveTest+watchdog": {
+      "sorties": 144,
+      "complete_tasks": 144,
+      "arrivals": 67,
+      "contact": 134,
+      "loss": 39,
+      "outgoing_damage": 1109913,
+      "probes": 0,
+      "games": 8,
+      "with_sortie": 8,
+      "with_contact": 8,
+      "mean_dry_seconds": 233.125,
+      "results": {
+        "timeout": 7,
+        "win": 1
+      }
+    },
+    "net0+reserveTest+mobilize": {
+      "sorties": 144,
+      "complete_tasks": 140,
+      "arrivals": 102,
+      "contact": 136,
+      "loss": 101,
+      "outgoing_damage": 1640165,
+      "probes": 0,
+      "games": 8,
+      "with_sortie": 8,
+      "with_contact": 8,
+      "mean_dry_seconds": 233.125,
+      "results": {
+        "timeout": 5,
+        "win": 3
+      }
+    }
+  },
+  "casebook_sha256": "974e90f2b34977019ca7796a865b6d16c9afcb2eae5cc527563b49c2c58b888c",
+  "eligibility": "local_experiment_only",
+  "native_orders": {
+    "net0": {
+      "fighter": {
+        "accepted": 66,
+        "native_ok": 66,
+        "queued": 66,
+        "queue_empty": 66
+      },
+      "heavy": {
+        "accepted": 118,
+        "native_ok": 118,
+        "queued": 118,
+        "queue_empty": 117,
+        "rejected": 5,
+        "unresolved": 1
+      },
+      "tower": {
+        "rejected": 5,
+        "accepted": 86,
+        "native_ok": 86,
+        "started": 85,
+        "lost": 20,
+        "finished": 63,
+        "actor_gone": 1,
+        "unresolved": 1,
+        "unfinished": 1
+      },
+      "builder": {
+        "accepted": 226,
+        "native_ok": 226,
+        "queued": 226,
+        "queue_empty": 223,
+        "rejected": 11,
+        "unresolved": 3
+      },
+      "assist": {
+        "accepted": 754,
+        "native_ok": 754,
+        "linked": 753,
+        "finished": 743,
+        "unresolved": 10,
+        "lost": 1,
+        "rejected": 2
+      },
+      "aa": {
+        "accepted": 556,
+        "native_ok": 556,
+        "rejected": 48,
+        "started": 556,
+        "finished": 527,
+        "lost": 28,
+        "unresolved": 1
+      },
+      "aa2": {
+        "accepted": 587,
+        "native_ok": 587,
+        "queued": 587,
+        "upgraded": 570,
+        "rejected": 54,
+        "producer_gone": 13,
+        "unresolved": 4
+      },
+      "light": {
+        "accepted": 38,
+        "native_ok": 38,
+        "queued": 38,
+        "queue_empty": 38
+      }
+    }
+  },
+  "guard_final": {
+    "net0+release": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 15,
+        "win": 17
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.55357,
+        0.44643,
+        0.71429
+      ],
+      "delta": [
+        -0.125,
+        -0.28571,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 23,
+      "issued": 309,
+      "rejects": 11,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          0.5
+        ],
+        "38": [
+          0.75,
+          0.375
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 8,
+            "win": 8
+          },
+          "score": [
+            0.53571,
+            0.39286,
+            0.71429
+          ],
+          "delta": [
+            -0.14286,
+            -0.28571,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 7,
+            "win": 9
+          },
+          "score": [
+            0.57143,
+            0.5,
+            0.71429
+          ],
+          "delta": [
+            -0.10714,
+            -0.25,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 14,
+            "win": 2
+          },
+          "score": [
+            0.14286,
+            0.0,
+            0.42857
+          ],
+          "delta": [
+            -0.5,
+            -0.85714,
+            -0.14286
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 15,
+            "loss": 1
+          },
+          "score": [
+            0.96429,
+            0.89286,
+            1.0
+          ],
+          "delta": [
+            0.25,
+            -0.07143,
+            0.57143
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 15,
+            "win": 17
+          },
+          "score": [
+            0.55357,
+            0.44643,
+            0.71429
+          ],
+          "delta": [
+            -0.125,
+            -0.28571,
+            0.0
+          ]
+        }
+      }
+    },
+    "net0+release+risk1": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 15,
+        "win": 17
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.55357,
+        0.44643,
+        0.71429
+      ],
+      "delta": [
+        -0.125,
+        -0.28571,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 23,
+      "issued": 309,
+      "rejects": 11,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          0.5
+        ],
+        "38": [
+          0.75,
+          0.375
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 8,
+            "win": 8
+          },
+          "score": [
+            0.53571,
+            0.39286,
+            0.71429
+          ],
+          "delta": [
+            -0.14286,
+            -0.28571,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 7,
+            "win": 9
+          },
+          "score": [
+            0.57143,
+            0.5,
+            0.71429
+          ],
+          "delta": [
+            -0.10714,
+            -0.25,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 14,
+            "win": 2
+          },
+          "score": [
+            0.14286,
+            0.0,
+            0.42857
+          ],
+          "delta": [
+            -0.5,
+            -0.85714,
+            -0.14286
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 15,
+            "loss": 1
+          },
+          "score": [
+            0.96429,
+            0.89286,
+            1.0
+          ],
+          "delta": [
+            0.25,
+            -0.07143,
+            0.57143
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 15,
+            "win": 17
+          },
+          "score": [
+            0.55357,
+            0.44643,
+            0.71429
+          ],
+          "delta": [
+            -0.125,
+            -0.28571,
+            0.0
+          ]
+        }
+      }
+    },
+    "net0+watchdog": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 10,
+        "win": 22
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 2,
+      "issued": 285,
+      "rejects": 15,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          1.0
+        ],
+        "38": [
+          0.75,
+          0.75
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 5,
+            "win": 11
+          },
+          "score": [
+            0.67857,
+            0.53571,
+            0.85714
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 5,
+            "win": 11
+          },
+          "score": [
+            0.67857,
+            0.53571,
+            0.85714
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 6,
+            "win": 10
+          },
+          "score": [
+            0.64286,
+            0.28571,
+            0.92857
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 12,
+            "loss": 4
+          },
+          "score": [
+            0.71429,
+            0.42857,
+            1.0
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 10,
+            "win": 22
+          },
+          "score": [
+            0.67857,
+            0.53571,
+            0.85714
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "net0+mobilize": {
+      "fixtures": 32,
+      "families": 7,
+      "baseline": {
+        "loss": 10,
+        "win": 22
+      },
+      "results": {
+        "loss": 10,
+        "win": 22
+      },
+      "base_score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "score": [
+        0.67857,
+        0.53571,
+        0.85714
+      ],
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 2,
+      "issued": 285,
+      "rejects": 15,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.5,
+          0.5
+        ],
+        "11": [
+          1.0,
+          1.0
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          1.0,
+          1.0
+        ],
+        "38": [
+          0.75,
+          0.75
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 5,
+            "win": 11
+          },
+          "score": [
+            0.67857,
+            0.53571,
+            0.85714
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 16,
+          "baseline": {
+            "loss": 5,
+            "win": 11
+          },
+          "results": {
+            "loss": 5,
+            "win": 11
+          },
+          "score": [
+            0.67857,
+            0.53571,
+            0.85714
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 16,
+          "baseline": {
+            "loss": 6,
+            "win": 10
+          },
+          "results": {
+            "loss": 6,
+            "win": 10
+          },
+          "score": [
+            0.64286,
+            0.28571,
+            0.92857
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "n": 16,
+          "baseline": {
+            "win": 12,
+            "loss": 4
+          },
+          "results": {
+            "win": 12,
+            "loss": 4
+          },
+          "score": [
+            0.71429,
+            0.42857,
+            1.0
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 10,
+            "win": 22
+          },
+          "results": {
+            "loss": 10,
+            "win": 22
+          },
+          "score": [
+            0.67857,
+            0.53571,
+            0.85714
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "offseat": {
+    "net0+watchdog": {
+      "fixtures": 20,
+      "families": 4,
+      "baseline": {
+        "loss": 8,
+        "win": 12
+      },
+      "results": {
+        "loss": 7,
+        "win": 13
+      },
+      "base_score": [
+        0.59375,
+        0.5,
+        0.6875
+      ],
+      "score": [
+        0.625,
+        0.5,
+        0.75
+      ],
+      "delta": [
+        0.03125,
+        0.0,
+        0.09375
+      ],
+      "timeout_delta": 0.0,
+      "changes": 1,
+      "issued": 164,
+      "rejects": 2,
+      "per_family": {
+        "11": [
+          0.75,
+          0.75
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          0.5,
+          0.5
+        ],
+        "38": [
+          0.625,
+          0.75
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 20,
+          "baseline": {
+            "loss": 8,
+            "win": 12
+          },
+          "results": {
+            "loss": 7,
+            "win": 13
+          },
+          "score": [
+            0.625,
+            0.5,
+            0.75
+          ],
+          "delta": [
+            0.03125,
+            0.0,
+            0.09375
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 10,
+          "baseline": {
+            "loss": 7,
+            "win": 3
+          },
+          "results": {
+            "loss": 6,
+            "win": 4
+          },
+          "score": [
+            0.375,
+            0.125,
+            0.5
+          ],
+          "delta": [
+            0.0625,
+            0.0,
+            0.1875
+          ]
+        },
+        "1": {
+          "n": 10,
+          "baseline": {
+            "win": 9,
+            "loss": 1
+          },
+          "results": {
+            "win": 9,
+            "loss": 1
+          },
+          "score": [
+            0.875,
+            0.625,
+            1.0
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "2": {
+          "n": 10,
+          "baseline": {
+            "loss": 4,
+            "win": 6
+          },
+          "results": {
+            "loss": 4,
+            "win": 6
+          },
+          "score": [
+            0.5625,
+            0.5,
+            0.6875
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "3": {
+          "n": 10,
+          "baseline": {
+            "win": 6,
+            "loss": 4
+          },
+          "results": {
+            "win": 7,
+            "loss": 3
+          },
+          "score": [
+            0.6875,
+            0.5,
+            0.875
+          ],
+          "delta": [
+            0.0625,
+            0.0,
+            0.1875
+          ]
+        }
+      }
+    },
+    "net0+mobilize": {
+      "fixtures": 20,
+      "families": 4,
+      "baseline": {
+        "loss": 8,
+        "win": 12
+      },
+      "results": {
+        "loss": 7,
+        "win": 13
+      },
+      "base_score": [
+        0.59375,
+        0.5,
+        0.6875
+      ],
+      "score": [
+        0.625,
+        0.5,
+        0.75
+      ],
+      "delta": [
+        0.03125,
+        0.0,
+        0.09375
+      ],
+      "timeout_delta": 0.0,
+      "changes": 1,
+      "issued": 164,
+      "rejects": 2,
+      "per_family": {
+        "11": [
+          0.75,
+          0.75
+        ],
+        "12": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          0.5,
+          0.5
+        ],
+        "38": [
+          0.625,
+          0.75
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 20,
+          "baseline": {
+            "loss": 8,
+            "win": 12
+          },
+          "results": {
+            "loss": 7,
+            "win": 13
+          },
+          "score": [
+            0.625,
+            0.5,
+            0.75
+          ],
+          "delta": [
+            0.03125,
+            0.0,
+            0.09375
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 10,
+          "baseline": {
+            "loss": 7,
+            "win": 3
+          },
+          "results": {
+            "loss": 6,
+            "win": 4
+          },
+          "score": [
+            0.375,
+            0.125,
+            0.5
+          ],
+          "delta": [
+            0.0625,
+            0.0,
+            0.1875
+          ]
+        },
+        "1": {
+          "n": 10,
+          "baseline": {
+            "win": 9,
+            "loss": 1
+          },
+          "results": {
+            "win": 9,
+            "loss": 1
+          },
+          "score": [
+            0.875,
+            0.625,
+            1.0
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "2": {
+          "n": 10,
+          "baseline": {
+            "loss": 4,
+            "win": 6
+          },
+          "results": {
+            "loss": 4,
+            "win": 6
+          },
+          "score": [
+            0.5625,
+            0.5,
+            0.6875
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "3": {
+          "n": 10,
+          "baseline": {
+            "win": 6,
+            "loss": 4
+          },
+          "results": {
+            "win": 7,
+            "loss": 3
+          },
+          "score": [
+            0.6875,
+            0.5,
+            0.875
+          ],
+          "delta": [
+            0.0625,
+            0.0,
+            0.1875
+          ]
+        }
+      }
+    }
+  },
+  "pilot_safety": {
+    "observe": {
+      "fixtures": 24,
+      "families": 6,
+      "baseline": {
+        "win": 9,
+        "loss": 15
+      },
+      "results": {
+        "win": 12,
+        "loss": 12
+      },
+      "base_score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "score": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "delta": [
+        0.125,
+        0.04167,
+        0.20833
+      ],
+      "timeout_delta": 0.0,
+      "changes": 24,
+      "issued": 0,
+      "rejects": 0,
+      "per_family": {
+        "994": [
+          0.25,
+          0.5
+        ],
+        "995": [
+          0.5,
+          0.5
+        ],
+        "996": [
+          0.5,
+          0.5
+        ],
+        "997": [
+          0.25,
+          0.5
+        ],
+        "998": [
+          0.5,
+          0.5
+        ],
+        "999": [
+          0.25,
+          0.5
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "win": 9,
+            "loss": 15
+          },
+          "results": {
+            "win": 12,
+            "loss": 12
+          },
+          "score": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "delta": [
+            0.125,
+            0.04167,
+            0.20833
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "win": 8,
+            "loss": 4
+          },
+          "score": [
+            0.66667,
+            0.33333,
+            0.91667
+          ],
+          "delta": [
+            0.25,
+            0.08333,
+            0.41667
+          ]
+        },
+        "1": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.08333,
+            0.66667
+          ],
+          "delta": [
+            0.0,
+            -0.33333,
+            0.33333
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "win": 6,
+            "loss": 6
+          },
+          "score": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "delta": [
+            0.08333,
+            0.0,
+            0.25
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 6,
+            "win": 6
+          },
+          "score": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "delta": [
+            0.16667,
+            -0.16667,
+            0.41667
+          ]
+        }
+      }
+    },
+    "net1": {
+      "fixtures": 24,
+      "families": 6,
+      "baseline": {
+        "win": 9,
+        "loss": 15
+      },
+      "results": {
+        "loss": 14,
+        "win": 10
+      },
+      "base_score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "score": [
+        0.41667,
+        0.16667,
+        0.66667
+      ],
+      "delta": [
+        0.04167,
+        -0.25,
+        0.29167
+      ],
+      "timeout_delta": 0.0,
+      "changes": 24,
+      "issued": 519,
+      "rejects": 3,
+      "per_family": {
+        "994": [
+          0.25,
+          0.0
+        ],
+        "995": [
+          0.5,
+          0.75
+        ],
+        "996": [
+          0.5,
+          0.0
+        ],
+        "997": [
+          0.25,
+          0.75
+        ],
+        "998": [
+          0.5,
+          0.5
+        ],
+        "999": [
+          0.25,
+          0.5
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "win": 9,
+            "loss": 15
+          },
+          "results": {
+            "loss": 14,
+            "win": 10
+          },
+          "score": [
+            0.41667,
+            0.16667,
+            0.66667
+          ],
+          "delta": [
+            0.04167,
+            -0.25,
+            0.29167
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.08333,
+            0.66667
+          ],
+          "delta": [
+            -0.08333,
+            -0.33333,
+            0.16667
+          ]
+        },
+        "1": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 6,
+            "win": 6
+          },
+          "score": [
+            0.5,
+            0.16667,
+            0.83333
+          ],
+          "delta": [
+            0.16667,
+            -0.16667,
+            0.41667
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "loss": 7,
+            "win": 5
+          },
+          "score": [
+            0.41667,
+            0.16667,
+            0.66667
+          ],
+          "delta": [
+            0.0,
+            -0.25,
+            0.25
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 7,
+            "win": 5
+          },
+          "score": [
+            0.41667,
+            0.16667,
+            0.66667
+          ],
+          "delta": [
+            0.08333,
+            -0.41667,
+            0.41667
+          ]
+        }
+      }
+    },
+    "net0+watchdog": {
+      "fixtures": 24,
+      "families": 6,
+      "baseline": {
+        "win": 9,
+        "loss": 15
+      },
+      "results": {
+        "win": 9,
+        "loss": 15
+      },
+      "base_score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 0,
+      "issued": 302,
+      "rejects": 10,
+      "per_family": {
+        "994": [
+          0.25,
+          0.25
+        ],
+        "995": [
+          0.5,
+          0.5
+        ],
+        "996": [
+          0.5,
+          0.5
+        ],
+        "997": [
+          0.25,
+          0.25
+        ],
+        "998": [
+          0.5,
+          0.5
+        ],
+        "999": [
+          0.25,
+          0.25
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "win": 9,
+            "loss": 15
+          },
+          "results": {
+            "win": 9,
+            "loss": 15
+          },
+          "score": [
+            0.375,
+            0.29167,
+            0.45833
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "win": 5,
+            "loss": 7
+          },
+          "score": [
+            0.41667,
+            0.25,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.16667,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "win": 5,
+            "loss": 7
+          },
+          "score": [
+            0.41667,
+            0.25,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.08333,
+            0.66667
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "net0+mobilize": {
+      "fixtures": 24,
+      "families": 6,
+      "baseline": {
+        "win": 9,
+        "loss": 15
+      },
+      "results": {
+        "win": 9,
+        "loss": 15
+      },
+      "base_score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeout_delta": 0.0,
+      "changes": 0,
+      "issued": 302,
+      "rejects": 10,
+      "per_family": {
+        "994": [
+          0.25,
+          0.25
+        ],
+        "995": [
+          0.5,
+          0.5
+        ],
+        "996": [
+          0.5,
+          0.5
+        ],
+        "997": [
+          0.25,
+          0.25
+        ],
+        "998": [
+          0.5,
+          0.5
+        ],
+        "999": [
+          0.25,
+          0.25
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "win": 9,
+            "loss": 15
+          },
+          "results": {
+            "win": 9,
+            "loss": 15
+          },
+          "score": [
+            0.375,
+            0.29167,
+            0.45833
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "win": 5,
+            "loss": 7
+          },
+          "score": [
+            0.41667,
+            0.25,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.16667,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 12,
+          "baseline": {
+            "win": 5,
+            "loss": 7
+          },
+          "results": {
+            "win": 5,
+            "loss": 7
+          },
+          "score": [
+            0.41667,
+            0.25,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.08333,
+            0.66667
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "pilot_long": {
+    "net0": {
+      "fixtures": 24,
+      "families": 6,
+      "baseline": {
+        "win": 12,
+        "loss": 12
+      },
+      "results": {
+        "win": 9,
+        "loss": 15
+      },
+      "base_score": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "score": [
+        0.375,
+        0.29167,
+        0.45833
+      ],
+      "delta": [
+        -0.125,
+        -0.20833,
+        -0.04167
+      ],
+      "timeout_delta": 0.0,
+      "changes": 24,
+      "issued": 302,
+      "rejects": 10,
+      "per_family": {
+        "994": [
+          0.5,
+          0.25
+        ],
+        "995": [
+          0.5,
+          0.5
+        ],
+        "996": [
+          0.5,
+          0.5
+        ],
+        "997": [
+          0.5,
+          0.25
+        ],
+        "998": [
+          0.5,
+          0.5
+        ],
+        "999": [
+          0.5,
+          0.25
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "win": 12,
+            "loss": 12
+          },
+          "results": {
+            "win": 9,
+            "loss": 15
+          },
+          "score": [
+            0.375,
+            0.29167,
+            0.45833
+          ],
+          "delta": [
+            -0.125,
+            -0.20833,
+            -0.04167
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 12,
+          "baseline": {
+            "win": 8,
+            "loss": 4
+          },
+          "results": {
+            "win": 5,
+            "loss": 7
+          },
+          "score": [
+            0.41667,
+            0.25,
+            0.5
+          ],
+          "delta": [
+            -0.25,
+            -0.41667,
+            -0.08333
+          ]
+        },
+        "1": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.16667,
+            0.5
+          ],
+          "delta": [
+            0.0,
+            -0.33333,
+            0.33333
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 12,
+          "baseline": {
+            "win": 6,
+            "loss": 6
+          },
+          "results": {
+            "win": 5,
+            "loss": 7
+          },
+          "score": [
+            0.41667,
+            0.25,
+            0.5
+          ],
+          "delta": [
+            -0.08333,
+            -0.25,
+            0.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "loss": 6,
+            "win": 6
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.08333,
+            0.66667
+          ],
+          "delta": [
+            -0.16667,
+            -0.41667,
+            0.16667
+          ]
+        }
+      }
+    },
+    "net1": {
+      "fixtures": 24,
+      "families": 6,
+      "baseline": {
+        "win": 12,
+        "loss": 12
+      },
+      "results": {
+        "loss": 14,
+        "win": 10
+      },
+      "base_score": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "score": [
+        0.41667,
+        0.16667,
+        0.66667
+      ],
+      "delta": [
+        -0.08333,
+        -0.33333,
+        0.16667
+      ],
+      "timeout_delta": 0.0,
+      "changes": 24,
+      "issued": 519,
+      "rejects": 3,
+      "per_family": {
+        "994": [
+          0.5,
+          0.0
+        ],
+        "995": [
+          0.5,
+          0.75
+        ],
+        "996": [
+          0.5,
+          0.0
+        ],
+        "997": [
+          0.5,
+          0.75
+        ],
+        "998": [
+          0.5,
+          0.5
+        ],
+        "999": [
+          0.5,
+          0.5
+        ]
+      },
+      "opponents": {
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "win": 12,
+            "loss": 12
+          },
+          "results": {
+            "loss": 14,
+            "win": 10
+          },
+          "score": [
+            0.41667,
+            0.16667,
+            0.66667
+          ],
+          "delta": [
+            -0.08333,
+            -0.33333,
+            0.16667
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 12,
+          "baseline": {
+            "win": 8,
+            "loss": 4
+          },
+          "results": {
+            "loss": 8,
+            "win": 4
+          },
+          "score": [
+            0.33333,
+            0.08333,
+            0.66667
+          ],
+          "delta": [
+            -0.33333,
+            -0.66667,
+            -0.08333
+          ]
+        },
+        "1": {
+          "n": 12,
+          "baseline": {
+            "loss": 8,
+            "win": 4
+          },
+          "results": {
+            "loss": 6,
+            "win": 6
+          },
+          "score": [
+            0.5,
+            0.16667,
+            0.83333
+          ],
+          "delta": [
+            0.16667,
+            -0.16667,
+            0.58333
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 12,
+          "baseline": {
+            "win": 6,
+            "loss": 6
+          },
+          "results": {
+            "loss": 7,
+            "win": 5
+          },
+          "score": [
+            0.41667,
+            0.16667,
+            0.66667
+          ],
+          "delta": [
+            -0.08333,
+            -0.33333,
+            0.16667
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "loss": 6,
+            "win": 6
+          },
+          "results": {
+            "loss": 7,
+            "win": 5
+          },
+          "score": [
+            0.41667,
+            0.16667,
+            0.66667
+          ],
+          "delta": [
+            -0.08333,
+            -0.33333,
+            0.16667
+          ]
+        }
+      }
+    }
+  },
+  "full_dev": {
+    "net0": {
+      "fixtures": 56,
+      "families": 7,
+      "baseline": {
+        "loss": 15,
+        "win": 18,
+        "timeout": 23
+      },
+      "results": {
+        "loss": 10,
+        "win": 21,
+        "timeout": 25
+      },
+      "base_score": [
+        0.53571,
+        0.5,
+        0.57143
+      ],
+      "score": [
+        0.58929,
+        0.50893,
+        0.67857
+      ],
+      "delta": [
+        0.05357,
+        -0.04464,
+        0.16071
+      ],
+      "timeout_delta": 0.03571,
+      "changes": 56,
+      "issued": 604,
+      "rejects": 29,
+      "per_family": {
+        "3": [
+          0.5,
+          0.5
+        ],
+        "6": [
+          0.625,
+          0.625
+        ],
+        "11": [
+          0.5,
+          0.8125
+        ],
+        "12": [
+          0.625,
+          0.4375
+        ],
+        "20": [
+          0.5,
+          0.625
+        ],
+        "23": [
+          0.5,
+          0.5
+        ],
+        "38": [
+          0.5,
+          0.625
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 4,
+            "win": 7,
+            "timeout": 5
+          },
+          "results": {
+            "loss": 4,
+            "win": 4,
+            "timeout": 8
+          },
+          "score": [
+            0.5,
+            0.39286,
+            0.60714
+          ],
+          "delta": [
+            -0.10714,
+            -0.32143,
+            0.0
+          ]
+        },
+        "v111": {
+          "n": 40,
+          "baseline": {
+            "loss": 11,
+            "win": 11,
+            "timeout": 18
+          },
+          "results": {
+            "loss": 6,
+            "win": 17,
+            "timeout": 17
+          },
+          "score": [
+            0.60714,
+            0.52381,
+            0.72619
+          ],
+          "delta": [
+            0.10714,
+            0.02381,
+            0.22619
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 28,
+          "baseline": {
+            "loss": 13,
+            "timeout": 12,
+            "win": 3
+          },
+          "results": {
+            "loss": 8,
+            "win": 8,
+            "timeout": 12
+          },
+          "score": [
+            0.5,
+            0.23214,
+            0.75
+          ],
+          "delta": [
+            0.17857,
+            -0.01786,
+            0.35714
+          ]
+        },
+        "1": {
+          "n": 28,
+          "baseline": {
+            "win": 15,
+            "timeout": 11,
+            "loss": 2
+          },
+          "results": {
+            "win": 13,
+            "timeout": 13,
+            "loss": 2
+          },
+          "score": [
+            0.67857,
+            0.46429,
+            0.89286
+          ],
+          "delta": [
+            -0.07143,
+            -0.23214,
+            0.07143
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 8,
+            "win": 11,
+            "timeout": 13
+          },
+          "results": {
+            "loss": 7,
+            "win": 10,
+            "timeout": 15
+          },
+          "score": [
+            0.55357,
+            0.48214,
+            0.64286
+          ],
+          "delta": [
+            0.0,
+            -0.14286,
+            0.10714
+          ]
+        },
+        "2": {
+          "n": 12,
+          "baseline": {
+            "loss": 4,
+            "win": 4,
+            "timeout": 4
+          },
+          "results": {
+            "timeout": 4,
+            "win": 6,
+            "loss": 2
+          },
+          "score": [
+            0.625,
+            0.5,
+            0.775
+          ],
+          "delta": [
+            0.125,
+            0.0,
+            0.275
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "win": 3,
+            "loss": 3,
+            "timeout": 6
+          },
+          "results": {
+            "win": 5,
+            "loss": 1,
+            "timeout": 6
+          },
+          "score": [
+            0.675,
+            0.525,
+            0.85
+          ],
+          "delta": [
+            0.175,
+            0.025,
+            0.35
+          ]
+        }
+      }
+    },
+    "net1": {
+      "fixtures": 56,
+      "families": 7,
+      "baseline": {
+        "loss": 15,
+        "win": 18,
+        "timeout": 23
+      },
+      "results": {
+        "win": 21,
+        "timeout": 27,
+        "loss": 8
+      },
+      "base_score": [
+        0.53571,
+        0.5,
+        0.57143
+      ],
+      "score": [
+        0.61161,
+        0.5,
+        0.72768
+      ],
+      "delta": [
+        0.07589,
+        -0.05357,
+        0.20089
+      ],
+      "timeout_delta": 0.07143,
+      "changes": 56,
+      "issued": 1047,
+      "rejects": 10,
+      "per_family": {
+        "3": [
+          0.5,
+          0.875
+        ],
+        "6": [
+          0.625,
+          0.375
+        ],
+        "11": [
+          0.5,
+          0.5625
+        ],
+        "12": [
+          0.625,
+          0.75
+        ],
+        "20": [
+          0.5,
+          0.5625
+        ],
+        "23": [
+          0.5,
+          0.5
+        ],
+        "38": [
+          0.5,
+          0.65625
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 4,
+            "win": 7,
+            "timeout": 5
+          },
+          "results": {
+            "win": 6,
+            "loss": 3,
+            "timeout": 7
+          },
+          "score": [
+            0.60714,
+            0.42857,
+            0.78571
+          ],
+          "delta": [
+            0.0,
+            -0.21429,
+            0.21429
+          ]
+        },
+        "v111": {
+          "n": 40,
+          "baseline": {
+            "loss": 11,
+            "win": 11,
+            "timeout": 18
+          },
+          "results": {
+            "timeout": 20,
+            "win": 15,
+            "loss": 5
+          },
+          "score": [
+            0.6131,
+            0.54762,
+            0.67857
+          ],
+          "delta": [
+            0.1131,
+            0.04762,
+            0.17857
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 28,
+          "baseline": {
+            "loss": 13,
+            "timeout": 12,
+            "win": 3
+          },
+          "results": {
+            "win": 11,
+            "timeout": 12,
+            "loss": 5
+          },
+          "score": [
+            0.5625,
+            0.35714,
+            0.70536
+          ],
+          "delta": [
+            0.24107,
+            -0.04464,
+            0.49107
+          ]
+        },
+        "1": {
+          "n": 28,
+          "baseline": {
+            "win": 15,
+            "timeout": 11,
+            "loss": 2
+          },
+          "results": {
+            "win": 10,
+            "timeout": 15,
+            "loss": 3
+          },
+          "score": [
+            0.66071,
+            0.48214,
+            0.83929
+          ],
+          "delta": [
+            -0.08929,
+            -0.19643,
+            -0.01786
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 32,
+          "baseline": {
+            "loss": 8,
+            "win": 11,
+            "timeout": 13
+          },
+          "results": {
+            "win": 13,
+            "timeout": 14,
+            "loss": 5
+          },
+          "score": [
+            0.625,
+            0.51786,
+            0.73214
+          ],
+          "delta": [
+            0.07143,
+            -0.05357,
+            0.19643
+          ]
+        },
+        "2": {
+          "n": 12,
+          "baseline": {
+            "loss": 4,
+            "win": 4,
+            "timeout": 4
+          },
+          "results": {
+            "loss": 2,
+            "win": 5,
+            "timeout": 5
+          },
+          "score": [
+            0.6,
+            0.5,
+            0.7
+          ],
+          "delta": [
+            0.1,
+            0.0,
+            0.2
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "win": 3,
+            "loss": 3,
+            "timeout": 6
+          },
+          "results": {
+            "win": 3,
+            "loss": 1,
+            "timeout": 8
+          },
+          "score": [
+            0.575,
+            0.5,
+            0.675
+          ],
+          "delta": [
+            0.075,
+            0.0,
+            0.175
+          ]
+        }
+      }
+    },
+    "builder+help": {
+      "fixtures": 40,
+      "families": 7,
+      "baseline": {
+        "loss": 11,
+        "win": 14,
+        "timeout": 15
+      },
+      "results": {
+        "win": 14,
+        "loss": 6,
+        "timeout": 20
+      },
+      "base_score": [
+        0.55952,
+        0.5,
+        0.63095
+      ],
+      "score": [
+        0.60119,
+        0.44048,
+        0.77381
+      ],
+      "delta": [
+        0.04167,
+        -0.17262,
+        0.2381
+      ],
+      "timeout_delta": 0.125,
+      "changes": 40,
+      "issued": 773,
+      "rejects": 5,
+      "per_family": {
+        "3": [
+          0.5,
+          1.0
+        ],
+        "6": [
+          0.75,
+          0.25
+        ],
+        "11": [
+          0.5,
+          0.5
+        ],
+        "12": [
+          0.6666666666666666,
+          0.8333333333333334
+        ],
+        "20": [
+          0.5,
+          0.5
+        ],
+        "23": [
+          0.5,
+          0.5
+        ],
+        "38": [
+          0.5,
+          0.625
+        ]
+      },
+      "opponents": {
+        "v110": {
+          "n": 16,
+          "baseline": {
+            "loss": 4,
+            "win": 7,
+            "timeout": 5
+          },
+          "results": {
+            "win": 6,
+            "loss": 3,
+            "timeout": 7
+          },
+          "score": [
+            0.60714,
+            0.42857,
+            0.78571
+          ],
+          "delta": [
+            0.0,
+            -0.21429,
+            0.21429
+          ]
+        },
+        "v111": {
+          "n": 24,
+          "baseline": {
+            "loss": 7,
+            "win": 7,
+            "timeout": 10
+          },
+          "results": {
+            "loss": 3,
+            "win": 8,
+            "timeout": 13
+          },
+          "score": [
+            0.5875,
+            0.5,
+            0.6875
+          ],
+          "delta": [
+            0.0875,
+            0.0,
+            0.1875
+          ]
+        }
+      },
+      "positions": {
+        "0": {
+          "n": 20,
+          "baseline": {
+            "loss": 9,
+            "timeout": 8,
+            "win": 3
+          },
+          "results": {
+            "win": 8,
+            "loss": 3,
+            "timeout": 9
+          },
+          "score": [
+            0.59524,
+            0.38095,
+            0.78571
+          ],
+          "delta": [
+            0.25,
+            -0.04762,
+            0.55952
+          ]
+        },
+        "1": {
+          "n": 20,
+          "baseline": {
+            "win": 11,
+            "loss": 2,
+            "timeout": 7
+          },
+          "results": {
+            "win": 6,
+            "timeout": 11,
+            "loss": 3
+          },
+          "score": [
+            0.60714,
+            0.42857,
+            0.80952
+          ],
+          "delta": [
+            -0.16667,
+            -0.30952,
+            -0.04762
+          ]
+        }
+      },
+      "spawns": {
+        "1": {
+          "n": 16,
+          "baseline": {
+            "loss": 4,
+            "win": 7,
+            "timeout": 5
+          },
+          "results": {
+            "win": 6,
+            "loss": 3,
+            "timeout": 7
+          },
+          "score": [
+            0.60714,
+            0.42857,
+            0.78571
+          ],
+          "delta": [
+            0.0,
+            -0.21429,
+            0.21429
+          ]
+        },
+        "2": {
+          "n": 12,
+          "baseline": {
+            "loss": 4,
+            "win": 4,
+            "timeout": 4
+          },
+          "results": {
+            "loss": 2,
+            "win": 5,
+            "timeout": 5
+          },
+          "score": [
+            0.6,
+            0.5,
+            0.7
+          ],
+          "delta": [
+            0.1,
+            0.0,
+            0.2
+          ]
+        },
+        "3": {
+          "n": 12,
+          "baseline": {
+            "win": 3,
+            "loss": 3,
+            "timeout": 6
+          },
+          "results": {
+            "win": 3,
+            "loss": 1,
+            "timeout": 8
+          },
+          "score": [
+            0.575,
+            0.5,
+            0.675
+          ],
+          "delta": [
+            0.075,
+            0.0,
+            0.175
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable",
+  "models": {
+    "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+    "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+    "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8"
+  },
+  "build": "sea_inland",
+  "engine": "d3544890145af06f5e09b87e66e2f40f5606581fa8f0b7723c46ccfb49b17322"
+}

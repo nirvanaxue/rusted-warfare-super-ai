@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤潮 III · 长局复盘</title>
+<style>
+:root{--red:#b13424;--blue:#17697b;--ink:#162727;--pale:#676f6d;--line:#dbded7;--page:#f5f5ef}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page);font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main,header>div{max-width:1192px;margin:auto;padding:0 32px}header{background:var(--ink);color:white}
+header>div,.between{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header>div{height:65px}header small{color:#bbc8bd}.logo{font-size:20px;font-weight:bold;letter-spacing:1px}
+.logo b{display:inline-block;width:23px;height:16px;transform:skew(-22deg);background:#ec6d50;margin-right:12px;border-left:5px solid #f8b69f}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3.1vw,43px);line-height:1.28;letter-spacing:-.9px}h2{font-size:20px}
+.hero{padding:34px 0 26px;align-items:flex-end}.sub{color:var(--pale);margin-top:9px;max-width:665px}.tag{font-size:12px;letter-spacing:1.4px;color:var(--red);margin-bottom:7px;font-weight:bold}
+.numbers{display:flex;gap:22px}.numbers div{border-left:1px solid #cbd2c9;padding-left:18px}.numbers strong{font:600 31px/1.25 Consolas,monospace;display:block}
+small,.minor{font-size:13px;color:var(--pale)}.card{border:1px solid #d9ddd3;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 5px 22px #182b2705}
+.bar{padding:16px 23px;border-bottom:1px solid var(--line);background:#fafbf8}
+label{display:flex;align-items:center;gap:8px;font-size:13px;color:#52605b}
+select,button{background:white;color:var(--ink);padding:8px 12px;border:1px solid #c8cfc6;border-radius:6px;font:inherit;cursor:pointer}
+select{max-width:315px;font-size:14px}button:hover{border-color:#74837e}button:disabled{cursor:default;opacity:.38}
+button.on{border-color:var(--ink);background:var(--ink);color:#fff}button:focus-visible,select:focus-visible{outline:3px solid #d69151;outline-offset:2px}
+.pad{padding:22px 24px}.pills{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.pills button{font-size:13px;padding:6px 11px}
+#duration,#stamp{font-family:Consolas,monospace;font-weight:bold}
+.leg{display:flex;gap:20px;margin:20px 0 7px;align-items:center;flex-wrap:wrap}.leg span:before{content:"";display:inline-block;width:17px;height:3px;background:currentColor;vertical-align:middle;margin-right:7px}
+.red{color:var(--red)}.blue{color:var(--blue)}
+.plot{position:relative;height:272px;touch-action:pan-y}.plot canvas{width:100%;height:100%;display:block;cursor:crosshair}
+#stamp{font-size:20px}#seek{width:100%;accent-color:#384f4a;margin:0}.slider{margin:0 20px 13px 59px}.clock{border-top:1px solid var(--line);padding-top:13px}
+.grid{display:grid;grid-template-columns:minmax(152px,1.55fr) repeat(5,minmax(91px,1fr));gap:8px}
+.grid>*{text-align:right;align-self:center}.grid>*:nth-child(6n + 1){text-align:left}.values{border-top:1px solid var(--line);padding:15px 0 0;margin-top:14px}
+.values b{font:600 19px/1.25 Consolas,monospace}.values strong{font-size:14px}.insight{background:#edf2e9;border-radius:7px;margin-top:18px;padding:12px 15px;font-size:14px}
+details{padding:17px 0;color:#52605b;font-size:14px}summary{cursor:pointer;font-weight:bold}details p{margin:8px 0}.foot{padding:0 0 26px;color:var(--pale);font-size:12px}
+@media(max-width:790px){main,header>div{padding:0 13px}.hero{padding:22px 0}.pad,.bar{padding:13px}.numbers{gap:16px}.numbers div{padding-left:10px}
+.numbers strong{font-size:23px}.bar label{width:100%;justify-content:space-between}.bar select{width:75%;max-width:none}.plot{height:222px}
+.grid{grid-template-columns:1.2fr repeat(5,1fr);gap:4px}.values b,.values strong{font-size:12px}.minor,small{font-size:11px}header small{display:none}
+.grid>.minor{text-align:center;font-size:10px}.leg{gap:10px;font-size:12px}.pills button{padding:5px 8px;font-size:12px}
+#stamp{font-size:16px}.insight{font-size:13px}.grid>*{overflow-wrap:anywhere}.sub{font-size:13px}}
+.debrief{margin:22px 0 8px}.debrief .sub{max-width:930px;font-size:14px}.events{margin-top:16px;max-height:340px;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+td,th{text-align:right;padding:10px 13px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}th{background:#eff3ee;position:sticky;top:0;font-weight:500}
+#opNote{font-weight:600;margin:14px 0 0;color:var(--blue)}.meta{line-height:1.7;color:#586a69;font-size:13px;margin-top:15px}
+@media(max-width:520px){h1{font-size:23px;text-wrap:balance}.pills button{padding:5px 7px}.debrief h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><b></b>赤潮 III　<span style="font-weight:400;font-size:15px">长局复盘</span></div><small>原生对局　/　同经济　/　2026.12.16</small></div></header>
+<main>
+<section class="between hero"><div><div class="tag">开发与训练样本 · 不含真人录像</div><h1>第 15 分钟，双方还在交战吗？</h1>
+<p class="sub" id="overview"></p></div>
+<div class="numbers"><div><small>对照总场次</small><strong id="count"></strong></div><div><small>15 分钟未决</small><strong id="open"></strong></div><div><small>之后分出胜负</small><strong id="closed"></strong></div></div></section>
+<article class="card">
+<div class="between bar">
+<label>地图<select id="map"></select></label><label>被测策略<select id="arm"></select></label>
+<label>出生位<select id="side"><option value="0">1 号位</option><option value="1">2 号位</option></select></label>
+<div class="pills"><button id="turn">反攻逆转 ↗</button><button id="longest">两小时长局 ↗</button></div></div>
+<div id="turnInfo" class="insight" style="margin:14px 22px 0" hidden>附加案例 · 两局在 15:12 之前的命令相同。开启停滞检查后，9 架飞机出发，抵达目标后因减员结束行动。修正版 29:18 获胜，对照在 59:19 落败。可切换“被测策略”看同一开局的两条分支。单例无法代表所有对局。</div>
+<div class="pad">
+<div class="between"><div><h2 id="title"></h2><small id="result"></small></div><div class="pills" id="metric"></div></div>
+<div class="leg"><span class="red" id="legend"></span><span class="blue">对手 · 0.1.11</span><small id="unit"></small></div>
+<div class="plot"><canvas id="plot" aria-label="双方随时间变化的原生对局数据，数值可通过时间滑块查看"></canvas></div>
+<div class="slider"><input aria-label="选择观察时间" id="seek" type="range" min="0" max="1" value="0"></div>
+<div class="between clock"><div>观察时间　<span id="stamp"></span></div><div class="pills" id="jump"></div></div>
+<div id="table" class="grid values"></div>
+<div class="insight" id="verdict"></div>
+</div></article>
+<article class="card pad debrief">
+<div class="between"><h2>守住以后，原来的守军出发了吗？</h2><label>策略<select id="response"><option value="net0">无记忆网络 M0</option><option value="observe">规则版 0.1.11</option><option value="net0+surge">M0 加快速补充</option></select></label></div>
+<p class="sub">独立防守对照 · 每版 32 局。只跟踪解除压力时已在家的健康对地单位，要求有防御建筑、至少 2 个可用单位、合计造价至少 3500。观察之后 90 秒的移动与作战。</p>
+<p id="opNote" aria-live="polite"></p>
+<div class="events"><table><thead><tr><th>地图与出生位</th><th>对手</th><th>解除压力</th><th>守军</th><th>已外移</th><th>外移后接战</th><th>两人出发用时</th></tr></thead><tbody id="windows"></tbody></table></div>
+<p class="meta">“外移”要求离起点的距离比解除压力时增加至少 190 个世界单位，并且到达防区边缘附近。接战要求这些单位出发后在防区外产生伤害记录。己方防御塔开火不会计为守军反攻。同局可以有多个观察窗口，窗口数量不能当成独立场次。</p>
+</article>
+<article class="card pad debrief">
+<div class="between"><h2>部队一直留守，如何打破停滞？</h2>
+<label>压力测试<select id="scenario"></select></label></div>
+<p class="sub">人为限制普通部队离开防区，让对手也以守家为主。两种修正都允许在证据充分时组织额外出击。对比来自相同局面，开局到第一次干预前的命令已核对。压力测试不计入正常胜率。</p>
+<div class="events"><table><thead><tr><th>调度</th><th>最长无交火</th><th>出击</th><th>造成伤害</th><th>因减员结束</th><th>结局</th></tr></thead><tbody id="forced"></tbody></table></div>
+<p class="meta">出击与减员均按小队行动次数统计。一次行动在可继续作战的成员不足时也会提前结束。最长无交火只看双方伤害与受击记录，包含准备发展时间。对照上限为游戏内 60 分钟。</p>
+</article>
+<details open><summary>数据怎么读</summary>
+<p>每 5 秒记录一次。图中约每 15 秒取一个快照，伤害按此前最多 120 秒的累计值绘制。计时从开局开始，最后一个样本可能早于结算几秒。活动只说明发生了什么，不能据此推断某次出击一定会赢。</p>
+<p>“仍有交战”表示窗口内任一方造成或承受的伤害累计达到 200，或至少两个采样点观察到接触。推进记录同一单位 5 秒内远离己方起点超过 65 个世界单位并越过近区的次数。即使没有交战，前进、机动和发展也会单列。</p>
+<p>同一对局的两队信息仅用于离线复盘。被测方和对手起始资金各 4000，房间收入 2.5 倍，双方无额外加成，视线迷雾。这里的 38 张图来自训练与开发分区，没有用封存图。两小时延长局保留同一小时对局的命令前缀，不重复计入总数。</p></details>
+<div class="between foot"><span>离线查看 · 不联网 · 不含操作指令和玩家资料</span><span id="source"></span></div>
+</main>
+<script>
+const data=/*GAME_DATA*/null;
+const $=id=>document.getElementById(id), arms={observe:"规则版 0.1.11",net0:"无记忆网络 M0",net1:"循环网络 M1",extended:"M0 · 延长至 120 分钟"};
+const metrics={1:["交战伤害","过去 120 秒 · 造成伤害估计"],2:["对地机动兵力","可攻击地面的机动单位数"],4:["已成矿","已完工采集器数量"],7:["远离基地","距起点 650 以上的作战单位数"],8:["向外推进","过去 120 秒 · 向外移动次数"]};
+const outcomes={win:"被测方胜",loss:"被测方负",draw:"游戏判平",timeout:"至观察上限仍未决"};
+const time=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const pretty=n=>Number(n).toLocaleString("zh-CN");
+let g,index=0,key=1;
+arms.turn0="M0 · 原调度";arms.turn1="M0 · 停滞后出击";
+const summary=data.summary;
+$("count").textContent=summary.games;$("open").textContent=summary.open15;$("closed").textContent=summary.finished15;
+$("overview").textContent=`第 15 分钟未决的 ${summary.open15} 局中，有 ${summary.fight15} 局在此前两分钟仍有交战。到第 60 分钟，还有 ${summary.open60} 局没有分出胜负。`;
+Object.keys(data.names).sort((a,b)=>data.names[a].localeCompare(data.names[b])).forEach(m=>$("map").add(new Option(data.names[m],m)));
+function button(parent,title,fn){let el=document.createElement("button");el.textContent=title;el.onclick=fn;$(parent).append(el);return el}
+for(const [k,v] of Object.entries(metrics)){let el=button("metric",v[0],()=>{key=+k;draw()});el.dataset.id=k}
+function changeMap(goal){
+ const special=$("map").value==="999";
+ $("turnInfo").hidden=!special;
+ $("side").disabled=special;
+ if(special)$("side").value=0;
+ const list=new Set(data.games.filter(f=>f.id==$("map").value).map(f=>f.arm));
+ $("arm").replaceChildren();for(const [k,v] of Object.entries(arms))if(list.has(k))$("arm").add(new Option(v,k));
+ if(list.has(goal))$("arm").value=goal;
+ load();
+}
+function load(){
+ g=data.games.find(x=>x.id==$("map").value && x.arm==$("arm").value && x.side==$("side").value);
+ $("title").textContent=data.names[g.id];$("legend").textContent=arms[g.arm];
+ $("result").textContent=outcomes[g.status]+"　·　"+time(g.end)+"　·　"+(g.side+1)+" 号位";
+ $("source").textContent="对局编号　"+g.source;
+ $("jump").replaceChildren();for(const min of [5,15,30,60,120]){let el=button("jump",min+" 分",()=>jump(min*60));el.disabled=min*60>g.end}
+ button("jump","终局",()=>jump(g.end));$("seek").max=g.samples[0].length-1;
+ jump(Math.min(g.end,900));
+}
+function jump(seconds){
+ index=0; for(let i=0;i<g.samples[0].length;i++)if(g.samples[0][i][0]<=seconds)index=i;
+ $("seek").value=index;draw();
+}
+function draw(){
+ if(!g)return;
+ const a=g.samples[0][index],b=g.samples[1][Math.min(index,g.samples[1].length-1)];
+ const t=a[0]; $("stamp").textContent=time(t);$("unit").textContent=metrics[key][1];
+ for(const el of $("metric").children)el.classList.toggle("on",+el.dataset.id===key);
+ const c=$("plot"),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight,L=58,R=20,T=18,B=30;
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+ const ctx=c.getContext("2d");ctx.scale(dpr,dpr);
+ let high=1;for(const series of g.samples)for(const s of series)high=Math.max(high,s[key]);
+ const cell=Math.pow(10,Math.floor(Math.log10(high)))/2,top=Math.max(4,Math.ceil(high/cell)*cell);
+ const x=t=>L+t/g.end*(w-L-R),y=v=>T+(1-v/top)*(h-B-T);
+ const line=(x1,y1,x2,y2,col,width=1)=>{ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ ctx.font="11px Consolas, monospace";ctx.textAlign="right";ctx.fillStyle="#65716e";
+ for(let j=0;j<=4;j++){const v=top*j/4;line(L,y(v),w-R,y(v),"#e7eae7");ctx.fillText(pretty(+v.toFixed(1)),L-9,y(v)+4)}
+ ctx.textAlign="center";const step=[1,2,5,10,15,20,30,60].find(v=>g.end/60/v<(w-L-R)/58)||60;
+ for(let u=0;u<g.end;u+=step*60)ctx.fillText(u/60+"m",x(u),h-8);
+ for(const u of [900,1800,3600])if(u<g.end){ctx.setLineDash([3,5]);line(x(u),T,x(u),h-B,"#92a09a");ctx.setLineDash([])}
+ const colors=["#b13424","#17697b"];
+ for(const i of [1,0]){ctx.beginPath();ctx.strokeStyle=colors[i];ctx.lineWidth=1.8;for(const r of g.samples[i])ctx.lineTo(x(r[0]),y(r[key]));ctx.stroke()}
+ line(x(t),T,x(t),h-B,"#354641");for(const [i,v] of [a,b].entries()){ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(x(t),y(v[key]),4.3,0,7);ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle="#fff";ctx.stroke()}
+ const table=$("table");table.replaceChildren();
+ function emit(tag,text,cls=""){const el=document.createElement(tag);el.textContent=text;el.className=cls;table.append(el)}
+ for(const label of ["阵营","造成伤害","兵力","远端兵力","成矿","防御建筑"])emit("span",label,"minor");
+ for (const [i,v] of [a,b].entries()){emit("strong",i?"对手":"被测方",i?"blue":"red");for(const k of [1,3,7,4,5])emit("b",pretty(v[k]))}
+ const p=[a,b].map(r=>r[1]+r[9]).reduce((x,y)=>x+y,0);
+ $("verdict").textContent=(p>0?"此时段有伤害记录。":"此时段没有记录到伤害。")+"被测方有 "+a[2]+" 个能对地的机动单位，对手有 "+b[2]+" 个。"+"本局双方同时缺少交火、外移、明显机动和在建工程的最长连续记录为 "+g.quiet+" 秒。";
+}
+$("plot").onpointermove=e=>{if(e.pointerType==="mouse"||e.buttons)jump(Math.max(0,Math.min(1,(e.offsetX-58)/($("plot").clientWidth-78)))*g.end)};
+$("plot").onclick=e=>jump(Math.max(0,Math.min(1,(e.offsetX-58)/($("plot").clientWidth-78)))*g.end);
+$("map").onchange=()=>changeMap($("arm").value);$("side").onchange=$("arm").onchange=load;
+$("turn").onclick=()=>{$("map").value=999;changeMap("turn1");jump(915)};
+$("seek").oninput=()=>{index=+$("seek").value;draw()};$("longest").onclick=()=>{$("map").value=27;changeMap("extended");jump(7200)};
+function windowsReport(){
+ const all=data.responses.filter(r=>r.arm===$("response").value);
+ const rows=all.filter(r=>r.status==="observed");
+ const pushes=rows.filter(r=>r.left>=2), battles=pushes.filter(r=>r.hit>0);
+ $("opNote").textContent="共 "+all.length+" 个窗口，其中 "+rows.length+" 个完整观察了 90 秒。"+pushes.length+" 个窗口有至少两名守军外移，"+battles.length+" 个窗口中这些守军随后接战。";
+ $("windows").replaceChildren();
+ for(const r of rows){
+  const tr=document.createElement("tr");
+  for(const cell of [data.names[r.map]+" · "+(r.side+1)+" 号位",r.opp==="v111"?"0.1.11":"0.1.10",time(r.start),r.count,r.left,r.hit,r.first==null?"未达到":r.first+" 秒"]){
+   const td=document.createElement("td");td.textContent=cell;tr.append(td)}
+  $("windows").append(tr)
+ }
+}
+$("response").onchange=windowsReport;windowsReport();
+for(const r of data.experiment["只留守"]){
+ $("scenario").add(new Option(data.names[r.id]+" · "+(r.side+1)+" 号位",r.id+"-"+r.side))
+}
+function showTrial(){
+ $("forced").replaceChildren();
+ for(const [name,rows] of Object.entries(data.experiment)){
+  const row=rows.find(r=>r.id+"-"+r.side===$("scenario").value);
+  const line=document.createElement("tr");
+  for(const cell of [name,time(row.dry),row.sorties,row.contact,row.loss,outcomes[row.outcome]+" "+time(row.end)]){
+   const td=document.createElement("td");td.textContent=cell;line.append(td)
+  }
+  $("forced").append(line)
+ }
+}
+$("scenario").onchange=showTrial;showTrial();
+window.addEventListener("resize",draw);$("map").value=23;changeMap("net0");
+</script></body></html>

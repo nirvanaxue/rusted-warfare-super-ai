@@ -54,8 +54,11 @@ final class CrimsonEconomy {
     private final TidePlan plan;
     private final TideIndustry industry;
 
-    CrimsonEconomy(PointF home, PointF center, List<PointF> deposits, TidePlan plan) {
+    private final ExpansionPolicy<Site> expansion;
+
+    CrimsonEconomy(PointF home, PointF center, List<PointF> deposits, TidePlan plan, int team) {
         this.plan = plan;
+        expansion = plan == null ? null : ExpansionPolicy.open(team, plan);
         industry = plan == null ? null : new TideIndustry(plan, this);
         this.home = home;
         this.center = center;
@@ -298,6 +301,9 @@ final class CrimsonEconomy {
         Site best = null;
         OrderableUnit lead = null;
         double score = Double.MAX_VALUE;
+        int teacher = -1;
+        int unsafe = 0;
+        if (expansion != null) expansion.reset();
         for (OrderableUnit w : workers) {
             if (!free(w) || industry!=null && industry.fleet.assigned(w)
                     || sites.stream().anyMatch(s -> s.worker == w.objectId)) continue;
@@ -313,6 +319,16 @@ final class CrimsonEconomy {
                 boolean explorer=plan!=null && plan.islands && w.r()==AiUnits.combatEngineer();
                 if (alarm && depth>540 && !explorer) continue;
                 if (!explorer && depth > distance(home, center) * 1.49f && !secured && army < 2) continue;
+                // Development ablation. Keep speculative pathfinding out of the live route cache.
+                if (expansion != null && expansion.checkRoute() && !seen.isEmpty()) {
+                    PointF approach = MechPlaybook.reachableNear(c,w,s.at,seen,75f);
+                    if (approach==null && cluster) approach=MechPlaybook.reachableNear(c,w,s.at,seen,20f);
+                    if (approach==null || new LandNavigation().sampledRoute(w,approach,now).stream()
+                            .anyMatch(q -> danger(seen,q,70))) {
+                        unsafe++;
+                        continue;
+                    }
+                }
                 double cost = d + .26 * depth + (secured ? -160 : 0);
                 if (plan!=null && plan.remoteFields && now<3600 && depth<distance(home,center)*1.18f
                         && sites.stream().anyMatch(q->q!=s && distance(s.at,q.at)<300))
@@ -330,6 +346,18 @@ final class CrimsonEconomy {
                 if (plan != null && now < 9000 && mines.size() >= 2) cost += .45 * plan.opening.mineCost(s.at);
                 if (!cluster && claims + mines.size() == 2 && !secured) cost -= Math.min(1000f, distance(s.at, center)) * .80;
                 if (plan != null && plan.recentlyLost(s.at)) cost -= secured ? 440 : 140;
+                if (expansion != null) {
+                    int neighbors = 0;
+                    boolean claimedNearby = false;
+                    for (Site other : sites) if (other != s) {
+                        float gap = distance(other.at,s.at);
+                        if (gap < 300) neighbors++;
+                        if (gap < 500 && other.worker >= 0) claimedNearby = true;
+                    }
+                    int index = expansion.add(w, s, s.at, now, (float)c.credits(), workers.size(),
+                            mines.size(), claims, army, alarm, secured, explorer, neighbors, claimedNearby, seen);
+                    if (cost < score) teacher = index;
+                }
                 if (cost < score) {
                     lead = w;
                     best = s;
@@ -337,14 +365,22 @@ final class CrimsonEconomy {
                 }
             }
         }
+        if (unsafe>0) System.out.println("CT3_MASK "+now+" "+unsafe+" "+(best==null));
         if (best == null) return false;
+        if (expansion != null) {
+            var choice = expansion.choose(teacher);
+            best = choice.site();
+            lead = choice.worker();
+        }
         PointF target = MechPlaybook.reachableNear(c, lead, best.at, seen, 75f);
         if (target==null && cluster) target=MechPlaybook.reachableNear(c,lead,best.at,seen,20f);
         if (target == null || !seen.isEmpty() && paths.sampledRoute(lead, target, now).stream()
                 .anyMatch(p -> danger(seen, p, 70))) {
             best.retry = now + 1100;
+            if (expansion != null) expansion.trace(now, false);
             return false;
         }
+        if (expansion != null) expansion.trace(now, true);
         best.worker = lead.objectId;
         best.expires = now + 1500 + Math.round(distance(point(lead), target) * 2.3f);
         System.out.printf("CRIMSON_DISPATCH team=%d tick=%d id=%d x=%.0f y=%.0f%n",
@@ -361,7 +397,10 @@ final class CrimsonEconomy {
     boolean assist(AiContext c, List<OrderableUnit> available, List<OrderableUnit> own, List<BaseUnit> seen) {
         for (OrderableUnit w : available) {
             OrderableUnit target = own.stream().filter(u -> u != w && (!ready(u) || u.currentHealth < .93f * u.maxHealth)
-                            && distance(point(w), point(u)) < (ready(u) ? 190 : 160) && w.canRepairTarget(u)
+                            && distance(point(w), point(u)) < (ready(u) ? 190 : plan!=null && plan.third && c.tick()>2500 ? 440 : 160)
+                            && w.canRepairTarget(u)
+                            && (plan==null || !plan.third || distance(point(w),point(u))<160
+                                || LandNavigation.reachesNear(c,w,point(u),100))
                             && (!danger(seen, point(u), 35f) || distance(point(w), point(u)) < 100f))
                     .min(Comparator.comparingDouble(u -> distance(point(w), point(u)) - (ready(u) ? 0 : 120))).orElse(null);
             if (target != null) {

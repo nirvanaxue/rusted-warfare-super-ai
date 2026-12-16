@@ -49,6 +49,7 @@ final class TideFlight {
     private final Map<Long,Integer> searchEnds=new HashMap<>();
     private int lastIndustry;
     private int wingReport;
+    private final java.util.Set<Long> recharging=new java.util.HashSet<>();
     private final UnitType light=AiUnits.resolve(AiUnits.LIGHT_GUNSHIP);
     private final UnitType ship=AiUnits.resolve("missileAirship");
 
@@ -99,6 +100,14 @@ final class TideFlight {
             if (u.canAttackSurfaceUnits()) continue;
             boolean flying=airborne(u);
             if (flying && routed || u.getMovementType()==UnitMovementType.WATER) continue;
+            if (p.third && flying && u.r()==AiUnits.heavyInterceptor()) {
+                if (u.shield<165 && !p.baseThreat()) recharging.add(u.objectId);
+                if (u.shield>345 || p.baseThreat()) recharging.remove(u.objectId);
+                if (recharging.contains(u.objectId)) {
+                    move(c,u,p.home,95);
+                    continue;
+                }
+            }
             BaseUnit target=planes.stream().filter(u::canAttackUnitType)
                     .filter(e -> u.isWithinEngagementRange(e) || (flying || gap(u,e)<350)
                             && (assetDistance(e)<540 || gap(u,e)<470 || distance(point(e),spear)<410)
@@ -106,11 +115,21 @@ final class TideFlight {
                     .min(Comparator.comparingDouble(e->gap(u,e)+.45*assetDistance(e)
                             - (hitsGround(e)?130:0) - (u.isWithinEngagementRange(e)?200:0)
                             + .07*(e.currentHealth+e.shield))).orElse(null);
+            if (p.third && flying && target!=null && !u.isWithinEngagementRange(target)
+                    && (p.noFly(point(target),45) || planes.size()>p.interceptors+wing.size()+1)
+                    && assetDistance(target)>280) {
+                move(c,u,p.home,90);
+                continue;
+            }
             if (target!=null) {
                 fire(c,u,target);
             } else if (flying) {
                 PointF escort=station;
                 if (tick<6000 && tick-contact>220 && !p.noFly(p.center,100)) escort=p.center;
+                if (p.third && p.distress==null && !wing.isEmpty() && !p.noFly(point(wing.getFirst()),50))
+                    escort=point(wing.getFirst());
+                else if (p.third && tick<5800 && p.distress==null && p.rival!=null)
+                    escort=new PointF(.45f*p.home.x+.55f*p.rival.x,.45f*p.home.y+.55f*p.rival.y);
                 if (!wing.isEmpty() && p.aircraft() && p.distress==null && !p.noFly(point(wing.getFirst()),60))
                     escort=point(wing.getFirst());
                 if (tick>6500 && tick-contact>1200 && (wing.isEmpty() || p.front<2)) {
@@ -239,6 +258,10 @@ final class TideFlight {
             if (!canDive && p.noFly(point(e),55) && !urgent && d>185) continue;
             int role=worker(e)?860:air && aa?790:bank(e)?490:aa?610:air?575:factory(e)?510:
                     e.r()==AiUnits.commandCenter()?235:building?120:420;
+            if (p.third && !urgent && !canDive && d>650 && !air && !worker(e)
+                    && !bank(e) && !factory(e) && !aa && e.r()!=AiUnits.commandCenter()) continue;
+            if (p.third && worker(e) && d<600) role+=440;
+            if (p.third && factory(e) && !aa) role+=210;
             double score=role+(urgent?560:0)+(d<200?460:0)+(e.objectId==focus?160:0)
                     -(d*.59) - Math.min(300,(e.currentHealth+e.shield)*.12);
             if (canDive && building) score+=e.r()==AiUnits.commandCenter()?1380:aa?1020:factory(e)?950:330;
@@ -262,6 +285,13 @@ final class TideFlight {
         if (canDive && (choice==null || !choice.r().isBuildingUnit()) && raidGoal!=null) fallback=raidGoal;
         if (forming) fallback=rally;
         if (tick<=3610 && !p.noFly(p.center,120) && !p.islands) fallback=p.center;
+        if (p.third && !forming && !screening && p.rival!=null && !p.baseThreat()
+                && !p.route.visible(c,p.rival) && (canDive || tick<12500 && !p.noFly(p.rival,70))) {
+            fallback=canDive ? p.rival : p.pools.stream()
+                    .filter(q->!p.route.visible(c,q) && !p.noFly(q,65) && distance(q,p.rival)>200)
+                    .min(Comparator.comparingDouble(q->distance(q,p.rival)+.8*distance(q,head)))
+                    .orElse(p.rival);
+        }
 
         for (OrderableUnit u:wing) {
             boolean lightPlane=u.r()==light;

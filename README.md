@@ -1,6 +1,16 @@
 # 铁锈战争超级 AI · 赤潮 Crimson Tide
 
-## 赤潮 II · 0.1.11
+## 赤潮 III · 0.2.0 安卓版
+
+[下载签名 APK](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.0/RW1.15-CrimsonTide-v0.2.0.apk) · [本次发布说明](reports/tide-v020.md) · [训练复盘](reports/ct3-sea-03.md) · [安卓构建](android/README.md)
+
+在主菜单点「赤潮 III · 同经济」或「赤潮 III · 1.5×」，选图后在战役室开始。两档共用同一套策略，第二档给 AI 额外 50% 收入。默认房间收入为 2.5 倍，所以第二档会显示玩家 2.5 倍、赤潮 3.75 倍。
+
+本版把经济预测、任务选择和跨岛选矿三个模型放在手机上离线运行。海图增加早期船厂与战列舰调度，后期尝试扩产和组织侧翼反攻，纯陆图增加额外经济投资的资金限制。实测仍有部分出生位抢矿不利、后期资金积压等问题。完整测试范围见发布说明。
+
+安装要求 Android 9 或更高版本。与 0.1.11 使用同一包名和签名，建议升级前另存重要回放。对局结束后回主菜单点「回放与分享」即可导出。新版文件名中 `CT_III_100` 为同经济，`CT_III_150` 为 1.5 倍。旧版下载入口继续保留。
+
+## 历史版本 · 赤潮 II 0.1.11
 
 [下载 0.1.11](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/tag/train-v0.1.11) · [本版复盘与对照](reports/tide-v0111.md) · [安卓构建说明](android/README.md) · [全部历史版本](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases)
 

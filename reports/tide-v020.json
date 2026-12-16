@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "package": "io.github.rwx.crimson",
+  "version_code": 20002,
+  "android_sha256": "3d5ac3540377960edc667c65a93eeb9a604cce43ebf516b4f1c2356bf493c9dd",
+  "size": 91348238,
+  "min_api": 28,
+  "abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "certificate_sha256": "f20610f1ff99ce1f703d5658931ba815598b16adfe6fa3eb4a00a706203639c3",
+  "signature_v3": true,
+  "zipalign_16k": true,
+  "source_assets": 1089,
+  "policy": {
+    "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable",
+    "models": {
+      "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+      "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+      "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8"
+    },
+    "build": "sea_inland",
+    "engine": "d3544890145af06f5e09b87e66e2f40f5606581fa8f0b7723c46ccfb49b17322"
+  },
+  "gradle_release": true,
+  "lint_vital": true,
+  "emulator": {
+    "api": 33,
+    "abi": "x86_64",
+    "upgrade_from": 20001,
+    "Beach_landing": {
+      "own_factor": 1.5,
+      "rival_spawn_recognized": true,
+      "first_ship_ticks": [
+        2275,
+        3475
+      ],
+      "cross_ranking_tick": 10275,
+      "replay_size": 42515,
+      "replay_ended": true
+    },
+    "Fire_Bridge": {
+      "own_factor": 1.0,
+      "rival_spawn_recognized": true,
+      "replay_size": 6714
+    },
+    "replay_share_chooser": true,
+    "third_party_receive_test": false
+  },
+  "arm_device_test": false,
+  "desktop_report": "reports/ct3-sea-03.json",
+  "previous": "0.1.11"
+}

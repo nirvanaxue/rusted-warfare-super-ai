@@ -11,9 +11,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
-BASE = LOCAL / "ct15" / "rwx"
-VERSION = "ct111"
+VERSION = "ct020-release"
 DEST = LOCAL / VERSION
+BASE = DEST / "stage" / "rwx"
 UP = LOCAL / "upstream" / json.loads((ROOT / "environment.json").read_text())["rwx"]["folder"]
 SOURCE_SHA = "60e05a1fd3d8de493521cfeffaca1a7e66082335de994a68bc711f9930903287"
 
@@ -39,7 +39,7 @@ def prepare(apk):
             (BASE / rel).write_bytes(original.read_bytes().replace(b"\r\n", b"\n"))
     # An extracted source ZIP may itself be inside another checkout. Prevent git apply
     # from silently treating its paths as relative to that outer repository.
-    subprocess.run(["git", "apply", "--whitespace=nowarn", "--directory=.local/ct15/rwx",
+    subprocess.run(["git", "apply", "--whitespace=nowarn", "--directory="+BASE.relative_to(ROOT).as_posix(),
                     str(patch)], cwd=ROOT, check=True,
                    env={**os.environ, "GIT_CEILING_DIRECTORIES": str(ROOT.parent)})
     helpers = "core/src/main/kotlin/io/github/rwx/app/BattleRoomHelpers.kt"

@@ -1,11 +1,11 @@
-"""Apply Crimson II to the isolated Android workspace. Never modify the original APK or signing key."""
+"""Apply Crimson III to a dedicated Android workspace."""
 from pathlib import Path
 import hashlib
 import json
 
 root=Path(__file__).resolve().parent
-old=root/'.local/ct15/rwx'
-out=root/'.local/ct111/rwx'
+old=root/'.local/ct020-release/stage/rwx'
+out=root/'.local/ct020-release/rwx'
 java='core/src/main/java/com/corrodinggames/rts/game/ai/'
 source=root/'overlay'/java/'custom/training'
 app="core/src/main/kotlin/io/github/rwx/"
@@ -34,14 +34,21 @@ def mobile_java(txt):
     txt=txt.replace('Collectors.collect(java.util.stream.Collectors.toList())','Collectors.toList()')
     txt=txt.replace('group.subList(start, Math.min(group.size(), start + 6)).toArray(OrderableUnit[]::new)', 'group.subList(start, Math.min(group.size(), start + 6)).toArray(new OrderableUnit[0])')
     txt=txt.replace('stop.toArray(OrderableUnit[]::new)','stop.toArray(new OrderableUnit[0])')
-    return txt
+    return txt.replace('Math.clamp(distance(a,q)-95f,40f,139f)',
+                       'Math.max(40f, Math.min(distance(a,q)-95f,139f))')
 
-for f in source.glob('*.java'):
-    txt=mobile_java(f.read_text(encoding='utf8'))
+from android.ct3 import assemble
+
+for name,code in assemble(root,source,core,java).items():
+    txt=mobile_java(code)
+    f=Path(name)
     if f.name=='TrainingStrategy.java':
+        txt=txt.replace('Crimson II (','Crimson III (').replace('赤潮 II（','赤潮 III（')
         txt=txt.replace('private static final String DEFAULT = "adaptive:3:5:650:900";','private static final String DEFAULT = "crimson:6:5:500:900";')
         txt=txt.replace('Boolean.getBoolean("rwai.crimsonLobby")','"true".equals(System.getProperty("rwai.crimsonLobby", "true"))')
-    write(java+'custom/training/'+f.name,txt)
+    write(java+('strategy/' if f.name=='AiOrders.java' else 'custom/training/')+f.name,txt)
+for path in (root/'android/models').glob('*.bin'):
+    write('core/src/main/resources/ct3/'+path.name,path.read_bytes())
 catalog=java+'custom/CustomAiCatalog.java'
 registered=(core/catalog).read_text(encoding='utf8')
 assert registered.count("TrainingStrategy.duelDefinition(")==2
@@ -52,10 +59,10 @@ for part in ('map/TileMap.java', 'map/MapTile.java', 'map/MapObject.java', 'Game
     if b'crimsonPreview' not in data:
         raise RuntimeError("Run bootstrap.ps1 to install the public map reader first")
     write(rel, data)
-change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 11101'),
-    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.1.11"')])
+change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 20002'),
+    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.2.0"')])
 change(app+'ui/model/MainMenuViewModel.kt',[
-    ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "赤潮 II · 1.5×" }),\n    CrimsonFair({ "赤潮 II · 同经济" }),'),
+    ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "赤潮 III · 1.5×" }),\n    CrimsonFair({ "赤潮 III · 同经济" }),'),
     ('        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.SinglePlayer)\n        add(MainMenuAction.WatchReplay)',
      '        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.CrimsonFair)\n        add(MainMenuAction.WatchReplay)\n        add(MainMenuAction.SinglePlayer)'),
     ('MainMenuAction.CrimsonDuel -> "1V1"', 'MainMenuAction.CrimsonDuel -> "1.5x"\n            MainMenuAction.CrimsonFair -> "1x"')])
@@ -143,9 +150,9 @@ change('core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.jav
                 gameEngine.pathfindingEngine.a(com.corrodinggames.rts.game.units.UnitMovementType.WATER).a((OrderableUnit) null);
             }'''),
     ('d("CT_" + Utility.formatCurrentDate(', '''String label = switch (gameEngine.networkEngine.roomSettings.aiDifficulty) {
-                case 92 -> "CT_II_150_";
-                case 91 -> "CT_II_100_";
+                case 92 -> "CT_III_150_";
+                case 91 -> "CT_III_100_";
                 default -> "CT_";
             };
             d(label + Utility.formatCurrentDate(''')])
-print("Android overlay ready",len(list(source.glob('*.java'))))
+print("Android overlay ready",out)

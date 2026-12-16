@@ -1,0 +1,345 @@
+[
+  {
+    "id": 0,
+    "name": "[p2]Beach landing (2p) [by hxyy].tmx",
+    "sha": "bfba6d17c6e06e63ff49c6cac954596dafa2289834687c44d513e13897fbc916",
+    "family": 0,
+    "split": "train"
+  },
+  {
+    "id": 1,
+    "name": "[p2]Big Island (2p).tmx",
+    "sha": "bc6b59c1aef04e3bf9d7ec10d1276c0b31a3f62a35b9996405492717bc446593",
+    "family": 1,
+    "split": "test"
+  },
+  {
+    "id": 2,
+    "name": "[p2]Dire_Straight (2p) [by uber].tmx",
+    "sha": "f9fced91decbe51d1ebdd7dd16f04b232df9e86e33fd032d0e7ef7753e3b9114",
+    "family": 2,
+    "split": "train"
+  },
+  {
+    "id": 3,
+    "name": "[p2]Fire Bridge (2p) [by uber].tmx",
+    "sha": "8ca731d4ecf4a3d15cb897b43cbcaf397fc172ba73cd254883e79e517a08cc31",
+    "family": 3,
+    "split": "dev"
+  },
+  {
+    "id": 4,
+    "name": "[p2]Hills_(2p)_[By Tstis & KPSS].tmx",
+    "sha": "8fd8ae363bf463141befc09dd1d1b50d0e954a060b233f4dc8ed9653b9af857c",
+    "family": 4,
+    "split": "train"
+  },
+  {
+    "id": 5,
+    "name": "[p2]Ice Island (2p).tmx",
+    "sha": "17ea0b11daa6717a0de35c1ea325a09133fb775e4e9b7cc24fc40a1eb38d9ae1",
+    "family": 5,
+    "split": "train"
+  },
+  {
+    "id": 6,
+    "name": "[p2]Lake (2p).tmx",
+    "sha": "251273e30debff8bb3927a99a6d668ee0b5d03d936ea991de8866f638358fa6e",
+    "family": 6,
+    "split": "dev"
+  },
+  {
+    "id": 7,
+    "name": "[p2]Small_Island (2p).tmx",
+    "sha": "e47e5ab897311532d0340e4c21a5157859a7cb3f6fafa7863bd98a718bb2099e",
+    "family": 7,
+    "split": "train"
+  },
+  {
+    "id": 8,
+    "name": "[p2]Two_cold_sides (2p).tmx",
+    "sha": "680b216bc4e3493349bac2dd4b4e7c6cf262290205e6d7e0972a017bf235274e",
+    "family": 8,
+    "split": "test"
+  },
+  {
+    "id": 9,
+    "name": "[p3]Hercules_(2vs1p) [by_uber].tmx",
+    "sha": "0d96e7a9a466edb780cb0f41131cedfedea1f3a4c10d9b93b2d2c830210acf9b",
+    "family": 9,
+    "split": "train"
+  },
+  {
+    "id": 10,
+    "name": "[p3]King of the Middle (3p).tmx",
+    "sha": "91160a1819334caf6e2f904804ef3a8d44c570a8784fef63c22eaab465dcd9de",
+    "family": 10,
+    "split": "train"
+  },
+  {
+    "id": 11,
+    "name": "[p4]Depth charges (4p) [by hxyy].tmx",
+    "sha": "7c0019ff6abf959f0c2edfccb3e9d2a469828f6dad0d08f5710d8ccb09306af2",
+    "family": 11,
+    "split": "dev"
+  },
+  {
+    "id": 12,
+    "name": "[p4]Desert (4p).tmx",
+    "sha": "5ed2a80fe75f17b95d0c514661ca692e74108a6d6f2ca238aef5622ec69724bc",
+    "family": 12,
+    "split": "dev"
+  },
+  {
+    "id": 13,
+    "name": "[p4]Ice Lake (4p) [by hxyy].tmx",
+    "sha": "7d8cd68391383ee26c53f64b3918398e422e56c300c0fb6b63aa8c577d8a18ac",
+    "family": 13,
+    "split": "test"
+  },
+  {
+    "id": 14,
+    "name": "[p4]Island freeze (4p) [by hxyy].tmx",
+    "sha": "09eb6d2cdf1cee091465c2a8070ff6c0d99e8587911b3e83ca98a3f7cc09e901",
+    "family": 14,
+    "split": "train"
+  },
+  {
+    "id": 15,
+    "name": "[p4]Islands (4p).tmx",
+    "sha": "b9c7c08f6ffcb5cfbd89ec750146b5ae6085fdc88b21fd2f703928cf1b83b8c7",
+    "family": 15,
+    "split": "train"
+  },
+  {
+    "id": 16,
+    "name": "[p4]Lava Maze (4p).tmx",
+    "sha": "e6009a60c877067cf59b893f73925aee59b480e9d4a89080c365df36f4adfe06",
+    "family": 16,
+    "split": "test"
+  },
+  {
+    "id": 17,
+    "name": "[p4]Lava Vortex (4p).tmx",
+    "sha": "9d777deb00c21aef0531b8b7aca7662a43b111dbd88818782e7387cbde95eeee",
+    "family": 17,
+    "split": "train"
+  },
+  {
+    "id": 18,
+    "name": "[p4]Magma Island (4p).tmx",
+    "sha": "b4a307ecf93bdf113ffe1ee0221bfee02af7a6d7c3ef34f5f351c665f2e4100b",
+    "family": 18,
+    "split": "train"
+  },
+  {
+    "id": 19,
+    "name": "[p4]Manipulation_(4p)_[By Tstis].tmx",
+    "sha": "48492bbd2c380dcdabaa9732a8ae0f63e73d5b7174b0cfec80f9c3210559ffc5",
+    "family": 19,
+    "split": "test"
+  },
+  {
+    "id": 20,
+    "name": "[p4]Nuclear war (4p) [by hxyy].tmx",
+    "sha": "8d8ed4188b47bca6d08f655f51875b4c6786b3b304dd4b0c97df337852f9b547",
+    "family": 20,
+    "split": "dev"
+  },
+  {
+    "id": 21,
+    "name": "[p4]RWX Circle Control Test (4p).tmx",
+    "sha": "f8c3608fa4b5f7dc8dcfc613449e133f41cc0b5e2ecb2a41dbfca098983e6ab3",
+    "family": 20,
+    "split": "dev"
+  },
+  {
+    "id": 22,
+    "name": "[p6]Crossing (6p).tmx",
+    "sha": "8bc8924711a4fb976a7a92faea72b3504de6fec534aef4fe5184155897328818",
+    "family": 22,
+    "split": "train"
+  },
+  {
+    "id": 23,
+    "name": "[p6]Shore to Shore (6p).tmx",
+    "sha": "934023cdc338b9685bea3604b00d368648c3f05883e14fa8a3d262dc13b68d27",
+    "family": 23,
+    "split": "dev"
+  },
+  {
+    "id": 24,
+    "name": "[p6]Valley Pass (6p).tmx",
+    "sha": "133169e5da0ebe1c462b69796e9ce0cd4d996844d0808fee9fb1d8139684f69c",
+    "family": 24,
+    "split": "train"
+  },
+  {
+    "id": 25,
+    "name": "[p8]Bridges Over Lava (8p).tmx",
+    "sha": "18a04b6b80f810afd8483305f1f5715ef855ce47fe27b6162d6d3defb7672d05",
+    "family": 25,
+    "split": "train"
+  },
+  {
+    "id": 26,
+    "name": "[p8]Coastline (8p) [by hxyy].tmx",
+    "sha": "ac106049a440aef8c2041bf5ee4547ff4588f7f294a8cf67dc549b630891f2de",
+    "family": 26,
+    "split": "train"
+  },
+  {
+    "id": 27,
+    "name": "[p8]Huge Subdivide (8p).tmx",
+    "sha": "025eaf8ef27a44c04ce1a6a9b5ac6b2d02a778ee2b142797853d15930f1325f1",
+    "family": 27,
+    "split": "train"
+  },
+  {
+    "id": 28,
+    "name": "[p8]Interlocked (8p).tmx",
+    "sha": "c5ec5ec67250280e9fb1d728b3b173b7ca8974000af61c119527395fad329938",
+    "family": 28,
+    "split": "test"
+  },
+  {
+    "id": 29,
+    "name": "[p8]Interlocked Large (8p).tmx",
+    "sha": "5935d605eaae727f0860fcd88b061e9abf01aa5736443b5013b7c116eb7d2f47",
+    "family": 28,
+    "split": "test"
+  },
+  {
+    "id": 30,
+    "name": "[p8]Isle Ring (8p).tmx",
+    "sha": "65229084a0c9e4c3c990b27c7c32a31a3d89767e62ad0a1271eda1cd168000bf",
+    "family": 30,
+    "split": "train"
+  },
+  {
+    "id": 31,
+    "name": "[p8]Large Ice Outcrop (8p).tmx",
+    "sha": "cb8b92673e64f87e3808f4cdfc35d204a398aab9edd248d2cc164b99776f7260",
+    "family": 31,
+    "split": "train"
+  },
+  {
+    "id": 32,
+    "name": "[p8]Lava Bio-grid(8p).tmx",
+    "sha": "a2e63cdb73c02b94e2c230c16897497f0d083f34e60deee7e311e980430c34e5",
+    "family": 32,
+    "split": "train"
+  },
+  {
+    "id": 33,
+    "name": "[p8]Lava Divide(8p).tmx",
+    "sha": "a43b40600511473fd1c6e99ee91a44f64138c33b212a31df547893dcedff71d1",
+    "family": 33,
+    "split": "train"
+  },
+  {
+    "id": 34,
+    "name": "[p8]Many Islands (8p).tmx",
+    "sha": "decfe00532a50ff8b379ed5f5d269789d757f27d89865f8b02ec799a99d81a01",
+    "family": 34,
+    "split": "test"
+  },
+  {
+    "id": 35,
+    "name": "[p8]Random Islands (8p).tmx",
+    "sha": "5b567d59ef0cfa578076554a7d1c1c5c171534c4237efae95535319e4d6cb597",
+    "family": 35,
+    "split": "train"
+  },
+  {
+    "id": 36,
+    "name": "[p8]Tornado eye (8p) [by hxyy].tmx",
+    "sha": "1c15acebfcf93084f3ba6eb2be8793a2698c97e84d8884867ba33666cb51a5cc",
+    "family": 36,
+    "split": "train"
+  },
+  {
+    "id": 37,
+    "name": "[p8]Two Sides (8p).tmx",
+    "sha": "5ae4dac19cb9ae99c736d31c99cc7e123f833d80c322bca70308909dd000c49b",
+    "family": 37,
+    "split": "train"
+  },
+  {
+    "id": 38,
+    "name": "[p8]Volcano (8p).tmx",
+    "sha": "dbe381266fd76ffadeba7673b85b037e3dcf3cf0a6f25b554e7c6f2030be8d72",
+    "family": 38,
+    "split": "dev"
+  },
+  {
+    "id": 39,
+    "name": "[p8]Volcano Crater(8p).tmx",
+    "sha": "184c36b394c39afe7242bcfc08a124dd36bebd7c5dd8334e4ef3e32646ced44c",
+    "family": 38,
+    "split": "dev"
+  },
+  {
+    "id": 40,
+    "name": "[z;p10]Crossing Large (10p).tmx",
+    "sha": "31f8b28842abe7ce142276fb3880b0d30b5b47c864185cc86e416d611b4ab414",
+    "family": 22,
+    "split": "train"
+  },
+  {
+    "id": 41,
+    "name": "[z;p10]Enclosed Island (10p).tmx",
+    "sha": "6addda4ff7abbad36087a43de5ed62c5a2b1b1184156620cfe95039436233a69",
+    "family": 41,
+    "split": "train"
+  },
+  {
+    "id": 42,
+    "name": "[z;p10]Kingdoms (10p) [by Vulkan].tmx",
+    "sha": "4bb00ed749e20e4bfa1274ddef6683e78917c00f328a98a332acdc66f1002ac6",
+    "family": 42,
+    "split": "train"
+  },
+  {
+    "id": 43,
+    "name": "[z;p10]Large Lava Divide (10p).tmx",
+    "sha": "414bfd57b25be894f1a745bbc2be9b9eb5685ab1c900ff29f259d6a6df603dfa",
+    "family": 33,
+    "split": "train"
+  },
+  {
+    "id": 44,
+    "name": "[z;p10]Many Islands Large (10p).tmx",
+    "sha": "3f48a1bb6247dc5638531331907f7a10f90b8abf5fc8304ce6f72ab725c02a50",
+    "family": 34,
+    "split": "test"
+  },
+  {
+    "id": 45,
+    "name": "[z;p10]Two Sides Remake (10p).tmx",
+    "sha": "ecee16846c52cf672984286cfd412a567dc7c9a63428e7577923dcdbbbfaa9be",
+    "family": 37,
+    "split": "train"
+  },
+  {
+    "id": 46,
+    "name": "[z;p10]Two_Large_Islands_(10p).tmx",
+    "sha": "9df076b0f3bc5c63a60563ee3c2e7c7ae847a7c4edf541e52003c592ba5adaa5",
+    "family": 46,
+    "split": "test"
+  },
+  {
+    "id": 47,
+    "name": "[z;p10]Valley Arena (10p) [by_uber].tmx",
+    "sha": "78e7a7e2ebd36d3401663633812bf4620a6ba2edeca532be0117ba94f3f0e713",
+    "family": 47,
+    "split": "train"
+  },
+  {
+    "id": 48,
+    "name": "[z;p10]Wetlands (10p).tmx",
+    "sha": "ba4a320ef9dd40b55b02b39248a6bffa9862e2a989fe2ebeb4239f02cdf1a0e2",
+    "family": 48,
+    "split": "train"
+  }
+]

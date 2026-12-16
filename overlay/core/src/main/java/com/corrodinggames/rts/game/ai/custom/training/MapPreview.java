@@ -11,7 +11,8 @@ import java.util.List;
 /**
  * Built before simulation from the public TMX layer definitions, not the spawned actors.
  * Includes every possible starting site even when the corresponding seat is empty.
- * Keeps no team IDs, runtime unit references, occupancy data or dynamic path costs.
+ * Static lobby slot labels are used only to locate publicly occupied starts.
+ * Stores no runtime unit references, occupancy data or dynamic path costs.
  */
 public final class MapPreview {
     private record Site(float x, float y) {
@@ -19,6 +20,8 @@ public final class MapPreview {
     }
 
     private final List<Site> startingPoints = new ArrayList<>();
+    private final java.util.Map<Integer,Site> labels = new java.util.HashMap<>();
+    private final java.util.Set<Integer> ambiguous = new java.util.HashSet<>();
     private final List<Site> resources = new ArrayList<>();
     private int[][] travel = new int[0][];
     private int tileSize;
@@ -26,6 +29,8 @@ public final class MapPreview {
 
     public void clear() {
         startingPoints.clear();
+        labels.clear();
+        ambiguous.clear();
         resources.clear();
         ready = false;
         travel = new int[0][];
@@ -35,8 +40,21 @@ public final class MapPreview {
         if (ready || slot == null || slot.startsWith("-") || slot.equalsIgnoreCase("none")) return;
         if (!"commandCenter".equalsIgnoreCase(unit) && !"commandCenter".equalsIgnoreCase(custom)) return;
         if (!Float.isFinite(x) || !Float.isFinite(y)) return;
+        try {
+            int number = Integer.parseInt(slot);
+            Site earlier = labels.putIfAbsent(number, new Site(x, y));
+            if (earlier != null && earlier.distance(x, y) >= 1) ambiguous.add(number);
+        } catch (NumberFormatException ignored) { /* unnumbered map marker */ }
         for (Site other : startingPoints) if (other.distance(x, y) < 1) return;
         startingPoints.add(new Site(x,y));
+    }
+
+    PointF publicRival(int own, int rival, PointF home) {
+        Site a = labels.get(own), b = labels.get(rival);
+        if (own == rival || a == null || b == null || ambiguous.contains(own)
+                || ambiguous.contains(rival) || a.distance(home.x, home.y) > 48
+                || a.distance(b.x, b.y) < 1) return null;
+        return new PointF(b.x,b.y);
     }
 
     public void prepare(TileMap map) {

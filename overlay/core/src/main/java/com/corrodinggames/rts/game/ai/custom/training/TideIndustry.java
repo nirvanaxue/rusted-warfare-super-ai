@@ -143,12 +143,45 @@ final class TideIndustry {
         int screen=AiUnits.count(own,AiUnits.mechMissile());
         int net=p.jetCount+p.front;
         int needed=Math.min(7,2 + Math.min(2,mines.size()) + net/4);
+        if (p.third && t>5100 && cash>2200 && available.size()<2) {
+            int demand=(int)own.stream().filter(u->u.r().isBuildingUnit() && !ready(u)).count();
+            needed=Math.max(needed,2+mines.size()/2+demand*2+hangars.size()/2+plants.size()/2);
+        }
         if (t >= nextStatus) {
             nextStatus=t+1800;
             System.out.printf("TIDE team=%d tick=%d cash=%.0f mines=%d builders=%d front=%d jets=%d interceptors=%d towers=%d seenAir=%d lost=%d%n",
                     c.team().teamId,t,cash,mines.size(),builders,p.front,p.jetCount,p.interceptors,p.towerCount,p.airCount,p.lostCount());
         }
         boolean airDanger=p.raid() || p.recentAirLoss>=2 && p.observedAir()>=2;
+        if (p.third && !p.maritime) {
+            if (!island && t<3200 && builders<3 && t>=nextWorker && make(c,hubs,AiUnits.builder())) {
+                nextWorker=t+280;
+                return;
+            }
+            if (!alert && hangars.isEmpty() && !building(workers,AiUnits.airFactory())
+                    && (!p.mines.isEmpty() || t>=1100 || p.remoteFields)
+                    && site(c,available,seen,AiUnits.airFactory())) return;
+            if (!hasAir && !hangars.isEmpty() && t<3600 && !island) {
+                if (patrols<2 && (patrols==0 || scouts>=1 || p.airCount>=1)
+                        && make(c,hangars,p.fighter)) {patrols++;return;}
+                if (scouts<2 && p.groundedAA()==0 && make(c,hangars,light)) {scouts++;return;}
+            }
+            if (!alert && cash>=1200 && improve(c,mines,seen,false)) return;
+            if (!alert && t<3100 && !island && !hangars.isEmpty() && !towerRush) {
+                if (t>=nextRepair && !available.isEmpty()) {
+                    nextRepair=t+75;
+                    base.assist(c,available,own,seen);
+                }
+                return;
+            }
+            if (!alert && t>5200 && cash>=4000 && (net>0 || p.interceptors>=2) && improve(c,mines,seen,true)) return;
+            if (hasAir && p.interceptors<Math.min(16,2+p.airPeak()) && (p.aircraft() || p.jetCount>0)
+                    && make(c,hangars,AiUnits.heavyInterceptor())) return;
+            if (airDanger && t>=nextDefense && !available.isEmpty() && cash>=1350) {
+                nextDefense=t+240;
+                if (base.defend(c,own,workers,available,seen,p.home,true)) return;
+            }
+        }
         // A defensive opponent can pivot from towers to a large wave. Keep production available.
         if (p.emergencyAir() && p.interceptors<Math.min(24,2+p.observedAir())) {
             int capacity=Math.min(6,1+p.observedAir()/3);
@@ -452,6 +485,12 @@ final class TideIndustry {
         if (hangars.size()<desired && !airBuild && cash>=1800 && site(c,free,seen,AiUnits.airFactory())) return;
         if (cash>=1600 && upgradeHangar(c,hangars)) return;
         if (income>=6 && cash>=3800 && t3<Math.max(2,income/3) && improve(c,mines,seen,true)) return;
+        if (p.third && tech && t>7100 && income>=5) {
+            if (heavy>=3 && t3<income && cash>=4000 && improve(c,mines,seen,true)) return;
+            int guard=Math.min(64,Math.max(6+income,6+(int)(1.6*p.observedAir())));
+            if (heavy<guard && (strike>=2 || p.observedAir()>=3) && make(c,hangars,AiUnits.heavyInterceptor())) return;
+            if (heavy>=5 && p.jetCount<Math.min(22,heavy/2) && make(c,hangars,p.jet)) return;
+        }
         int escorts=Math.min(35,Math.max(3+strike/2,3+(int)(1.35*p.observedAir())));
         if (p.recentAirLoss==0 && !p.aircraft()) escorts=Math.min(escorts,5+strike/3);
         if (p.observedAir()>=4 && heavy<Math.min(32,5+p.observedAir())

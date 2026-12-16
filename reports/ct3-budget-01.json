@@ -1,0 +1,366 @@
+{
+  "roadmap": "3cbdcbc5ede82d5dc4853b9525e874da9e7c21495a4198b2e598d389a213494e",
+  "decision": "hold_after_two_batches",
+  "production": "0.1.11",
+  "runs": {
+    "teachB": {
+      "plan": "b533625f8637ccb2c314bc6ece7e794bba0fa29e705f32a2efdc42d98b150622",
+      "report": "221c068f43a0073a7e678cee8b57c39615aaac6554552068767d4ed5f589ba16",
+      "scheduled": 78,
+      "valid": 76
+    },
+    "b0dev": {
+      "plan": "5521c6e6636e355669599ebaaa8f4b47c709c9e61d55ba4d42c934cd8f30303b",
+      "report": "5d233fbdca620d8ef8103c36c373537cd8306006e2ce60c636df565d3ae1a5a1",
+      "scheduled": 18,
+      "valid": 18
+    },
+    "dev_m0": {
+      "plan": "a0a2574afebff5059d51c64afe1415db027ebad1d41fcb9e0fcb999f9fa7cd38",
+      "report": "42ac86e4c024675c7b28c0bf45a1195b99fad70cd41aa894a41879ab625f9e57",
+      "scheduled": 18,
+      "valid": 17
+    },
+    "dev_m1": {
+      "plan": "4140f5aa87e0898542977f3f11952a6b2d3562054089c12129915ab45983363c",
+      "report": "4854a10db7f61e1f828d253972c19c4d4c208a445633352fa59b6287d6c090bd",
+      "scheduled": 18,
+      "valid": 18
+    },
+    "cycle1": {
+      "plan": "b500888d78573ea439f5ae2fee0da79be7cd0da9b649f3ae1733302b20db3001",
+      "report": "e79e1fcd4f6af63c38005cc79e183148b3e56eb303507a7227fed53b11cede2b",
+      "scheduled": 40,
+      "valid": 39
+    },
+    "cycle2": {
+      "plan": "4abc2bc4c8546bab136e6895527d90a62752ddd2eb56b88bf675f4fab96bb700",
+      "report": "9c1c80da8f3f8c7b8ee6616a69e3124c79538dc5b54b8c75a7e3eb4551a704fb",
+      "scheduled": 40,
+      "valid": 40
+    },
+    "dev_r1": {
+      "plan": "748bd10fa8009148bbc9d546ec3004403b157ad4249dab866a3c1899109a443f",
+      "report": "1b7f9ca0b4084856449f030ddb96d69e4035aaa7eae9f2cf73df07549e1f86af",
+      "scheduled": 18,
+      "valid": 17
+    },
+    "dev_r2": {
+      "plan": "bc8e60eb6fa593c035349bae6319481adaf4061030698b933fb937529c6fda7b",
+      "report": "2039ba0fc8c3cc193fd9ad141dd39d0f37f6c12afdfde3aa5a6f99eb53db59bd",
+      "scheduled": 18,
+      "valid": 18
+    }
+  },
+  "models": {
+    "clock_m0": {
+      "actor.bin": "0563e61b87122e73f5e1ce900f95301f5439a24b416a93383271267e3d07d0e0",
+      "step.onnx": "ac2e749bb25a7863c9e8ff593254375f8d9071e99e237efa0a28bd2dc61af904",
+      "checkpoint.pt": "96e9329ef09acdbb3bb9ddaf029a457331beee244a35a36007fccc51aa43aad4",
+      "metrics.json": "6d8b098098b6084503ed839f3ec31ec5128f2a9c82854b6f78bfd9d49a3c48b5",
+      "parity.json": "7c5a6e5e86012b1217bb3e41c0387ec71ca7367956ad8b1e1cf8374fe3299917"
+    },
+    "clock_m1": {
+      "actor.bin": "2726aaaa87da4b5d7b022414fef04c5ee2a07e5801b613a76aa80b787dcb7053",
+      "step.onnx": "9ba9a670d106a619004b571dab1f21b51b34ee2343a6d244c78eb3c482a7780a",
+      "checkpoint.pt": "c52c0445fa7bb2d289d50728ba0acba49b043f04ed06c9f2b62f1af5f887e4e3",
+      "metrics.json": "be4c22ed15973c530dbb7ddf2b25f1054f16f5d42296bb052605510e4fe5aba4",
+      "parity.json": "27cc7fa1555a43d7995e54ba100cffc5bf8236e75ed2e95407d6ac0a98c1ed23"
+    },
+    "recurrent1": {
+      "actor.bin": "ed42822374409c0d0831f35ed3ece7659debd50dc5c0d761a471da37a68c668c",
+      "step.onnx": "cc77fd66846ad9f752098d2851c92a3285ec98e0a75a3813c95db0a4b1d78551",
+      "checkpoint.pt": "26710b56d1d78fa42742be3c7869ba1a19f295397415b9a44b664e2b34a423b0",
+      "metrics.json": "449a5fa8c0e8e032af1e912fb3f51e248da4d72d00a52b92faeb52466f96e022",
+      "parity.json": "f2d3921d24da0c28d75f1583544c3fb49d44e7198fb05358ef856a26b3a96423"
+    },
+    "recurrent2": {
+      "actor.bin": "0dc38082c2cc6570c05d362b11ba60e038657c4b551df123c6f9ec762b902703",
+      "step.onnx": "2c522c2c1eaece2734dd10d7e44b410d5cc7c9a3754337f068ff8753f58bff75",
+      "checkpoint.pt": "e8f320435bd7f486a060b916999501ccac489ba673394caa8d63d5bff693c7d1",
+      "metrics.json": "4db009df16871e39650683643fdf9575a50f5334fedcc8b832a40cef660d1b2f",
+      "parity.json": "3990b02cf9fc27da3cd1b221b36b124f6f144e5ca7c3ed70600715c3e1c41d6c"
+    }
+  },
+  "engine": "2b8fd55c4d52c0ed0f6fda0b8f06df17955a4b0f295c1069fa8810dd4023e3d7",
+  "comparison": {
+    "excluded": [
+      8
+    ],
+    "scheduled": 18,
+    "compared": 16,
+    "seconds": 900,
+    "scope": "dev",
+    "models": {
+      "b0dev": {
+        "games": 16,
+        "outcomes": {
+          "loss": 4,
+          "win": 4,
+          "timeout": 8
+        },
+        "scored": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "families": 7,
+        "free": 4041,
+        "changed": 0,
+        "commit_attempts": 0,
+        "paid_orders": 0,
+        "holds": 0,
+        "failed_or_cut": 0,
+        "commit_records": 0,
+        "action_counts": {
+          "0": 3611,
+          "1": 13,
+          "7": 32,
+          "4": 249,
+          "8": 20,
+          "5": 86,
+          "3": 3,
+          "6": 24,
+          "9": 2,
+          "2": 1
+        },
+        "timeout": 0.5,
+        "by_side": {
+          "0": {
+            "loss": 4,
+            "timeout": 4
+          },
+          "1": {
+            "win": 4,
+            "timeout": 4
+          }
+        },
+        "by_map": {
+          "3": {
+            "loss": 1,
+            "win": 1
+          },
+          "6": {
+            "timeout": 2
+          },
+          "11": {
+            "loss": 1,
+            "win": 1
+          },
+          "12": {
+            "loss": 1,
+            "win": 1
+          },
+          "20": {
+            "timeout": 2
+          },
+          "21": {
+            "timeout": 2
+          },
+          "23": {
+            "timeout": 2
+          },
+          "38": {
+            "loss": 1,
+            "win": 1
+          }
+        },
+        "by_opponent": {
+          "new": {
+            "loss": 4,
+            "win": 4,
+            "timeout": 8
+          }
+        },
+        "paired": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "command_changes": 0,
+        "timeout_delta": 0.0,
+        "development_gain": false
+      },
+      "dev_r1": {
+        "games": 16,
+        "outcomes": {
+          "loss": 5,
+          "win": 5,
+          "timeout": 6
+        },
+        "scored": {
+          "mean": 0.5,
+          "low": 0.5,
+          "high": 0.5
+        },
+        "families": 7,
+        "free": 3983,
+        "changed": 543,
+        "commit_attempts": 3983,
+        "paid_orders": 1025,
+        "holds": 2905,
+        "failed_or_cut": 53,
+        "commit_records": 3983,
+        "action_counts": {
+          "0": 2912,
+          "8": 44,
+          "5": 230,
+          "4": 683,
+          "6": 58,
+          "7": 55,
+          "3": 1
+        },
+        "timeout": 0.375,
+        "by_side": {
+          "0": {
+            "loss": 3,
+            "win": 2,
+            "timeout": 3
+          },
+          "1": {
+            "win": 3,
+            "loss": 2,
+            "timeout": 3
+          }
+        },
+        "by_map": {
+          "3": {
+            "loss": 1,
+            "win": 1
+          },
+          "6": {
+            "win": 1,
+            "loss": 1
+          },
+          "11": {
+            "win": 1,
+            "loss": 1
+          },
+          "12": {
+            "loss": 1,
+            "win": 1
+          },
+          "20": {
+            "timeout": 2
+          },
+          "21": {
+            "timeout": 2
+          },
+          "23": {
+            "timeout": 2
+          },
+          "38": {
+            "loss": 1,
+            "win": 1
+          }
+        },
+        "by_opponent": {
+          "new": {
+            "loss": 5,
+            "win": 5,
+            "timeout": 6
+          }
+        },
+        "paired": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "command_changes": 16,
+        "timeout_delta": -0.125,
+        "development_gain": false
+      },
+      "dev_r2": {
+        "games": 16,
+        "outcomes": {
+          "loss": 6,
+          "timeout": 5,
+          "win": 5
+        },
+        "scored": {
+          "mean": 0.5,
+          "low": 0.35714285714285715,
+          "high": 0.6428571428571429
+        },
+        "families": 7,
+        "free": 3942,
+        "changed": 583,
+        "commit_attempts": 3942,
+        "paid_orders": 895,
+        "holds": 2995,
+        "failed_or_cut": 52,
+        "commit_records": 3942,
+        "action_counts": {
+          "0": 3001,
+          "8": 34,
+          "5": 257,
+          "4": 543,
+          "6": 54,
+          "7": 51,
+          "3": 2
+        },
+        "timeout": 0.3125,
+        "by_side": {
+          "0": {
+            "loss": 5,
+            "win": 3
+          },
+          "1": {
+            "timeout": 5,
+            "loss": 1,
+            "win": 2
+          }
+        },
+        "by_map": {
+          "3": {
+            "loss": 1,
+            "timeout": 1
+          },
+          "6": {
+            "win": 1,
+            "loss": 1
+          },
+          "11": {
+            "win": 1,
+            "timeout": 1
+          },
+          "12": {
+            "loss": 1,
+            "win": 1
+          },
+          "20": {
+            "loss": 1,
+            "timeout": 1
+          },
+          "21": {
+            "loss": 1,
+            "timeout": 1
+          },
+          "23": {
+            "win": 1,
+            "timeout": 1
+          },
+          "38": {
+            "loss": 1,
+            "win": 1
+          }
+        },
+        "by_opponent": {
+          "new": {
+            "loss": 6,
+            "timeout": 5,
+            "win": 5
+          }
+        },
+        "paired": {
+          "mean": 0.0,
+          "low": -0.14285714285714285,
+          "high": 0.14285714285714285
+        },
+        "command_changes": 16,
+        "timeout_delta": -0.1875,
+        "development_gain": false
+      }
+    }
+  }
+}

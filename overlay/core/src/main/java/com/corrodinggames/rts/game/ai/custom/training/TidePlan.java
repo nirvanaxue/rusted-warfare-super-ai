@@ -128,6 +128,8 @@ final class TidePlan {
     int observedAir() { return now-lastAirfield<4800 ? Math.max(recentAir,airPeak) : airPeak; }
     boolean navalPressure() { return now-lastSurface<4600; }
     final String style;
+    final boolean third;
+    final PointF rival;
     PointF crossing;
     private int crossingUntil;
     void protect(PointF q) {
@@ -163,6 +165,14 @@ final class TidePlan {
         this.islands = islands;
         style = System.getProperty("tide.style." + team, "balanced");
         var map=com.corrodinggames.rts.gameFramework.GameEngine.getInstance().tileMap;
+        third = OfflineActor.MOBILE || Boolean.getBoolean("ct3.active."+team);
+        int publicSeat = Integer.getInteger("ct3.rival."+team,-1);
+        if (OfflineActor.MOBILE) {
+            var roster=com.corrodinggames.rts.game.PlayerTeam.getTeams();
+            if (roster.size()==2) for (var seat:roster)
+                if (seat.teamId!=team && !seat.isTeamSpectator) publicSeat=seat.teamId;
+        }
+        rival = third ? map.crimsonPreview.publicRival(team,publicSeat,home) : null;
         List<PointF> landPools=pools.stream().filter(q->
                 (AiMapGraph.sameRegion(home.x,home.y,q.x+map.tileWorldSizeX,q.y,UnitMovementType.LAND)
                 || AiMapGraph.sameRegion(home.x,home.y,q.x-map.tileWorldSizeX,q.y,UnitMovementType.LAND)

@@ -376,7 +376,7 @@ public final class TrainingStrategy implements AiStrategy {
         if (profile.mode == Mode.CRIMSON && AiUnits.mechFactory() != null) {
             PointF center = new PointF(map.getWorldWidth() * .5f, map.getWorldHeight() * .5f);
             TidePlan plan = upgraded ? new TidePlan(home, center, pools, islandOpening, team) : null;
-            crimson = new CrimsonEconomy(home, center, pools, plan);
+            crimson = new CrimsonEconomy(home, center, pools, plan, team);
             force = new CrimsonForce(home, center, pools, landmarks, plan);
             System.out.printf("TIDE_RULES team=%d code=%d upgraded=%s rate=%.2f%n", team,
                     context.definition().code(), upgraded, context.team().getSpectatorEnergyFactor());

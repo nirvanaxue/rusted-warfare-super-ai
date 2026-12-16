@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤潮 III · 对局复盘</title>
+<style>
+:root{color-scheme:dark;--bg:#0a121c;--panel:#111e2c;--grid:#29394b;--muted:#a6b6c7;--txt:#f4f7fc;--a:#ffaf7a;--b:#64e0cf}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--txt);font:15px/1.65 "Microsoft YaHei UI","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:29px 32px 48px}
+header,.row,.rail,.tabs,.mains,.pair{display:flex;align-items:center;gap:14px}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--grid);padding-bottom:18px}
+h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:1.5px}h2{font:700 clamp(22px,3.3vw,34px)/1.3 "Segoe UI","Microsoft YaHei",sans-serif}h3{font-size:18px}
+small,.quiet,.eyebrow,footer{font-size:13px;color:var(--muted)}.eyebrow{letter-spacing:1.7px;font-weight:600;color:var(--b)}
+a{color:var(--b);text-decoration:none}h1 i{display:inline-block;vertical-align:1px;width:7px;background:#fa725b;transform:skew(-20deg);height:16px;box-shadow:10px 0 #fa725b;margin-right:24px}
+button,select{font:inherit;font-size:14px;border-radius:7px;cursor:pointer;color:var(--txt);background:#172638;border:1px solid #334861;padding:8px 13px;min-width:0}
+button:hover,select:hover{border-color:#688098}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+button.active{color:#071e22;background:var(--b);border-color:var(--b);font-weight:700}
+.tabs{gap:5px;flex-wrap:wrap}.rail{padding:18px 0;flex-wrap:wrap}.rail select:first-of-type{flex:1}
+section{border:1px solid var(--grid);background:var(--panel);border-radius:14px;padding:21px 24px;margin-bottom:16px}
+.mains{margin:15px 0 10px}.item{flex:1;background:#0b1623;border:1px solid var(--grid);border-radius:10px;padding:13px 16px}.item .row{align-items:baseline}.item b{font-size:20px}
+.old{color:var(--a)}.new{color:var(--b)}.stamp{font:600 23px "Consolas",monospace;letter-spacing:1px}
+#curves{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
+#slider{width:100%;margin:0;height:20px;accent-color:var(--b);cursor:ew-resize}
+.slide{margin:0 3% 7px 7.5%}.ticks{display:flex;justify-content:space-between;color:var(--muted);font:13px consolas,monospace}
+#chart{margin:10px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:15px}.metrics div{border-top:1px solid var(--grid);padding-top:9px}
+.metrics b{display:block;font-size:16px;font-weight:500}.metrics span{margin-right:12px;display:inline-block}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}.grid section{min-width:0}
+blockquote{margin:12px 0;padding-left:13px;border-left:2px solid var(--b);color:#dae3ee;font-size:14px}
+#events{max-height:305px;overflow:auto;margin-top:12px}
+#events button{width:100%;text-align:left;border:0;background:none;display:flex;gap:14px;border-radius:0;border-bottom:1px solid var(--grid);padding:7px 3px}
+#events button:hover{background:#1c2c41}#events button:last-child{border-bottom:0}
+#events button.next{color:#a4b4c8}#events time{color:var(--b);font-family:consolas,monospace;min-width:58px}
+#events button.at{background:#233448}table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}th,td{padding:10px 5px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-weight:400;color:var(--muted)}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}
+#test .row,.gap{margin-bottom:15px}.band{background:#243347;border-radius:5px;height:8px;display:flex;overflow:hidden;margin:5px 0}.band i{background:var(--a)}.band.alt{margin-bottom:16px}.band.alt i{background:var(--b)}
+#meta{overflow-wrap:anywhere;margin-top:11px}footer{line-height:1.9;padding-top:5px}.mobile{display:none}
+@media(max-width:800px){main{padding:19px 14px}section{padding:16px 14px}.grid{grid-template-columns:1fr;gap:0}.metrics{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.mains{gap:8px}.item{padding:10px}.item b{font-size:16px}.item .row,.narrow{flex-wrap:wrap;gap:4px}.rail{gap:8px}.rail select:first-of-type{flex-basis:100%;width:100%}.desktop{display:none}.mobile{display:block}#test .row{align-items:flex-start;flex-wrap:wrap}h1{font-size:20px}button,select{font-size:13px;padding:8px 9px}#metric{max-width:150px}#events{max-height:225px}#chart{margin-bottom:15px}.stamp{font-size:18px}.ticks{font-size:11px}#meta{font-size:12px}.row{gap:8px}.slide{margin-left:11%}th,td{font-size:13px}#news{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header><h1><i></i>赤潮 III <span > · 对局复盘</span></h1><a href="#test" id="toTest">独立测试 ↓</a></header>
+<div class="rail">
+<select id="fixture" aria-label="选择地图和实验"></select>
+<div class="tabs" id="side"><button data-v="0">出生位 1</button><button data-v="1" id="seat2">出生位 2</button></div>
+<button id="next">下一场 →</button>
+</div>
+<section>
+<div class="row"><div><p class="eyebrow" id="category"></p><h2 id="title"></h2></div><div id="stamp" class="stamp"></div></div>
+<div class="mains" id="results"></div>
+<div class="row narrow"><div class="tabs" id="scope"><button data-v="us">赤潮</button><button data-v="them">对手</button></div>
+<select id="metric" aria-label="曲线指标"></select><button id="last">跳到终局</button></div>
+<div id="chart"><svg id="curves" role="img" aria-label="同场对照与候选随时间变化的曲线"></svg></div>
+<div class="slide"><input id="slider" aria-label="游戏时间" type="range" min="0" step="1" value="0"><div class="ticks" id="ticks"></div></div>
+<div class="metrics" id="values"></div>
+<div class="quiet" style="margin-top:13px">拖动时间轴查看约每 5 秒一次的采样。完赛后曲线停止，数值显示该局最后一次记录。橙色虚线为对照，绿色实线为候选。</div>
+</section>
+<div class="grid">
+<section><h3>怎么看这一组</h3><blockquote id="note"></blockquote><div id="pairStats"></div><p class="quiet" id="meta"></p></section>
+<section><div class="row"><h3>关键事件</h3><div id="version" class="tabs"><button data-v="old">对照</button><button data-v="new">候选</button></div></div><div id="events"></div></section>
+</div>
+<section id="test">
+<div class="row"><h3>未见布局 · 同条件换边</h3>
+<div class="tabs" id="opp"><button data-v="v111">对 0.1.11</button><button data-v="v110">对 0.1.10</button></div>
+<div class="tabs" id="clock"><button data-v="900">15 分钟</button><button data-v="1800">30 分钟</button><button data-v="3600">60 分钟</button></div>
+</div>
+<div class="scroll"><table><thead><tr><th>范围</th><th class="old">对照胜 / 负 / 未决</th><th class="new">候选胜 / 负 / 未决</th><th>候选得分</th><th>配对差值及区间</th></tr></thead><tbody id="reg"></tbody></table></div>
+<p id="news" style="margin:13px 0"></p>
+<p class="quiet">80 张程序生成地图，40 个布局家族。每场 4000 起资，视线迷雾，房间 2.5 倍，双方个人倍率均为 1。按地图家族等权，胜 1 分、负 0 分、未决和真平各 0.5 分。差值单位为百分点，括号内为按家族重采样的 95% 区间。两个旧版本有共同代码，结果可能重复。</p>
+</section>
+<section id="land" hidden><h3>纯陆图复测 · 额外扩产的时机</h3>
+<p class="quiet gap">第一次测试后补做。同一套地形生成器另取 24 张陆图，合计 12 个家族，每种方案各 96 局。修正版要求至少持续一分钟有 1.2 万资金，期间基地未受压也未遭空袭，才增加额外经济投入。这里单列复测，原有成绩保留。</p>
+<div class="scroll"><table><thead><tr><th>截止时间</th><th>原策略</th><th>联合方案</th><th>修正版</th></tr></thead><tbody id="landrows"></tbody></table></div>
+<small>每列按胜、负、未决排列，汇总两位旧版对手。</small>
+</section>
+<section id="ships"><h3>海图全程 · 首舰与远矿</h3>
+<p class="quiet gap">汇总两位对手的海图场次，统计到各自对局结束，最晚 60 分钟。一个工程师可以有多次派工，重复占矿也会另计。</p><div id="seaRows"></div>
+<h3>只关闭跨区网络，会少赢几局？</h3>
+<p class="quiet">两组都保留同样的造船、经济和后期决策，只比较工程师选矿网络的影响。</p>
+<div class="scroll"><table><thead><tr><th>跨区网络</th><th>胜场</th><th>工程师抵达</th><th>目标矿建成</th><th>保住 90 秒</th><th>提前丢矿</th></tr></thead><tbody id="controlRows"></tbody></table></div>
+<blockquote id="effect"></blockquote><small>投产后不足 90 秒就结束且未见丢矿的，记为观察不足。两组工程师的派工总次数不同。</small></section>
+<footer>赤潮 III 训练记录 · 2026-12-16<br>时间轴中的陆图回退取自主测试，其他案例取自开发复测。对手视角仅用于赛后复盘。兵力按可移动作战单位计，伤害为采样窗口内的估计值。数据来自本机无头对局，未使用真人录像。</footer>
+</main>
+<script>
+const payload=/*__DATA__*/, $=id=>document.getElementById(id);
+let group=0,side=0,vs='us',version='new',t=0,limit=0,game,opp='v111',clock=1800;
+const groups=[...new Set(payload.games.map(g=>g.label+' · '+g.name))];
+const colors={old:'#ffaf7a',new:'#64e0cf'},titles=['','矿数','工人数','防御建筑','兵力','空军','舰艇','资金','五秒伤害','矿数','兵力','资金','五秒伤害'];
+const labels={win:'胜',loss:'负',timeout:'未决',draw:'平'};
+const fmt=n=>Number(n).toLocaleString('zh-CN'), times=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+const active=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.v===String(v)));
+const bind=(id,fn)=>$(id).onclick=e=>{if(e.target.dataset.v!=null)fn(e.target.dataset.v)};
+const metrics=()=>vs==='us'?[1,4,5,6,7,8,2,3]:[9,10,11,12];
+function populate(key){
+ $('metric').innerHTML=metrics().map(k=>'<option value="'+k+'">'+titles[k]+'</option>').join('');
+ $('metric').value=metrics().includes(key)?key:metrics()[0];active('scope',vs);
+}
+function pair(){
+ const name=groups[group];game=payload.games.find(g=>g.label+' · '+g.name===name&&g.side===side);
+ if(!game)throw Error(name);
+ $('fixture').selectedIndex=group;active('side',side);
+ $('seat2').textContent='出生位 '+(game.seat+1);
+ $('title').textContent=game.name;$('category').textContent=game.label+' / 出生位 '+(side?game.seat+1:1)+' / 对 0.1.11';
+ limit=Math.ceil(Math.max(game.old.end,game.new.end));$('slider').max=limit;
+ $('results').innerHTML=['old','new'].map(k=>'<div class="item"><div class="row"><b class="'+k+'">'+(k==='old'?'对照':'候选')+'　'+labels[game[k].result]+'</b><b>'+times(game[k].end)+'</b></div><small>'+game[k].source+'</small></div>').join('');
+ $('ticks').innerHTML=Array.from({length:5},(_,i)=>'<span>'+times(limit*i/4)+'</span>').join('');
+ $('note').textContent=({'长局破局':'前 10 分钟沿用相同开局。重点看扩产后兵力和资金怎样变化，以及侧翼队伍是否真正抵达。两小时仍交战的场次记为未决。','海陆联合':'比较原经济模型与加入提前造船、跨区选矿和后期调度的组合。可以在事件里跳到第一条造船命令，再看首舰和第一座远矿。','争矿建塔':'对照用联合方案。候选看见可争夺的工人或在建矿后优先提议建塔。观察炮塔完工和首矿投产的先后顺序。','优先稳矿':'两组沿用同一套海陆方案。候选先用出生位估算抢矿先后，优先保障首个收入点。','辅助分支':'候选在联合方案上增加择机下潜、主动防空、追加帮建和处理已侦察到的工人与外岛工厂。多项变化同时发生，单项贡献需另查。'})[game.label];
+ if(game.label==='陆图回退')$('note').textContent='从主测试选取编号最小的陆图退步案例，并保留另一出生位。切换到出生位 4，点击首次动用扩产预算，对照第 10 分钟前后的资金和兵力。原始对比没有使用后续修正。';
+ if(game.label.startsWith('补舰节奏'))$('note').textContent='双方已知赛前的出生位。候选在本岛收入较少、已有舰艇且未见海上威胁时暂缓继续补舰。观察首名工程师和外岛矿投产的时机。第 4 位有一局反败为胜，第 3 位虽然抢到了矿，最终仍然落败。';
+ $('meta').textContent='种子 '+game.seed+' · 对照 '+game.old.arm+' · 候选 '+game.new.arm;
+ const max=(k,i)=>Math.max(...game[k].data.map(r=>r[i]));
+ $('pairStats').innerHTML=[['峰值兵力',4],['最多工人',2],['最高存款',7]].map(([n,i])=>'<div class="row"><span>'+n+'</span><span><b class="old">'+fmt(max('old',i))+'</b>　<b class="new">'+fmt(max('new',i))+'</b></span></div>').join('');
+ events();jump(Math.min(game.new.end*.88,limit*.7));
+}
+function events(){
+ active('version',version);
+ $('events').innerHTML=game[version].events.map(([s,m])=>'<button data-time="'+s+'"><time>'+times(s)+'</time><span>'+m+'</span></button>').join('');
+ $('events').querySelectorAll('button').forEach(b=>b.onclick=()=>jump(+b.dataset.time));
+}
+function chart(){
+ const mobile=innerWidth<801,w=mobile?460:1000,h=mobile?225:212,L=mobile?52:75,R=w*.97,B=h-10,i=+$('metric').value;
+ const vals=['old','new'].flatMap(k=>game[k].data.map(r=>r[i]));
+ const top=Math.max(4,...vals),step=10**Math.floor(Math.log10(top/4)),high=Math.ceil((top/4)/step)*step*4;
+ const x=v=>L+(R-L)*v/limit,y=v=>B-(B-18)*v/high;
+ let out='';
+ for(let j=0;j<=4;j++){
+  const v=high*j/4,b=y(v),str=v>=1000?(v/1000)+'k':v;
+  out+='<path d="M'+L+' '+b+'H'+R+'" stroke="#2c3e53"/><text text-anchor="end" fill="#9eb2c5" font-size="14" x="'+(L-8)+'" y="'+(b+4)+'">'+str+'</text>';
+ }
+ for(const k of ['old','new']){
+  const pts=game[k].data.map(r=>x(r[0]).toFixed(2)+','+y(r[i]).toFixed(1)).join(' ');
+  out+='<polyline points="'+pts+'" fill="none" stroke="'+colors[k]+'" stroke-width="2.2" stroke-linejoin="round" '+(k==='old'?'stroke-dasharray="6 3"':'')+'/>';
+ }
+ $('curves').setAttribute('viewBox','0 0 '+w+' '+h);
+ $('curves').innerHTML=out+'<path id="line" stroke="#dce9f5" stroke-width="1.2" d="M'+x(t)+' 5V'+B+'"/>';
+}
+function jump(s){
+ t=Math.max(0,Math.min(limit,s));$('slider').value=t;$('stamp').textContent=times(t);
+ chart();
+ const pick=k=>game[k].data.findLast(x=>x[0]<=t)||game[k].data[0],a=pick('old'),b=pick('new');
+ $('values').innerHTML=metrics().map(i=>'<div><small>'+titles[i]+'</small><b><span class="old">'+fmt(a[i])+'</span><span class="new">'+fmt(b[i])+'</span></b></div>').join('');
+ let last=null;
+ $('events').querySelectorAll('button').forEach(el=>{el.className=t<+el.dataset.time?'next':'';if(!el.className)last=el});
+ if(last)last.className='at';
+}
+function scores(){
+ if(!payload.board){['test','toTest','ships'].forEach(k=>$(k).hidden=true);return}
+ active('opp',opp);active('clock',clock);
+ const fmtScore=z=>[z.win||0,z.loss||0,z.open||0].join(' / ')+(z.draw?'　平 '+z.draw:'');
+ const diff=v=>(v>0?'+':'')+(v*100).toFixed(1);
+ $('reg').innerHTML=payload.board.rows.filter(z=>z.t===clock&&z.opp===opp).map(z=>'<tr><td>'+({all:'全部',water:'海图',land:'陆图'})[z.k]+' · '+z.total+'</td><td>'+fmtScore(z.old)+'</td><td>'+fmtScore(z.new)+'</td><td>'+z.mean[0].toFixed(3)+'</td><td>'+diff(z.delta[0])+' ('+diff(z.delta[1])+' 至 '+diff(z.delta[2])+')</td></tr>').join('');
+ $('news').textContent='按 30 分钟预设标准，'+(payload.board.passed?'通过这批布局的对照检查。':'未通过所有对照检查。')+'其他时间用于复盘，正式版仍为 0.1.11。';
+ const land=payload.board.inland;
+ if(land){
+   $('land').hidden=false;
+   $('landrows').innerHTML=[1800,3600].map(t=>'<tr><td>'+t/60+' 分钟</td><td>'+fmtScore(land[t+'_all_previous'].reference)+'</td><td>'+fmtScore(land[t+'_all_previous'].candidate)+'</td><td>'+fmtScore(land[t+'_all_fixed'].candidate)+'</td></tr>').join('');
+ }
+ const [a,b]=payload.board.sea;
+ const off=payload.board.intermediate,c=payload.board.cross;
+ const num=[off,b];
+ $('controlRows').innerHTML=num.map((k,i)=>'<tr><td>'+(i?'开启':'关闭')+'</td><td>'+k.outcomes.win+' / '+k.n+'</td><td>'+k.arrived+'</td><td>'+k.complete+'</td><td>'+k.kept+'</td><td>'+k.early_loss+'</td></tr>').join('');
+ $('effect').textContent='开启后 '+c.matched.better+' 局变好，'+c.matched.worse+' 局变差，'+c.matched.same+' 局结果相同。净增 '+(b.outcomes.win-off.outcomes.win)+' 胜，胜率差区间为 '+diff(c.paired_delta[1])+' 到 '+diff(c.paired_delta[2])+' 个百分点。当前样本尚不足以确认网络带来稳定胜率增益。';
+ $('seaRows').innerHTML=[['有作战舰艇就绪的对局',a.ship[0],b.ship[0]],['跨区派工次数',a.trips,b.trips],['工程师抵达',a.arrived,b.arrived],['目标矿建成',a.complete,b.complete],['建成后保住 90 秒',a.kept,b.kept]].map(([title,u,v])=>'<div class="row"><span>'+title+'</span><span><b class="old">对照 '+u+'</b>　<b class="new">候选 '+v+'</b></span></div><div class="band"><i style="width:'+100*u/Math.max(1,u,v)+'%"></i></div><div class="band alt"><i style="width:'+100*v/Math.max(1,u,v)+'%"></i></div>').join('');
+}
+$('fixture').innerHTML=groups.map(g=>'<option>'+g+'</option>').join('');
+$('fixture').onchange=e=>{group=e.target.selectedIndex;pair()};$('next').onclick=()=>{side=1-side;if(side===0)group=(group+1)%groups.length;pair()};
+bind('side',v=>{side=+v;pair()});bind('scope',v=>{vs=v;populate();jump(t)});bind('version',v=>{version=v;events();jump(t)});
+bind('opp',v=>{opp=v;scores()});bind('clock',v=>{clock=+v;scores()});
+$('last').onclick=()=>jump(limit);$('slider').oninput=e=>jump(+e.target.value);$('metric').onchange=()=>jump(t);
+$('curves').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),i=innerWidth<801?52/460:.075;jump(limit*((e.clientX-r.left)/r.width-i)/(.97-i))};
+addEventListener('resize',chart);populate(4);pair();scores();
+</script>
+</body></html>
