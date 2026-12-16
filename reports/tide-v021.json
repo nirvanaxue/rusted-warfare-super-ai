@@ -1,0 +1,349 @@
+{
+  "version": "0.2.1",
+  "package": "io.github.rwx.crimson",
+  "version_code": 20101,
+  "android_sha256": "57ebf7d5f031a3d27dcd75ad85f81f761cca920deaac7a39ce1d3c6bf1252e7b",
+  "size": 91385161,
+  "min_api": 28,
+  "abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "certificate_sha256": "f20610f1ff99ce1f703d5658931ba815598b16adfe6fa3eb4a00a706203639c3",
+  "signature_v3": true,
+  "zipalign_16k": true,
+  "source_assets": 1089,
+  "policy": {
+    "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged",
+    "models": {
+      "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+      "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+      "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8",
+      "urban": "160ec9f45d9dd97bb37b638949d4e6fecc9fd48a336adad7cc3035211b975e04"
+    },
+    "build": "town_room5",
+    "engine": "795e60cbb4c9da7bb18ebb746091290adb99cf29620a2c32ce1c2c2adec29cfe"
+  },
+  "apk": "RW1.15-CrimsonTide-v0.2.1.apk",
+  "emulator": {
+    "api": 33,
+    "abi": "x86_64",
+    "prior_version_code": 20002,
+    "checked_modes": [
+      {
+        "code": "93",
+        "strategy": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged",
+        "income": 1.0
+      },
+      {
+        "code": "94",
+        "strategy": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged",
+        "income": 1.5
+      },
+      {
+        "code": "91",
+        "strategy": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable",
+        "income": 1.0
+      },
+      {
+        "code": "92",
+        "strategy": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable",
+        "income": 1.5
+      }
+    ],
+    "replay_to_result": "Shore to Shore",
+    "arm_device_tested": false
+  },
+  "desktop_new_reader": {
+    "old": {
+      "big": {
+        "code": 0,
+        "reader": "fdaac5bf4650c778ca566d83b0a218a15734246d52d1e2d676d0118fb484137a",
+        "tick": 60481,
+        "mismatched": 0,
+        "matched": 581,
+        "complete": true,
+        "cap": 1000
+      },
+      "shore": {
+        "code": 0,
+        "reader": "fdaac5bf4650c778ca566d83b0a218a15734246d52d1e2d676d0118fb484137a",
+        "tick": 255088,
+        "mismatched": 0,
+        "matched": 25971,
+        "complete": true,
+        "cap": 1000
+      }
+    },
+    "new_renamed": {
+      "fair": {
+        "protocol": 96,
+        "ticks": 1065,
+        "commands": 3,
+        "matches": 0,
+        "diffs": 0,
+        "renamed_cap": 1000
+      },
+      "plus": {
+        "protocol": 96,
+        "ticks": 1872,
+        "commands": 13,
+        "matches": 2,
+        "diffs": 0,
+        "renamed_cap": 1000
+      }
+    }
+  },
+  "mobile_decision_port": [
+    {
+      "map": 1,
+      "equal": true,
+      "trained": {
+        "map": 1,
+        "result": "win",
+        "ticks": 47677,
+        "commands": 4675,
+        "sha": "6f3cf66b44dedf0834189d914683b8c57c23737918be89b3c40a837e6a1eff96",
+        "plot": 0,
+        "applied": 0,
+        "init": 0
+      },
+      "mobile": {
+        "map": 1,
+        "result": "win",
+        "ticks": 47677,
+        "commands": 4675,
+        "sha": "6f3cf66b44dedf0834189d914683b8c57c23737918be89b3c40a837e6a1eff96",
+        "plot": 1,
+        "applied": 1,
+        "init": 1
+      }
+    },
+    {
+      "map": 23,
+      "equal": true,
+      "trained": {
+        "map": 23,
+        "result": "timeout",
+        "ticks": 72000,
+        "commands": 16537,
+        "sha": "dbd0c0e24c284f6db64fbdd042137d9c46d8c58dac689d3e4e8ec71d7603ca22",
+        "plot": 0,
+        "applied": 0,
+        "init": 0
+      },
+      "mobile": {
+        "map": 23,
+        "result": "timeout",
+        "ticks": 72000,
+        "commands": 16537,
+        "sha": "dbd0c0e24c284f6db64fbdd042137d9c46d8c58dac689d3e4e8ec71d7603ca22",
+        "plot": 2,
+        "applied": 2,
+        "init": 1
+      }
+    }
+  ],
+  "training": {
+    "report": "ct3-town-04.json",
+    "sha256": "da54ef35c9030ee43633defc3cac1002cb645503f47113e330c41bb3a89e18dd",
+    "first_strength_passed": false,
+    "counts": {
+      "full": 3026,
+      "invalid": 0,
+      "commands": 66432072,
+      "game_seconds": 3609398.3,
+      "timing_probe": 140,
+      "recreated": 62,
+      "short": 4
+    },
+    "group_scores": {
+      "n": 128,
+      "families": 16,
+      "new": {
+        "win": 73,
+        "loss": 53,
+        "open": 2
+      },
+      "base": {
+        "win": 73,
+        "loss": 55
+      },
+      "delta": [
+        0.007812,
+        -0.023438,
+        0.039062
+      ],
+      "direct": [
+        0.578125,
+        0.484375,
+        0.664062
+      ],
+      "different": 94,
+      "cases": {
+        "same": 120,
+        "worse": 4,
+        "better": 4
+      },
+      "unresolved_delta": 0.015625
+    },
+    "controls": {
+      "peak_army": 35.1875,
+      "peak_attack": 17.4219,
+      "peak_cover": 16.2109,
+      "peak_post": 3.9219,
+      "peak_fab": 5.625,
+      "peak_t3": 2.4844,
+      "peak_crew": 7.4922,
+      "peak_aa": 1.7031,
+      "peak_gun": 1.6953,
+      "peak_upgrade": 2.3594,
+      "peak_ground": 1.9531,
+      "peak_air": 6.9062,
+      "peak_land": 2.7812,
+      "peak_forward": 0.7578,
+      "games": 128,
+      "outcomes": {
+        "win": 73,
+        "loss": 55
+      },
+      "any_forward": 48,
+      "late_defended": {
+        "num": 2473,
+        "den": 3708,
+        "ratio": 0.6669363538295577,
+        "games": 110
+      },
+      "exposure": {
+        "num": 2374,
+        "den": 32113,
+        "ratio": 0.07392644723320774,
+        "games": 90
+      },
+      "alignment": {
+        "num": 11308,
+        "den": 37456,
+        "ratio": 0.30190089705254164,
+        "games": 120
+      },
+      "late_posts": {
+        "num": 15328,
+        "den": 3708,
+        "ratio": 4.133764832793959,
+        "games": 110
+      },
+      "late_aa": {
+        "num": 2771,
+        "den": 3708,
+        "ratio": 0.7473031283710896,
+        "games": 110
+      },
+      "late_idle": {
+        "num": 12346,
+        "den": 29956,
+        "ratio": 0.412137802109761,
+        "games": 110
+      },
+      "plots": 0,
+      "grades": 0,
+      "neural": 0,
+      "waves": 0,
+      "signals": 0,
+      "aborted": 0
+    },
+    "revised": {
+      "peak_army": 42.5703,
+      "peak_attack": 24.3438,
+      "peak_cover": 16.8906,
+      "peak_post": 11.8125,
+      "peak_fab": 7.5781,
+      "peak_t3": 4.0156,
+      "peak_crew": 8.1406,
+      "peak_aa": 4.8828,
+      "peak_gun": 4.6328,
+      "peak_upgrade": 8.3828,
+      "peak_ground": 1.9531,
+      "peak_air": 7.2344,
+      "peak_land": 2.8828,
+      "peak_forward": 0,
+      "games": 128,
+      "outcomes": {
+        "win": 73,
+        "loss": 53,
+        "timeout": 2
+      },
+      "any_forward": 0,
+      "late_defended": {
+        "num": 3451,
+        "den": 4205,
+        "ratio": 0.8206896551724138,
+        "games": 110
+      },
+      "exposure": {
+        "num": 0,
+        "den": 46351,
+        "ratio": 0.0,
+        "games": 92
+      },
+      "alignment": {
+        "num": 18031,
+        "den": 42692,
+        "ratio": 0.4223507917174178,
+        "games": 120
+      },
+      "late_posts": {
+        "num": 68590,
+        "den": 4205,
+        "ratio": 16.3115338882283,
+        "games": 110
+      },
+      "late_aa": {
+        "num": 3632,
+        "den": 4205,
+        "ratio": 0.8637336504161712,
+        "games": 110
+      },
+      "late_idle": {
+        "num": 15902,
+        "den": 35130,
+        "ratio": 0.45266154284087673,
+        "games": 110
+      },
+      "plots": 2544,
+      "grades": 1090,
+      "neural": 1638,
+      "waves": 75,
+      "signals": 976,
+      "aborted": 192,
+      "largest_wave": 173
+    },
+    "unresolved": {
+      "map": 32,
+      "side": 1,
+      "sample_seconds": 10,
+      "samples": 361,
+      "sample_seconds_from_start": [
+        3600,
+        7200
+      ],
+      "any_visible": 22,
+      "final_units": {
+        "heavyHoverTank": 17,
+        "heavyInterceptor": 39,
+        "missileAirship": 439,
+        "amphibiousJet": 32,
+        "bomber": 5
+      },
+      "remaining": {
+        "c_antiAirTurretT2": 1,
+        "airFactory": 1
+      },
+      "unchanged": true,
+      "within_225_of_air_factory": {
+        "heavyInterceptor": 142
+      }
+    },
+    "superiority_established": false
+  }
+}

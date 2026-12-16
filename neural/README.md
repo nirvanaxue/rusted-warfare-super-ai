@@ -1,6 +1,8 @@
 # 赤潮 III 训练入口
 
-**当前进度**　[海陆训练与跨区选矿](../reports/ct3-sea-03.md) · [交互复盘](../reports/ct3-sea-review.html) · [本轮候选和复现](SEA.md)
+**当前进度**　[0.2.1 基地布局、补防与集结](../reports/ct3-town-04.md) · [复现实验](town/README.md) · [安卓版本](../reports/tide-v021.md)
+
+[海陆训练与跨区选矿](../reports/ct3-sea-03.md) · [海图交互复盘](../reports/ct3-sea-review.html) · [跨区选矿复现](SEA.md)
 
 [上一轮长局、反攻和封存评估](../reports/ct3-field-02.md) · [经济任务接口](FIELD.md) · [定时预算训练与检查点](BUDGET.md)。以下为先前的派工实验。
 

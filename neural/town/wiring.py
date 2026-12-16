@@ -1,0 +1,83 @@
+"""Isolated training and mobile hooks for the next strategy."""
+from pathlib import Path
+import shutil
+
+
+def capacity(folder,count):
+    if shutil.disk_usage(folder).free<20*2**30+count*5*2**20:raise RuntimeError('Storage review required')
+
+
+def install(out,change,*,mobile=False):
+    for java in Path(__file__).parent.glob('*.java'):shutil.copyfile(java,out/java.name)
+    plan=out/'TidePlan.java'
+    change(plan,'    final int fieldTeam;', '    final int fieldTeam;\n    final Town town;')
+    change(plan,'        shortList=!islands', '        town=new Town(this);\n        shortList=!islands')
+    econ=out/'CrimsonEconomy.java'
+    change(econ,'            plan.sea.collect(c,plan,own,seen);',
+           '            plan.sea.collect(c,plan,own,seen);\n            plan.town.frame(c,own,seen);')
+    change(econ,'        List<OrderableUnit> local = new ArrayList<>(available);',
+           '''        if(plan!=null && plan.town.plots.takes(type))return plan.town.plots.build(c,available,seen,type);
+        List<OrderableUnit> local = new ArrayList<>(available);''')
+    change(out/'WorkPlan.java','    private static boolean canPlace(', '    static boolean canPlace(')
+    change(out/'TideIndustry.java','        if (WorkPlan.reserve(c)) {',
+           '''        if(p.town.decide(c,base,own,workers,available,hubs,seen))return;
+        if (WorkPlan.reserve(c)) {''')
+    dispatch=out/'Dispatch.java'
+    change(dispatch,'    WorkPlan planner;','    WorkPlan planner;\n    Town city;')
+    change(dispatch,'        if(d==null || !d.layout || d.team!=c.team().teamId || type.p() || type==AiUnits.extractorT1()) return true;',
+           '''        if(d==null || d.team!=c.team().teamId || type.p() || type==AiUnits.extractorT1())return true;
+        if(d.city!=null && !d.city.mature && d.city.generator(type) &&
+                (d.city.front(x,y)>380 || Math.hypot(x-d.city.home.x,y-d.city.home.y)>1000))return false;
+        if(d.city!=null && d.city.checked() && (d.city.post(type) || d.city.generator(type) || d.city.factory(type)))
+            return d.city.plots.allowed(c,type,x,y);
+        if(!d.layout)return true;''')
+    change(dispatch,'        int kind=d.label(actor,type,event);',
+           '''        if(d.city!=null && d.city.checked() && event.equals("build") &&
+                (d.city.post(type) || d.city.generator(type) || d.city.factory(type)))d.city.plots.start(actor,type,x,y);
+        int kind=d.label(actor,type,event);''')
+    change(dispatch,'    static boolean busy(OrderableUnit u) {',
+           '''    public static boolean allow(AiContext c,UnitType type) {
+        Dispatch d=LOCAL.get();
+        if(d==null || d.team!=c.team().teamId || d.city==null || !d.city.mature)return true;
+        return d.city.response.allow(type) && d.city.cycle.allow(type)
+                && ((!d.city.response.main() && d.city.response.delayed) || d.city.industry.allow(type));
+    }
+    static boolean busy(OrderableUnit u) {''')
+    change(out/'AiOrders.java','    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {',
+           '''    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {
+        if(type!=null && !Dispatch.allow(context,type))return false;''')
+    change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);',
+           '''        if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);
+        if(plan!=null && plan.sea.track && plan.town.mature)army=plan.town.airGroup.run(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.reserve.manage(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);''')
+    flight=out/'TideFlight.java'
+    change(flight,'        if (!airborne(u) && previous.containsKey(u.objectId)',
+           '''        if (p.town.has("seaSmooth") && airborne(u) && now>12600 && !p.baseThreat()
+                && previous.containsKey(u.objectId) && distance(dest,previous.get(u.objectId))<160
+                && now<until+125 && u.currentHealth>.7*u.maxHealth)return;
+        if (!airborne(u) && previous.containsKey(u.objectId)''')
+    if not mobile:
+        if out.parent.name=='town_roomRescue':
+            from .experiments import attach
+            attach(out,change)
+        from ..field import b
+        context=out/'AiContext.java'
+        shutil.copyfile(b.HOME/'core/src/main/java/com/corrodinggames/rts/game/ai/strategy/AiContext.java',context)
+        change(context,'    public int tick() { return GameEngine.getInstance().currentTick; }',
+               '''    private static final int STAGE=Integer.getInteger("town.offset",0);
+    public int tick() { return STAGE+GameEngine.getInstance().currentTick; }''')
+        change(out/'CrossingNet.java','if (m.now!=25+steps*150)',
+               'if (m.now!=Integer.getInteger("town.offset",0)+25+steps*150)')
+        change(out/'FleetChoice.java','if(m.now==950){',
+               'if(m.now==950 || Integer.getInteger("town.offset",0)>0 && m.now==25+Integer.getInteger("town.offset",0)){')
+        for java in (Path(__file__).parent/'fixtures').glob('*.java'):shutil.copyfile(java,out/java.name)
+        change(plan,'    final Town town;', '    final Town town;\n    final RecordedStyle lesson;')
+        change(plan,'        town=new Town(this);','''        town=new Town(this);
+        lesson=town.has("seaSpar")?new RecordedStyle(town):null;''')
+        change(econ,'            plan.town.frame(c,own,seen);',
+            '''            plan.town.frame(c,own,seen);
+            if(plan.lesson!=null){plan.lesson.run(c,own,workers,seen);return;}''')
+        change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.town.reserve.manage(c,army,seen);',
+            '''        if(plan!=null && plan.lesson!=null)return;
+        if(plan!=null && plan.sea.track)army=plan.town.reserve.manage(c,army,seen);''')

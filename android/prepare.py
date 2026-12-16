@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
-VERSION = "ct020-release"
+VERSION = "ct021-release"
 DEST = LOCAL / VERSION
 BASE = DEST / "stage" / "rwx"
 UP = LOCAL / "upstream" / json.loads((ROOT / "environment.json").read_text())["rwx"]["folder"]

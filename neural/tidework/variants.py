@@ -93,7 +93,7 @@ def apply(out, change, m, econ, industry, force):
             // survey has already rejected small bodies of water with no access to offshore income.
             fast=p.sea.config.contains("seaChannel") && seaSize>=420 && p.sea.coastal>=2;
         }''')
-    if out.parent.name=='sea_inland':
+    if out.parent.name=='sea_inland' or out.parent.name.startswith("town_"):
         change(m,'    final int team;', '''    final int team;
     private int surplus=-1;
     boolean expansionReady(AiContext c,TidePlan p) {

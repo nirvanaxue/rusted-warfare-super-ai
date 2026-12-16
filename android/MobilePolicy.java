@@ -12,10 +12,11 @@ final class MobilePolicy {
     private static Map<String,byte[]> load() {
         try {
             Map<String,byte[]> result=new HashMap<>();
-            for (String name:new String[]{"net0","seaM0","look0"}) {
+            for (String name:new String[]{"@NAMES@"}) {
                 String hash=switch(name) {
                     case "net0" -> "@net0@";
                     case "seaM0" -> "@seaM0@";
+                    /*@RANK@*/
                     default -> "@look0@";
                 };
                 byte[] bytes;
@@ -42,9 +43,13 @@ final class MobilePolicy {
             return Collections.emptyMap();
         }
     }
-    static String mode() {
-        return DATA.size()==3 && !com.corrodinggames.rts.gameFramework.GameEngine.getInstance().isMenuBackgroundMap
-                ? MODE : "off";
+    static String mode(int team) {
+        if(DATA.size()!=0/*@COUNT@*/ || com.corrodinggames.rts.gameFramework.GameEngine.getInstance().isMenuBackgroundMap)
+            return "off";
+        PlayerTeam own=PlayerTeam.k(team);
+        int code=own==null?-1:own.getTeamColorId();
+        return code==TrainingStrategy.TOWN || code==TrainingStrategy.TOWN_PLUS ? MODE :
+                 "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable";
     }
     static InputStream open(String name) throws IOException {
         byte[] bytes=DATA.get(name);

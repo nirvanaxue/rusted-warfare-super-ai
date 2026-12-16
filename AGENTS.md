@@ -3,7 +3,7 @@
 ## 工作目录和目标
 
 - 神经网络项目根目录是 `E:\RustedWarfareAI`。即使新对话从 Steam 打开，训练、缓存、构建和 Git 操作也在 E 盘项目目录执行。F 盘旧项目和 Steam 安装只读保留。
-- 赤潮 III 实验从 `neural/README.md` 和 `runs/ct3` 接手。使用 `neural/run.ps1` 设置本进程的 E 盘环境。先检查各批次的 plan、status 和 report，避免重复启动。安卓发布版为 0.2.0，桌面默认仍为 0.1.11。实验检查点不写入 champion.json。
+- 赤潮 III 实验从 `neural/README.md` 和 `runs/ct3` 接手。使用 `neural/run.ps1` 设置本进程的 E 盘环境。先检查各批次的 plan、status 和 report，避免重复启动。安卓发布版为 0.2.1，桌面默认仍为 0.1.11。实验检查点不写入 champion.json。
 - 用 RWX 无头实例跑 AI 对 AI 训练与对照，用户试打使用独立的 RWX 桌面战役室。单局使用独立数据目录，原始日志和回放放在 `runs/`。
 - 先查 `git status --short`、`champion.json`、对应的 `reports/` 和 `runs/<run>/status.json`。若已有任务在跑，从原赛程和指纹接手，避免重复启动或中途换构建。
 - 每次收尾记录可重复的证据、未通过的门槛和接下来优先验证的机制。下一步写清使用的对照和判断标准，方便下一次直接接手。
@@ -16,6 +16,11 @@
 - 原始游戏安装包、真人回放、指令记录、日志、签名密钥及凭据留在本机。签名后的赤潮 APK 仅作为 Release 附件发布。
 
 ## 当前训练方向
+
+- 0.2.1 先看 [安卓记录](reports/tide-v021.md)、[基地规划对照](reports/ct3-town-04.md) 和 [复核方法](neural/town/README.md)。默认基地规划为 town_room5 的 seaStaged，旧策略仍从经典入口启动。首轮未过强度门槛。修正版在 32 张新布局与旧版各胜 73/128，未证明更强。试验用图已全部揭盲。
+- 下一轮先在 Lava Bio-grid 的第 2 出生位复现对 0.1.11 的未决局，核对侦察接触后有效对地兵力能否接手和清场。对照原版保留同一图、种子 36018 和 7200 秒。另测新地图和陆图 20 分钟兵力，防止扩防挤出进攻。原始回放和 Crimson-III-review.html 仅保存在本机。安卓回放前缀带 021 时为本轮基地规划策略。
+
+### 0.2.0 的记录
 
 - 安卓 0.2.0 使用 sea_inland 加 seaStable。先看 [发布记录](reports/tide-v020.md) 和 [安卓构建](android/README.md)。Android 13 模拟器验证了两档和回放，ARM 真机和长时稳定性仍待复核。优先复盘 CT_III_100 与 CT_III_150 的新录像。下文的未发布状态指训练结束时的历史结论。
 

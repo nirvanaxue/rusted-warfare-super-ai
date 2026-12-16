@@ -21,13 +21,21 @@ def assemble(root,source,core,java):
     folder=root/'android/models'
     manifest=json.loads((folder/'manifest.json').read_text('utf8'))
     policy=(root/'android/MobilePolicy.java').read_text('utf8').replace('@ARM@',manifest['arm'])
-    assert set(manifest['models'])=={'net0','look0','seaM0'}
+    expected={'net0','look0','seaM0'}
+    if 'seaTutor' in manifest['arm']:expected.add('urban')
+    if set(manifest['models'])!=expected or {f.stem for f in folder.glob('*.bin')}!=expected:
+        raise ValueError('Unexpected deployment manifest')
+    policy=policy.replace('"@NAMES@"',','.join(json.dumps(k)for k in sorted(expected)))
+    policy=policy.replace('0/*@COUNT@*/',str(len(expected)))
+    policy=policy.replace('/*@RANK@*/','case "urban" -> "@urban@";' if 'urban' in expected else '')
     for key,digest in manifest['models'].items():
         if hashlib.sha256((folder/(key+'.bin')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Incorrect model '+key)
         policy=policy.replace('@'+key+'@',digest)
     with tempfile.TemporaryDirectory(dir=root/'.local') as tmp:
-        out=Path(tmp)/'sea_inland'/'lab'
+        if manifest['build'] not in ('town_room4','town_room5'):
+            raise ValueError('Unknown deployment build')
+        out=Path(tmp)/manifest['build']/'lab'
         out.mkdir(parents=True)
         for where in (source,root/'neural/fieldlab'):
             for f in where.glob('*.java'):
@@ -45,6 +53,20 @@ def assemble(root,source,core,java):
         change(path,'context.command(units).setRepairTarget(target);',
             'context.command(units).setRepairTarget(target);\n        for (var u:units) Dispatch.receipt(context,u,target.r(),"help",target.posX,target.posY);')
         strategy=out/'TrainingStrategy.java'
+        change(strategy,'    public static final int TIDE_PLUS = 92;', '''    public static final int TIDE_PLUS = 92;
+    public static final int TOWN = 93;
+    public static final int TOWN_PLUS = 94;
+    public static AiDefinition plannedDefinition(boolean plus) {
+        String id=plus?"rwai.town.plus":"rwai.town.equal";
+        String rate=plus?"1.5x":"1x";
+        return AiDefinition.custom(plus?TOWN_PLUS:TOWN,id,"Crimson III 0.2.1 ("+rate+")",
+                "基地规划（收入 "+rate+"）",()->new TrainingStrategy(id,true))
+                .withIncomeMultiplier(plus?1.5f:1f);
+    }''')
+        change(strategy,'if (policy.equals("crimson-ii")) return TIDE;',
+               'if (policy.equals("crimson-ii")) return TOWN;')
+        change(strategy,'|| policy.equals("crimson-ref-plus")) return TIDE_PLUS;',
+               '|| policy.equals("crimson-ref-plus")) return TOWN_PLUS;')
         change(strategy,'private CrimsonEconomy crimson;', 'private CrimsonEconomy crimson;\n    private Budget ledger;\n    private Dispatch dispatch;')
         change(strategy,'TidePlan plan = upgraded ?', 'dispatch=Dispatch.open(team,home,pools,center);\n            TidePlan plan = upgraded ?')
         change(strategy,'crimson.update(context, own, visible);','''if (dispatch==null) crimson.update(context, own, visible);
@@ -57,6 +79,21 @@ def assemble(root,source,core,java):
             }''')
         inject(out,change,mobile=True)
         install(out,change)
+        if manifest['build'].startswith('town_'):
+            from neural.town.wiring import install as city
+            city(out,change,mobile=True)
+            change(out/'PlacementRanker.java','new java.io.FileInputStream(System.getProperty("field.net.urban"))',
+                   'MobilePolicy.open("urban")')
+            change(out/'PlacementRanker.java','        if(logged<z.now){',
+                   '''        if(logged==0)System.out.println("CT3_PLOT_ACTIVE "+z.p.fieldTeam+" "+z.now);
+        if(logged<z.now){''')
+            change(out/'TownGrid.java','    int failures;', '    int failures;\n    boolean placed;')
+            change(out/'TownGrid.java','                held.add(new Pending(q,now+1800));',
+                   '''                if(!placed){
+                    placed=true;
+                    System.out.println("CT3_FIRST_PLOT "+z.p.fieldTeam+" "+now+" "+type.v());
+                }
+                held.add(new Pending(q,now+1800));''')
         change(out/'CrimsonForce.java','        if(DuelPractice.reserveTest(c,army,home))return;','')
         # The older one-shot worker selector is disabled in the registered candidate.
         change(out/'ExpansionPolicy.java','String mode = OfflineActor.MOBILE ? "greedy" : System.getProperty("ct3.mode."+team,"off");',
@@ -93,10 +130,11 @@ def assemble(root,source,core,java):
         change(out/'WorkPlan.java','new Forecaster(System.getProperty("field.net.look0"))','new Forecaster("look0")')
         change(out/'WorkPlan.java','new Forecaster(System.getProperty("field.net."+key))','new Forecaster(key)')
         result={}
+        town_sources={v.name for v in (root/'neural/town').glob('*.java')}
         for f in sorted(out.glob('*.java')):
             text=f.read_text('utf8')
             text=re.sub(r'System.getProperty\("field.mode."\+(team|p.fieldTeam|c.team\(\).teamId),"off"\)',
-                        'MobilePolicy.mode()',text)
+                        r'MobilePolicy.mode(\1)',text)
             text=re.sub(r'Integer.getInteger\("ct3.rival."\+(team|p.fieldTeam),\s*-1\)',r'MobilePolicy.rival(\1)',text)
             text=text.replace('OfflineActor.MOBILE','false')
             text=text.replace('new ByteArrayInputStream(OfflineActor.read())','MobilePolicy.open("disabled")')
@@ -105,5 +143,7 @@ def assemble(root,source,core,java):
                 text=re.sub(r'Dispatch\.report\([^;]*\);','{}',text)
             text=re.sub(r'System\.out\.println\("(?:PULSE |SEA_E |SEA_PRED |SEA_TRIP |SEA_NEAR |SEA_STOP |SEA_INDUSTRY |SEA_STAGE |SEA_CAP |SEA_LOST |SEA_GAIN |SEA_PICK |SEA_WAVE |SEA_WAVE_END )[^;]*\);','{}',text)
             result[f.name]=text
+            if f.name in town_sources:
+                result[f.name]=re.sub(r'System\.out\.println\("TOWN_[^;]*\);','{}',text)
         result['MobilePolicy.java']=policy
         return result

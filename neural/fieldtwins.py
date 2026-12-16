@@ -10,7 +10,8 @@ from unittest.mock import patch
 from .field import ARENA,arena,b,verified,command_hash,sha,change
 
 
-def run(name,build,model,marine=False,probe=False):
+def run(name,build,model,marine=False,probe=False,town=False,staged=False):
+    if staged and not town:raise ValueError('staged requires town')
     dest=ARENA/name
     dest.mkdir(exist_ok=False)
     frozen=ARENA/'build'/build
@@ -39,6 +40,18 @@ def run(name,build,model,marine=False,probe=False):
                     System.out.println("PROBE_SITE "+now+" "+site.id()+" "+priority);
                 }
             }''')
+        if town:
+            row='            plan.town.frame(c,own,seen);'
+            change(economy,row,row+'''
+            if(plan.fieldTeam==0 && now%150==25 && plan.town.plots.model!=null){
+                Town z=plan.town;
+                for(var type:List.of(z.hangar,z.fab,z.aa,z.gun))for(int i=-2;i<3;i++){
+                    PointF pt=new PointF(z.home.x+150*z.fx+60*i*z.fy,z.home.y+150*z.fy-60*i*z.fx);
+                    var plot=new TownGrid.Plot(pt,z.front(pt.x,pt.y),z.flank(pt.x,pt.y),distance(pt,z.home));
+                    float score=z.plots.model.choose(type,plot);
+                    System.out.println("PROBE_PLOT "+now+" "+type.v()+" "+i+" "+score);
+                }
+            }''')
         sources.append(economy)
     subprocess.run([java.with_name('javac.exe'),'-encoding','UTF-8','-proc:none',
                     '-cp',str(original)+os.pathsep+str(lib/'*'),'-d',classes,*sources],check=True)
@@ -47,7 +60,23 @@ def run(name,build,model,marine=False,probe=False):
     cross=ARENA/'weights/sea_cross_m0/cross.bin'
     mode='netAudit'
     extra=[]
-    if marine:
+    if town:
+        from .town.gate import PROTOCOL
+        record=arena.read(PROTOCOL)
+        if staged:
+            revision=arena.read(ARENA/'town_follow.json')
+            if revision['earlier']!=sha(PROTOCOL) or revision['previous']!=record['candidate']:
+                raise ValueError('wrong parent')
+            record=dict(revision,candidate=revision['revised'])
+        if not marine or record['engine']!=b.fingerprint(original) or record['models']['net0']!=sha(policy):
+            raise ValueError('Unregistered layout probe')
+        mode=record['candidate']
+        for k,v in record['files'].items():
+            file=ARENA/'weights'/v
+            if sha(file)!=record['models'][k]:raise ValueError('unmatched urban weights')
+            extra.append(f'-Dfield.net.{k}={file}')
+        extra.append('-Dfield.clock=900')
+    elif marine:
         from .sea_gate import PACKAGE,LOCK
         lock=arena.read(LOCK)
         if (sha(policy)!=lock['models'][lock['controller']] or sha(cross)!=lock['models']['seaM0']
@@ -77,7 +106,7 @@ def run(name,build,model,marine=False,probe=False):
             stop=int(contact[1]) if contact else r['ticks']
             digest=command_hash(d/r['replay'])[1]
             if probe:
-                ref=ARENA/'sea_fog'/d.name
+                ref=ARENA/('town_staged_fog' if staged else 'town_fog' if town else 'sea_fog')/d.name
                 if digest!=command_hash(ref/arena.read(ref/'result.json')['replay'])[1]:
                     raise ValueError('Shadow computation altered native commands')
             pair.append((stop,log,digest))
@@ -86,7 +115,7 @@ def run(name,build,model,marine=False,probe=False):
             rows=[]
             for line in log.splitlines():
                 if not line.startswith(('F_OBS ','F_NET ','F_OPTIONS ','F_POLICY ','F_ORDER ','F_BIND ','F_APPLY ','F_REJECT ')):
-                    if not marine or not line.startswith(('SEA_E ','SEA_SELECT ','SEA_PRED ','SEA_SHIP ','SEA_TRIP ','SEA_NEAR ','SEA_STOP ','SEA_GAIN ','SEA_LOST ','PROBE_SITE ')):continue
+                    if not marine or not line.startswith(('SEA_E ','SEA_SELECT ','SEA_PRED ','SEA_SHIP ','SEA_TRIP ','SEA_NEAR ','SEA_STOP ','SEA_GAIN ','SEA_LOST ','PROBE_SITE ','PROBE_PLOT ')):continue
                 key,arg=line.split(' ',1)
                 if arg.startswith('['):
                     row=json.loads(arg)
@@ -106,6 +135,7 @@ def run(name,build,model,marine=False,probe=False):
                     maritime=sum(key.startswith('SEA_') for key,row in a),
                     predictions=sum(key=='SEA_PRED' for key,row in a),
                     shadow_sites=sum(key=='PROBE_SITE' for key,row in a),
+                    shadow_buildings=sum(key=='PROBE_PLOT' for key,row in a),
                     snapshots=sum(key=='F_OBS' for key,row in a),decisions=sum(key=='F_POLICY' and row[1]!=1 for key,row in a),
                     applied=sum(key=='F_APPLY' for key,row in a),first_difference=next(
                     (k for k,(x,y) in enumerate(zip(a,z)) if x!=y),None))
@@ -126,5 +156,7 @@ if __name__=='__main__':
     p.add_argument('model')
     p.add_argument('--marine',action='store_true')
     p.add_argument('--probe',action='store_true')
+    p.add_argument('--town',action='store_true')
+    p.add_argument('--staged',action='store_true')
     a=p.parse_args()
-    run(a.name,a.build,a.model,a.marine,a.probe)
+    run(a.name,a.build,a.model,a.marine,a.probe,a.town,a.staged)

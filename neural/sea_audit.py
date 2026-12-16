@@ -39,10 +39,15 @@ def audit(key):
         factors=[1.5 if v=='crimson-ii-plus' else 1.0 for v in j['policies']]
         # arena.spec omits the optional room multiplier when it is exactly one.
         income=j.get('income',1.0)
-        if (result['start_credits']!=[4000]*2 or result['seats']!=[0,item['seat']] or result['team_income_factors']!=factors
+        initial=[4000]*2
+        if j.get('role_fixture')=='both-5000':initial=[5000]*2
+        if j.get('role_fixture')=='recorded-stage':
+            initial=[int(v)for v in item['initial']]
+            if item['split']!='recreated' or r['team']!=1:raise ValueError('Unexpected stage')
+        if (result['start_credits']!=initial or result['seats']!=[0,item['seat']] or result['team_income_factors']!=factors
             or result['fog']!='line-of-sight' or result['income']!=income or result['peace_seconds']!=0):
             raise ValueError(('Room changed',d))
-        if r['split'].startswith('blind_') and (result['starting_visible_enemies']!=[0,0] or result['start_units']!=[1,1]):
+        if (r['split'].startswith('blind_') or r['split'] in ('district','town_pilot')) and (result['starting_visible_enemies']!=[0,0] or result['start_units']!=[1,1]):
             raise ValueError('Public spawn')
         if sha(d/'engine.log')!=r['log']:raise ValueError('Trace changed')
         rep=d/result['replay']

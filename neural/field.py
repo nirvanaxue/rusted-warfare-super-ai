@@ -23,6 +23,10 @@ ARENA=ROOT/'field'
 POLICIES={'v110':'ref110','v111':'crimson-ii','plus':'crimson-ii-plus','fort':'bastion','rush':b.policy('mech'),
           'guard':b.policy('guard'),'classic':b.BASE,'waves':'ref110','shelter':'bastion'}
 SUBSETS={'diagnostic':[3,6,11,12,20,23,38,39],'compact':[3,6,12,20,23,38],'cases':[12,20,23]}
+RELEASE20='net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable'
+TOWN_RIVALS={'v020':RELEASE20, 'hold':RELEASE20+'+seaStudentHold', 'press':RELEASE20+'+seaStudentPress'}
+TOWN_RIVALS['lesson']='net0+seaSpar'
+POLICIES.update({k:POLICIES['v111'] for k in TOWN_RIVALS})
 
 
 def change(path,before,after):
@@ -59,9 +63,12 @@ def prepare_field(root):
     if (LAB/'hooks.py').exists():
         from .fieldlab.hooks import inject
         inject(out,change)
-    if root.name.startswith('sea_'):
+    if root.name.startswith(('sea_','town_')):
         from .tidework.hooks import install
         install(out,change)
+    if root.name.startswith('town_'):
+        from .town.wiring import install as add_town
+        add_town(out,change)
     return out
 
 
@@ -71,6 +78,9 @@ def build(name):
     src=prepare_field(root)
     with patch.object(b,'SRC',src):
         classes=b.compile_sources(root,False)
+    if name.startswith('town_room'):
+        from .town.host import HOST
+        shutil.copytree(HOST/'classes',classes,dirs_exist_ok=True)
     meta=dict(engine=b.fingerprint(classes),base=arena.engine_fingerprint(),
               sources={p.name:sha(p) for p in sorted(src.glob('*.java'))})
     arena.write(root/'build.json',meta)
@@ -99,7 +109,10 @@ def verified(loc,r,launch):
     digest=sha(src)
     if sha(copy)!=digest:raise ValueError('verifier input mismatch')
     cmd=[f'-Dlaunch.dir={target}' if item.startswith('-Dlaunch.dir=') else item for item in cmd]
-    proc=subprocess.run(cmd,cwd=target,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=420)
+    # The watchdog bounds process failure only. Replaying a dense late-game fixture
+    # can take longer than seven real minutes, particularly under concurrent load.
+    budget=max(420,round(r['ticks']/240),round(2.5*r.get('wall_seconds',0)))
+    proc=subprocess.run(cmd,cwd=target,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=budget)
     with gzip.open(loc/'verification.log.gz','wb',compresslevel=1) as fh: fh.write(proc.stdout)
     s=proc.stdout
     return (proc.returncode==0 and sha(copy)==digest and re.findall(rb'Replay: Unit cap: (\d+)',s)==[live.encode()]
@@ -108,11 +121,11 @@ def verified(loc,r,launch):
 
 
 def jobs(args,maps):
-    if args.maps in ('pilot','external','basins','coastal','interior','isles','uplands','blind_sea','blind_land','tryout','independent'):
+    if args.maps in ('pilot','external','basins','coastal','interior','isles','uplands','blind_sea','blind_land','tryout','independent','district','town_pilot'):
         out=[]
         from .layouts import FOLDER
         for row in maps:
-            if args.maps in ('pilot','external','blind_sea','blind_land','tryout','independent'):
+            if args.maps in ('pilot','external','blind_sea','blind_land','tryout','independent','district','town_pilot'):
                 if args.maps=='independent':
                     if not row['split'].startswith('blind_'):continue
                 elif row['split']!=args.maps:continue
@@ -183,20 +196,34 @@ def check_space(planned):
 
 def launch(args):
     maps=freeze()
-    layouts=args.maps in ('pilot','external','basins','coastal','interior','isles','uplands','blind_sea','blind_land','tryout','independent')
+    layouts=args.maps in ('pilot','external','basins','coastal','interior','isles','uplands','blind_sea','blind_land','tryout','independent','district','town_pilot')
+    if args.name.startswith('town_') and args.maps[0].isdigit() and '1' in args.maps.split(',') and not args.league:
+        # Big Island was disclosed by a user replay. It is now for diagnostic matches only.
+        maps=[dict(m,split='exposed') if m['id']==1 else m for m in maps]
     if layouts:
         from .layouts import ASSETS,MANIFEST
         if args.maps in ('tryout','independent') or args.maps.startswith('blind_'):
             from .tidework.worlds import MANIFEST
+        if args.maps in ('district','town_pilot'):
+            from .town.worlds import MANIFEST
         maps=arena.read(MANIFEST)
     root=ARENA/args.name
     group=jobs(args,maps)
+    if getattr(args,'course',None):
+        from .town.course import arrange
+        group=arrange(group,args)
+    if getattr(args,'credits',4000)!=4000:
+        if not args.build.startswith('town_') or args.credits!=5000:raise ValueError('Unsupported credits fixture')
+        for spec in group:spec['match']['role_fixture']='both-5000'
     if not all(re.fullmatch(r'[A-Za-z0-9_-]+',n) for n in (args.name,args.build)):
         raise ValueError('Bad directory')
     if args.seconds>7200 or args.workers<1: raise ValueError('Invalid pilot config')
     if args.seconds>1800:
         for item in group: item['match']['wall_seconds']=max(480,args.seconds//4)
-    if args.build.startswith('sea_'):
+    if args.name.startswith('town_'):
+        from .town.wiring import capacity
+        capacity(ARENA,len(group))
+    elif args.build.startswith('sea_'):
         from .tidework.hooks import capacity
         capacity(ARENA,len(group))
     else:check_space(len(group))
@@ -217,6 +244,9 @@ def launch(args):
         models[key]=sha(file)
     plan=dict(engine=engine,build=args.build,maps=maps,jobs=group,models=models,clock=args.clock or args.seconds,
               schema=2,runner=sha(Path(__file__)),source='native ai games only')
+    if args.name.startswith('town_'):
+        plan['rival_modes']={q:TOWN_RIVALS[q] for q in sorted(set(g['opp'] for g in group)) if q in TOWN_RIVALS}
+        if getattr(args,'course',None):plan['stage_clock']='absolute_tick_plus_continuation'
     if args.resume:
         old=arena.read(root/'plan.json')
         for k in plan:
@@ -227,14 +257,22 @@ def launch(args):
         item=group[int(d.name.split('-')[-1])]
         s=item['side']
         team,other=([0,item['seat']][s],[0,item['seat']][1-s])
+        # A mid-game continuation receives the original elapsed time in AiContext.tick().
+        # Do not terminate optional orders when that absolute value crosses the drill duration.
+        horizon=args.seconds if 'stage' not in item else item['stage']+args.seconds+1
         opt=['-XX:ActiveProcessorCount=3','-XX:+UseSerialGC',
-             f"-Drwai.secondSeat={item['seat']}",f'-Dct3.seconds={args.seconds}',
+             f"-Drwai.secondSeat={item['seat']}",f'-Dct3.seconds={horizon}',
              f"-Dfield.seed={item['match']['seed']*101+item['map']*11+s}",
              f"-Dfield.mode.{team}={item['arm']}",f"-Dct3.rival.{team}={other}"]
         for key in models:opt.append(f'-Dfield.net.{key}={root/(key+".bin")}')
         if args.clock:opt.append(f'-Dfield.clock={args.clock}')
+        if 'stage' in item:
+            opt.extend([f"-Dtown.offset={item['stage']*60}",f"-Dtown.source={root/(item['input']+'.bin')}"])
         if item['opp'] in ('waves','shelter'):
             opt.append(f"-Dspar.{other}={item['opp']}")
+        if item['opp'] in TOWN_RIVALS:
+            opt.extend([f"-Dfield.mode.{other}={TOWN_RIVALS[item['opp']]}",f"-Dfield.quiet.{other}=true",
+                        f"-Dct3.rival.{other}={team}"])
         if item['opp'] in ('history','early'):
             other_mode='net'+item['opp']
             if args.maps=='sea_league' and item['opp']=='history':
@@ -266,7 +304,9 @@ def launch(args):
         txt=(loc/'engine.log').read_text('utf8',errors='replace')
         seat=[0,spec['seat']][s]
         expected=[1.5 if a=='crimson-ii-plus' else 1 for a in j['policies']]
-        if (r['fog']!='line-of-sight' or r['start_credits']!=[4000,4000] or r['peace_seconds']!=0
+        # Version 96 serializes balances as integer credits. Stage fixtures pass through a native load.
+        expected_credits=[int(v) for v in spec['initial']] if 'stage' in spec else [getattr(args,'credits',4000)]*2
+        if (r['fog']!='line-of-sight' or r['start_credits']!=expected_credits or r['peace_seconds']!=0
                 or r.get('seats')!=[0,spec['seat']] or r.get('team_income_factors')!=expected
                 or r['income']!=args.income or j['map']!=r['map'] or j['seed']!=r['seed']
                 or 'Exception in thread' in txt or 'CT3_FALLBACK' in txt
@@ -279,6 +319,13 @@ def launch(args):
         if spec['opp'] in ('history','early') and not re.search(
                 rf"^FIELD_START {1-seat} net{spec['opp']}(?:\+seaPier\+seaM0\+seaScale\+seaMass)? (true|false)$",txt,re.M):
             raise ValueError('No opponent model')
+        if spec['opp'] in TOWN_RIVALS:
+            mode=TOWN_RIVALS[spec['opp']]
+            other=0 if seat else spec['seat']
+            if f"FIELD_START {other} {mode} " not in txt:raise ValueError('Missing frozen opponent')
+            if spec['opp']=='lesson' and f'LESSON_START {other} ' not in txt:raise ValueError('Opponent did not load')
+        if 'stage' in spec and (r.get('role_fixture')!='recorded-stage' or 'RECREATED_STATE ' not in txt):
+            raise ValueError('Incorrect reconstruction')
         replay=loc/r['replay']
         why=None
         try:n,digest=command_hash(replay)
@@ -329,6 +376,7 @@ def parser():
     p.add_argument('--seeds',default='36018')
     p.add_argument('--seats',default='1')
     p.add_argument('--income',type=float,default=2.5)
+    p.add_argument('--credits',type=int,choices=[4000,5000],default=4000)
     p.add_argument('--seconds',type=int,default=900)
     p.add_argument('--clock',type=int)
     p.add_argument('--workers',type=int,default=6)

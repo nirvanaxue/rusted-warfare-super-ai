@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤潮 III · 两场对局复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#ebf0f6;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:24px 28px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:1px}h2{font-size:18px}small,footer,.muted{color:#a7b9ce;font-size:13px}header,.row,.acts,.vs,.legend,.inline{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}header{margin-bottom:20px}
+header i{display:inline-block;background:#fc785c;box-shadow:10px 0 #fc785c;width:6px;transform:skew(-20deg);height:17px;margin-right:22px}
+button,select{font:inherit;font-size:14px;padding:7px 12px;border-radius:7px;color:#e9f3fe;background:#162437;border:1px solid #31465c;cursor:pointer}
+select{max-width:100%;min-width:0}button:hover{border-color:#87d9cf}button.active{background:#93e7da;color:#0b1622;border-color:#93e7da;font-weight:650}
+.box{background:#111e2e;border:1px solid #28394c;border-radius:14px;padding:18px 19px;min-width:0;margin-bottom:15px}
+.eyebrow{color:#79dfcd;letter-spacing:2px;font-size:12px;font-weight:600}
+#time{font:600 28px Consolas,monospace}.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+#view{display:block;width:100%;height:380px;background:#09131f;border:1px solid #33475e;border-radius:9px;margin:12px 0;touch-action:pan-y}
+#chart{display:block;height:150px;width:100%;margin-top:9px;cursor:crosshair}
+#slider{accent-color:#6ce2d1;display:block;width:100%;margin:2px 0 5px}
+.legend{font-size:12px;color:#c9d4e1;flex-wrap:wrap;gap:5px 14px}.legend i{display:inline-block;width:10px;height:10px;background:var(--c);margin-right:5px;border-radius:2px}.legend b{border-radius:50%;width:7px;height:7px;background:#eee;display:inline-block;margin-right:6px}
+#markers{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}#markers button{font-size:13px;padding:6px 9px}
+#markerText{margin-top:12px;color:#dce6f0;line-height:1.75;min-height:54px;border-left:3px solid #73cdbe;padding-left:12px}
+.vs{align-items:stretch;margin-top:10px;gap:7px}.player{color:#6ce2d1}.bot{color:#ff9b78}
+.card{flex:1;background:#0b1625;border-radius:8px;padding:10px}.card strong{display:block;font:600 30px/1.45 Consolas,monospace}table{width:100%;border-collapse:collapse;text-align:right;margin-top:12px}
+td,th{font-weight:400;padding:7px 1px;border-bottom:1px solid #283b50}td:first-child,th:first-child{color:#b0c3d7;text-align:left}td:nth-child(2){color:#6ce2d1}td:nth-child(3){color:#ff9b78}
+h3{font-size:14px;margin:12px 0 6px}.mix{font-size:13px;color:#d5dfea}.mix div{display:flex;gap:10px;justify-content:space-between;border-top:1px solid #223349;padding:3px 0}
+.tick{font:13px consolas,monospace;color:#abbaD0;justify-content:space-between}footer{line-height:1.8}#detail{display:block;min-height:24px;margin:2px 0 9px;overflow-wrap:anywhere}
+@media(max-width:900px){main{padding:14px 12px}.grid{grid-template-columns:1fr;gap:0}header,.row,.acts{flex-wrap:wrap}header{margin-bottom:13px}.box{padding:13px}.acts{gap:5px}button,select{font-size:13px;padding:7px 8px}h1{font-size:20px}#view{height:296px}#chart{height:123px}#time{font-size:21px} #fixtures{width:100%}.mob{display:none}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:14px}
+.shots figure{margin:0;min-width:0}.shots img{width:100%;border-radius:6px;display:block}
+.shots b{display:block;margin:6px 0 2px}.shots small{line-height:1.6}
+@media(max-width:760px){.shots{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><h1><i></i>赤潮 III · 对局复盘</h1><select id="fixtures" aria-label="切换对局"></select></header>
+<div class="grid"><section class="box">
+<div class="row"><span class="eyebrow" id="mode"></span><div><span id="time"></span><br><small id="inGame"></small></div></div>
+<div class="row"><div class="acts" id="focus"><button data-i="0">全图</button><button data-i="1" id="focusA">玩家基地</button><button data-i="2" id="focusB">赤潮基地</button></div>
+<div class="inline"><label><input type="checkbox" checked id="units"> 部队</label><label><input type="checkbox" checked id="jobs"> 在建</label></div></div>
+<canvas id="view" aria-label="按真实位置显示两方的建筑和部队"></canvas>
+<div class="legend" id="key"></div><small id="detail">点选地图里的建筑或单位，可查看类型和阵营。</small>
+<div class="row"><select id="metric" aria-label="时间曲线指标"></select><div class="inline" id="teams"></div></div>
+<canvas id="chart" aria-label="两队指标的变化曲线"></canvas>
+<input type="range" id="slider" min="0" value="0" step="1" aria-label="比赛时间"><div class="inline tick" id="tick"></div>
+<div id="markers"></div><p id="markerText"></p>
+</section>
+<aside class="box"><h2>这一刻的战场</h2><div id="cards" class="vs"></div>
+<table><thead id="head"></thead><tbody id="counts"></tbody></table><div id="formation"></div>
+<p class="muted" style="margin-top:14px">统计已完工建筑。防御合计包括防空、地面塔、激光防御与维修设施。兵力只计引擎识别的可移动作战单位。矿点统计包括升级状态。</p></aside></div>
+<section class="box" id="examples" hidden><h2>海图基地实景</h2>
+<p class="muted">安卓模拟器内的回放画面，按游戏界面计时。前两张来自你提供的录像，后两张来自首轮候选对旧版的复测。正式打包时又调整了扩产时机。两场出生位、时间和双方操作不同，截图用于辨认布局。</p>
+<div class="shots" id="shots"></div></section>
+<footer>本地复盘 · 2026 年 12 月 16 日<br>前两场来自玩家提供的原始回放，按打法标注玩家。时间按每秒 60 帧换算，约每 10 秒采样一次。地图只示意地形和实际位置，建筑符号未按占地比例绘制。双方信息只在赛后合并，未给对战 AI 开全图。此页包含私人对局数据，留在本机。</footer>
+</main>
+<script>
+const games=/*ROWS*/,el=id=>document.getElementById(id),clrs=['#6ce2d1','#ff9b78'];
+const types=['总部','矿','制造仪','机场','陆厂与机甲厂','实验工厂','防空塔','地面塔','支援','船厂','其他'];
+const paint=['#ffffff','#f6ce61','#d2adf8','#6fc9ff','#82a2ff','#bcb9fc','#ff8686','#fcbe6c','#94d794','#73bdc9','#b1bbc9'];
+const fields=['作战单位','资金','防御合计','防空塔','制造仪','工厂合计','矿','建造单位'];
+const cn={heavyTank:'重型坦克',heavyInterceptor:'重型拦截机',gunShip:'武装直升机',amphibiousJet:'两栖战机',missileAirship:'导弹飞艇',lightSub:'轻型潜艇',fireBee:'火蜂',battleShip:'战列舰',heavyBattleship:'重型战列舰',mechMinigun:'机枪机甲',mechMissile:'导弹机甲',lightGunship:'轻型武装直升机',commandCenter:'总部',airFactory:'空军工厂',landFactory:'陆军工厂',c_antiAirTurretT3:'三级防空塔',fabricatorT3:'三级制造仪',laserDefence:'激光防御',repairbay:'维修站'};
+Object.assign(cn,{heavyHoverTank:'重型悬浮坦克',experimentalHoverTank:'实验悬浮坦克',missileShip:'导弹舰',heavyAAShip:'防空舰',heavySub:'重型潜艇',c_interceptor:'拦截机',bomber:'轰炸机',mechLaser:'激光机甲',mechFlame:'喷火机甲',mechHeavyMissile:'重型导弹机甲',nautilusSubmarineSurface:'鹦鹉螺（水面）',nautilusSubmarineLand:'鹦鹉螺（陆地）',nautilusSubmarine:'鹦鹉螺',experimentalLandFactory:'实验工厂',c_antiAirTurret:'防空塔',c_antiAirTurretT2:'二级防空塔',c_turret_t1:'炮塔',c_turret_t2_gun:'二级炮塔',c_turret_t3_gun:'三级炮塔',extractorT1:'一级矿',extractorT2:'二级矿',extractorT3:'三级矿',extractorT3_overclocked:'超频矿',fabricatorT1:'一级制造仪',fabricatorT2:'二级制造仪'});
+const names=x=>cn[x]||x;
+const num=v=>v.toLocaleString('zh-CN');
+const time=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let g=games[0],frame=0,focus=0,hit=[],labels=[],marks=[],m=0,geo;
+function init(id) {
+ const c=el(id),w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;
+ c.width=Math.round(w*r);c.height=Math.round(h*r);const ctx=c.getContext('2d');ctx.scale(r,r);return [ctx,w,h];
+}
+function background(){
+ let t=g.terrain;geo=document.createElement('canvas');geo.width=t.w;geo.height=t.h;
+ const c=geo.getContext('2d');for(let i=0;i<t.bg.length;i++){c.fillStyle=['#273b3d','#142941','#44454e'][t.bg[i]];c.fillRect(i%t.w,Math.floor(i/t.w),1,1)}
+}
+function board(){
+ const [c,w,h]=init('view'),t=g.terrain,W=t.w*20,H=t.h*20,b=g.frames[frame].q;
+ let scale=Math.min((w-12)/W,(h-12)/H);
+ let x0=(w-W*scale)/2,y0=(h-H*scale)/2;
+ if(focus){
+  const q=g.home[focus-1];scale=Math.min(w,h)/Math.min(1750,H*1.08);
+  x0=W*scale>w?Math.max(w-W*scale,Math.min(0,w/2-q[0]*scale)):(w-W*scale)/2;
+  y0=H*scale>h?Math.max(h-H*scale,Math.min(0,h/2-q[1]*scale)):(h-H*scale)/2;
+ }
+ const x=q=>q*scale+x0,y=q=>q*scale+y0;
+ hit=[];c.imageSmoothingEnabled=false;c.drawImage(geo,x0,y0,W*scale,H*scale);
+ for(let [a,d] of t.ores){c.beginPath();c.arc(x(a),y(d),Math.max(2,scale*12),0,7);c.strokeStyle='#d4b75c';c.stroke()}
+ for(let s=0;s<2;s++){
+  for(let [a,d,k,id,p] of b[s].b){
+   if(p<100&&!el('jobs').checked)continue;
+   const xx=x(a),yy=y(d),r=k===0?7:Math.max(focus?3:1.7,scale*(k>=6?13:18));
+   hit.push([xx,yy,s,id,p]);
+   c.lineWidth=focus?1.5:.85;c.strokeStyle=clrs[s];c.fillStyle=paint[k];c.globalAlpha=p===100?1:.42;
+   c.beginPath();if(k>=6&&k<=8)c.arc(xx,yy,r,0,Math.PI*2);else c.rect(xx-r,yy-r,2*r,2*r);c.fill();c.stroke();c.globalAlpha=1;
+   if(k===0){c.font='bold 12px sans-serif';c.textAlign=xx>w-75?'right':'left';c.fillStyle=clrs[s];c.fillText(labels[s],xx,yy<35?yy+26:yy-14)}
+  }
+  if(el('units').checked)for(let [a,d,id] of b[s].a){
+   const xx=x(a),yy=y(d);
+   hit.push([xx,yy,s,id,100]);c.fillStyle=clrs[s];c.beginPath();c.arc(xx,yy,focus?2.1:1.65,0,7);c.fill();
+  }
+ }
+}
+function chart(){
+ const [c,w,h]=init('chart'),rows=g.frames;
+ const max=Math.max(4,...rows.map(q=>Math.max(q.q[0].k[m],q.q[1].k[m])));
+ const x=t=>t/(rows.length-1)*(w-4)+2,y=v=>h-4-(h-25)*v/max;
+ c.fillStyle='#adbed2';c.font='12px system-ui';c.fillText('峰值 '+num(max),3,14);
+ for(let j=0;j<=4;j++){c.beginPath();c.strokeStyle='#2a3a4b';c.moveTo(0,y(j*max/4));c.lineTo(w,y(j*max/4));c.stroke()}
+ for(let i=0;i<2;i++){
+  c.beginPath();c.strokeStyle=clrs[i];c.lineWidth=2;c.setLineDash(i?[6,3]:[]);
+  rows.forEach((a,k)=>c.lineTo(x(k),y(a.q[i].k[m])));c.stroke();
+ }
+ c.setLineDash([]);c.strokeStyle='#d3dfed';c.lineWidth=1;c.beginPath();c.moveTo(x(frame),16);c.lineTo(x(frame),h);c.stroke();
+}
+function select(j){
+ frame=Math.min(g.frames.length-1,Math.max(0,j));el('slider').value=frame;
+ let f=g.frames[frame],d=f.q;el('time').textContent=time(f.t);
+ el('inGame').textContent=g.candidate?'训练计时':'手机计时约 '+time(Math.floor(f.t*.96));
+ el('cards').innerHTML=d.map((x,i)=>'<div class="card '+(i?'bot':'player')+'">'+labels[i]+'<strong>'+num(x.k[m])+'</strong><small>'+fields[m]+'</small></div>').join('');
+ el('counts').innerHTML=fields.map((v,i)=>'<tr><td>'+v+'</td><td>'+num(d[0].k[i])+'</td><td>'+num(d[1].k[i])+'</td></tr>').join('');
+ el('formation').innerHTML=d.map((q,i)=>'<h3 class="'+(i?'bot':'player')+'">'+labels[i]+' · 主力</h3><div class="mix">'+(q.mix.length?q.mix.map(([k,n])=>'<div><span>'+names(g.units[k])+'</span><span>'+n+'</span></div>').join(''):'尚无作战单位')+'</div>').join('');
+ el('markerText').textContent=(marks.filter(a=>a[0]<=f.t).pop()||marks[0])[2];
+ if(g.candidate && f.t>=g.frames[g.frames.length-1].t-1){
+   const outcome=({win:'候选获胜',loss:'候选落败',timeout:'观察结束时仍未决',draw:'游戏判平'})[g.outcome];
+   el('markerText').textContent='这是同一张地图上的电脑对局，'+outcome.replace('候选',labels[1])+'。切换对局或前拖时间轴，可查看两边的经济、设防和兵力变化。';
+ }
+ el('detail').textContent='点选建筑或单位可查看类型。外框和部队颜色代表阵营。';
+ board();chart()
+}
+function setFocus(n){focus=n;el('focus').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('active',n===k));board()}
+function choose(index){
+ g=games[index];el('fixtures').selectedIndex=index;labels=g.candidate?g.labels:[index?'进攻方':'稳守方','赤潮'];
+ el('mode').textContent=g.candidate?'新对照局 · 电脑端换边复测':'原始回放 · '+(index?'Big Island':'Shore to Shore');
+ el('head').innerHTML='<tr><th>项目</th><th>'+labels[0]+'</th><th>'+labels[1]+'</th></tr>';
+ el('teams').innerHTML='<b class="player">'+labels[0]+'</b><b class="bot">'+labels[1]+'</b>';
+ el('focusA').textContent=labels[0]+'基地';el('focusB').textContent=labels[1]+'基地';
+ let n=g.frames.length-1;el('slider').max=n;
+ el('tick').innerHTML=[0,.25,.5,.75,1].map(t=>'<span>'+time(g.frames[Math.round(n*t)].t)+'</span>').join('');
+ marks=g.candidate?[[0,'开局','两名 AI 在相同房规下对局。此处用于检查建筑和兵力变化，双方的起点不同。'],[g.frames[Math.floor(n*.6)].t,'中盘','点选两侧基地，核对生产区、制造仪和防御设施的相对位置。'],[g.frames[n].t,'终局','该局只作实例展示，整体成绩见训练报告。']]:
+ index===0?[[0,'开局','稳守方先拿本岛矿。注意其建筑与岸线的位置。'],[240,'第一道防线','玩家已有 12 座防御与支援建筑，还没有作战部队。赤潮则已出舰。'],[1800,'经济区','稳守方在两翼分区建设。切到玩家基地看同类建筑间距，再看赤潮把制造仪放在哪里。'],[3600,'反攻前','稳守方有 82 座防御与支援设施，赤潮只有 2 座。此时双方作战单位数量仍接近。'],[4050,'增援到位','稳守方集结至 359 个作战单位，赤潮只有 70 个。赤潮缺少能够支撑第二批部队的本土防线。'],[4140,'战线崩溃','稳守方已有 386 艘导弹飞艇，赤潮的总部已经不在场。']]:
+ [[0,'开局','玩家先升级近矿，接着向外派工。'],[240,'前置陆厂','进攻方把陆厂放在前线附近，把大量机场留在后方。注意工厂与矿点之间的距离。'],[420,'首次集结','玩家已有 16 辆重坦。赤潮有 3 艘战列舰，但要看它们能否影响陆路。'],[720,'第二轮扩产','玩家有 17 座工厂，重坦和空中部队开始并行补充。'],[900,'进攻兑现','进攻方有 54 辆重坦，赤潮的 25 个作战单位里有 20 架重型拦截机。此时对地战力缺口很大。']];
+ if(g.label.includes('Lava Bio-grid')){
+   marks=[[2400,'优势形成','看兵力曲线。0.2.1 已经占优，但还要把兵力送到能打到目标的位置。'],[3000,'剩余建筑','切到 0.1.11 基地。只剩一座机场和一座二级防空塔。'],[3680,'侦察接触','重型拦截机飞到了附近，能打地面的部队却没有跟上。点选单位查看类型。'],[7200,'未决','两座建筑仍在。0.2.1 有 532 个作战单位，其中 439 艘导弹飞艇。']];
+ }
+ if(g.label.includes('Huge Subdivide')){
+   el('mode').textContent='长局对照 · 第 2 出生位 · 同一对手';
+   marks=[[0,'相同开局','对手均为 0.1.11，比较同一出生位下各个版本的表现。'],[1200,'产能','切到工厂和制造仪，对照各版开始扩产的时间。'],[2100,'防线','切换基地视角查看防空、地面塔与产能的相对位置。'],[g.frames[n].t,'终局','对照兵力峰值和结束时间，扩军更多不一定更快。']];
+ }
+ el('markers').innerHTML=marks.map(([t,n])=>'<button data-t="'+t+'">'+time(t)+' '+n+'</button>').join('');
+ el('markers').querySelectorAll('button').forEach(b=>b.onclick=()=>select(Math.round(+b.dataset.t/10)));
+ background();frame=0;select(g.candidate?Math.floor(n*.6):index?90:360);setFocus(0)
+}
+el('metric').innerHTML=fields.map(a=>'<option>'+a+'</option>').join('');
+el('fixtures').innerHTML=games.map(g=>'<option>'+g.label+'</option>').join('');
+el('key').innerHTML=types.slice(0,-1).map((n,i)=>'<span><i style="--c:'+paint[i]+'"></i>'+n+'</span>').join('')+'<span><b></b>部队</span>';
+el('fixtures').onchange=e=>choose(e.target.selectedIndex);el('metric').onchange=e=>{m=e.target.selectedIndex;select(frame)};
+el('units').onchange=el('jobs').onchange=board;el('slider').oninput=e=>select(+e.target.value);
+el('chart').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();select(Math.round((g.frames.length-1)*(e.clientX-r.left)/r.width))};
+el('view').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();let best=13;for(let [x,y,s,k,p] of hit){const d=Math.hypot(e.clientX-r.left-x,e.clientY-r.top-y);if(d<best){best=d;el('detail').textContent=labels[s]+' · '+names(g.units[k])+(p<100?' · 在建 '+p+'%':'')}}};
+el('focus').onclick=e=>{if(e.target.dataset.i!==undefined)setFocus(+e.target.dataset.i)};
+window.addEventListener('resize',()=>{board();chart()});choose(0);
+const shots=/*GALLERY*/;
+if(shots.length===4){
+ el('examples').hidden=false;
+ for(let [label,note,data] of shots){
+   const fig=document.createElement('figure'),img=new Image(),b=document.createElement('b'),s=document.createElement('small');
+   img.src='data:image/png;base64,'+data;img.alt=label;b.innerText=label;s.innerText=note;
+   fig.append(img,b,s);el('shots').append(fig);
+ }
+}
+</script></body></html>

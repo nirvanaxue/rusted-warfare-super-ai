@@ -1,4 +1,4 @@
-"""Check the signed release against the three deployment weights and previous signing certificate."""
+"""Check the signed release against deployment weights and the previous signing certificate."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -28,7 +28,9 @@ def inspect(apk, tools, resources=None):
             raise ValueError('Duplicate or corrupt archive entries')
         if any(k.lower().endswith(('.replay','.replay.part','.dpapi','.p12','.jks','.pt','.rwsave','.keystore')) for k in entries):
             raise ValueError('Unexpected private artefact')
-        if set(models['models']) != {'look0','net0','seaM0'}:
+        wanted={'look0','net0','seaM0'}
+        if 'seaTutor' in models['arm']:wanted.add('urban')
+        if set(models['models']) != wanted:
             raise ValueError('Missing neural components')
         if {k for k in entries if k.startswith('ct3/')} != {f'ct3/{key}.bin' for key in models['models']}:
             raise ValueError('Model set mismatch')
@@ -52,13 +54,13 @@ def inspect(apk, tools, resources=None):
         re.findall(r'Signer #\d+ certificate SHA-256 digest: (\w+)',check) != [CERT]):
         raise ValueError('Signer or v3 signature mismatch')
     badging = run(tools/'aapt2.exe','dump','badging',apk)
-    if "package: name='io.github.rwx.crimson' versionCode='20002' versionName='1.15-CT-0.2.0'" not in badging:
+    if "package: name='io.github.rwx.crimson' versionCode='20101' versionName='1.15-CT-0.2.1'" not in badging:
         raise ValueError('Wrong package or version')
     if "minSdkVersion:'28'" not in badging:
         raise ValueError('Wrong minimum API')
     abis = re.findall(r"'([^']+)'",next(x for x in badging.splitlines() if x.startswith('native-code:')))
     if set(abis) != {'arm64-v8a','armeabi-v7a','x86_64'}:raise ValueError('Unexpected ABI set')
-    return dict(version='0.2.0',package='io.github.rwx.crimson',version_code=20002,android_sha256=sha(apk.read_bytes()),
+    return dict(version='0.2.1',package='io.github.rwx.crimson',version_code=20101,android_sha256=sha(apk.read_bytes()),
                 size=apk.stat().st_size, min_api=28, abi=abis, certificate_sha256=CERT, signature_v3=True,
                 zipalign_16k=True, source_assets=count, policy=models)
 
