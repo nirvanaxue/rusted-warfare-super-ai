@@ -73,7 +73,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(set(data['inputs'])=={'jointStocks','jointDistricts','jointDrill'})
     def test_public_information(self):
         # Mechanical guard against accidentally linking the scoring ledger into deployed sources.
-        for n in ('Engagement','MoveNet','Maneuver','Workshop'):
+        for n in ('Engagement','MoveNet','Maneuver','Workshop','Channel','Coast'):
             src=(b.ROOT/'neural/town'/(n+'.java')).read_text('utf8')
             for token in ('getGlobalUnitList','BaseUnit.bE','PlayerTeam.k(','ForkDriver.','GameSaver','unitSpatialIndex'):
                 self.assertNotIn(token,src)

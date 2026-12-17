@@ -15,6 +15,9 @@ def install(out,change,*,mobile=False):
     econ=out/'CrimsonEconomy.java'
     change(econ,'            plan.sea.collect(c,plan,own,seen);',
            '            plan.sea.collect(c,plan,own,seen);\n            plan.town.frame(c,own,seen);')
+    change(econ,'            if (projects!=null && projects.visit(c,workers,own,seen)) return;',
+           '''            if(plan.town.channel.recover(c,this,own))return;
+            if (projects!=null && projects.visit(c,workers,own,seen)) return;''')
     change(econ,'        List<OrderableUnit> local = new ArrayList<>(available);',
            '''        if(plan!=null && plan.town.plots.takes(type))return plan.town.plots.build(c,available,seen,type);
         List<OrderableUnit> local = new ArrayList<>(available);''')
@@ -25,7 +28,9 @@ def install(out,change,*,mobile=False):
     dispatch=out/'Dispatch.java'
     change(dispatch,'    WorkPlan planner;','    WorkPlan planner;\n    Town city;')
     change(dispatch,'        if(d==null || !d.layout || d.team!=c.team().teamId || type.p() || type==AiUnits.extractorT1()) return true;',
-           '''        if(d==null || d.team!=c.team().teamId || type.p() || type==AiUnits.extractorT1())return true;
+           '''        if(d==null || d.team!=c.team().teamId)return true;
+        if(d.city!=null && !d.city.channel.site(type,x,y))return false;
+        if(type.p() || type==AiUnits.extractorT1())return true;
         if(d.city!=null && !d.city.mature && d.city.generator(type) &&
                 (d.city.front(x,y)>380 || Math.hypot(x-d.city.home.x,y-d.city.home.y)>1000))return false;
         if(d.city!=null && d.city.checked() && (d.city.post(type) || d.city.generator(type) || d.city.factory(type)))
@@ -38,11 +43,13 @@ def install(out,change,*,mobile=False):
     change(dispatch,'    static boolean busy(OrderableUnit u) {',
            '''    public static boolean deferGenerator(AiContext c,UnitType type) {
         Dispatch d=LOCAL.get();
-        return d!=null && d.team==c.team().teamId && d.city!=null && d.city.generator(type) && d.city.oreFirst.defer(c);
+        return d!=null && d.team==c.team().teamId && d.city!=null && d.city.generator(type) &&
+                (d.city.coast.defer() || d.city.oreFirst.defer(c));
     }
     public static boolean allow(AiContext c,UnitType type) {
         Dispatch d=LOCAL.get();
         if(d==null || d.team!=c.team().teamId || d.city==null)return true;
+        if(!d.city.coast.allow(type))return false;
         if(!d.city.workshop.allow(type))return false;
         if(!d.city.field.allow(type))return false;
         if(!d.city.balance.allow(type))return false;
@@ -68,6 +75,7 @@ def install(out,change,*,mobile=False):
         if(type!=null && !Dispatch.allow(context,type))return false;''')
     change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);',
            '''        if(plan!=null && plan.sea.track)army=plan.town.duel.act(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.channel.direct(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.maneuver.apply(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.trail.direct(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);
@@ -91,7 +99,8 @@ def install(out,change,*,mobile=False):
             shutil.copyfile(Path(__file__).parent.parent/'advance'/'Review.java',out/'Review.java')
             change(out/'TrainingStrategy.java','        if (home!=null) pulse.record(context,own,home);',
                 '''        if (home!=null) pulse.record(context,own,home);
-        if (context.tick()%300==25 && home!=null)Review.record(context,own,context.visibleEnemies(),home);''')
+        if ((context.tick()-Integer.getInteger("town.offset",0))%300==25 && home!=null)
+            Review.record(context,own,context.visibleEnemies(),home);''')
         if out.parent.name=='town_roomRescue':
             from .experiments import attach
             attach(out,change)

@@ -7,7 +7,7 @@ import argparse
 from ..town.human import LOCAL
 from ..field import arena,b,ARENA,sha,verified,command_hash
 
-SOURCE=b.ROOT/'.local/ct024-release/rwx/core/src/main'
+SOURCE=b.ROOT/'.local/ct025-release/rwx/core/src/main'
 DEST=LOCAL/'client-escort'
 
 

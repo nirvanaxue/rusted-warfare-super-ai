@@ -13,8 +13,32 @@ import static com.corrodinggames.rts.game.ai.custom.training.TidePlan.*;
 final class Review {
     static void record(AiContext c,List<OrderableUnit> own,List<BaseUnit> seen,PointF home){
         int t=c.tick();
-        if(t%300!=25 || home==null)return;
+        if((t-Integer.getInteger("town.offset",0))%300!=25 || home==null)return;
         String prefix=c.team().teamId+" "+t+" ";
+        if(Integer.getInteger("town.offset",0)>0 || t%900==25){
+            StringBuilder works=new StringBuilder();
+            for(var u:own)if(ready(u) && (u.r().isBuildingUnit() || worker(u))){
+                works.append(u.r().v()).append(':').append(Math.round(u.posX)).append(':')
+                    .append(Math.round(u.posY)).append(':').append(u.getUpgradeLevel()).append(':')
+                    .append(Math.round(u.currentHealth)).append(' ');
+            }
+            System.out.println("X_WORKS "+prefix+works);
+            if(Integer.getInteger("town.offset",0)>0){
+                StringBuilder contact=new StringBuilder();
+                for(var v:seen)if(worker(v) || v.r().isBuildingUnit() && v.canAttack())
+                    contact.append(v.r().v()).append(':').append(Math.round(v.posX)).append(':').append(Math.round(v.posY)).append(' ');
+                System.out.println("X_CONTACT "+prefix+contact);
+                StringBuilder squad=new StringBuilder();
+                for(var u:own)if(!u.r().isBuildingUnit() && ready(u) && u.canAttack()){
+                    var wp=u.getCurrentWaypoint();
+                    squad.append(u.objectId).append(':').append(u.r().v()).append(':')
+                        .append(Math.round(u.posX)).append(':').append(Math.round(u.posY)).append(':')
+                        .append(Math.round(u.currentHealth)).append(':')
+                        .append(wp!=null && wp.getTargetUnit()!=null?wp.getTargetUnit().objectId:-1).append(' ');
+                }
+                System.out.println("X_SQUAD "+prefix+squad);
+            }
+        }
         StringBuilder life=new StringBuilder(128),types=new StringBuilder(64);
         Map<String,Integer> roster=new TreeMap<>();
         double income=0;

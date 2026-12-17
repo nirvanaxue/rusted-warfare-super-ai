@@ -62,7 +62,7 @@ class Cases(unittest.TestCase):
         lock=arena.read(ARENA/'x_rematch_challenge.json')
         package=arena.read(b.ROOT/'android/models/manifest.json')
         if 'moves' in package:
-            run='oreNext' if 'seaOreFirst' in package['arm'] else 'confirmNext' if 'seaSteady' in package['arm'] else 'eqNext'
+            run='dir25i' if 'seaChannel' in package['arm'] else 'oreNext' if 'seaOreFirst' in package['arm'] else 'confirmNext' if 'seaSteady' in package['arm'] else 'eqNext'
             trial=arena.read(ARENA.parent/'branch'/(run+'.lock.json'))
             self.assertEqual(package['arm'],key(trial['policy']))
             self.assertEqual(package['engine'],trial['engine'])

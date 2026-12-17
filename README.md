@@ -2,7 +2,13 @@
 
 ## 赤潮安卓版
 
-[下载最新试打包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.4/RW1.15-CrimsonTide-v0.2.4.apk) · [分支训练和测试结果](reports/tide-v024.md) · [下载复盘网页](reports/ct3-branch.html) · [复核方法](neural/branch/README.md)
+[下载最新试打包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.5/RW1.15-CrimsonTide-v0.2.5.apk) · [实战测试与限制](reports/tide-v025.md) · [复核方法](neural/advance/CHANNEL.md)
+
+两档共用六个离线模型。新策略优先截断争夺矿点的施工和增援，给拆塔机群预留撤离路线。船厂可在只有一座矿时升二级，海军建造者可以从岸边拿矿。基地会为关键机枪塔和安全矿点升级留钱。试打版仍有失败和未决局。
+
+### 上一版 0.2.4
+
+[下载 0.2.4](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.4/RW1.15-CrimsonTide-v0.2.4.apk) · [分支训练和测试结果](reports/tide-v024.md) · [下载复盘网页](reports/ct3-branch.html) · [复核方法](neural/branch/README.md)
 
 同经济与 1.5× 共用六个离线模型。新模型比较集火、轮换、控距、接应等动作的预计收益。资源投资优先考虑安全矿点升级。修正后在 96 场新布局对照中多赢了 7 场，60 分钟得分差的置信区间仍跨零。试打版保留完整的失利和未决记录。
 

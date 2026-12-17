@@ -30,6 +30,8 @@ final class Town {
     final Maneuver maneuver;
     final Workshop workshop;
     final OrePriority oreFirst;
+    final Channel channel;
+    final Coast coast;
     final AirGuard airGuard;
     final FieldReserve field;
     final Endgame endgame;
@@ -96,6 +98,8 @@ final class Town {
         maneuver=new Maneuver(this);
         workshop=new Workshop(this);
         oreFirst=new OrePriority(this);
+        channel=new Channel(this);
+        coast=new Coast(this);
         airGuard=new AirGuard(this);
         field=new FieldReserve(this);
         endgame=new Endgame(this);
@@ -193,6 +197,8 @@ final class Town {
         perimeter.observe(own,seen);
         airGuard.see(own,seen);
         field.observe(own,seen);
+        channel.observe(c,seen);
+        coast.observe(own,seen);
         workshop.sample(own,seen);
         endgame.update(c,seen);
         cleanup.watch(c,own,seen);
@@ -216,6 +222,7 @@ final class Town {
     boolean decide(AiContext c,CrimsonEconomy economy,List<OrderableUnit> own,List<OrderableUnit> crew,
                    List<OrderableUnit> free,List<OrderableUnit> hubs,List<BaseUnit> seen){
         if(!p.sea.track || now<2100)return false;
+        if(coast.buy(c,own,crew,free,seen))return true;
         if(airGuard.buy(c,crew,free,seen,economy))return true;
         if(oreFirst.spend(c,seen))return true;
         if(workshop.buy(c,economy,crew,free,seen))return true;

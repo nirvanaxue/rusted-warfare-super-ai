@@ -43,7 +43,7 @@ def inspect(apk, tools, resources=None):
         dex = [archive.read(n) for n in entries if re.fullmatch(r'classes\d*\.dex', n)]
         if 'moves' in wanted and not any(b'CT3_MOVES_READY' in item for item in dex):
             raise ValueError('missing tactical inference')
-        for tag in ('CT_III_100_024_','CT_III_150_024_','CT3_CONTACT','CT3_CROSS_READY','CT3_DECISION','CT_III_100_','CT_III_150_',models['arm'],*models['models'].values()):
+        for tag in ('CT_III_100_025_','CT_III_150_025_','CT3_CONTACT','CT3_CROSS_READY','CT3_DECISION','CT_III_100_','CT_III_150_',models['arm'],*models['models'].values()):
             if not any(tag.encode() in data for data in dex):
                 raise ValueError('Missing executable marker '+tag)
         count = None
@@ -58,13 +58,13 @@ def inspect(apk, tools, resources=None):
         re.findall(r'Signer #\d+ certificate SHA-256 digest: (\w+)',check) != [CERT]):
         raise ValueError('Signer or v3 signature mismatch')
     badging = run(tools/'aapt2.exe','dump','badging',apk)
-    if "package: name='io.github.rwx.crimson' versionCode='20401' versionName='1.15-CT-0.2.4'" not in badging:
+    if "package: name='io.github.rwx.crimson' versionCode='20501' versionName='1.15-CT-0.2.5'" not in badging:
         raise ValueError('Wrong package or version')
     if "minSdkVersion:'28'" not in badging:
         raise ValueError('Wrong minimum API')
     abis = re.findall(r"'([^']+)'",next(x for x in badging.splitlines() if x.startswith('native-code:')))
     if set(abis) != {'arm64-v8a','armeabi-v7a','x86_64'}:raise ValueError('Unexpected ABI set')
-    return dict(version='0.2.4',package='io.github.rwx.crimson',version_code=20401,android_sha256=sha(apk.read_bytes()),
+    return dict(version='0.2.5',package='io.github.rwx.crimson',version_code=20501,android_sha256=sha(apk.read_bytes()),
                 size=apk.stat().st_size, min_api=28, abi=abis, certificate_sha256=CERT, signature_v3=True,
                 zipalign_16k=True, source_assets=count, policy=models)
 

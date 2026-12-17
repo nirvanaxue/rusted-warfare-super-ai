@@ -11,7 +11,8 @@ SOURCE=ARENA/'town_follow.json'
 SWITCHES=frozenset(('Relay Front Margin Tracks Estate Column Combined Funds Judge CheckFire Group Observe Pursuit '
     'Wing Mix Pool Compound Arc Massive Edge Screen Follow Depth Anchor Shelter Flak Beam Sound Risk Tempo Invest Selective Flex DepthCharge Resolve '
     'Bearing Picket Battery Rally Scramble Foundry Skirmish Endgame Focus ArcStep Flank Cadence Flight '
-    'Line FoundryWindow Formation Maneuver Measured Frontline Chase Clear Pinch Commit Finish Phase DepthLine Cycle Seam Convoy Teamplay Punch Volley Steady OreFirst').split())
+    'Line FoundryWindow Formation Maneuver Measured Frontline Chase Clear Pinch Commit Finish Phase DepthLine Cycle Seam Convoy Teamplay Punch Volley Steady OreFirst '
+    'Channel Coast').split())
 def key(s):
     if s=='base':return RELEASE21
     if s=='v020':return arena.read(SOURCE)['baseline']

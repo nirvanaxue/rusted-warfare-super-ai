@@ -1,0 +1,1100 @@
+{
+  "version": "0.2.5",
+  "android_sha256": "9d7332c25acbf1c1d1d80c7f186398b861d3c1b6045eebaabf97b39d350dff21",
+  "engine": "f124f6d3d56f17b602b88e199034f649a1a6752cf041fc150dc72a0f95fabcc7",
+  "build": "town_roomXB20",
+  "models": {
+    "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+    "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+    "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8",
+    "urban": "160ec9f45d9dd97bb37b638949d4e6fecc9fd48a336adad7cc3035211b975e04",
+    "clash": "11a59ba09506cf687a3983a375bce7a5fba0a2609c178203be53675aa3b13fd6",
+    "moves": "12e8145f8df2859577ed96c20ea1098f3b49edebeadfd8952df464f04f8839d3"
+  },
+  "private_replay_checks": {
+    "matches": 496,
+    "differences": 0
+  },
+  "short_pairs": 14,
+  "long_pairs": 12,
+  "drills": {
+    "prior": {
+      "denied": 0,
+      "workers_15": [
+        2,
+        2,
+        2
+      ],
+      "blockade": 0,
+      "aa_down_seconds": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "jets_alive_60": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "jets_hq_30": 2,
+      "artillery_gun_30": 2,
+      "artillery_alive_30": 0,
+      "ships_alive_30": 2,
+      "ships_start": 4,
+      "late": {
+        "left": 0,
+        "right": 0,
+        "both": 0,
+        "gun3": 0,
+        "boost": 0,
+        "dock2": 3,
+        "t3": 6,
+        "fab": 11
+      }
+    },
+    "current": {
+      "denied": 2,
+      "workers_15": [
+        0,
+        1,
+        0
+      ],
+      "blockade": 3,
+      "aa_down_seconds": [
+        15,
+        15,
+        20,
+        20
+      ],
+      "jets_alive_60": [
+        6,
+        5,
+        2,
+        2
+      ],
+      "jets_hq_30": 0,
+      "artillery_gun_30": 0,
+      "artillery_alive_30": 1,
+      "ships_alive_30": 4,
+      "ships_start": 4,
+      "late": {
+        "left": 12,
+        "right": 10,
+        "both": 10,
+        "gun3": 11,
+        "boost": 4,
+        "dock2": 12,
+        "t3": 12,
+        "fab": 12,
+        "gunship": 12
+      }
+    }
+  },
+  "comparison": {
+    "development": {
+      "pairs": 32,
+      "prior": {
+        "win": 16,
+        "loss": 15,
+        "timeout": 1
+      },
+      "current": {
+        "win": 16,
+        "loss": 15,
+        "timeout": 1
+      },
+      "orders_in_games": {
+        "cancelRepair": 24,
+        "cut": 20,
+        "denySite": 9,
+        "gun2": 17,
+        "ore1400": 10,
+        "ore4000": 7,
+        "post": 18,
+        "regroup": 23,
+        "secondShore": 3,
+        "shipBuilder": 13,
+        "shoreMine": 9,
+        "shoreMove": 11,
+        "yard2": 12,
+        "blockade": 12,
+        "intercept": 7,
+        "battery": 5,
+        "standoff": 4,
+        "builder": 4,
+        "gun3": 7,
+        "ore8000": 7,
+        "withdraw": 4,
+        "capital": 3,
+        "flak": 3,
+        "interrupt": 6,
+        "headquarters": 1,
+        "reliefShip": 1,
+        "gunship": 1
+      },
+      "completed_in_games": {
+        "builderShip": 12,
+        "seaFactoryT2": 23,
+        "fabricatorT1": 17,
+        "extractorT3_overclocked": 11,
+        "c_turret_t3_gun": 8
+      },
+      "improved_equal_worse": [
+        3,
+        26,
+        3
+      ],
+      "maps": {
+        "1": [
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "2": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "3": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "4": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "6": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          }
+        ],
+        "12": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "20": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "23": [
+          {
+            "win": 1,
+            "loss": 2,
+            "timeout": 1
+          },
+          {
+            "win": 2,
+            "loss": 1,
+            "timeout": 1
+          }
+        ]
+      }
+    },
+    "limited_response": {
+      "pairs": 20,
+      "prior": {
+        "win": 6,
+        "loss": 11,
+        "timeout": 3
+      },
+      "current": {
+        "win": 5,
+        "loss": 10,
+        "timeout": 5
+      },
+      "orders_in_games": {
+        "battery": 3,
+        "blockade": 6,
+        "cancelRepair": 18,
+        "cut": 12,
+        "intercept": 3,
+        "interrupt": 10,
+        "regroup": 16,
+        "standoff": 2,
+        "flak": 2,
+        "withdraw": 8,
+        "gun2": 3,
+        "post": 2,
+        "denySite": 3,
+        "builder": 1,
+        "gun3": 2,
+        "ore4000": 2,
+        "ore8000": 3,
+        "ore1400": 1
+      },
+      "completed_in_games": {
+        "c_turret_t3_gun": 4,
+        "fabricatorT1": 13,
+        "seaFactoryT2": 9,
+        "extractorT3_overclocked": 9
+      },
+      "improved_equal_worse": [
+        5,
+        11,
+        4
+      ],
+      "water": {
+        "prior": {
+          "win": 2,
+          "loss": 7,
+          "timeout": 3
+        },
+        "current": {
+          "win": 1,
+          "loss": 6,
+          "timeout": 5
+        }
+      },
+      "land": {
+        "prior": {
+          "win": 4,
+          "loss": 4,
+          "timeout": 0
+        },
+        "current": {
+          "win": 4,
+          "loss": 4,
+          "timeout": 0
+        }
+      },
+      "paired_score_delta": 0.0,
+      "family_bootstrap_95": [
+        -0.25,
+        0.3
+      ]
+    },
+    "preliminary": {
+      "pairs": 32,
+      "prior": {
+        "win": 16,
+        "loss": 15,
+        "timeout": 1
+      },
+      "current": {
+        "win": 12,
+        "loss": 19,
+        "timeout": 1
+      },
+      "orders_in_games": {
+        "cancelRepair": 24,
+        "cut": 26,
+        "denySite": 5,
+        "gun2": 19,
+        "ore1400": 10,
+        "ore4000": 9,
+        "post": 19,
+        "regroup": 25,
+        "reliefShip": 5,
+        "secondShore": 4,
+        "shipBuilder": 13,
+        "shoreMine": 9,
+        "shoreMove": 12,
+        "yard2": 15,
+        "blockade": 12,
+        "capital": 6,
+        "intercept": 7,
+        "ore8000": 9,
+        "secondYard": 2,
+        "withdraw": 5,
+        "gun3": 7,
+        "interrupt": 8,
+        "battery": 6,
+        "standoff": 5,
+        "builder": 8,
+        "flak": 4,
+        "headquarters": 1
+      },
+      "completed_in_games": {
+        "builderShip": 14,
+        "seaFactoryT2": 23,
+        "c_turret_t3_gun": 8,
+        "extractorT3_overclocked": 11,
+        "fabricatorT1": 14
+      },
+      "improved_equal_worse": [
+        1,
+        26,
+        5
+      ],
+      "maps": {
+        "1": [
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "2": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "3": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "4": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "6": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "12": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "20": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "23": [
+          {
+            "win": 1,
+            "loss": 2,
+            "timeout": 1
+          },
+          {
+            "win": 2,
+            "loss": 1,
+            "timeout": 1
+          }
+        ]
+      }
+    },
+    "final": {
+      "pairs": 20,
+      "prior": {
+        "win": 6,
+        "loss": 11,
+        "timeout": 3
+      },
+      "current": {
+        "win": 4,
+        "loss": 12,
+        "timeout": 4
+      },
+      "orders_in_games": {
+        "blockade": 5,
+        "cancelRepair": 19,
+        "cut": 15,
+        "interrupt": 7,
+        "regroup": 17,
+        "battery": 4,
+        "builder": 4,
+        "denySite": 4,
+        "flak": 4,
+        "intercept": 3,
+        "standoff": 4,
+        "withdraw": 5,
+        "post": 2,
+        "gun2": 3,
+        "gun3": 3,
+        "ore1400": 1,
+        "ore4000": 1,
+        "ore8000": 2
+      },
+      "completed_in_games": {
+        "extractorT3_overclocked": 13,
+        "fabricatorT1": 12,
+        "seaFactoryT2": 9,
+        "c_turret_t3_gun": 4
+      },
+      "improved_equal_worse": [
+        4,
+        10,
+        6
+      ],
+      "water": {
+        "prior": {
+          "win": 2,
+          "loss": 7,
+          "timeout": 3
+        },
+        "current": {
+          "win": 1,
+          "loss": 7,
+          "timeout": 4
+        }
+      },
+      "land": {
+        "prior": {
+          "win": 4,
+          "loss": 4,
+          "timeout": 0
+        },
+        "current": {
+          "win": 3,
+          "loss": 5,
+          "timeout": 0
+        }
+      },
+      "paired_score_delta": -0.075,
+      "family_bootstrap_95": [
+        -0.35,
+        0.225
+      ]
+    },
+    "before_second_yard": {
+      "pairs": 32,
+      "prior": {
+        "win": 16,
+        "loss": 15,
+        "timeout": 1
+      },
+      "current": {
+        "win": 16,
+        "loss": 16,
+        "timeout": 0
+      },
+      "orders_in_games": {
+        "cancelRepair": 24,
+        "cut": 19,
+        "denySite": 7,
+        "gun2": 17,
+        "ore1400": 10,
+        "ore4000": 7,
+        "post": 19,
+        "regroup": 23,
+        "shipBuilder": 13,
+        "shoreMine": 9,
+        "shoreMove": 11,
+        "yard2": 12,
+        "blockade": 13,
+        "intercept": 7,
+        "ore8000": 7,
+        "battery": 4,
+        "standoff": 4,
+        "builder": 5,
+        "withdraw": 4,
+        "capital": 3,
+        "flak": 3,
+        "gun3": 5,
+        "interrupt": 7,
+        "headquarters": 1,
+        "gunship": 1
+      },
+      "completed_in_games": {
+        "builderShip": 12,
+        "seaFactoryT2": 23,
+        "fabricatorT1": 17,
+        "extractorT3_overclocked": 11,
+        "c_turret_t3_gun": 6
+      },
+      "improved_equal_worse": [
+        3,
+        25,
+        4
+      ],
+      "maps": {
+        "1": [
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "2": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "3": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "4": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "6": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          }
+        ],
+        "12": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "20": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "23": [
+          {
+            "win": 1,
+            "loss": 2,
+            "timeout": 1
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ]
+      }
+    },
+    "before_gate": {
+      "pairs": 32,
+      "prior": {
+        "win": 16,
+        "loss": 15,
+        "timeout": 1
+      },
+      "current": {
+        "win": 14,
+        "loss": 18,
+        "timeout": 0
+      },
+      "orders_in_games": {
+        "cancelRepair": 26,
+        "cut": 22,
+        "denySite": 8,
+        "gun2": 26,
+        "ore1400": 21,
+        "ore4000": 17,
+        "post": 28,
+        "regroup": 23,
+        "shipBuilder": 23,
+        "shoreMine": 18,
+        "shoreMove": 20,
+        "yard2": 21,
+        "blockade": 14,
+        "intercept": 7,
+        "ore8000": 15,
+        "capital": 9,
+        "withdraw": 9,
+        "gun3": 10,
+        "builder": 8,
+        "flak": 5,
+        "interrupt": 5,
+        "headquarters": 2,
+        "battery": 4,
+        "standoff": 4
+      },
+      "completed_in_games": {
+        "builderShip": 22,
+        "seaFactoryT2": 22,
+        "extractorT3_overclocked": 15,
+        "c_turret_t3_gun": 9,
+        "fabricatorT1": 7
+      },
+      "improved_equal_worse": [
+        3,
+        23,
+        6
+      ],
+      "maps": {
+        "1": [
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          },
+          {
+            "win": 0,
+            "loss": 4,
+            "timeout": 0
+          }
+        ],
+        "2": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "3": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "4": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 1,
+            "loss": 3,
+            "timeout": 0
+          }
+        ],
+        "6": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 3,
+            "loss": 1,
+            "timeout": 0
+          }
+        ],
+        "12": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "20": [
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ],
+        "23": [
+          {
+            "win": 1,
+            "loss": 2,
+            "timeout": 1
+          },
+          {
+            "win": 2,
+            "loss": 2,
+            "timeout": 0
+          }
+        ]
+      }
+    },
+    "prior_to_blockade": {
+      "pairs": 48,
+      "prior": {
+        "win": 16,
+        "loss": 26,
+        "timeout": 6
+      },
+      "current": {
+        "win": 16,
+        "loss": 23,
+        "timeout": 9
+      },
+      "orders_in_games": {
+        "cancelRepair": 40,
+        "gun2": 33,
+        "gun3": 27,
+        "ore1400": 31,
+        "ore8000": 29,
+        "post": 33,
+        "shipBuilder": 20,
+        "shoreMine": 13,
+        "shoreMove": 20,
+        "yard2": 24,
+        "cut": 31,
+        "regroup": 27,
+        "battery": 12,
+        "capital": 17,
+        "ore4000": 26,
+        "standoff": 14,
+        "withdraw": 21,
+        "denySite": 10,
+        "interrupt": 16,
+        "flak": 14,
+        "builder": 11
+      },
+      "completed_in_games": {
+        "builderShip": 20,
+        "c_turret_t3_gun": 26,
+        "extractorT3_overclocked": 41,
+        "seaFactoryT2": 27,
+        "fabricatorT1": 29
+      },
+      "improved_equal_worse": [
+        10,
+        30,
+        8
+      ],
+      "water": {
+        "prior": {
+          "win": 8,
+          "loss": 14,
+          "timeout": 6
+        },
+        "current": {
+          "win": 5,
+          "loss": 14,
+          "timeout": 9
+        }
+      },
+      "land": {
+        "prior": {
+          "win": 8,
+          "loss": 12,
+          "timeout": 0
+        },
+        "current": {
+          "win": 11,
+          "loss": 9,
+          "timeout": 0
+        }
+      },
+      "paired_score_delta": 0.0312,
+      "family_bootstrap_95": [
+        -0.1042,
+        0.1667
+      ]
+    },
+    "evaluation": {
+      "pairs": 20,
+      "prior": {
+        "win": 10,
+        "loss": 6,
+        "timeout": 4
+      },
+      "current": {
+        "win": 5,
+        "loss": 13,
+        "timeout": 2
+      },
+      "orders_in_games": {
+        "blockade": 7,
+        "cancelRepair": 18,
+        "capital": 8,
+        "cut": 13,
+        "ore1400": 12,
+        "ore4000": 9,
+        "ore8000": 10,
+        "shipBuilder": 8,
+        "shoreMine": 8,
+        "shoreMove": 8,
+        "yard2": 12,
+        "gun2": 14,
+        "gun3": 9,
+        "post": 12,
+        "regroup": 13,
+        "withdraw": 7,
+        "builder": 2,
+        "intercept": 4,
+        "denySite": 4,
+        "battery": 1,
+        "interrupt": 3,
+        "flak": 3
+      },
+      "completed_in_games": {
+        "builderShip": 8,
+        "extractorT3_overclocked": 15,
+        "seaFactoryT2": 12,
+        "c_turret_t3_gun": 9,
+        "fabricatorT1": 8
+      },
+      "improved_equal_worse": [
+        3,
+        7,
+        10
+      ],
+      "water": {
+        "prior": {
+          "win": 6,
+          "loss": 3,
+          "timeout": 3
+        },
+        "current": {
+          "win": 2,
+          "loss": 8,
+          "timeout": 2
+        }
+      },
+      "land": {
+        "prior": {
+          "win": 4,
+          "loss": 3,
+          "timeout": 1
+        },
+        "current": {
+          "win": 3,
+          "loss": 5,
+          "timeout": 0
+        }
+      },
+      "paired_score_delta": -0.3,
+      "family_bootstrap_95": [
+        -0.55,
+        -0.025
+      ]
+    },
+    "regression": {
+      "pairs": 20,
+      "prior": {
+        "win": 10,
+        "loss": 6,
+        "timeout": 4
+      },
+      "current": {
+        "win": 9,
+        "loss": 8,
+        "timeout": 3
+      },
+      "orders_in_games": {
+        "battery": 3,
+        "cut": 12,
+        "interrupt": 11,
+        "regroup": 19,
+        "standoff": 3,
+        "withdraw": 11,
+        "cancelRepair": 14,
+        "intercept": 4,
+        "gun2": 4,
+        "ore8000": 1,
+        "post": 4,
+        "ore4000": 1,
+        "denySite": 2,
+        "blockade": 4,
+        "builder": 2,
+        "flak": 3,
+        "gun3": 1
+      },
+      "completed_in_games": {
+        "fabricatorT1": 18,
+        "seaFactoryT2": 12,
+        "extractorT3_overclocked": 13,
+        "c_turret_t3_gun": 3
+      },
+      "improved_equal_worse": [
+        4,
+        11,
+        5
+      ],
+      "water": {
+        "prior": {
+          "win": 6,
+          "loss": 3,
+          "timeout": 3
+        },
+        "current": {
+          "win": 5,
+          "loss": 4,
+          "timeout": 3
+        }
+      },
+      "land": {
+        "prior": {
+          "win": 4,
+          "loss": 3,
+          "timeout": 1
+        },
+        "current": {
+          "win": 4,
+          "loss": 4,
+          "timeout": 0
+        }
+      },
+      "paired_score_delta": -0.075,
+      "family_bootstrap_95": [
+        -0.225,
+        0.1
+      ]
+    }
+  },
+  "stable": false,
+  "android": {
+    "decision_parity": [
+      {
+        "map": 2,
+        "ticks": 21600,
+        "commands": 741,
+        "equal": true
+      },
+      {
+        "map": 4,
+        "ticks": 21600,
+        "commands": 732,
+        "equal": true
+      },
+      {
+        "map": 23,
+        "ticks": 21600,
+        "commands": 1084,
+        "equal": true
+      }
+    ],
+    "assets": 1089,
+    "signed": true,
+    "align": true,
+    "arm_device": false
+  }
+}
