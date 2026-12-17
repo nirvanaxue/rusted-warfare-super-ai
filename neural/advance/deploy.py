@@ -23,11 +23,17 @@ def stage(version,recipe,network):
     models={**m['models'],'clash':sha(weight)}
     paths={**m['files'],'clash':network+'/clash.bin'}
     dst=b.ROOT/'android/models'
+    previous=arena.read(dst/'manifest.json')['models']
     for k,d in models.items():
         src=weights/paths[k]
         if sha(src)!=d:raise ValueError('changed model')
         target=dst/(k+'.bin')
-        if k=='clash' and not target.exists():shutil.copyfile(src,target)
+        if k=='clash' and (not target.exists() or sha(target)!=d):
+            if target.exists() and sha(target)!=previous.get(k):raise ValueError('unregistered local model')
+            temp=target.with_suffix('.bin.new')
+            shutil.copyfile(src,temp)
+            if sha(temp)!=d:raise ValueError('copy mismatch')
+            temp.replace(target)
         if sha(target)!=d:raise ValueError('different model '+k)
     if set(v.stem for v in dst.glob('*.bin'))!=set(models):raise ValueError('unexpected models')
     result=dict(arm=arm,models=models,build=build,engine=compiled['engine'])

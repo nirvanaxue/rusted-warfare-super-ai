@@ -9,7 +9,8 @@ from pathlib import Path
 
 SOURCE=ARENA/'town_follow.json'
 SWITCHES=frozenset(('Relay Front Margin Tracks Estate Column Combined Funds Judge CheckFire Group Observe Pursuit '
-    'Wing Mix Pool Compound Arc Massive Edge Screen Follow Depth Anchor Shelter Flak Beam Sound Risk Tempo Invest Selective Flex DepthCharge Resolve').split())
+    'Wing Mix Pool Compound Arc Massive Edge Screen Follow Depth Anchor Shelter Flak Beam Sound Risk Tempo Invest Selective Flex DepthCharge Resolve '
+    'Bearing Picket Battery Rally Scramble Foundry Skirmish Endgame Focus ArcStep Flank Cadence Flight').split())
 def key(s):
     if s=='base':return RELEASE21
     if s=='v020':return arena.read(SOURCE)['baseline']
@@ -18,7 +19,7 @@ def key(s):
     return RELEASE21+''.join('+sea'+t for t in s.split('+'))
 
 def run(name,version,arms,maps,enemies,seconds,workers,seed='36018',seats='1',credits=4000,income=2.5,
-        course=None,points=(),manifest=None,weight=None):
+        course=None,points=(),manifest=None,weight=None,plus=False):
     meta=arena.read(SOURCE)
     assert meta['revised']==RELEASE21
     models=[]
@@ -31,7 +32,7 @@ def run(name,version,arms,maps,enemies,seconds,workers,seed='36018',seats='1',cr
         raise ValueError('missing contact model')
     if weight:models.append('clash='+str(ARENA/'weights'/weight/'clash.bin'))
     name='town_x_'+name
-    a=argparse.Namespace(name=name,build='town_roomX'+version,maps=maps,base='v111',against=enemies,
+    a=argparse.Namespace(name=name,build='town_roomX'+version,maps=maps,base='plus' if plus else 'v111',against=enemies,
          arms=','.join(key(s)for s in arms.split(',')),seeds=str(seed),seconds=seconds,clock=900,workers=workers,
          income=income,model=models,league=False,seats=seats,credits=credits,course=course,points=points,
          resume=(ARENA/name/'plan.json').exists())
@@ -48,6 +49,7 @@ if __name__=='__main__':
         p.add_argument('--'+k,default=default)
     p.add_argument('--credits',type=int,default=4000)
     p.add_argument('--income',type=float,default=2.5)
+    p.add_argument('--plus',action='store_true',help='Only the test arm receives the public 1.5x income setting.')
     p.add_argument('--points',default='')
     q=vars(p.parse_args())
     q['points']=tuple(map(int,q['points'].split(',')))if q['points'] else ()

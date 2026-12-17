@@ -16,6 +16,7 @@ final class Strike {
     final boolean active,edge,large,screen,follow,depth;
     private final Map<Long,Mark> sites=new LinkedHashMap<>();
     private final Set<Long> wing=new HashSet<>();
+    boolean committed(long id){return wing.contains(id);}
     private int now,observed,order,depart,deadline,retry,formed,first,routeStep,started,passes;
     private int failed,hqSeen,localRisk,report;
     private PointF objective,via;

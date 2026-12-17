@@ -157,6 +157,7 @@ final class TownGrid {
             if(other<70)score+=42;
             if(lot.depth< -95)score+=260;
             if(aa && z.aaCount>1 && nearPlant<200 && same>210)score-=140;
+            if(aa)score+=z.airGuard.ring(lot.depth,lot.flank,lot.d);
         }else{
             float bias=fab?1:-1;
             float depth=fab?-180:air?-45:large?75:220;

@@ -39,6 +39,7 @@ def install(out,change,*,mobile=False):
            '''    public static boolean allow(AiContext c,UnitType type) {
         Dispatch d=LOCAL.get();
         if(d==null || d.team!=c.team().teamId || d.city==null)return true;
+        if(!d.city.field.allow(type))return false;
         if(!d.city.balance.allow(type))return false;
         if(!d.city.perimeter.allow(type))return false;
         if(!d.city.tempo.allow(type))return false;
@@ -55,7 +56,11 @@ def install(out,change,*,mobile=False):
            '''    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {
         if(type!=null && !Dispatch.allow(context,type))return false;''')
     change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);',
-           '''        if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);
+           '''        if(plan!=null && plan.sea.track)army=plan.town.duel.act(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.trail.direct(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.airGuard.cover(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.field.counter(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.perimeter.cover(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.cleanup.assign(c,army,seen);
         if(plan!=null && plan.sea.track && plan.town.contact.active())army=plan.town.contact.assign(c,army,c.ownUnits(),seen);

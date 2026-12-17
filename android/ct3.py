@@ -155,6 +155,6 @@ def assemble(root,source,core,java):
             text=re.sub(r'System\.out\.println\("(?:PULSE |SEA_E |SEA_PRED |SEA_TRIP |SEA_NEAR |SEA_STOP |SEA_INDUSTRY |SEA_STAGE |SEA_CAP |SEA_LOST |SEA_GAIN |SEA_PICK |SEA_WAVE |SEA_WAVE_END )[^;]*\);','{}',text)
             result[f.name]=text
             if f.name in town_sources:
-                result[f.name]=re.sub(r'System\.out\.println\("(?:TOWN_|X_|LATE_CONTACT )[^;]*\);','{}',text)
+                result[f.name]=re.sub(r'System\.out\.println\("(?:TOWN_|X_|R_|LATE_CONTACT )[^;]*\);','{}',text)
         result['MobilePolicy.java']=policy
         return result

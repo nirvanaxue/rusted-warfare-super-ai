@@ -4,8 +4,8 @@ import hashlib
 import json
 
 root=Path(__file__).resolve().parent
-old=root/'.local/ct022-release/stage/rwx'
-out=root/'.local/ct022-release/rwx'
+old=root/'.local/ct023-release/stage/rwx'
+out=root/'.local/ct023-release/rwx'
 java='core/src/main/java/com/corrodinggames/rts/game/ai/'
 source=root/'overlay'/java/'custom/training'
 app="core/src/main/kotlin/io/github/rwx/"
@@ -78,8 +78,8 @@ for part in ('map/TileMap.java', 'map/MapTile.java', 'map/MapObject.java', 'Game
     if b'crimsonPreview' not in data:
         raise RuntimeError("Run bootstrap.ps1 to install the public map reader first")
     write(rel, data)
-change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 20201'),
-    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.2.2"')])
+change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 20301'),
+    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.2.3"')])
 change(app+'ui/model/MainMenuViewModel.kt',[
     ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "赤潮 · 1.5×" }),\n    CrimsonFair({ "赤潮 · 同经济" }),'),
     ('        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.SinglePlayer)\n        add(MainMenuAction.WatchReplay)',
@@ -197,8 +197,8 @@ change('core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.jav
                 gameEngine.pathfindingEngine.a(com.corrodinggames.rts.game.units.UnitMovementType.WATER).a((OrderableUnit) null);
             }'''),
     ('d("CT_" + Utility.formatCurrentDate(', '''String label = switch (gameEngine.networkEngine.roomSettings.aiDifficulty) {
-                case 96 -> "CT_III_150_022_";
-                case 95 -> "CT_III_100_022_";
+                case 96 -> "CT_III_150_023_";
+                case 95 -> "CT_III_100_023_";
                 case 94 -> "CT_III_150_021_";
                 case 93 -> "CT_III_100_021_";
                 case 92 -> "CT_III_150_";

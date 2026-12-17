@@ -25,6 +25,11 @@ final class Town {
     final Strike sortie;
     final Perimeter perimeter;
     final MaritimeCleanup cleanup;
+    final LockTrail trail;
+    final ArcStep duel;
+    final AirGuard airGuard;
+    final FieldReserve field;
+    final Endgame endgame;
     final Tempo tempo;
     final boolean staged;
     boolean mature;
@@ -83,6 +88,11 @@ final class Town {
         sortie=new Strike(this);
         perimeter=new Perimeter(this);
         cleanup=new MaritimeCleanup(this);
+        trail=new LockTrail(this);
+        duel=new ArcStep(this);
+        airGuard=new AirGuard(this);
+        field=new FieldReserve(this);
+        endgame=new Endgame(this);
         tempo=new Tempo(this);
         cycle=new ProductionCycle(this);
         airGroup=new FleetReserve(this);
@@ -175,6 +185,9 @@ final class Town {
         cycle.record();
         wing.observe(own,seen);
         perimeter.observe(own,seen);
+        airGuard.see(own,seen);
+        field.observe(own,seen);
+        endgame.update(c,seen);
         cleanup.watch(c,own,seen);
         tempo.observe(own);
         if(now%900==25)measure(c);
@@ -196,6 +209,9 @@ final class Town {
     boolean decide(AiContext c,CrimsonEconomy economy,List<OrderableUnit> own,List<OrderableUnit> crew,
                    List<OrderableUnit> free,List<OrderableUnit> hubs,List<BaseUnit> seen){
         if(!p.sea.track || now<2100)return false;
+        if(airGuard.buy(c,crew,free,seen,economy))return true;
+        if(field.buy(c,economy,crew,free,seen))return true;
+        if(endgame.buy(c,economy,own,crew,free,seen))return true;
         if(tempo.buy(c,crew,free,economy,seen))return true;
         if(balance.buy(c,own,crew,free,seen,economy))return true;
         if(!mature)return false;

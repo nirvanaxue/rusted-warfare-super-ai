@@ -40,7 +40,7 @@ def inspect(apk, tools, resources=None):
             if sha(expected) != digest or archive.read('ct3/'+key+'.bin') != expected:
                 raise ValueError('Wrong model '+key)
         dex = [archive.read(n) for n in entries if re.fullmatch(r'classes\d*\.dex', n)]
-        for tag in ('CT_III_100_022_','CT_III_150_022_','CT3_CONTACT','CT3_CROSS_READY','CT3_DECISION','CT_III_100_','CT_III_150_',models['arm'],*models['models'].values()):
+        for tag in ('CT_III_100_023_','CT_III_150_023_','CT3_CONTACT','CT3_CROSS_READY','CT3_DECISION','CT_III_100_','CT_III_150_',models['arm'],*models['models'].values()):
             if not any(tag.encode() in data for data in dex):
                 raise ValueError('Missing executable marker '+tag)
         count = None
@@ -55,13 +55,13 @@ def inspect(apk, tools, resources=None):
         re.findall(r'Signer #\d+ certificate SHA-256 digest: (\w+)',check) != [CERT]):
         raise ValueError('Signer or v3 signature mismatch')
     badging = run(tools/'aapt2.exe','dump','badging',apk)
-    if "package: name='io.github.rwx.crimson' versionCode='20201' versionName='1.15-CT-0.2.2'" not in badging:
+    if "package: name='io.github.rwx.crimson' versionCode='20301' versionName='1.15-CT-0.2.3'" not in badging:
         raise ValueError('Wrong package or version')
     if "minSdkVersion:'28'" not in badging:
         raise ValueError('Wrong minimum API')
     abis = re.findall(r"'([^']+)'",next(x for x in badging.splitlines() if x.startswith('native-code:')))
     if set(abis) != {'arm64-v8a','armeabi-v7a','x86_64'}:raise ValueError('Unexpected ABI set')
-    return dict(version='0.2.2',package='io.github.rwx.crimson',version_code=20201,android_sha256=sha(apk.read_bytes()),
+    return dict(version='0.2.3',package='io.github.rwx.crimson',version_code=20301,android_sha256=sha(apk.read_bytes()),
                 size=apk.stat().st_size, min_api=28, abi=abis, certificate_sha256=CERT, signature_v3=True,
                 zipalign_16k=True, source_assets=count, policy=models)
 

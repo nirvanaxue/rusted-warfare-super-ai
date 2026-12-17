@@ -8,18 +8,23 @@ import replay_orders as ro
 DIR=b.ROOT/'.local/ct022-release'
 SOURCE=DIR/'rwx/core/src/main/java/com/corrodinggames/rts/gameFramework'
 ROOT=LOCAL/'check-022'
-def reader(label='single'):
+def reader(label='single',*,release=None,selected=None):
+    DIR=b.ROOT/'.local'/('ct'+(release or '022')+'-release')
+    ROOT=LOCAL/('check-'+(release or '022'))
+    SOURCE=DIR/'rwx/core/src/main/java/com/corrodinggames/rts/gameFramework'
     ROOT.mkdir(exist_ok=True)
     java,lib=arena.paths()
     subprocess.run([java.with_name('javac.exe'),'-proc:none','-encoding','UTF-8','-cp',str(lib/'*'),'-d',ROOT,
                     SOURCE/'ReplayEngine.java',SOURCE/'ReplayWriter.java'],check=True)
     results={}
     client=LOCAL/('client-escort-'+label)
-    if arena.read(client/'policy.json')['engine']!=arena.read(DIR/'validated.json')['policy']['engine']:
+    verification='verified.json' if release else 'validated.json'
+    if arena.read(client/'policy.json')['engine']!=arena.read(DIR/verification)['policy']['engine']:
         raise ValueError('mismatched Android classes')
     if not (client/'classes/com/corrodinggames/rts/game/ai/strategy/AiRegistry.class').is_file():
         raise ValueError('Android registry unavailable')
-    for role in ('fair','plus','pre-menu/fair','pre-menu/plus'):
+    roles=('fair','plus') if release else ('fair','plus','pre-menu/fair','pre-menu/plus')
+    for role in (selected or roles):
         original=DIR/(role+'.replay')
         with original.open('rb')as f:
             if ro.utf(f)!='rustedWarfareReplay':raise ValueError('not a replay')

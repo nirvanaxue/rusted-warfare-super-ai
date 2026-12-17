@@ -2,7 +2,13 @@
 
 ## 赤潮安卓版
 
-[下载最新签名安装包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.2/RW1.15-CrimsonTide-v0.2.2.apk) · [安装和回放](reports/tide-v022.md) · [训练记录](reports/ct3-contact.md) · [构建说明](android/README.md)
+[下载赤潮试打包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.3/RW1.15-CrimsonTide-v0.2.3.apk) · [实测与局限](reports/tide-v023.md) · [构建说明](android/README.md)
+
+同经济和 1.5× 共用策略与五个离线模型。新增攻击红线方向接应、陆图重坦补充和机枪机甲对一级电磁塔的进退控制。比较结果尚未达到综合强度门槛，本次作为预发布提供。
+
+### 上一版 0.2.2
+
+[下载上一版](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.2/RW1.15-CrimsonTide-v0.2.2.apk) · [安装和回放](reports/tide-v022.md) · [训练记录](reports/ct3-contact.md)
 
 游戏中只有一个赤潮 AI。主菜单选「赤潮 · 同经济」或「赤潮 · 1.5×」。两个入口使用同一套策略和五份离线模型，后者只增加 AI 的个人收入。点击「回放与分享」可以导出对局。
 

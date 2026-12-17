@@ -1,4 +1,6 @@
 """Regression tests on prior receipts and synthetic 15-second exchanges."""
+import hashlib
+import subprocess
 import unittest
 from .data import parse
 from .schedule import ARENA,key,RELEASE21,arena,sha,b
@@ -37,17 +39,63 @@ class Cases(unittest.TestCase):
 
     def test_confirmation(self):
         q=arena.read(ARENA/'x_protocol_update.json')
-        self.assertEqual(q['files'],inputs())
+        # Reproduce the original schedule from the local release commit. The current
+        # runner also supports a separate 1.5x series and cannot stand in for 0.2.2.
+        def original(path):
+            return subprocess.check_output(['git','show','b6300a2:'+path],cwd=b.ROOT)
+        files=inputs()
+        files['schedule.py']=hashlib.sha256(original('neural/advance/schedule.py')).hexdigest()
+        self.assertEqual(q['files'],files)
         self.assertEqual(q['candidate'],key(q['arm']))
         self.assertEqual(sha(ARENA/'x_update.json'),q['manifest'])
         self.assertEqual(q['matches'],192)
-        package=arena.read(b.ROOT/'android/models/manifest.json')
+        import json
+        package=json.loads(original('android/models/manifest.json'))
         self.assertEqual(package['arm'],q['candidate'])
         self.assertEqual(package['engine'],q['engine'])
         self.assertEqual(package['models'],q['weights'])
         for k,v in q['weights'].items():
-            self.assertEqual(sha(b.ROOT/'android/models'/(k+'.bin')),v)
+            self.assertEqual(hashlib.sha256(original('android/models/'+k+'.bin')).hexdigest(),v)
         self.assertNotIn('seaSpar',package['arm'])
+
+    def test_current(self):
+        lock=arena.read(ARENA/'x_rematch_challenge.json')
+        package=arena.read(b.ROOT/'android/models/manifest.json')
+        self.assertEqual(package['arm'],key(lock['recipe']+'+ArcStep'))
+        self.assertNotIn('seaSpar',package['arm'])
+        self.assertEqual(lock['model'],package['models']['clash'])
+        self.assertEqual(lock['engine'],arena.read(ARENA/'town_x_rematch_challenge/plan.json')['engine'])
+        self.assertEqual(package['engine'],arena.read(ARENA/'town_x_clock24/plan.json')['engine'])
+        compiled=ARENA/'build'/package['build']
+        self.assertEqual(b.fingerprint(compiled/'classes'),package['engine'])
+        for f in (b.ROOT/'neural/town').glob('*.java'):
+            self.assertEqual(sha(f),sha(compiled/'sources'/f.name))
+        for k,v in package['models'].items():
+            self.assertEqual(sha(b.ROOT/'android/models'/(k+'.bin')),v)
+        report=arena.read(ARENA/'weights/clash3/report.json')
+        families=report['family']
+        fresh={r['family'] for r in arena.read(ARENA/'x_rematch.json')}
+        for split,ids in families.items():
+            self.assertFalse(set(ids)&fresh)
+            self.assertFalse(set(ids)&set(f for k,values in families.items() if k!=split for f in values))
+        self.assertEqual(report['model'],lock['model'])
+        self.assertEqual(report['model'],arena.read(ARENA/'weights/clash3/parity.json')['weights'])
+        self.assertEqual(lock['rules'],sha(ARENA/'x_rematch_rules.json'))
+
+    def test_turret(self):
+        from ..fieldstats import load_batch,log
+        _,rows=load_batch('town_x_clock24')
+        self.assertEqual(len(rows),12)
+        for a,b1 in zip(rows[::2],rows[1::2]):
+            self.assertTrue(a['verified'] and b1['verified'])
+            self.assertEqual(a['stage'],b1['stage'])
+            trace=log('town_x_clock24',b1)
+            if a['stage']>=660:
+                self.assertEqual(a['command_sha'],b1['command_sha'])
+                self.assertNotIn('R_DODGE ',trace)
+            else:
+                self.assertIn('R_PEEK ',trace)
+                self.assertIn('R_DODGE ',trace)
 
     def test_labels(self):
         doc=arena.read(ARENA/'weights/clash2/report.json')
