@@ -1,6 +1,8 @@
 # 赤潮 III 训练入口
 
-**当前进度**　[0.2.1 基地布局、补防与集结](../reports/ct3-town-04.md) · [复现实验](town/README.md) · [安卓版本](../reports/tide-v021.md)
+**当前进度**　[赤潮训练与评估](../reports/ct3-contact.md) · [复核办法](advance/README.md) · [使用说明](../reports/tide-v022.md)
+
+[上轮基地布局、补防与集结](../reports/ct3-town-04.md) · [上轮复现实验](town/README.md)
 
 [海陆训练与跨区选矿](../reports/ct3-sea-03.md) · [海图交互复盘](../reports/ct3-sea-review.html) · [跨区选矿复现](SEA.md)
 

@@ -46,10 +46,7 @@ final class MobilePolicy {
     static String mode(int team) {
         if(DATA.size()!=0/*@COUNT@*/ || com.corrodinggames.rts.gameFramework.GameEngine.getInstance().isMenuBackgroundMap)
             return "off";
-        PlayerTeam own=PlayerTeam.k(team);
-        int code=own==null?-1:own.getTeamColorId();
-        return code==TrainingStrategy.TOWN || code==TrainingStrategy.TOWN_PLUS ? MODE :
-                 "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable";
+        return MODE;
     }
     static InputStream open(String name) throws IOException {
         byte[] bytes=DATA.get(name);

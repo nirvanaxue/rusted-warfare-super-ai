@@ -19,6 +19,13 @@ final class Town {
     final boolean grid,wall,press,hold,careful,civic,ward;
     final ReserveBudget budget;
     final GuardShift response;
+    final Balance balance;
+    final ContactOrder contact;
+    final WingSupply wing;
+    final Strike sortie;
+    final Perimeter perimeter;
+    final MaritimeCleanup cleanup;
+    final Tempo tempo;
     final boolean staged;
     boolean mature;
     int surplusSince=-1;
@@ -70,10 +77,26 @@ final class Town {
         reserve=new Muster(this);
         budget=new ReserveBudget(this);
         response=new GuardShift(this);
+        balance=new Balance(this);
+        contact=new ContactOrder(this);
+        wing=new WingSupply(this);
+        sortie=new Strike(this);
+        perimeter=new Perimeter(this);
+        cleanup=new MaritimeCleanup(this);
+        tempo=new Tempo(this);
         cycle=new ProductionCycle(this);
         airGroup=new FleetReserve(this);
     }
     boolean has(String tag){return modes.contains(tag);}
+    // The full strategic reserve is costly. Leave ordinary low-income battles under local control.
+    boolean campaign(){
+        if(has("seaResolve") && now<72000)return false;
+        if(has("seaResolve") && !p.islands && p.sea.seaRatio<.11f && now<97000 &&
+                topFabs<15 && airStrike<60)return false;
+        if(!has("seaFlex"))return true;
+        return airfields>=5 && (topFabs>=9 || cycle.income>=325 && fabs>=8) ||
+               airStrike>=43 || now>=88800 && airfields>=3 && (fabs>=6 || cycle.income>=175);
+    }
     float front(float x,float y){return (x-home.x)*fx+(y-home.y)*fy;}
     float flank(float x,float y){return (y-home.y)*fx-(x-home.x)*fy;}
     boolean generator(UnitType r){return r==fab || r==fab2 || r==fab3;}
@@ -137,6 +160,7 @@ final class Town {
         if(air>0){lastRaid=now;flyers=Math.max(air,flyers);}
         if(p.observedAir()>0)lastSky=now;
         response.observe(seen);
+        balance.observe(own,seen);
         if(!mature){
             if(bank<10500 || attack<9 || p.baseThreat())surplusSince=-1;
             else if(surplusSince<0)surplusSince=now;
@@ -149,6 +173,10 @@ final class Town {
             }
         }
         cycle.record();
+        wing.observe(own,seen);
+        perimeter.observe(own,seen);
+        cleanup.watch(c,own,seen);
+        tempo.observe(own);
         if(now%900==25)measure(c);
     }
     private void measure(AiContext c){
@@ -167,12 +195,19 @@ final class Town {
     }
     boolean decide(AiContext c,CrimsonEconomy economy,List<OrderableUnit> own,List<OrderableUnit> crew,
                    List<OrderableUnit> free,List<OrderableUnit> hubs,List<BaseUnit> seen){
-        if(!p.sea.track || now<2100 || !mature)return false;
+        if(!p.sea.track || now<2100)return false;
+        if(tempo.buy(c,crew,free,economy,seen))return true;
+        if(balance.buy(c,own,crew,free,seen,economy))return true;
+        if(!mature)return false;
+        if(perimeter.order(c,crew,free,hubs,seen,economy))return true;
+        if(cleanup.build(c))return true;
+        if(wing.buy(c,crew,free,seen,economy))return true;
         if(hold && industry.prepare(c,own,crew,free,seen))return true;
         if(response.shift(c,economy,own,crew,free,hubs,seen))return true;
         if(ward && response.forward(c,own,crew,free,seen,economy))return true;
         if(response.delayed && !response.main())return false;
         if(budget.update(c,economy,own,crew,free,hubs,seen))return true;
+        if(balance.protect() || tempo.pause)return false;
         if(wall && guard.update(c,own,crew,free,hubs,seen,economy))return true;
         if(cycle.step(c,economy,own,crew,free,hubs,seen))return true;
         if(industry.update(c,economy,own,crew,free,hubs,seen))return true;

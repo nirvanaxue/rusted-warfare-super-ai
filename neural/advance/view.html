@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤潮 · 对局复盘</title>
+<style>
+:root{color-scheme:dark;--main:#79e8cc;--old:#c5b7ff;--danger:#ff9e70;--muted:#9eadbf;--line:#263953}
+*{box-sizing:border-box}body{margin:0;background:#0a1220;color:#f2f6fb;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:25px}header,.row,.tabs,.legend,.badge{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:16px}header b{font-size:23px;letter-spacing:1px}small,.sub,footer{color:var(--muted);font-size:13px}small{display:block}
+select,button{font:inherit;font-size:14px;max-width:100%;border-radius:7px;border:1px solid #395273;padding:7px 11px;background:#142438;color:white;cursor:pointer}button:hover,select:hover{border-color:var(--main)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:15px}.box{background:#101e2f;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px;min-width:0}.grid>.box{margin:0}
+h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:15px}.sub{margin:6px 0 13px}#elapsed{font-size:26px}
+#graph{width:100%;height:285px;display:block;touch-action:pan-y}.legend{justify-content:flex-start;font-size:13px;gap:20px}.legend span::before{content:"";display:inline-block;width:18px;height:3px;background:currentColor;vertical-align:middle;margin-right:5px}
+input{width:100%;accent-color:var(--main);cursor:pointer;margin:8px auto 10px}.tabs{justify-content:flex-start;gap:7px}.tabs button{padding:5px 9px;font-size:13px}.tabs .hot{color:var(--main);border-color:#488880}
+.note{border-left:3px solid var(--main);padding-left:12px;margin:12px 0;min-height:48px}.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.card{background:#0b1524;border-radius:9px;padding:10px}.card b{font-size:22px;font-weight:650}.card p{font-size:13px;color:#e3eef5}.old{color:var(--old)}.new{color:var(--main)}.enemy{color:var(--danger)}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px}th,td{padding:5px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:500}th:first-child,td:first-child{text-align:left;color:#b7c7db;width:39%}td:nth-child(2){color:var(--old)}td:nth-child(3){color:var(--main)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}#mix section{min-width:0}#mix h3{margin-bottom:9px}.item{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;padding:4px 1px;position:relative;gap:8px;overflow-wrap:anywhere}.item:after{position:absolute;content:"";bottom:0;left:0;width:var(--l);height:2px;background:currentColor;opacity:.5}
+footer{padding:14px 0 0}details{font-size:13px;color:#bfd2e5;margin-top:13px}summary{cursor:pointer;color:#d9e3f0}details p{margin:8px 0}.grid+div{margin-top:15px}
+@media(max-width:860px){main{padding:14px 11px}.grid{grid-template-columns:1fr}header b{font-size:20px}#game{width:100%}#graph{height:215px}.box{padding:13px}.legend{gap:12px}table{font-size:13px}.card b{font-size:19px}#elapsed{font-size:21px}.item{font-size:12px}}
+</style></head>
+<body><main><header><div><b>赤潮 · 对局复盘</b><small>同图、同位、同经济对照　/　2026.12.17</small></div><select id="game" aria-label="选择场景"></select></header>
+<div class="box"><div class="row"><h2 id="caption"></h2><span id="mode" class="new"></span></div><p id="desc" class="sub"></p><div id="result" class="compare"></div></div>
+<div class="grid"><div class="box"><div class="row"><select id="metric" aria-label="曲线指标"></select><div><small id="clock">模拟时钟</small><b id="elapsed"></b></div></div>
+<div id="key" class="legend"><span class="old">对照组</span><span class="new">最新赤潮</span><span class="enemy">新版的对手</span></div>
+<canvas id="graph" aria-label="两版的对局时间曲线"></canvas><input id="slider" type="range" min="0" aria-label="查看比赛时刻">
+<div id="jumps" class="tabs"></div><div id="event" class="note"></div><div class="bars" id="mix"></div>
+</div>
+<div class="box"><h2>同一时刻的两支部队</h2><small id="asof"></small>
+<table><thead><tr><th>指标</th><th class="old">对照组</th><th class="new">最新赤潮</th></tr></thead><tbody id="numbers"></tbody></table>
+<details open><summary>如何读这些数值</summary><p>经济产出为已完工建筑提供的基础收入率，不乘房间倍率。现役造价为在场机动作战单位价格总和。折算战力按剩余生命和护盾折算造价，受损单位保留 18% 权重。它不能直接预测胜负。</p><p>对地、空军、纯防空等指标可能交叉。正在接敌只计已有可见目标、武器能打且目标已进射程的部队造价。可射击不保证命中。带弹飞艇至少剩一发能量。</p></details>
+</div></div>
+<footer>赤潮本地复盘。约每 5 秒记录一次状态，兵种分布每 15 秒更新，最多列八种。曲线在对应对局结束时停止。总部消失按首次缺失采样记录，最终胜负采用游戏判定。作战时仅利用己方信息、已见敌情和公开地图资料。<br>本页仅供本机查看，数据已嵌入，无需联网。</footer>
+</main><script>
+const all=/*DATA*/;
+const el=id=>document.getElementById(id),fmt=x=>Number(x).toLocaleString('zh-CN');
+const time=s=>Math.floor(s/60).toString().padStart(2,'0')+':'+(s%60).toString().padStart(2,'0');
+const labels=['经济产出','余额','采集器','制造仪','常规工厂','总部在场','武装建筑','防空设施','作战单位','现役造价','折算战力','对地造价','陆路对地','纯防空','空军造价','重坦与机枪','正在接敌','带弹飞艇'];
+const names={missileAirship:'导弹飞艇',heavyInterceptor:'重型拦截机',heavyTank:'重型坦克',mechMinigun:'机枪机甲',mechMissile:'防空机甲',amphibiousJet:'两栖战机',mechLaser:'激光机甲',mechArtillery:'火炮机甲',mechFlame:'喷火机甲',heavyHoverTank:'重型悬浮坦克',bomber:'轰炸机',battleShip:'战列舰',missileShip:'导弹舰',heavyBattleship:'重型战舰',heavyAAShip:'重型防空舰',heavySub:'重型潜艇',lightSub:'轻型潜艇',gunShip:'武装直升机',c_interceptor:'拦截机',aaBeamGunship:'防空光束机',experimentalHoverTank:'实验悬浮坦克',lightGunship:'轻型武装直升机',mechHeavyMissile:'重型导弹机甲'};
+let v,m=11,at=0,period=1;
+const colors=['#c5b7ff','#79e8cc','#ff9e70'];
+function graph(){
+ let b=el('graph'),w=b.clientWidth,h=b.clientHeight,d=window.devicePixelRatio||1;
+ b.width=w*d;b.height=h*d;let c=b.getContext('2d');c.scale(d,d);
+ let lines=[v.games[0].data.map(z=>z[0][m]),v.games[1].data.map(z=>z[0][m]),v.games[1].data.map(z=>z[1][m])];
+ let high=Math.max(1,...lines.flat()),l=7,r=w-8,top=27,bt=h-28;
+ let x=i=>l+(r-l)*i/period,y=u=>bt-(bt-top)*u/high;
+ c.strokeStyle='#283f54';c.fillStyle='#9eadbf';c.font='12px system-ui';
+ for(let i=0;i<=4;i++){c.beginPath();c.moveTo(l,y(i/4*high));c.lineTo(r,y(i/4*high));c.stroke();c.textAlign=i===4?'right':i===0?'left':'center';c.fillText(time(v.games[0].start+Math.round(period*i/4)*5),x(period*i/4),h-6)}
+ c.textAlign='left';c.fillText('峰值 '+fmt(high),l,17);
+ lines.forEach((points,i)=>{c.beginPath();c.strokeStyle=colors[i];c.setLineDash(i===2?[5,4]:[]);c.lineWidth=i===1?2.5:1.7;
+ points.forEach((u,j)=>j?c.lineTo(x(j),y(u)):c.moveTo(x(j),y(u)));c.stroke();if(at<points.length){c.beginPath();c.arc(x(at),y(points[at]),4,0,Math.PI*2);c.fillStyle=colors[i];c.fill()}});
+ c.setLineDash([]);c.strokeStyle='#d9e5ec';c.lineWidth=1;c.beginPath();c.moveTo(x(at),top-5);c.lineTo(x(at),bt);c.stroke()
+}
+function see(n){
+ at=Math.max(0,Math.min(period,n));el('slider').value=at;el('elapsed').innerText=time(v.games[0].start+5*at);
+ const z=v.games.map(q=>q.data[at]);
+ const cell=(d,i)=>!d?'—':i===5?(d[0][5]?'在场':'已失去'):fmt(d[0][i]);
+ el('numbers').innerHTML=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].map(i=>'<tr><td>'+labels[i]+'</td><td>'+cell(z[0],i)+'</td><td>'+cell(z[1],i)+'</td></tr>').join('');
+ el('asof').innerText=z.every(Boolean)?'颜色与曲线对应':'横线表示该场已经结束';
+ el('mix').innerHTML=z.map((q,j)=>'<section class="'+(j?'new':'old')+'"><h3>'+(j?'最新赤潮':'对照组')+' · 主力</h3>'+(!q?'本场已结束':q[2].length?q[2].map(([k,n])=>'<div class="item" style="--l:'+Math.round(100*n/q[2][0][1])+'%"><span>'+(names[k]||k)+'</span><strong>'+n+'</strong></div>').join(''):'尚无作战部队')+'</section>').join('');
+ const q=v.games[1],msg=q.events.filter(u=>u[0]<=at*5).slice(-1)[0];
+ el('event').textContent=!z[1]?'最新赤潮 对局已经结束。向前拖动时间轴可以复查两版的交战情况。':msg?'新版最近一次记录　'+time(msg[0]+q.start)+'　'+msg[1]+(msg[2]?'　'+msg[2]+' 个单位':''):'在时间轴上选择交战时刻，可以对照现役造价、武器能否命中目标和兵种配比。';
+ graph()
+}
+function choose(i){
+ v=all[i];el('game').value=i;const base=v.games[0],now=v.games[1],start=base.start;
+ el('mode').innerText=v.kind==='update'?'独立地图 · 标准开局':'录像重建 · 电脑陪练';
+ el('caption').innerText=v.title;
+ el('desc').innerText=v.kind==='update'?'选取不同胜负组合中共同持续时间最长的陆图案例。两次对局的对手、出生位和房规相同，后续行动随实战变化。':'从同一份真人回放提取双方单位、已建防线、血量和资金。用陪练接手对面，分别让旧版和新版续打。原有队列、冷却和过去视野不能完整还原，结果不能视为与本人交手。';
+ el('result').innerHTML=v.games.map((q,j)=>'<div class="card"><small>'+(j?'最新赤潮':'对照组')+'</small><b class="'+(j?'new':'old')+'">'+({win:'获胜',loss:'落败',timeout:'未决',draw:'平局'})[q.outcome]+'</b><p>结束 '+time(start+q.finish)+'</p><p>'+(q.down==null?'未采到对方总部消失':'对方总部消失 '+time(start+q.down))+'</p></div>').join('');
+ period=Math.max(...v.games.map(v=>v.data.length))-1;el('slider').max=period;
+ let nodes=[[0,start?'接手':'开局'],[Math.round(period/2),'中段'],[now.data.length-1,'新版终局']];
+ let a=now.events.find(z=>z[1]==='机群出发')||now.events.find(z=>z[1]==='集火');
+ if(a)nodes.push([Math.ceil(a[0]/5),a[1]]);
+ if(now.down!=null)nodes.push([now.down/5,'总部消失']);
+ const d=now.events.find(z=>z[1]==='反潜进入射程');if(d)nodes.push([Math.ceil(d[0]/5),'反潜']);
+ el('jumps').innerHTML=nodes.sort((a,b)=>a[0]-b[0]).map(([n,k])=>'<button class="'+(k==='总部消失'?'hot':'')+'" onclick="see('+n+')">'+time(start+5*n)+' '+k+'</button>').join('');
+ see(now.down!=null?Math.round(now.down/5):Math.floor(Math.min(base.data.length,now.data.length)*.6))
+}
+el('game').innerHTML=all.map((v,i)=>'<option value="'+i+'">'+v.title+'</option>').join('');
+el('metric').innerHTML=labels.map((z,i)=>'<option value="'+i+'">'+z+'</option>').join('');el('metric').value=m;
+el('game').onchange=e=>choose(+e.target.value);el('metric').onchange=e=>{m=+e.target.value;see(at)};
+el('slider').oninput=e=>see(+e.target.value);el('graph').onclick=e=>{let box=e.currentTarget.getBoundingClientRect();see(Math.round(period*(e.clientX-box.left-7)/(box.width-15)))};
+window.addEventListener('resize',graph);choose(0);
+</script></body></html>

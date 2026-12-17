@@ -23,17 +23,19 @@ def assemble(root,source,core,java):
     policy=(root/'android/MobilePolicy.java').read_text('utf8').replace('@ARM@',manifest['arm'])
     expected={'net0','look0','seaM0'}
     if 'seaTutor' in manifest['arm']:expected.add('urban')
+    if 'seaJudge' in manifest['arm']:expected.add('clash')
     if set(manifest['models'])!=expected or {f.stem for f in folder.glob('*.bin')}!=expected:
         raise ValueError('Unexpected deployment manifest')
     policy=policy.replace('"@NAMES@"',','.join(json.dumps(k)for k in sorted(expected)))
     policy=policy.replace('0/*@COUNT@*/',str(len(expected)))
-    policy=policy.replace('/*@RANK@*/','case "urban" -> "@urban@";' if 'urban' in expected else '')
+    policy=policy.replace('/*@RANK@*/','\n                    '.join(
+        'case "'+name+'" -> "@'+name+'@";' for name in ('urban','clash') if name in expected))
     for key,digest in manifest['models'].items():
         if hashlib.sha256((folder/(key+'.bin')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Incorrect model '+key)
         policy=policy.replace('@'+key+'@',digest)
     with tempfile.TemporaryDirectory(dir=root/'.local') as tmp:
-        if manifest['build'] not in ('town_room4','town_room5'):
+        if not re.fullmatch('town_roomX[0-9]+',manifest['build']):
             raise ValueError('Unknown deployment build')
         out=Path(tmp)/manifest['build']/'lab'
         out.mkdir(parents=True)
@@ -54,19 +56,19 @@ def assemble(root,source,core,java):
             'context.command(units).setRepairTarget(target);\n        for (var u:units) Dispatch.receipt(context,u,target.r(),"help",target.posX,target.posY);')
         strategy=out/'TrainingStrategy.java'
         change(strategy,'    public static final int TIDE_PLUS = 92;', '''    public static final int TIDE_PLUS = 92;
-    public static final int TOWN = 93;
-    public static final int TOWN_PLUS = 94;
-    public static AiDefinition plannedDefinition(boolean plus) {
-        String id=plus?"rwai.town.plus":"rwai.town.equal";
+    public static final int ESCORT = 95;
+    public static final int ESCORT_PLUS = 96;
+    public static AiDefinition escortDefinition(boolean plus) {
+        String id=plus?"rwai.escort.plus":"rwai.escort.equal";
         String rate=plus?"1.5x":"1x";
-        return AiDefinition.custom(plus?TOWN_PLUS:TOWN,id,"Crimson III 0.2.1 ("+rate+")",
-                "基地规划（收入 "+rate+"）",()->new TrainingStrategy(id,true))
+        return AiDefinition.custom(plus?ESCORT_PLUS:ESCORT,id,"赤潮 ("+rate+")",
+                "赤潮（收入 "+rate+"）",()->new TrainingStrategy(id,true))
                 .withIncomeMultiplier(plus?1.5f:1f);
     }''')
         change(strategy,'if (policy.equals("crimson-ii")) return TIDE;',
-               'if (policy.equals("crimson-ii")) return TOWN;')
+               'if (policy.equals("crimson-ii")) return ESCORT;')
         change(strategy,'|| policy.equals("crimson-ref-plus")) return TIDE_PLUS;',
-               '|| policy.equals("crimson-ref-plus")) return TOWN_PLUS;')
+               '|| policy.equals("crimson-ref-plus")) return ESCORT_PLUS;')
         change(strategy,'private CrimsonEconomy crimson;', 'private CrimsonEconomy crimson;\n    private Budget ledger;\n    private Dispatch dispatch;')
         change(strategy,'TidePlan plan = upgraded ?', 'dispatch=Dispatch.open(team,home,pools,center);\n            TidePlan plan = upgraded ?')
         change(strategy,'crimson.update(context, own, visible);','''if (dispatch==null) crimson.update(context, own, visible);
@@ -84,6 +86,15 @@ def assemble(root,source,core,java):
             city(out,change,mobile=True)
             change(out/'PlacementRanker.java','new java.io.FileInputStream(System.getProperty("field.net.urban"))',
                    'MobilePolicy.open("urban")')
+            change(out/'ClashNet.java','new FileInputStream(System.getProperty("field.net.clash"))',
+                   'MobilePolicy.open("clash")')
+            change(out/'ContactOrder.java','    boolean withdraw;', '    boolean withdraw,observed;')
+            change(out/'ContactOrder.java','                    double prob=chance(g);',
+                   '''                    double prob=chance(g);
+                    if(model!=null && !observed){
+                        observed=true;
+                        System.out.println("CT3_CONTACT "+z.p.fieldTeam+" "+t);
+                    }''')
             change(out/'PlacementRanker.java','        if(logged<z.now){',
                    '''        if(logged==0)System.out.println("CT3_PLOT_ACTIVE "+z.p.fieldTeam+" "+z.now);
         if(logged<z.now){''')
@@ -144,6 +155,6 @@ def assemble(root,source,core,java):
             text=re.sub(r'System\.out\.println\("(?:PULSE |SEA_E |SEA_PRED |SEA_TRIP |SEA_NEAR |SEA_STOP |SEA_INDUSTRY |SEA_STAGE |SEA_CAP |SEA_LOST |SEA_GAIN |SEA_PICK |SEA_WAVE |SEA_WAVE_END )[^;]*\);','{}',text)
             result[f.name]=text
             if f.name in town_sources:
-                result[f.name]=re.sub(r'System\.out\.println\("TOWN_[^;]*\);','{}',text)
+                result[f.name]=re.sub(r'System\.out\.println\("(?:TOWN_|X_|LATE_CONTACT )[^;]*\);','{}',text)
         result['MobilePolicy.java']=policy
         return result

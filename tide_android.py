@@ -4,8 +4,8 @@ import hashlib
 import json
 
 root=Path(__file__).resolve().parent
-old=root/'.local/ct021-release/stage/rwx'
-out=root/'.local/ct021-release/rwx'
+old=root/'.local/ct022-release/stage/rwx'
+out=root/'.local/ct022-release/rwx'
 java='core/src/main/java/com/corrodinggames/rts/game/ai/'
 source=root/'overlay'/java/'custom/training'
 app="core/src/main/kotlin/io/github/rwx/"
@@ -43,7 +43,7 @@ for name,code in assemble(root,source,core,java).items():
     txt=mobile_java(code)
     f=Path(name)
     if f.name=='TrainingStrategy.java':
-        txt=txt.replace('Crimson II (','Crimson III 0.2.0 (').replace('赤潮 II（','经典 0.2.0（')
+        txt=txt.replace('Crimson II (','赤潮 (').replace('赤潮 II（','赤潮（')
         txt=txt.replace('private static final String DEFAULT = "adaptive:3:5:650:900";','private static final String DEFAULT = "crimson:6:5:500:900";')
         txt=txt.replace('Boolean.getBoolean("rwai.crimsonLobby")','"true".equals(System.getProperty("rwai.crimsonLobby", "true"))')
     write(java+('strategy/' if f.name=='AiOrders.java' else 'custom/training/')+f.name,txt)
@@ -53,38 +53,52 @@ catalog=java+'custom/CustomAiCatalog.java'
 registered=(core/catalog).read_text(encoding='utf8')
 assert registered.count("TrainingStrategy.duelDefinition(")==2
 entry='com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.'
-registered=registered.replace(entry+'duelDefinition(true),',
-    entry+'duelDefinition(true),\n                '+entry+'plannedDefinition(false),\n                '+entry+'plannedDefinition(true),')
+registered=registered.replace('                '+entry+'definition(),\n','')
+registered=registered.replace(entry+'duelDefinition(',entry+'escortDefinition(')
 write(catalog,registered)
+# Keep the old numerical income identities in saved games and replays without extra selectable entries.
+registry=java+'strategy/AiRegistry.java'
+lookup=(core/registry).read_text('utf8')
+assert lookup.count('return BY_CODE.get(code);')==lookup.count('return BY_ID.get(id);')==1
+lookup=lookup.replace('return BY_CODE.get(code);','''return BY_CODE.get(switch(code){
+        case 90,91,93 -> 95;
+        case 92,94 -> 96;
+        default -> code;
+    });''')
+lookup=lookup.replace('return BY_ID.get(id);','''if(id==null)return null;
+        return switch(id){
+            case "rwai.training.v1","rwai.crimson2.equal","rwai.town.equal" -> BY_CODE.get(95);
+            case "rwai.crimson2.plus","rwai.town.plus" -> BY_CODE.get(96);
+            default -> BY_ID.get(id);
+        };''')
+write(registry,lookup)
 for part in ('map/TileMap.java', 'map/MapTile.java', 'map/MapObject.java', 'GameLogic.java'):
     rel = 'core/src/main/java/com/corrodinggames/rts/game/' + part
     data = (core / rel).read_bytes()
     if b'crimsonPreview' not in data:
         raise RuntimeError("Run bootstrap.ps1 to install the public map reader first")
     write(rel, data)
-change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 20101'),
-    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.2.1"')])
+change('android/build.gradle.kts', [('versionCode = 10501','versionCode = 20201'),
+    ('versionName = "1.15-CT-0.1.5"', 'versionName = "1.15-CT-0.2.2"')])
 change(app+'ui/model/MainMenuViewModel.kt',[
-    ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "基地规划 · 1.5×" }),\n    CrimsonFair({ "基地规划 · 同经济" }),\n    LegacyFair({ "经典 0.2.0 · 同经济" }),\n    LegacyDuel({ "经典 0.2.0 · 1.5×" }),'),
+    ('CrimsonDuel({ "赤潮挑战 · 1v1" }),','CrimsonDuel({ "赤潮 · 1.5×" }),\n    CrimsonFair({ "赤潮 · 同经济" }),'),
     ('        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.SinglePlayer)\n        add(MainMenuAction.WatchReplay)',
-     '        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.CrimsonFair)\n        add(MainMenuAction.WatchReplay)\n        add(MainMenuAction.LegacyFair)\n        add(MainMenuAction.LegacyDuel)\n        add(MainMenuAction.SinglePlayer)'),
-    ('MainMenuAction.CrimsonDuel -> "1V1"', 'MainMenuAction.CrimsonDuel, MainMenuAction.LegacyDuel -> "1.5x"\n            MainMenuAction.CrimsonFair, MainMenuAction.LegacyFair -> "1x"')])
+     '        add(MainMenuAction.CrimsonDuel)\n        add(MainMenuAction.CrimsonFair)\n        add(MainMenuAction.WatchReplay)\n        add(MainMenuAction.SinglePlayer)'),
+    ('MainMenuAction.CrimsonDuel -> "1V1"', 'MainMenuAction.CrimsonDuel -> "1.5x"\n            MainMenuAction.CrimsonFair -> "1x"')])
 change(app+'ui/MainMenuNavigation.kt',[
     ('MainMenuAction.CrimsonDuel, MainMenuAction.Sandbox -> MainMenuOutcome.Navigate(AppScreen.BattleRoom)',
-     '''MainMenuAction.CrimsonDuel, MainMenuAction.CrimsonFair, MainMenuAction.LegacyDuel, MainMenuAction.LegacyFair -> MainMenuOutcome.NavigateToLevelSelect(LevelSelectMode.Skirmish)
+     '''MainMenuAction.CrimsonDuel, MainMenuAction.CrimsonFair -> MainMenuOutcome.NavigateToLevelSelect(LevelSelectMode.Skirmish)
         MainMenuAction.Sandbox -> MainMenuOutcome.Navigate(AppScreen.BattleRoom)''')])
 change('ui/src/commonMain/kotlin/io/github/rwx/ui/screen/MainMenuScreen.kt',[
     ('MainMenuAction.CrimsonDuel, MainMenuAction.SinglePlayer -> Icon.Map',
-     'MainMenuAction.CrimsonDuel, MainMenuAction.LegacyDuel -> Icon.Sandbox\n        MainMenuAction.CrimsonFair, MainMenuAction.LegacyFair, MainMenuAction.SinglePlayer -> Icon.Map')])
+     'MainMenuAction.CrimsonDuel -> Icon.Sandbox\n        MainMenuAction.CrimsonFair, MainMenuAction.SinglePlayer -> Icon.Map')])
 change(app+'app/ActionRouter.kt',[
     ('    private fun handleMenuAction(action: MainMenuAction) {','''    private var crimsonPlus: Boolean? = null
 
-    private var usePrevious = false
     private fun handleMenuAction(action: MainMenuAction) {
-        usePrevious = action == MainMenuAction.LegacyDuel || action == MainMenuAction.LegacyFair
         crimsonPlus = when (action) {
-            MainMenuAction.CrimsonDuel, MainMenuAction.LegacyDuel -> true
-            MainMenuAction.CrimsonFair, MainMenuAction.LegacyFair -> false
+            MainMenuAction.CrimsonDuel -> true
+            MainMenuAction.CrimsonFair -> false
             else -> null
         }'''),
     ('''                } else if (action == MainMenuAction.CrimsonDuel) {
@@ -96,7 +110,7 @@ change(app+'app/ActionRouter.kt',[
     ('''        battleRoomController.prepareForMap(map)
         navigator.navigateTo(AppScreen.BattleRoom)''','''        val plus = crimsonPlus
         if (plus != null && (map.type == LevelSelectMode.Skirmish || map.type == LevelSelectMode.CustomMaps)) {
-            if (!battleRoomController.prepareCrimsonDuel(map, plus, usePrevious)) return
+            if (!battleRoomController.prepareCrimsonDuel(map, plus)) return
         } else {
             battleRoomController.prepareForMap(map)
         }
@@ -113,7 +127,7 @@ change(app+'app/BattleRoomController.kt',[
         beginRoom()
         selectedMode = mode
         selectedMap = map
-        returnScreen = AppScreen.MainMenu''','''    fun prepareCrimsonDuel(map: MapEntry, plus: Boolean, previous: Boolean): Boolean {
+        returnScreen = AppScreen.MainMenu''','''    fun prepareCrimsonDuel(map: MapEntry, plus: Boolean): Boolean {
         if ((map.playerCount ?: 2) < 2) {
             showUnavailableDialog("请选择至少有两个出生点的地图")
             return false
@@ -124,10 +138,8 @@ change(app+'app/BattleRoomController.kt',[
         returnScreen = AppScreen.LevelSelect'''),
     ('aiDifficulty = com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.CODE',
      '''aiDifficulty = when {
-                !previous && plus -> com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.TOWN_PLUS
-                !previous -> com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.TOWN
-                plus -> com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.TIDE_PLUS
-                else -> com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.TIDE
+                plus -> com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.ESCORT_PLUS
+                else -> com.corrodinggames.rts.game.ai.custom.training.TrainingStrategy.ESCORT
             }''')])
 change(app+'app/BattleRoomHelpers.kt',[
     ('                settings = room.options,','''                settings = room.options,
@@ -144,9 +156,9 @@ change(app+'app/BattleRoomHelpers.kt',[
                     .let { if (it < 0) 1 else it },'''),
     ('    val lines = statusLines ?: buildList {','    val ordinaryLines = statusLines ?: buildList {'),
     ('    if (requiredModsSummary.isNullOrBlank() || lines.any { it.contains("Required Mods") }) {',
-     '''    val lines = if (soloDifficulty == 91 || soloDifficulty == 92 || soloDifficulty == 93 || soloDifficulty == 94) {
+     '''    val lines = if (soloDifficulty != null && soloDifficulty in 91..96) {
         val room = settings.incomeMultiplier
-        val effective = if (soloDifficulty == 92 || soloDifficulty == 94) room * 1.5f else room
+        val effective = if (soloDifficulty == 92 || soloDifficulty == 94 || soloDifficulty == 96) room * 1.5f else room
         val detail = "玩家 ${room}×  ·  赤潮 ${effective}×"
         val result = ordinaryLines.filterNot { it.contains("income", ignoreCase = true) || it.contains("收入") }
         result + detail
@@ -185,6 +197,8 @@ change('core/src/main/java/com/corrodinggames/rts/gameFramework/ReplayEngine.jav
                 gameEngine.pathfindingEngine.a(com.corrodinggames.rts.game.units.UnitMovementType.WATER).a((OrderableUnit) null);
             }'''),
     ('d("CT_" + Utility.formatCurrentDate(', '''String label = switch (gameEngine.networkEngine.roomSettings.aiDifficulty) {
+                case 96 -> "CT_III_150_022_";
+                case 95 -> "CT_III_100_022_";
                 case 94 -> "CT_III_150_021_";
                 case 93 -> "CT_III_100_021_";
                 case 92 -> "CT_III_150_";

@@ -16,6 +16,7 @@ def check(complete=False):
     total=Counter()
     excluded=[]
     for root in sorted(ARENA.glob('town_*')):
+        if root.name.startswith('town_x_'):continue  # 0.2.2 is covered by advance.audit
         if not (root/'plan.json').is_file():continue
         key=root.name
         if key in EXCLUDE:

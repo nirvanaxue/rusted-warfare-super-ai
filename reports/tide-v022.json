@@ -1,0 +1,312 @@
+{
+  "version": "0.2.2",
+  "package": "io.github.rwx.crimson",
+  "version_code": 20201,
+  "android_sha256": "4ad731a0334cf2a48ad5a579e359397e32539dfd0fe042debbba934e9d0506bb",
+  "size": 91405700,
+  "min_api": 28,
+  "abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "certificate_sha256": "f20610f1ff99ce1f703d5658931ba815598b16adfe6fa3eb4a00a706203639c3",
+  "signature_v3": true,
+  "zipalign_16k": true,
+  "source_assets": 1089,
+  "policy": {
+    "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged+seaRelay+seaWing+seaPool+seaArc+seaMassive+seaScreen+seaFollow+seaCompound+seaAnchor+seaRisk+seaSound+seaColumn+seaJudge+seaSelective+seaFlex+seaDepthCharge+seaResolve",
+    "models": {
+      "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+      "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+      "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8",
+      "urban": "160ec9f45d9dd97bb37b638949d4e6fecc9fd48a336adad7cc3035211b975e04",
+      "clash": "6e2021d30c22b70f21379d0d442266d0fceb06970916cec7e11ba3ac43b9a928"
+    },
+    "build": "town_roomX16",
+    "engine": "8c0f02caa8c0b9eb0a1dbfc1649509fabe8234d1247ec74fded8a3638ec78964"
+  },
+  "analysis": {
+    "report": "ct3-contact.json",
+    "digest": "d8775fc650b564c5725befcc6d6c34f306ac30671f9401353dc2ec073f197296",
+    "counts": {
+      "regular": 1882,
+      "all_verified": 2129,
+      "commands": 42723528,
+      "seconds": 2731127.2899999996,
+      "recreated": 119,
+      "excluded_setup": 128
+    },
+    "gate": false,
+    "overall": {
+      "1200": {
+        "n": 96,
+        "families": 12,
+        "new": {
+          "open": 34,
+          "loss": 33,
+          "win": 29
+        },
+        "base": {
+          "open": 33,
+          "loss": 32,
+          "win": 31
+        },
+        "delta": [
+          -0.015625,
+          -0.041667,
+          0.0
+        ],
+        "direct": [
+          0.479167,
+          0.390625,
+          0.5625
+        ],
+        "different": 40,
+        "cases": {
+          "same": 93,
+          "worse": 3
+        },
+        "unresolved_delta": 0.010416666666666666
+      },
+      "1800": {
+        "n": 96,
+        "families": 12,
+        "new": {
+          "open": 17,
+          "loss": 39,
+          "win": 40
+        },
+        "base": {
+          "open": 18,
+          "loss": 38,
+          "win": 40
+        },
+        "delta": [
+          -0.005208,
+          -0.020833,
+          0.010417
+        ],
+        "direct": [
+          0.505208,
+          0.411458,
+          0.598958
+        ],
+        "different": 40,
+        "cases": {
+          "same": 93,
+          "worse": 2,
+          "better": 1
+        },
+        "unresolved_delta": -0.010416666666666666
+      },
+      "3600": {
+        "n": 96,
+        "families": 12,
+        "new": {
+          "loss": 46,
+          "open": 8,
+          "win": 42
+        },
+        "base": {
+          "win": 48,
+          "loss": 42,
+          "open": 6
+        },
+        "delta": [
+          -0.052083,
+          -0.078125,
+          -0.026042
+        ],
+        "direct": [
+          0.479167,
+          0.385417,
+          0.572917
+        ],
+        "different": 40,
+        "cases": {
+          "worse": 8,
+          "better": 2,
+          "same": 86
+        },
+        "unresolved_delta": 0.020833333333333332
+      }
+    }
+  },
+  "desktop_port": [
+    {
+      "map": 4,
+      "equal": true,
+      "trained": {
+        "map": 4,
+        "result": "timeout",
+        "ticks": 108000,
+        "commands": 13423,
+        "sha": "e255fd3902b22812fed9183a0d189e8c0da7265273643dfecee7d2f71328c007",
+        "plot": 0,
+        "applied": 0,
+        "init": 0,
+        "contact": 0,
+        "predictions": 240,
+        "arcs": 1
+      },
+      "mobile": {
+        "map": 4,
+        "result": "timeout",
+        "ticks": 108000,
+        "commands": 13423,
+        "sha": "e255fd3902b22812fed9183a0d189e8c0da7265273643dfecee7d2f71328c007",
+        "plot": 2,
+        "applied": 2,
+        "init": 1,
+        "contact": 2,
+        "predictions": 0,
+        "arcs": 0
+      }
+    },
+    {
+      "map": 1,
+      "equal": true,
+      "trained": {
+        "map": 1,
+        "result": "win",
+        "ticks": 47677,
+        "commands": 4675,
+        "sha": "6f3cf66b44dedf0834189d914683b8c57c23737918be89b3c40a837e6a1eff96",
+        "plot": 0,
+        "applied": 0,
+        "init": 0,
+        "contact": 0,
+        "predictions": 0,
+        "arcs": 0
+      },
+      "mobile": {
+        "map": 1,
+        "result": "win",
+        "ticks": 47677,
+        "commands": 4675,
+        "sha": "6f3cf66b44dedf0834189d914683b8c57c23737918be89b3c40a837e6a1eff96",
+        "plot": 1,
+        "applied": 1,
+        "init": 1,
+        "contact": 0,
+        "predictions": 0,
+        "arcs": 0
+      }
+    },
+    {
+      "map": 23,
+      "equal": true,
+      "trained": {
+        "map": 23,
+        "result": "timeout",
+        "ticks": 108000,
+        "commands": 23575,
+        "sha": "738cde3a787da5003f789e62ac4d6a8b6df4f678700052548de1d83faca73e9e",
+        "plot": 0,
+        "applied": 0,
+        "init": 0,
+        "contact": 0,
+        "predictions": 0,
+        "arcs": 2
+      },
+      "mobile": {
+        "map": 23,
+        "result": "timeout",
+        "ticks": 108000,
+        "commands": 23575,
+        "sha": "738cde3a787da5003f789e62ac4d6a8b6df4f678700052548de1d83faca73e9e",
+        "plot": 2,
+        "applied": 2,
+        "init": 1,
+        "contact": 0,
+        "predictions": 0,
+        "arcs": 0
+      }
+    }
+  ],
+  "emulator": {
+    "api": 33,
+    "abi": "x86_64",
+    "prior_version_code": 20101,
+    "arm_device_tested": false,
+    "modes": [
+      {
+        "code": 96,
+        "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged+seaRelay+seaWing+seaPool+seaArc+seaMassive+seaScreen+seaFollow+seaCompound+seaAnchor+seaRisk+seaSound+seaColumn+seaJudge+seaSelective+seaFlex+seaDepthCharge+seaResolve",
+        "income": 1.5,
+        "decided": true
+      },
+      {
+        "code": 95,
+        "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged+seaRelay+seaWing+seaPool+seaArc+seaMassive+seaScreen+seaFollow+seaCompound+seaAnchor+seaRisk+seaSound+seaColumn+seaJudge+seaSelective+seaFlex+seaDepthCharge+seaResolve",
+        "income": 1.0,
+        "decided": true
+      }
+    ],
+    "renamed": {
+      "fair": {
+        "protocol": 96,
+        "ticks": 2259,
+        "commands": 11,
+        "matches": 1,
+        "diffs": 0,
+        "first_difference": null,
+        "renamed_cap": 1000,
+        "identical": true
+      },
+      "plus": {
+        "protocol": 96,
+        "ticks": 2404,
+        "commands": 13,
+        "matches": 2,
+        "diffs": 0,
+        "first_difference": null,
+        "renamed_cap": 1000,
+        "identical": true
+      },
+      "pre-menu/fair": {
+        "protocol": 96,
+        "ticks": 16696,
+        "commands": 514,
+        "matches": 85,
+        "diffs": 0,
+        "first_difference": null,
+        "renamed_cap": 1000,
+        "identical": true
+      },
+      "pre-menu/plus": {
+        "protocol": 96,
+        "ticks": 4607,
+        "commands": 42,
+        "matches": 7,
+        "diffs": 0,
+        "first_difference": null,
+        "renamed_cap": 1000,
+        "identical": true
+      }
+    },
+    "incomplete_desktop_classpath": {
+      "fair": {
+        "protocol": 96,
+        "ticks": 16696,
+        "commands": 514,
+        "matches": 4,
+        "diffs": 81,
+        "first_difference": 3750,
+        "renamed_cap": 1000,
+        "identical": false
+      },
+      "plus": {
+        "protocol": 96,
+        "ticks": 4607,
+        "commands": 42,
+        "matches": 7,
+        "diffs": 0,
+        "first_difference": null,
+        "renamed_cap": 1000,
+        "identical": true
+      }
+    }
+  }
+}

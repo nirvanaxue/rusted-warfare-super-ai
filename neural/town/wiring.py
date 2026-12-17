@@ -38,7 +38,15 @@ def install(out,change,*,mobile=False):
     change(dispatch,'    static boolean busy(OrderableUnit u) {',
            '''    public static boolean allow(AiContext c,UnitType type) {
         Dispatch d=LOCAL.get();
-        if(d==null || d.team!=c.team().teamId || d.city==null || !d.city.mature)return true;
+        if(d==null || d.team!=c.team().teamId || d.city==null)return true;
+        if(!d.city.balance.allow(type))return false;
+        if(!d.city.perimeter.allow(type))return false;
+        if(!d.city.tempo.allow(type))return false;
+        if(d.city.wing.engaged){
+            if(!d.city.wing.allow(type))return false;
+            if(type==d.city.missile || type==d.city.wing.bomber)return true;
+        }
+        if(!d.city.mature)return true;
         return d.city.response.allow(type) && d.city.cycle.allow(type)
                 && ((!d.city.response.main() && d.city.response.delayed) || d.city.industry.allow(type));
     }
@@ -48,6 +56,10 @@ def install(out,change,*,mobile=False):
         if(type!=null && !Dispatch.allow(context,type))return false;''')
     change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);',
            '''        if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.perimeter.cover(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.cleanup.assign(c,army,seen);
+        if(plan!=null && plan.sea.track && plan.town.contact.active())army=plan.town.contact.assign(c,army,c.ownUnits(),seen);
+        if(plan!=null && plan.sea.track && plan.town.sortie.active)army=plan.town.sortie.direct(c,army,seen);
         if(plan!=null && plan.sea.track && plan.town.mature)army=plan.town.airGroup.run(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.reserve.manage(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);''')
@@ -58,6 +70,11 @@ def install(out,change,*,mobile=False):
                 && now<until+125 && u.currentHealth>.7*u.maxHealth)return;
         if (!airborne(u) && previous.containsKey(u.objectId)''')
     if not mobile:
+        if out.parent.name.startswith('town_roomX'):
+            shutil.copyfile(Path(__file__).parent.parent/'advance'/'Review.java',out/'Review.java')
+            change(out/'TrainingStrategy.java','        if (home!=null) pulse.record(context,own,home);',
+                '''        if (home!=null) pulse.record(context,own,home);
+        if (context.tick()%300==25 && home!=null)Review.record(context,own,context.visibleEnemies(),home);''')
         if out.parent.name=='town_roomRescue':
             from .experiments import attach
             attach(out,change)

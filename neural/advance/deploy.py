@@ -1,0 +1,41 @@
+"""Stage a known policy recipe from the training workbench. The package never includes replay or fitting data."""
+from __future__ import annotations
+import argparse,shutil,json
+from pathlib import Path
+from ..field import b,arena,ARENA,sha,RELEASE21
+from .schedule import SOURCE,key
+
+def stage(version,recipe,network):
+    m=arena.read(SOURCE)
+    arm=key(recipe)
+    if not arm.startswith(RELEASE21+'+seaRelay') or 'seaJudge' not in arm:raise ValueError('bad recipe')
+    build='town_roomX'+version
+    folder=ARENA/'build'/build
+    compiled=arena.read(folder/'build.json')
+    if compiled['engine']!=b.fingerprint(folder/'classes'):raise ValueError('changed build')
+    for f in (b.ROOT/'neural/town').glob('*.java'):
+        if sha(f)!=sha(folder/'sources'/f.name):raise ValueError('source mismatch '+f.name)
+    weights=ARENA/'weights'
+    checkpoint=weights/network
+    cert=arena.read(checkpoint/'parity.json')
+    weight=checkpoint/'clash.bin'
+    if sha(weight)!=cert['weights'] or max(cert['java_error'],cert['onnx_error'])>1e-5:raise ValueError('unverified model')
+    models={**m['models'],'clash':sha(weight)}
+    paths={**m['files'],'clash':network+'/clash.bin'}
+    dst=b.ROOT/'android/models'
+    for k,d in models.items():
+        src=weights/paths[k]
+        if sha(src)!=d:raise ValueError('changed model')
+        target=dst/(k+'.bin')
+        if k=='clash' and not target.exists():shutil.copyfile(src,target)
+        if sha(target)!=d:raise ValueError('different model '+k)
+    if set(v.stem for v in dst.glob('*.bin'))!=set(models):raise ValueError('unexpected models')
+    result=dict(arm=arm,models=models,build=build,engine=compiled['engine'])
+    (dst/'manifest.json').write_text(json.dumps(result,indent=2)+'\n','utf8',newline='\n')
+    print('Candidate packaged for local checks',build,recipe,network)
+    return result
+
+if __name__=='__main__':
+    a=argparse.ArgumentParser()
+    a.add_argument('version');a.add_argument('recipe');a.add_argument('--network',default='clash2')
+    args=a.parse_args();stage(args.version,args.recipe,args.network)

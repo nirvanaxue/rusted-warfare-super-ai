@@ -21,6 +21,8 @@ final class FleetReserve {
     final Set<Long> out=new HashSet<>();
     PointF task,corner;
     int starting;
+    PointF lastBuilding;
+    int observed=-1,issued=-1;
     FleetReserve(Town town){z=town;}
     boolean use(OrderableUnit u) {
         return airborne(u) && u.canAttackSurfaceUnits() && (u.r()==z.missile || u.r()==z.p.jet ||
@@ -32,6 +34,38 @@ final class FleetReserve {
                           Math.max(45,Math.min(z.p.center.y*2-45,z.home.y+z.fy*d+z.fx*span)));
     }
     List<OrderableUnit> run(AiContext c,List<OrderableUnit> army,List<BaseUnit> seen){
+        // Remember only a position observed by our own scouts.
+        if(z.has("seaRelay") && z.now>=120000 && z.army>=115 && !z.p.baseThreat()){
+            BaseUnit next=null;
+            for(var v:seen) if(v.r().isBuildingUnit() && distance(point(v),z.home)>1050 &&
+                (next==null || distance(point(v),z.enemy)<distance(point(next),z.enemy)))next=v;
+            if(next!=null){
+                lastBuilding=new PointF(next.posX,next.posY);observed=z.now;
+            }else if(lastBuilding!=null && z.p.route.visible(c,lastBuilding) && z.now-observed>150)lastBuilding=null;
+            if(lastBuilding!=null && z.now-observed<7500){
+                List<OrderableUnit> free=new ArrayList<>(),part=new ArrayList<>();
+                for(var u:army){
+                    if(use(u) && part.size()<124 && u.currentHealth>.5*u.maxHealth && c.canReach(u,lastBuilding.x,lastBuilding.y))part.add(u);
+                    else free.add(u);
+                }
+                if(part.size()>=15){
+                    if(z.now>=issued){
+                        var moving=new ArrayList<OrderableUnit>();
+                        for(var u:part) {
+                            if(u.attackTarget!=null && seen.contains(u.attackTarget) && u.isWithinEngagementRange(u.attackTarget))continue;
+                            var wp=u.getCurrentWaypoint();
+                            if(wp==null || wp.getCommandType()!=UnitCommandType.attackMove ||
+                               Math.hypot(wp.getTargetX()-lastBuilding.x,wp.getTargetY()-lastBuilding.y)>70)moving.add(u);
+                        }
+                        for(int k=0;k<moving.size();k+=40)c.orders().attackMove(lastBuilding.x,lastBuilding.y,
+                            moving.subList(k,Math.min(k+40,moving.size())).toArray(new OrderableUnit[0]));
+                        issued=z.now+125;
+                        System.out.println("LATE_CONTACT "+z.now+" "+observed+" "+moving.size()+" "+part.size());
+                    }
+                    return free;
+                }
+            }
+        }
         if(!z.cycle.stock || z.now<27900 || z.now<releasedUntil || z.airfields<3 && z.fabs<2 && out.isEmpty())return army;
         if(z.ward && out.isEmpty() && z.now<52500 && z.topFabs<6)return army;
         int t=z.now;

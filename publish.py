@@ -85,7 +85,7 @@ def upload(release, path):
         release = backup.api(f"/releases/{release['id']}")
 
 
-def publish(version, apk, title, notes, check_only=False, *, public=False):
+def publish(version, apk, title, notes, check_only=False, *, public=False, preview=False):
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected a numeric x.y.z version")
     tag = "train-v" + version
@@ -95,15 +95,16 @@ def publish(version, apk, title, notes, check_only=False, *, public=False):
     if check_only:
         return
 
+    previous_latest = backup.api("/releases/latest")["id"] if preview else None
     receipt = backup.backup(tag, revision, public=public)
     (directory / "receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf8")
     release = lookup(tag)
     if release is None:
         release = backup.api("/releases", "POST", {
             "tag_name": tag, "target_commitish": receipt["remote_commit"], "draft": True,
-            "name": f"{title} · {tag}", "body": notes, "prerelease": False,
+            "name": title if preview else f"{title} · {tag}", "body": notes, "prerelease": preview,
         })
-    if release["tag_name"] != tag or release["prerelease"]:
+    if release["tag_name"] != tag or bool(release["prerelease"]) != preview:
         raise RuntimeError("Unexpected release metadata")
     for path in assets:
         release = upload(release, path)
@@ -114,10 +115,13 @@ def publish(version, apk, title, notes, check_only=False, *, public=False):
             raise RuntimeError(f"Remote {ref} changed during upload")
     if release["draft"]:
         backup.check_visibility(public)
-        backup.api(f"/releases/{release['id']}", "PATCH", {"draft": False, "make_latest": "true"})
-    live = backup.api("/releases/latest")
-    if live["id"] != release["id"] or live["tag_name"] != tag or live["draft"] or live["prerelease"]:
-        raise RuntimeError("Latest release differs from the published tag")
+        backup.api(f"/releases/{release['id']}", "PATCH",
+                   {"draft": False, "make_latest": "false" if preview else "true", "prerelease": preview})
+    live = backup.api("/releases/tags/" + tag if preview else "/releases/latest")
+    if live["id"] != release["id"] or live["tag_name"] != tag or live["draft"] or bool(live["prerelease"]) != preview:
+        raise RuntimeError("Release differs from the published tag")
+    if preview and backup.api("/releases/latest")["id"] != previous_latest:
+        raise RuntimeError("Stable release changed during preview publication")
     actual = {a["name"]: a for a in live["assets"]}
     if set(actual) != {f.name for f in assets} or not all(matches(actual[f.name], f) for f in assets):
         raise RuntimeError("Published asset verification failed")
@@ -132,8 +136,9 @@ if __name__ == "__main__":
     parser.add_argument("--title", default="赤潮 II")
     parser.add_argument("--notes", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true", help="Package and validate locally without publishing")
+    parser.add_argument("--preview", action="store_true", help="Publish a prerelease and retain the current stable release")
     parser.add_argument("--public", action="store_true",
                         help="Expect an already-public repository for this release. Does not change visibility.")
     args = parser.parse_args()
     publish(args.version, args.apk, args.title, args.notes.read_text(encoding="utf-8-sig"),
-            args.check_only, public=args.public)
+            args.check_only, public=args.public, preview=args.preview)

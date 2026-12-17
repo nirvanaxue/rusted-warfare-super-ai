@@ -163,7 +163,9 @@ def summarize():
         if corrected['source']!=sha(ARENA/'town_follow/report.json') or corrected['plan']!=sha(ARENA/'town_follow.json'):
             raise ValueError('follow-up sources differ')
         selected=revision['revised']
-        m=arena.read(b.ROOT/'android/models/manifest.json')
+        # This is the 0.2.1 historical report. Check its own frozen mobile receipt after upgrades.
+        receipt=b.ROOT/'reports/tide-v021.json'
+        m=arena.read(receipt)['policy'] if receipt.exists() else arena.read(b.ROOT/'android/models/manifest.json')
         if (m['arm']!=selected or m['engine']!=revision['engine'] or m['models']!=revision['models']):
             raise ValueError('wrong staged policy')
         revised_port=arena.read(LOCAL/'client-staged/report.json')

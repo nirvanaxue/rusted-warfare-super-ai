@@ -10,7 +10,8 @@ from unittest.mock import patch
 from .field import ARENA,arena,b,verified,command_hash,sha,change
 
 
-def run(name,build,model,marine=False,probe=False,town=False,staged=False):
+def run(name,build,model,marine=False,probe=False,town=False,staged=False,deployed=False):
+    if deployed and (not staged or not town or not marine):raise ValueError('mobile tests need town and marine')
     if staged and not town:raise ValueError('staged requires town')
     dest=ARENA/name
     dest.mkdir(exist_ok=False)
@@ -68,6 +69,11 @@ def run(name,build,model,marine=False,probe=False,town=False,staged=False):
             if revision['earlier']!=sha(PROTOCOL) or revision['previous']!=record['candidate']:
                 raise ValueError('wrong parent')
             record=dict(revision,candidate=revision['revised'])
+        if deployed:
+            shipping=arena.read(b.ROOT/'android/models/manifest.json')
+            if shipping['build']!=build or not shipping['arm'].startswith(record['candidate']+'+seaRelay'):
+                raise ValueError('check deployment identity')
+            record=dict(shipping,candidate=shipping['arm'],files=dict(record['files'],clash='clash2/clash.bin'))
         if not marine or record['engine']!=b.fingerprint(original) or record['models']['net0']!=sha(policy):
             raise ValueError('Unregistered layout probe')
         mode=record['candidate']
@@ -106,7 +112,7 @@ def run(name,build,model,marine=False,probe=False,town=False,staged=False):
             stop=int(contact[1]) if contact else r['ticks']
             digest=command_hash(d/r['replay'])[1]
             if probe:
-                ref=ARENA/('town_staged_fog' if staged else 'town_fog' if town else 'sea_fog')/d.name
+                ref=ARENA/(name.removesuffix('_probe')+'_fog' if deployed else 'town_staged_fog' if staged else 'town_fog' if town else 'sea_fog')/d.name
                 if digest!=command_hash(ref/arena.read(ref/'result.json')['replay'])[1]:
                     raise ValueError('Shadow computation altered native commands')
             pair.append((stop,log,digest))
@@ -158,5 +164,6 @@ if __name__=='__main__':
     p.add_argument('--probe',action='store_true')
     p.add_argument('--town',action='store_true')
     p.add_argument('--staged',action='store_true')
+    p.add_argument('--deployed',action='store_true')
     a=p.parse_args()
-    run(a.name,a.build,a.model,a.marine,a.probe,a.town,a.staged)
+    run(a.name,a.build,a.model,a.marine,a.probe,a.town,a.staged,a.deployed)

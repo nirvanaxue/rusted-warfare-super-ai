@@ -24,7 +24,9 @@ POLICIES={'v110':'ref110','v111':'crimson-ii','plus':'crimson-ii-plus','fort':'b
           'guard':b.policy('guard'),'classic':b.BASE,'waves':'ref110','shelter':'bastion'}
 SUBSETS={'diagnostic':[3,6,11,12,20,23,38,39],'compact':[3,6,12,20,23,38],'cases':[12,20,23]}
 RELEASE20='net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable'
+RELEASE21=RELEASE20+'+seaWard+seaVault+seaHoldback+seaTutor+seaStaged'
 TOWN_RIVALS={'v020':RELEASE20, 'hold':RELEASE20+'+seaStudentHold', 'press':RELEASE20+'+seaStudentPress'}
+TOWN_RIVALS['v021']=RELEASE21
 TOWN_RIVALS['lesson']='net0+seaSpar'
 POLICIES.update({k:POLICIES['v111'] for k in TOWN_RIVALS})
 
