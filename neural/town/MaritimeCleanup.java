@@ -35,6 +35,7 @@ final class MaritimeCleanup {
             if(v.r()==AiUnits.commandCenter())found=true;
             if(v.i() && hitsGround(v))threat+=v.r().c();
             if(!ready(v) || v.r().isBuildingUnit() || (!v.Q() && !v.r().v().startsWith("nautilusSubmarine")))continue;
+            if(z.has("seaFinish") && z.sortie.hqCleared && v.r().v().equals("nautilusSubmarineLand"))continue;
             n++;
             double score=distance(point(v),z.home)-Math.min(2100,v.r().c()*.1f)-(id==v.objectId?600:0);
             if(score<lo){lo=score;best=v;}
@@ -53,6 +54,8 @@ final class MaritimeCleanup {
                 z.bank<4050 || z.airfields<3 || !cleared && (z.airStrike<16 || z.topFabs<5))return false;
         int need=cleared?Math.min(48,7+sightings*2):Math.min(8,1+sightings);
         if(z.has("seaDepthCharge") && cleared && sightings>=4)need=Math.min(38,Math.max(need/2,12));
+        if(z.has("seaPinch") && cleared && airCover>=4)need=Math.min(need,8);
+        if(z.has("seaFinish") && cleared && airCover>=3 && z.airStrike<70)need=Math.min(need,5);
         if(count>=need)return false;
         built=z.now+100;
         for(var u:z.sites)if(u.r()==z.hangar && idle(u) && u.getUpgradeLevel()>=2 && make(c,List.of(u),bomber)){
@@ -66,6 +69,18 @@ final class MaritimeCleanup {
         var priority=new ArrayList<BaseUnit>();
         for(var v:seen)if(v.Q() || v.r().v().startsWith("nautilusSubmarine"))priority.add(v);
         priority.sort(Comparator.comparingDouble(u->distance(z.home,point(u))-Math.min(2150,u.r().c()*.12)));
+        // Only the bombers are held back from covered water. Submarines and
+        // surface ASW can still enter; the strike group can clear the corridor.
+        Set<Long> covered=new HashSet<>();
+        if(z.has("seaPinch") && cleared && !priority.isEmpty()){
+            for(var v:priority){
+                int count=0;
+                for(var point:seen)if(point!=v && hitsAir(point) && ready(point) &&
+                    Clash.sq(point,v)<Math.pow(Clash.range(point)+80,2) && ++count>=3){
+                    covered.add(v.objectId);break;
+                }
+            }
+        }
         int num=0,in=0;
         boolean issue=z.now>=order;
         if(issue)order=z.now+125;
@@ -75,10 +90,11 @@ final class MaritimeCleanup {
             BaseUnit target=null;
             for(int i=0;i<priority.size();i++){
                 BaseUnit v=priority.get((num/4+i)%priority.size());
+                if(u.i() && covered.contains(v.objectId) && !u.isWithinEngagementRange(v))continue;
                 if(!u.canAttackUnitType(v) || !u.i() && !u.isWithinEngagementRange(v) && !c.canReach(u,v.posX,v.posY))continue;
                 target=v;break;
             }
-            if(target==null && !c.canReach(u,last.x,last.y)){rest.add(u);continue;}
+            if(target==null && (!c.canReach(u,last.x,last.y) || u.i() && !covered.isEmpty())){rest.add(u);continue;}
             num++;
             if(!issue)continue;
             var wp=u.getCurrentWaypoint();

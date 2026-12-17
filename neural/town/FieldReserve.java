@@ -95,7 +95,7 @@ final class FieldReserve {
                     firstPlane=t+485;return true;
                 }
             }
-            if(assembly && t>=5500 && (z.airCover>=1 || z.attack>0 || t>=9600) && z.p.incomeCount>=3 &&
+            if(assembly && !z.workshop.pauseArmor() && t>=5500 && (z.airCover>=1 || z.attack>0 || t>=9600) && z.p.incomeCount>=3 &&
                (z.attack<14 || ground<Math.min(38000,5500+income*110)) && (airPower<=anti+1400 || z.aaCount>=2)){
                 List<OrderableUnit> bases=z.sites.stream().filter(u->u.r()==z.land).toList();
                 int wanted=income>=125 && z.attack>=5?2:1;

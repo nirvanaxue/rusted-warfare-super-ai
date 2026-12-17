@@ -20,7 +20,7 @@ $vars = @{
   MKL_NUM_THREADS = '2'
   PYTHONPATH = ''
 }
-$learning = $module -in @('train','export','recurrent','budget_export','history_check','forecast','intent','field_export','portfolio','outlook','outlook_check','harbor','harbor_check','navigator','navigator_check','sea_calibration','town.apprentice','town.draft','town.parity','advance.train','advance.parity')
+$learning = $module -in @('train','export','recurrent','budget_export','history_check','forecast','intent','field_export','portfolio','outlook','outlook_check','harbor','harbor_check','navigator','navigator_check','sea_calibration','town.apprentice','town.draft','town.parity','advance.train','advance.parity','branch.fit','branch.parity')
 if ($learning) {
   $python = "$local\torch310\python.exe"
   $vars['Path'] = "$local\torch310;$local\torch310\Library\bin;$env:Path"

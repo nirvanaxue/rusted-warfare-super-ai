@@ -24,18 +24,19 @@ def assemble(root,source,core,java):
     expected={'net0','look0','seaM0'}
     if 'seaTutor' in manifest['arm']:expected.add('urban')
     if 'seaJudge' in manifest['arm']:expected.add('clash')
+    if set(manifest['arm'].split('+')) & {'seaManeuver','seaFrontline','seaMeasured','seaTeamplay'}:expected.add('moves')
     if set(manifest['models'])!=expected or {f.stem for f in folder.glob('*.bin')}!=expected:
         raise ValueError('Unexpected deployment manifest')
     policy=policy.replace('"@NAMES@"',','.join(json.dumps(k)for k in sorted(expected)))
     policy=policy.replace('0/*@COUNT@*/',str(len(expected)))
     policy=policy.replace('/*@RANK@*/','\n                    '.join(
-        'case "'+name+'" -> "@'+name+'@";' for name in ('urban','clash') if name in expected))
+        'case "'+name+'" -> "@'+name+'@";' for name in ('urban','clash','moves') if name in expected))
     for key,digest in manifest['models'].items():
         if hashlib.sha256((folder/(key+'.bin')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Incorrect model '+key)
         policy=policy.replace('@'+key+'@',digest)
     with tempfile.TemporaryDirectory(dir=root/'.local') as tmp:
-        if not re.fullmatch('town_roomX[0-9]+',manifest['build']):
+        if not re.fullmatch('town_roomXB?[0-9]+',manifest['build']):
             raise ValueError('Unknown deployment build')
         out=Path(tmp)/manifest['build']/'lab'
         out.mkdir(parents=True)
@@ -88,6 +89,12 @@ def assemble(root,source,core,java):
                    'MobilePolicy.open("urban")')
             change(out/'ClashNet.java','new FileInputStream(System.getProperty("field.net.clash"))',
                    'MobilePolicy.open("clash")')
+            change(out/'MoveNet.java','new FileInputStream(System.getProperty("field.net.moves"))',
+                   'MobilePolicy.open("moves")')
+            if 'moves' in expected:
+                change(out/'Maneuver.java','    private int choose(Engagement e){','''    private boolean invoked;
+    private int choose(Engagement e){
+        if(!invoked){invoked=true;System.out.println("CT3_MOVES_READY "+z.p.fieldTeam+" "+now);}''')
             change(out/'ContactOrder.java','    boolean withdraw;', '    boolean withdraw,observed;')
             change(out/'ContactOrder.java','                    double prob=chance(g);',
                    '''                    double prob=chance(g);
@@ -155,6 +162,6 @@ def assemble(root,source,core,java):
             text=re.sub(r'System\.out\.println\("(?:PULSE |SEA_E |SEA_PRED |SEA_TRIP |SEA_NEAR |SEA_STOP |SEA_INDUSTRY |SEA_STAGE |SEA_CAP |SEA_LOST |SEA_GAIN |SEA_PICK |SEA_WAVE |SEA_WAVE_END )[^;]*\);','{}',text)
             result[f.name]=text
             if f.name in town_sources:
-                result[f.name]=re.sub(r'System\.out\.println\("(?:TOWN_|X_|R_|LATE_CONTACT )[^;]*\);','{}',text)
+                result[f.name]=re.sub(r'System\.out\.println\("(?:TOWN_|X_|R_|B_|LATE_CONTACT )[^;]*\);','{}',text)
         result['MobilePolicy.java']=policy
         return result

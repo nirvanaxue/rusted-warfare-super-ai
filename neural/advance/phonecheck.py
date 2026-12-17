@@ -7,7 +7,7 @@ import argparse
 from ..town.human import LOCAL
 from ..field import arena,b,ARENA,sha,verified,command_hash
 
-SOURCE=b.ROOT/'.local/ct023-release/rwx/core/src/main'
+SOURCE=b.ROOT/'.local/ct024-release/rwx/core/src/main'
 DEST=LOCAL/'client-escort'
 
 
@@ -23,6 +23,7 @@ def prepare():
         if subprocess.run(cmd,stdout=out,stderr=subprocess.STDOUT).returncode:raise ValueError('Failed to compile decision code')
     frozen=arena.read(b.ROOT/'android/models/manifest.json')
     files=dict(arena.read(ARENA/'town_follow.json')['files'],clash='clash3/clash.bin')
+    if 'moves' in frozen:files['moves']=frozen['moves']+'/moves.bin'
     model=dict(frozen,candidate=frozen['arm'],files=files)
     if b.fingerprint(ARENA/'build'/model['build']/'classes')!=model['engine']:raise ValueError('engine mismatch')
     for k,v in model['models'].items():

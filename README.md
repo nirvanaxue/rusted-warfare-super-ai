@@ -2,7 +2,13 @@
 
 ## 赤潮安卓版
 
-[下载赤潮试打包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.3/RW1.15-CrimsonTide-v0.2.3.apk) · [实测与局限](reports/tide-v023.md) · [构建说明](android/README.md)
+[下载最新试打包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.4/RW1.15-CrimsonTide-v0.2.4.apk) · [分支训练和测试结果](reports/tide-v024.md) · [下载复盘网页](reports/ct3-branch.html) · [复核方法](neural/branch/README.md)
+
+同经济与 1.5× 共用六个离线模型。新模型比较集火、轮换、控距、接应等动作的预计收益。资源投资优先考虑安全矿点升级。修正后在 96 场新布局对照中多赢了 7 场，60 分钟得分差的置信区间仍跨零。试打版保留完整的失利和未决记录。
+
+### 上一版 0.2.3
+
+[下载 0.2.3](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.3/RW1.15-CrimsonTide-v0.2.3.apk) · [实测与局限](reports/tide-v023.md) · [构建说明](android/README.md)
 
 同经济和 1.5× 共用策略与五个离线模型。新增攻击红线方向接应、陆图重坦补充和机枪机甲对一级电磁塔的进退控制。比较结果尚未达到综合强度门槛，本次作为预发布提供。
 

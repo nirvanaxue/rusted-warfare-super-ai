@@ -27,6 +27,9 @@ final class Town {
     final MaritimeCleanup cleanup;
     final LockTrail trail;
     final ArcStep duel;
+    final Maneuver maneuver;
+    final Workshop workshop;
+    final OrePriority oreFirst;
     final AirGuard airGuard;
     final FieldReserve field;
     final Endgame endgame;
@@ -90,6 +93,9 @@ final class Town {
         cleanup=new MaritimeCleanup(this);
         trail=new LockTrail(this);
         duel=new ArcStep(this);
+        maneuver=new Maneuver(this);
+        workshop=new Workshop(this);
+        oreFirst=new OrePriority(this);
         airGuard=new AirGuard(this);
         field=new FieldReserve(this);
         endgame=new Endgame(this);
@@ -187,6 +193,7 @@ final class Town {
         perimeter.observe(own,seen);
         airGuard.see(own,seen);
         field.observe(own,seen);
+        workshop.sample(own,seen);
         endgame.update(c,seen);
         cleanup.watch(c,own,seen);
         tempo.observe(own);
@@ -210,6 +217,8 @@ final class Town {
                    List<OrderableUnit> free,List<OrderableUnit> hubs,List<BaseUnit> seen){
         if(!p.sea.track || now<2100)return false;
         if(airGuard.buy(c,crew,free,seen,economy))return true;
+        if(oreFirst.spend(c,seen))return true;
+        if(workshop.buy(c,economy,crew,free,seen))return true;
         if(field.buy(c,economy,crew,free,seen))return true;
         if(endgame.buy(c,economy,own,crew,free,seen))return true;
         if(tempo.buy(c,crew,free,economy,seen))return true;

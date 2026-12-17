@@ -45,7 +45,8 @@ final class Endgame {
                 !current.contains(e.getKey()) && z.p.route.visible(c,e.getValue().at));
         if(z.now<scan || z.now<69000)return;
         scan=z.now+350;
-        int best=14;
+        boolean breach=z.has("seaFinish") && z.sortie.hqCleared && z.cycle.income>230;
+        int best=breach?5:14;
         objective=null;
         var points=new ArrayList<>(buildings.values());
         for(var p:points){
@@ -92,6 +93,9 @@ final class Endgame {
                 fire=t+2400;scan=fire;objective=null;return true;
             }
             if(z.bank>11400 && queue(c,launcher,ActionType.launchAmmo,null))return true;
+            if(z.has("seaFinish") && z.sortie.hqCleared && launcher.ammo<1 &&
+                 idle(launcher) && z.bank>=2300 && z.cycle.income>240 && z.airStrike>18 &&
+                 z.response.localAir<3 && z.response.localGround==0 && t%3900<1000)return true;
             return false;
         }
         if(sensed && defense==null && z.bank>=15500 && !building(crew,counter) &&

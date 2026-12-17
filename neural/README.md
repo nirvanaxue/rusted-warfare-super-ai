@@ -1,6 +1,8 @@
 # 赤潮 III 训练入口
 
-**当前进度**　[赤潮训练与评估](../reports/ct3-contact.md) · [复核办法](advance/README.md) · [使用说明](../reports/tide-v022.md)
+最新一轮使用原生存档重复续打，比较同一局面的不同命令。[分支训练方法](branch/README.md) · [试打结果和限制](../reports/tide-v024.md)
+
+**前期记录**　[赤潮训练与评估](../reports/ct3-contact.md) · [复核办法](advance/README.md) · [使用说明](../reports/tide-v022.md)
 
 [上轮基地布局、补防与集结](../reports/ct3-town-04.md) · [上轮复现实验](town/README.md)
 

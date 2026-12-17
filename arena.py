@@ -33,7 +33,16 @@ def write(path, value):
     # Match directories and the coordinator each have a single writer.
     temporary = path.with_suffix(path.suffix + ".partial")
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    temporary.replace(path)
+    # A concurrent Windows progress reader may briefly deny rename access.
+    # Keep the existing checkpoint intact until atomic replacement succeeds.
+    for attempt in range(9):
+        try:
+            temporary.replace(path)
+            break
+        except PermissionError as exc:
+            if attempt == 8 or getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
+            time.sleep(min(0.25, 0.0125 * (2 ** attempt)))
 
 
 def paths():

@@ -61,11 +61,23 @@ class Cases(unittest.TestCase):
     def test_current(self):
         lock=arena.read(ARENA/'x_rematch_challenge.json')
         package=arena.read(b.ROOT/'android/models/manifest.json')
-        self.assertEqual(package['arm'],key(lock['recipe']+'+ArcStep'))
+        if 'moves' in package:
+            run='oreNext' if 'seaOreFirst' in package['arm'] else 'confirmNext' if 'seaSteady' in package['arm'] else 'eqNext'
+            trial=arena.read(ARENA.parent/'branch'/(run+'.lock.json'))
+            self.assertEqual(package['arm'],key(trial['policy']))
+            self.assertEqual(package['engine'],trial['engine'])
+            self.assertEqual(package['models']['moves'],trial['weights'])
+            self.assertEqual(sha(b.ROOT/'android/models/moves.bin'),trial['weights'])
+            self.assertEqual(package['moves'],trial['net'])
+            self.assertTrue(package['arm'].startswith(key(lock['recipe']+'+ArcStep')+'+'))
+            archived=arena.read(ARENA/'build/town_roomX24/build.json')
+            self.assertEqual(archived['engine'],arena.read(ARENA/'town_x_clock24/plan.json')['engine'])
+        else:
+            self.assertEqual(package['arm'],key(lock['recipe']+'+ArcStep'))
+            self.assertEqual(package['engine'],arena.read(ARENA/'town_x_clock24/plan.json')['engine'])
         self.assertNotIn('seaSpar',package['arm'])
         self.assertEqual(lock['model'],package['models']['clash'])
         self.assertEqual(lock['engine'],arena.read(ARENA/'town_x_rematch_challenge/plan.json')['engine'])
-        self.assertEqual(package['engine'],arena.read(ARENA/'town_x_clock24/plan.json')['engine'])
         compiled=ARENA/'build'/package['build']
         self.assertEqual(b.fingerprint(compiled/'classes'),package['engine'])
         for f in (b.ROOT/'neural/town').glob('*.java'):

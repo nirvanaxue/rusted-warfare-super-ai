@@ -36,9 +36,14 @@ def install(out,change,*,mobile=False):
                 (d.city.post(type) || d.city.generator(type) || d.city.factory(type)))d.city.plots.start(actor,type,x,y);
         int kind=d.label(actor,type,event);''')
     change(dispatch,'    static boolean busy(OrderableUnit u) {',
-           '''    public static boolean allow(AiContext c,UnitType type) {
+           '''    public static boolean deferGenerator(AiContext c,UnitType type) {
+        Dispatch d=LOCAL.get();
+        return d!=null && d.team==c.team().teamId && d.city!=null && d.city.generator(type) && d.city.oreFirst.defer(c);
+    }
+    public static boolean allow(AiContext c,UnitType type) {
         Dispatch d=LOCAL.get();
         if(d==null || d.team!=c.team().teamId || d.city==null)return true;
+        if(!d.city.workshop.allow(type))return false;
         if(!d.city.field.allow(type))return false;
         if(!d.city.balance.allow(type))return false;
         if(!d.city.perimeter.allow(type))return false;
@@ -52,11 +57,18 @@ def install(out,change,*,mobile=False):
                 && ((!d.city.response.main() && d.city.response.delayed) || d.city.industry.allow(type));
     }
     static boolean busy(OrderableUnit u) {''')
+    change(out/'AiOrders.java','        if (action.usesActionTarget()) {',
+           '''        if (Dispatch.deferGenerator(context,type))return false;
+        if (action.usesActionTarget()) {''')
+    change(out/'AiOrders.java','        if (!AiUpgrades.canIssue(unit, action)) return false;',
+           '''        if (!AiUpgrades.canIssue(unit, action)) return false;
+        if (Dispatch.deferGenerator(context,unit.r()))return false;''')
     change(out/'AiOrders.java','    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {',
            '''    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {
         if(type!=null && !Dispatch.allow(context,type))return false;''')
     change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);',
            '''        if(plan!=null && plan.sea.track)army=plan.town.duel.act(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.maneuver.apply(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.trail.direct(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.airGuard.cover(c,army,seen);

@@ -73,7 +73,13 @@ def run(name,build,model,marine=False,probe=False,town=False,staged=False,deploy
             shipping=arena.read(b.ROOT/'android/models/manifest.json')
             if shipping['build']!=build or not shipping['arm'].startswith(record['candidate']+'+seaRelay'):
                 raise ValueError('check deployment identity')
-            record=dict(shipping,candidate=shipping['arm'],files=dict(record['files'],clash='clash2/clash.bin'))
+            current=dict(record['files'])
+            for k in ('clash','moves'):
+                if k not in shipping['models']:continue
+                active=b.ROOT/'android/models'/(k+'.bin')
+                if sha(active)!=shipping['models'][k]:raise ValueError('deployed model mismatch '+k)
+                current[k]=str(active)
+            record=dict(shipping,candidate=shipping['arm'],files=current)
         if not marine or record['engine']!=b.fingerprint(original) or record['models']['net0']!=sha(policy):
             raise ValueError('Unregistered layout probe')
         mode=record['candidate']
