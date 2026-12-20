@@ -27,6 +27,8 @@ final class Channel {
     private boolean flakRun;
     private PointF outpost;
     private int guardUntil;
+    private PointF routeOrigin;
+    private int crossingUntil;
     private final Map<Long,PointF> production=new LinkedHashMap<>();
     private final UnitType light=AiUnits.resolve(AiUnits.LIGHT_GUNSHIP);
     private final UnitType capital=AiUnits.resolve("heavyBattleship");
@@ -69,6 +71,8 @@ final class Channel {
         }
     }
     boolean aerial(){return z.now-sky<3600;}
+    boolean supplied(PointF at){return production.values().stream().anyMatch(q->distance(q,at)<425);}
+    boolean picket(){return outpost!=null && z.now<guardUntil && !supplied(outpost);}
     boolean contested(){
         // A forward wall can strand an economy with no alternate connected expansion.
         // On rich maps keep the normal opening until a garrison actually blocks expansion.
@@ -169,8 +173,8 @@ final class Channel {
     }
     private boolean anti(BaseUnit v){return v.r()==z.aa || v.r()==z.aa2 || v.r()==z.aa3;}
     private boolean routeTarget(BaseUnit v){
-        return outpost!=null && z.now<guardUntil && distance(point(v),outpost)>235 &&
-                segment(outpost,z.enemy,point(v))<285 &&
+        return outpost!=null && z.now<guardUntil && distance(point(v),outpost)>205 &&
+                segment(outpost,z.enemy,point(v))<(z.sortiePlan.enabled?395:285) &&
                 distance(z.enemy,point(v))>330 && (worker(v) || v.r()==UnitTypeEnum.dropship ||
                 v.r()==UnitTypeEnum.hovercraft || v.r()==UnitTypeEnum.builderShip);
     }
@@ -180,7 +184,7 @@ final class Channel {
         for(var field:z.p.pools)if(distance(field,q)<225){
             if(outpost==null || z.now>=guardUntil || distance(q,outpost)<300){
                 outpost=field;
-                guardUntil=z.now+12600;
+                guardUntil=z.now+(z.sortiePlan.enabled?21600:12600);
             }
             break;
         }
@@ -205,7 +209,7 @@ final class Channel {
         if(outpost==null || z.now>=guardUntil || z.p.baseThreat() || z.response.localAir>1 ||
                 z.response.localGround>2 || production.values().stream().anyMatch(q->distance(q,outpost)<420))return;
         if(seen.stream().anyMatch(v->worker(v) && distance(point(v),outpost)<255))return;
-        int take=pilots.size()>=6?2:1;
+        int take=z.sortiePlan.enabled?Math.min(3,1+pilots.size()/3):pilots.size()>=6?2:1;
         float gap=distance(outpost,z.enemy);
         PointF station=null;
         double best=Double.MAX_VALUE;
@@ -215,6 +219,8 @@ final class Channel {
             if(q.x<20 || q.y<20 || q.x>z.p.center.x*2-20 || q.y>z.p.center.y*2-20 ||
                     distance(q,z.enemy)<365 || unsafe(q,q,true,105))continue;
             double cost=Math.abs(side)+Math.abs(step-.5)*gap;
+            if(z.sortiePlan.enabled && routeOrigin!=null && z.now<crossingUntil)
+                cost=.25*cost+distance(q,routeOrigin);
             if(cost<best){best=cost;station=q;}
         }
         if(station==null)return;
@@ -223,7 +229,14 @@ final class Channel {
             if(take==0)break;
             if(used.contains(u.objectId) || resting.containsKey(u.objectId) || rally.containsKey(u.objectId) ||
                     u.currentHealth<u.maxHealth*.7 || u.r()==z.missile)continue;
-            PointF next=approach(point(u),watch);
+            PointF lane=watch;
+            if(z.sortiePlan.enabled && take>1){
+                int side=take==3?-160:160;
+                var q=new PointF(watch.x-side*(z.enemy.y-outpost.y)/gap,watch.y+side*(z.enemy.x-outpost.x)/gap);
+                if(q.x>35 && q.y>35 && q.x<z.p.center.x*2-35 && q.y<z.p.center.y*2-35 &&
+                        !unsafe(q,q,true,95) && distance(q,z.enemy)>350)lane=q;
+            }
+            PointF next=approach(point(u),lane);
             if(next==null)continue;
             if(seen.stream().anyMatch(v->hitsAir(v) && !v.r().isBuildingUnit() &&
                     (segment(point(u),next,point(v))<320 || segment(next,watch,point(v))<320)))continue;
@@ -231,7 +244,7 @@ final class Channel {
             used.add(u.objectId);take--;event("blockade",1);
         }
     }
-    private PointF egress(OrderableUnit u,PointF station){
+    PointF egress(OrderableUnit u,PointF station){
         PointF a=point(u);
         if(!unsafe(a,station,true,88))return station;
         // Sample short flight segments. Penalize how far and how long they remain exposed.
@@ -267,12 +280,17 @@ final class Channel {
         // Count the aircraft able to join this pass. A second independent AA site covers the approach.
         for(var v:seen){
             boolean convoy=routeTarget(v);
+            if(convoy && z.sortiePlan.enabled){
+                routeOrigin=point(v);crossingUntil=z.now+4200;
+                guardUntil=Math.max(guardUntil,z.now+8500);
+            }
             boolean builder=worker(v) || convoy,aa=anti(v),hq=v.r()==AiUnits.commandCenter();
             if(!builder && !aa && !hq)continue;
             PointF at=point(v);
             float gap=distance(at,z.enemy);
             boolean cut=convoy || builder && gap>435 && (distance(at,z.home)<z.span*.87f || z.front(at.x,at.y)<z.span*.8f);
             boolean upgrade=aa && upgrading(v);
+            boolean engineer=z.sortiePlan.enabled && builder && z.sortiePlan.working(v);
             List<OrderableUnit> group=new ArrayList<>();
             double strength=0,nearest=1e6;
             for(var u:pilots){
@@ -293,6 +311,8 @@ final class Channel {
                 nearest=Math.min(d,nearest);
             }
             if(group.isEmpty())continue;
+            var forecast=z.exchange.evaluate(v,group.getFirst());
+            if(forecast!=null && forecast.choice()!=Exchange.Choice.PRESS)continue;
             double extra=0;
             for(var entry:forts.entrySet()){
                 var f=entry.getValue();
@@ -304,10 +324,19 @@ final class Channel {
                     aa?(v.r()==z.aa3?7.5:v.r()==z.aa2?3.15:1.6)*Math.max(.35,v.currentHealth/v.maxHealth)
                     *(upgrade?.83:1)+extra:Math.max(1.5,6.2*v.currentHealth/4000.0)+extra;
             boolean lastVolley=cut && extra<4 && nearest<210 && (group.size()>=2 || v.currentHealth<=90);
-            if(!lastVolley && (strength<need || cut && extra>0 && group.size()<2 && nearest>165) ||
+            if(engineer && extra<4 && nearest<250 && (strength>=1.3 || v.currentHealth<90))lastVolley=true;
+            if(forecast==null && !lastVolley && (strength<need || cut && extra>0 && group.size()<2 && nearest>165) ||
                     hq && group.size()<4 && v.currentHealth>900 || aa && !upgrade && nearest>385 ||
                     builder && extra>=5 && nearest>170)continue;
             double rank=(upgrade?1740:cut?1360:aa?760:builder?700:500)-nearest*.32-extra*12;
+            if(forecast!=null)rank+=Math.clamp(forecast.now().utility()/40.0,-100,150);
+            if(z.sortiePlan.enabled && builder){
+                rank+=engineer && nearest<=380?1650:cut?560:280;
+                if(nearest>390)rank-=nearest*.82;
+                if(convoy && nearest<380)rank+=430;
+            }
+            if(z.sortiePlan.enabled && upgrade && nearest<380)rank+=330;
+            if(z.sortiePlan.enabled && hq)rank-=290;
             if(aa && previous==v.objectId && z.now-contactAt<=90)rank+=170;
             if(rank>score){
                 score=rank;pick=v;flight=group;
@@ -359,7 +388,7 @@ final class Channel {
             }
             used.add(u.objectId);event("regroup",1);
         }
-        if(pick==null)guard(c,pilots,seen,used);
+        if(pick==null || z.sortiePlan.enabled && pilots.size()-used.size()>=2)guard(c,pilots,seen,used);
     }
     private boolean screen(AiContext c,OrderableUnit u,List<OrderableUnit> army,List<BaseUnit> seen){
         boolean ship=u.getMovementType()==UnitMovementType.WATER && u.r()!=z.p.jet;
@@ -406,6 +435,8 @@ final class Channel {
     List<OrderableUnit> direct(AiContext c,List<OrderableUnit> army,List<BaseUnit> seen){
         if(!enabled || army.isEmpty())return army;
         if(z.now>=guardUntil && !contested() && !advanced &&
+                !(z.sortiePlan.enabled && seen.stream().anyMatch(v->worker(v) && z.sortiePlan.working(v) ||
+                        v.r()==AiUnits.commandCenter() && z.airStrike<9)) &&
                 seen.stream().noneMatch(v->anti(v) && upgrading(v))){
             if(!flakBelt || z.airStrike>3)return army;
             List<OrderableUnit> rest=new ArrayList<>();

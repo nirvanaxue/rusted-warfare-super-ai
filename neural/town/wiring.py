@@ -29,7 +29,8 @@ def install(out,change,*,mobile=False):
     change(dispatch,'    WorkPlan planner;','    WorkPlan planner;\n    Town city;')
     change(dispatch,'        if(d==null || !d.layout || d.team!=c.team().teamId || type.p() || type==AiUnits.extractorT1()) return true;',
            '''        if(d==null || d.team!=c.team().teamId)return true;
-        if(d.city!=null && !d.city.channel.site(type,x,y))return false;
+        if(d.city!=null && (!d.city.sortiePlan.site(type) || !d.city.channel.site(type,x,y) ||
+                !d.city.plots.district(type,x,y)))return false;
         if(type.p() || type==AiUnits.extractorT1())return true;
         if(d.city!=null && !d.city.mature && d.city.generator(type) &&
                 (d.city.front(x,y)>380 || Math.hypot(x-d.city.home.x,y-d.city.home.y)>1000))return false;
@@ -46,9 +47,15 @@ def install(out,change,*,mobile=False):
         return d!=null && d.team==c.team().teamId && d.city!=null && d.city.generator(type) &&
                 (d.city.coast.defer() || d.city.oreFirst.defer(c));
     }
+    public static UnitType production(AiContext c,UnitType type,OrderableUnit factory){
+        Dispatch d=LOCAL.get();
+        if(d==null || d.team!=c.team().teamId || d.city==null || type==null || factory==null)return type;
+        return d.city.sortiePlan.replace(type,factory);
+    }
     public static boolean allow(AiContext c,UnitType type) {
         Dispatch d=LOCAL.get();
         if(d==null || d.team!=c.team().teamId || d.city==null)return true;
+        if(!d.city.sortiePlan.allow(type))return false;
         if(!d.city.coast.allow(type))return false;
         if(!d.city.workshop.allow(type))return false;
         if(!d.city.field.allow(type))return false;
@@ -72,10 +79,29 @@ def install(out,change,*,mobile=False):
         if (Dispatch.deferGenerator(context,unit.r()))return false;''')
     change(out/'AiOrders.java','    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {',
            '''    public boolean tryQueueUnit(UnitType type, OrderableUnit factory) {
+        type=Dispatch.production(context,type,factory);
         if(type!=null && !Dispatch.allow(context,type))return false;''')
+    change(out/'AiOrders.java','        context.command(units).setAttackTarget(target);',
+           '''        if(Dispatch.intercept(context,target,units))return;
+        context.command(units).setAttackTarget(target);''')
+    change(dispatch,'    public static UnitType production(AiContext c,UnitType type,OrderableUnit factory){',
+           '''    public static boolean intercept(AiContext c,BaseUnit target,OrderableUnit[] units){
+        return Sortie.intercept(c,target,units);
+    }
+    public static UnitType production(AiContext c,UnitType type,OrderableUnit factory){''')
+    change(out/'CrimsonForce.java','    void update(AiContext c, List<OrderableUnit> army, List<BaseUnit> seen) {',
+           '''    void update(AiContext c, List<OrderableUnit> army, List<BaseUnit> seen) {
+        if(plan==null || !plan.town.sortiePlan.enabled){directArmy(c,army,seen);return;}
+        try{
+            Sortie.ACTIVE.set(plan.town.sortiePlan);
+            directArmy(c,army,seen);
+        }finally{Sortie.ACTIVE.remove();}
+    }
+    private void directArmy(AiContext c, List<OrderableUnit> army, List<BaseUnit> seen) {''')
     change(out/'CrimsonForce.java','        if(plan!=null && plan.sea.track)army=plan.sea.conversion.advance(c,plan,army,seen);',
            '''        if(plan!=null && plan.sea.track)army=plan.town.duel.act(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.channel.direct(c,army,seen);
+        if(plan!=null && plan.sea.track)army=plan.town.reserve.concentrate(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.maneuver.apply(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.trail.direct(c,army,seen);
         if(plan!=null && plan.sea.track)army=plan.town.response.screen(c,army,seen);

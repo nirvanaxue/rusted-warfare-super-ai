@@ -22,10 +22,12 @@ final class TownGrid {
     final Map<UnitType,Integer> tried=new HashMap<>();
     final List<Pending> held=new ArrayList<>();
     final boolean horizontal;
+    final boolean districts;
     final PlacementRanker model;
     int failures;
     TownGrid(Town z){
         this.z=z;horizontal=Math.abs(z.fx)>Math.abs(z.fy);
+        districts=z.has("seaDistricts");
         model=z.has("seaTutor")?new PlacementRanker(z):null;
     }
     record Ticket(PointF q,UnitType type,long worker,int placed){}
@@ -68,6 +70,8 @@ final class TownGrid {
         return r==s || z.generator(r) && z.generator(s) || z.groundPlant(r) && z.groundPlant(s);
     }
     boolean takes(UnitType r) {
+        if(districts && (z.generator(r) || r==z.hangar && z.airfields>0 ||
+                z.groundPlant(r) && z.barracks>0))return true;
         if(!z.mature)return false;
         if(z.ward){
             if(z.generator(r))return true;
@@ -174,7 +178,35 @@ final class TownGrid {
             float preference=model.choose(r,lot);
             score-=(post?18f:36f)*Math.max(-9,Math.min(9,preference));
         }
+        if(districts && !post && !large){
+            // Reuse the first viable row of each kind. Keep the exit lane of a ground factory clear.
+            float spacing=plant?150:air?100:85;
+            if(same<1200){
+                score+=Math.max(0,same-spacing)*2.9f;
+                score-=Math.min(2,rows)*145;
+                if(same<=spacing+25 && rows>0)score-=160;
+            }
+            for(var u:z.sites)if((air || fab || plant) && !same(r,u.r(),z) &&
+                    (z.generator(u.r()) || z.factory(u.r()))){
+                float separation=distance(q,point(u));
+                if(separation<145)score+=(145-separation)*3.5f;
+            }
+            if(fab)score+=Math.max(0,lot.depth-40)*2.8f;
+            if(air || fab)score+=Math.max(0,lot.d-490)*2;
+        }
         return score;
+    }
+    boolean district(UnitType r,float x,float y){
+        if(!districts || !(z.generator(r) || r==z.hangar || z.groundPlant(r)))return true;
+        float depth=z.front(x,y);
+        double d=Math.hypot(x-z.home.x,y-z.home.y);
+        if(z.generator(r) && (depth>Math.min(170,z.span*.09) || d>860))return false;
+        if(r==z.hangar && (depth>300 || d>720))return false;
+        if(z.groundPlant(r) && d>650)return false;
+        // Protect both the factory door and the tile beyond it, including during the opening.
+        for(var u:z.sites)if((z.groundPlant(u.r()) && y>u.posY || z.groundPlant(r) && u.posY>y)
+                && Math.abs(x-u.posX)<65 && Math.abs(y-u.posY)<123)return false;
+        return true;
     }
     record Proposal(PointF q,OrderableUnit worker,float score){}
     boolean build(AiContext c,List<OrderableUnit> crew,List<BaseUnit> seen,UnitType type){

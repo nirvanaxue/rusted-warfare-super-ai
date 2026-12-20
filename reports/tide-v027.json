@@ -1,0 +1,170 @@
+{
+  "version": "0.2.7",
+  "package": "io.github.rwx.crimson",
+  "version_code": 20701,
+  "android_sha256": "7cfd83cf813d1f91842f203f5bcaa5e313b4df510ca1c444d419a691cb92bf72",
+  "size": 91860886,
+  "min_api": 28,
+  "abi": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "certificate_sha256": "f20610f1ff99ce1f703d5658931ba815598b16adfe6fa3eb4a00a706203639c3",
+  "signature_v3": true,
+  "zipalign_16k": true,
+  "source_assets": 1089,
+  "policy": {
+    "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged+seaRelay+seaWing+seaPool+seaArc+seaMassive+seaScreen+seaFollow+seaCompound+seaAnchor+seaRisk+seaSound+seaColumn+seaJudge+seaSelective+seaFlex+seaDepthCharge+seaResolve+seaBearing+seaEndgame+seaFlank+seaArcStep+seaDepthLine+seaCommit+seaManeuver+seaSteady+seaOreFirst+seaCoast+seaChannel+seaRoster+seaSpear+seaForecast+seaMassed+seaDistricts",
+    "models": {
+      "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
+      "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
+      "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8",
+      "urban": "160ec9f45d9dd97bb37b638949d4e6fecc9fd48a336adad7cc3035211b975e04",
+      "clash": "11a59ba09506cf687a3983a375bce7a5fba0a2609c178203be53675aa3b13fd6",
+      "moves": "12e8145f8df2859577ed96c20ea1098f3b49edebeadfd8952df464f04f8839d3",
+      "roles": "7762798821f3833691c852814dcc75196e0cecf68da4f72bc8c6e1798d95753e",
+      "adapt": "fa9ce032b57c5c2e46618c37d5957ac10acf2ae5f94d3e113bc8815911a92301",
+      "budget": "2a3e27537ff9bcf89c48bcff879daeaa8c48b2895c36bcfacd3ac803b15738da",
+      "micro": "78e018f667f47576d29dc183792998598dac8848b00c8df989fcc75e36a6016f",
+      "step": "ba60a492b5c55a3ce216d9f50eab5bf227007e42f7aa5b13d4d29409ef5d111c",
+      "push": "1cd0f4deb7dc6459d582287927a10ed43eb98e3676c139372634bbd2a8011a95",
+      "intent": "93a33efe6d5d8e07dd67abb52dc0b8f604138ab66486e40577dc75fb58f54a4c",
+      "duel": "f7c5217eed37070bd22efb4b9dc872c251f84e18458992546d7aacb31f419ab0"
+    },
+    "build": "town_roomXB25",
+    "engine": "55850c13dd71bc2ab1e51e9d6ec8c3acf09f3e47ae54ed690c2c2f2112075341",
+    "moves": "branchCombined",
+    "candidate": "5a2475f004d275c3f113da91a13dde685405f4015162811c62cb21ad59288a4e",
+    "choice": 739
+  },
+  "channel": "prerelease",
+  "based_on": "Reduced-intervention candidate",
+  "assessment": "Exploratory simulation, not a confirmed strength improvement",
+  "parity": {
+    "test_inputs": 1792,
+    "max_abs_error": 1.7929660034443629e-07,
+    "terrain_configurations": 43,
+    "terrain_seats": 247,
+    "terrain_max_abs_error": 5.310305404293558e-07,
+    "push_max_abs_error": 9.744696161106958e-08,
+    "method": "JVM with Android build classes and packaged model resources. Terrain checks use extracted public tile layers and lobby configurations."
+  },
+  "field": {
+    "platform": "desktop RWX headless, before Android port",
+    "baseline": "previous local training candidate",
+    "maps": 20,
+    "paired": 39,
+    "lobby_income": 2.5,
+    "score": {
+      "maps": 20,
+      "delta": 0.05,
+      "interval": [
+        -0.025,
+        0.1375
+      ],
+      "positive": 4,
+      "negative": 2
+    },
+    "sides": {
+      "before": {
+        "win_loss_unresolved": [
+          14,
+          15,
+          10
+        ],
+        "by_size": {
+          "1v1": [
+            4,
+            6,
+            0
+          ],
+          "2v2": [
+            4,
+            6,
+            0
+          ],
+          "3v3": [
+            3,
+            0,
+            0
+          ],
+          "4v4": [
+            0,
+            3,
+            5
+          ],
+          "5v5": [
+            3,
+            0,
+            5
+          ]
+        },
+        "air_value_ratio": 0.60341,
+        "joint_target_samples": 708,
+        "four_on_one_samples": 1386
+      },
+      "after": {
+        "win_loss_unresolved": [
+          15,
+          12,
+          12
+        ],
+        "by_size": {
+          "1v1": [
+            4,
+            6,
+            0
+          ],
+          "2v2": [
+            6,
+            3,
+            1
+          ],
+          "3v3": [
+            3,
+            0,
+            0
+          ],
+          "4v4": [
+            0,
+            3,
+            5
+          ],
+          "5v5": [
+            2,
+            0,
+            6
+          ]
+        },
+        "air_value_ratio": 0.58043,
+        "joint_target_samples": 759,
+        "four_on_one_samples": 1325
+      }
+    }
+  },
+  "emulator": {
+    "api": 33,
+    "abi": "x86_64",
+    "upgraded_from": "0.2.6",
+    "map_tests": [
+      {
+        "map": "Dire Straight",
+        "human": 1,
+        "crimson": 1,
+        "income_factor": 1.0
+      },
+      {
+        "map": "Desert",
+        "human": 1,
+        "crimson": 3,
+        "income_factor": 1.5
+      }
+    ],
+    "replays_listed": 2,
+    "replay_ended": "Desert",
+    "fallback_seen": false,
+    "observation_sampler_timeouts": 1,
+    "arm_phone_tested": false
+  }
+}

@@ -1,14 +1,24 @@
 {
-  "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged+seaRelay+seaWing+seaPool+seaArc+seaMassive+seaScreen+seaFollow+seaCompound+seaAnchor+seaRisk+seaSound+seaColumn+seaJudge+seaSelective+seaFlex+seaDepthCharge+seaResolve+seaBearing+seaEndgame+seaFlank+seaArcStep+seaDepthLine+seaCommit+seaManeuver+seaSteady+seaOreFirst+seaCoast+seaChannel",
+  "arm": "net0+seaPier+seaM0+seaScale+seaMass+watchdog+seaStable+seaWard+seaVault+seaHoldback+seaTutor+seaStaged+seaRelay+seaWing+seaPool+seaArc+seaMassive+seaScreen+seaFollow+seaCompound+seaAnchor+seaRisk+seaSound+seaColumn+seaJudge+seaSelective+seaFlex+seaDepthCharge+seaResolve+seaBearing+seaEndgame+seaFlank+seaArcStep+seaDepthLine+seaCommit+seaManeuver+seaSteady+seaOreFirst+seaCoast+seaChannel+seaRoster+seaSpear+seaForecast+seaMassed+seaDistricts",
   "models": {
     "look0": "a96d346c3e2a8d586551f90e4e9173f65f547c4002909e5cf93aafd05c95c434",
     "net0": "7a8437d8396f7c632d93d18c2c39905a105cb8991dac9f015787e6d6fd496568",
     "seaM0": "b96d91aa958c76c187dc19c9a4c1cf548cf0774086cf0f74623c8b140e3513e8",
     "urban": "160ec9f45d9dd97bb37b638949d4e6fecc9fd48a336adad7cc3035211b975e04",
     "clash": "11a59ba09506cf687a3983a375bce7a5fba0a2609c178203be53675aa3b13fd6",
-    "moves": "12e8145f8df2859577ed96c20ea1098f3b49edebeadfd8952df464f04f8839d3"
+    "moves": "12e8145f8df2859577ed96c20ea1098f3b49edebeadfd8952df464f04f8839d3",
+    "roles": "7762798821f3833691c852814dcc75196e0cecf68da4f72bc8c6e1798d95753e",
+    "adapt": "fa9ce032b57c5c2e46618c37d5957ac10acf2ae5f94d3e113bc8815911a92301",
+    "budget": "2a3e27537ff9bcf89c48bcff879daeaa8c48b2895c36bcfacd3ac803b15738da",
+    "micro": "78e018f667f47576d29dc183792998598dac8848b00c8df989fcc75e36a6016f",
+    "step": "ba60a492b5c55a3ce216d9f50eab5bf227007e42f7aa5b13d4d29409ef5d111c",
+    "push": "1cd0f4deb7dc6459d582287927a10ed43eb98e3676c139372634bbd2a8011a95",
+    "intent": "93a33efe6d5d8e07dd67abb52dc0b8f604138ab66486e40577dc75fb58f54a4c",
+    "duel": "f7c5217eed37070bd22efb4b9dc872c251f84e18458992546d7aacb31f419ab0"
   },
-  "build": "town_roomXB20",
-  "engine": "f124f6d3d56f17b602b88e199034f649a1a6752cf041fc150dc72a0f95fabcc7",
-  "moves": "branchCombined"
+  "build": "town_roomXB25",
+  "engine": "55850c13dd71bc2ab1e51e9d6ec8c3acf09f3e47ae54ed690c2c2f2112075341",
+  "moves": "branchCombined",
+  "candidate": "5a2475f004d275c3f113da91a13dde685405f4015162811c62cb21ad59288a4e",
+  "choice": 739
 }

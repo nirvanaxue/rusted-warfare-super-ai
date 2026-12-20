@@ -32,6 +32,8 @@ def inspect(apk, tools, resources=None):
         if 'seaTutor' in models['arm']:wanted.add('urban')
         if 'seaJudge' in models['arm']:wanted.add('clash')
         if set(models['arm'].split('+')) & {'seaManeuver','seaFrontline','seaMeasured','seaTeamplay'}:wanted.add('moves')
+        wanted.update(('intent','roles','micro','adapt','budget','step','duel','push'))
+        if models.get('choice')!=739:raise ValueError('Wrong mobile strategy')
         if set(models['models']) != wanted:
             raise ValueError('Missing neural components')
         if {k for k in entries if k.startswith('ct3/')} != {f'ct3/{key}.bin' for key in models['models']}:
@@ -43,7 +45,7 @@ def inspect(apk, tools, resources=None):
         dex = [archive.read(n) for n in entries if re.fullmatch(r'classes\d*\.dex', n)]
         if 'moves' in wanted and not any(b'CT3_MOVES_READY' in item for item in dex):
             raise ValueError('missing tactical inference')
-        for tag in ('CT_III_100_025_','CT_III_150_025_','CT3_CONTACT','CT3_CROSS_READY','CT3_DECISION','CT_III_100_','CT_III_150_',models['arm'],*models['models'].values()):
+        for tag in ('CT3_ROLE_READY','CT_III_100_027_','CT_III_150_027_','CT3_CONTACT','CT3_CROSS_READY','CT3_DECISION','CT_III_100_','CT_III_150_',models['arm'],*models['models'].values()):
             if not any(tag.encode() in data for data in dex):
                 raise ValueError('Missing executable marker '+tag)
         count = None
@@ -58,13 +60,13 @@ def inspect(apk, tools, resources=None):
         re.findall(r'Signer #\d+ certificate SHA-256 digest: (\w+)',check) != [CERT]):
         raise ValueError('Signer or v3 signature mismatch')
     badging = run(tools/'aapt2.exe','dump','badging',apk)
-    if "package: name='io.github.rwx.crimson' versionCode='20501' versionName='1.15-CT-0.2.5'" not in badging:
+    if "package: name='io.github.rwx.crimson' versionCode='20701' versionName='1.15-CT-0.2.7'" not in badging:
         raise ValueError('Wrong package or version')
     if "minSdkVersion:'28'" not in badging:
         raise ValueError('Wrong minimum API')
     abis = re.findall(r"'([^']+)'",next(x for x in badging.splitlines() if x.startswith('native-code:')))
     if set(abis) != {'arm64-v8a','armeabi-v7a','x86_64'}:raise ValueError('Unexpected ABI set')
-    return dict(version='0.2.5',package='io.github.rwx.crimson',version_code=20501,android_sha256=sha(apk.read_bytes()),
+    return dict(version='0.2.7',package='io.github.rwx.crimson',version_code=20701,android_sha256=sha(apk.read_bytes()),
                 size=apk.stat().st_size, min_api=28, abi=abis, certificate_sha256=CERT, signature_v3=True,
                 zipalign_16k=True, source_assets=count, policy=models)
 

@@ -24,11 +24,18 @@ final class Muster {
     private final Map<Long,Integer> value=new HashMap<>();
     private int refresh;
     Muster(Town t){z=t;join=t.has("seaMuster") || t.has("seaForm") || t.press || t.hold;}
+    List<OrderableUnit> concentrate(AiContext c,List<OrderableUnit> army,List<BaseUnit> seen){
+        if(!z.sortiePlan.massed || !z.sortiePlan.lineFight() && land.members.isEmpty() && air.members.isEmpty())return army;
+        return group(c,army,seen);
+    }
     List<OrderableUnit> manage(AiContext c,List<OrderableUnit> army,List<BaseUnit> seen){
         if(!join || z.now<(z.press?4200:z.hold?1800:9300))return army;
         if(z.has("seaForm") && z.now<21000)return army;
         if(z.careful && z.now<24000 && z.attack<13)return army;
         if(z.careful && z.now<38500 && z.p.incomeCount<4 && z.fabs<3)return army;
+        return group(c,army,seen);
+    }
+    private List<OrderableUnit> group(AiContext c,List<OrderableUnit> army,List<BaseUnit> seen){
         if(z.now>=refresh){
             refresh=z.now+175;
             expires.entrySet().removeIf(e->e.getValue()<z.now);
@@ -57,6 +64,8 @@ final class Muster {
             if(airborne(u)!=flight || !u.canAttackSurfaceUnits() || u.getMovementType()==UnitMovementType.WATER)return false;
             if(z.has("seaForm"))return flight?u.r()==z.missile:u.r()==z.heavy;
             if(flight)return u.r()==z.missile || u.r()==z.p.jet || u.r()==z.strike || u.r()==AiUnits.resolve("bomber");
+            if(z.sortiePlan.massed && (u.r()==AiUnits.mechMissile() || u.r()==AiUnits.plasmaTank() ||
+                    u.r()==z.p.shield || u.r()==UnitTypeEnum.tank))return true;
             return u.r()==z.heavy || u.r()==AiUnits.mechMinigun() || u.r()==z.p.laser || u.r()==AiUnits.mechFlame();
         }
         PointF nearby(AiContext c,OrderableUnit u,PointF q){
@@ -68,6 +77,7 @@ final class Muster {
             for(float d:new float[]{forward,215,110})for(int k:new int[]{0,1,-1,2,-2}){
                 float x=z.home.x+z.fx*d+z.fy*k*120,y=z.home.y+z.fy*d-z.fx*k*120;
                 if(x<50 || y<50 || x>z.p.center.x*2-50 || y>z.p.center.y*2-50)continue;
+                if(z.sortiePlan.massed && z.channel.unsafe(new PointF(x,y),new PointF(x,y),flight,95))continue;
                 if(c.canReach(u,x,y) && (!flight || !z.p.noFly(new PointF(x,y),100)))return new PointF(x,y);
             }
             return null;
@@ -97,6 +107,9 @@ final class Muster {
         }
         List<OrderableUnit> turn(AiContext c,List<OrderableUnit> army,List<BaseUnit> seen){
             int t=z.now;
+            boolean tight=z.sortiePlan.massed;
+            int belt=z.sortiePlan.fort(flight);
+            if(tight && members.isEmpty() && (belt<2 || !z.sortiePlan.lineFight()))return army;
             boolean alarm=z.p.baseThreat() || t-z.warning<650 && distance(z.home,new PointF(z.sx,z.sy))<680;
             if(alarm){
                 if(!members.isEmpty())clear(t,"return",true);
@@ -106,13 +119,14 @@ final class Muster {
             if(!flight && z.p.islands)return army;
             int target=flight ? (z.hold?65:Math.min(64,10+z.topFabs*2+z.fabs/3)) : Math.min(45,8+z.p.incomeCount+z.fabs);
             if(z.press && !flight)target=10+Math.min(22,t/4200);
+            if(tight)target=Math.min(flight?26:34, (flight?5:6)+belt*2+Math.min(8,z.field.income/60));
             target+=Math.min(20,stalls*5);
             if(phase==0){
                 int skipped=0;
                 for(var u:army){
                     if(!matches(u) || u.currentHealth<u.maxHealth*.66f || expires.getOrDefault(u.objectId,0)>t ||
                             distance(point(u),z.home)>Math.min(1450,z.span*.68f) || members.contains(u.objectId))continue;
-                    if(!z.hold && skipped++<(flight?2:1))continue;
+                    if(!z.hold && skipped++<(tight?0:flight?2:1))continue;
                     if(ready==null)ready=rally(c,u);
                     if(ready==null || !c.canReach(u,ready.x,ready.y))continue;
                     members.add(u.objectId);
@@ -122,10 +136,15 @@ final class Muster {
             }
             if(members.isEmpty())return army;
             List<OrderableUnit> selected=new ArrayList<>();
-            int close=0;
+            int close=0;float value=0;
             for(var u:army)if(members.contains(u.objectId)){
                 selected.add(u);
-                if(phase==0 && distance(point(u),ready)<285)close++;
+                if(phase==0 && distance(point(u),ready)<285){
+                    close++;
+                    float weight=u.r()==z.heavy?1.05f:u.r()==AiUnits.mechMinigun()?1.9f:u.r()==AiUnits.mechFlame()?2.7f:
+                        u.r()==z.p.laser || u.r()==z.missile?1.8f:u.r()==z.p.jet?.72f:u.r()==UnitTypeEnum.tank?.34f:1f;
+                    value+=weight*Clash.life(u);
+                }
                 if(phase>0){
                     var old=dealt.put(u.objectId,u.totalDamageDealt);
                     if(old!=null)score+=Math.max(0,u.totalDamageDealt-old);
@@ -138,10 +157,24 @@ final class Muster {
             if(phase==0){
                 members.clear();for(var u:selected)members.add(u.objectId);
                 boolean waited=t-formed>(z.hold?13200:flight?4200:2900);
-                if(waited && selected.size()<Math.max(4,target/3)){clear(t,"small",false);return army;}
-                if((close>=target || waited) && (!z.hold || t>=36000)){
+                if(!tight && waited && selected.size()<Math.max(4,target/3)){clear(t,"small",false);return army;}
+                boolean readyNow=close>=target || waited;
+                if(tight){
+                    // A time limit alone never authorizes charging a wall. Reassess if it is no longer visible.
+                    readyNow=close>=Math.max(6,target/2) && value>=target ||
+                            close>=target+2 && value>=.75f*target;
+                    if(!readyNow && t-formed>4400 && (belt<2 || !z.sortiePlan.lineFight())){
+                        clear(t,"recon",false);return army;
+                    }
+                }
+                if(readyNow && (!z.hold || t>=36000)){
                     OrderableUnit lead=selected.get(0);
                     goal=destination(c,lead);
+                    if(tight && goal!=null && flight && z.channel.unsafe(ready,goal,true,80) && close<target){
+                        goal=null;
+                        if(t-formed>6000)formed=t-3800;
+                        return station(c,army,selected,ready);
+                    }
                     if(goal==null){clear(t,"path",false);return army;}
                     started=t;initial=selected.size();phase=2;wave++;
                     score=0;reached=false;until=t+(int)(distance(ready,goal)*(flight?1.75:2.7))+(flight?4100:5800);
@@ -189,6 +222,13 @@ final class Muster {
                         march.subList(i,Math.min(i+32,march.size())).toArray(new OrderableUnit[0]));
             }
             return left;
+        }
+        private List<OrderableUnit> station(AiContext c,List<OrderableUnit> army,List<OrderableUnit> selected,PointF q){
+            if(z.now>=commandAt){
+                commandAt=z.now+175;
+                for(var u:selected)if(distance(point(u),q)>175)c.orders().move(q.x,q.y,u);
+            }
+            return army.stream().filter(u->!members.contains(u.objectId)).toList();
         }
     }
 }

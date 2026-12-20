@@ -1,6 +1,5 @@
 package com.corrodinggames.rts.game.ai.custom.training;
 
-import com.corrodinggames.rts.game.PlayerTeam;
 import java.io.*;
 import java.security.MessageDigest;
 import java.util.*;
@@ -54,17 +53,6 @@ final class MobilePolicy {
         return new ByteArrayInputStream(bytes);
     }
     static int rival(int own) {
-        // Use the occupied lobby slot only in a two-seat game. Never read enemy positions.
-        int other=-1;
-        boolean found=false;
-        // getTeams() already excludes spectator colors. The legacy isTeamSpectator
-        // flag is also set for AIController, so testing it here removes our own seat.
-        for(PlayerTeam seat:PlayerTeam.getTeams()){
-            if(seat.teamId<0)continue;
-            if(seat.teamId==own){found=true;continue;}
-            if(other!=-1)return -1;
-            other=seat.teamId;
-        }
-        return found?other:-1;
+        return MobileBoard.rival(own);
     }
 }

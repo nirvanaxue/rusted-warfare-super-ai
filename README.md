@@ -2,7 +2,13 @@
 
 ## 赤潮安卓版
 
-[下载最新试打包](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.5/RW1.15-CrimsonTide-v0.2.5.apk) · [实战测试与限制](reports/tide-v025.md) · [复核方法](neural/advance/CHANNEL.md)
+[下载最新安卓试打包 0.2.7](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.7/RW1.15-CrimsonTide-v0.2.7.apk) · [实战测试与限制](reports/tide-v027.md) · [安卓构建](android/README.md)
+
+赤潮提供同经济和 1.5× 两个入口，两档共用策略和离线权重。新版按公开地图和席位分工，尝试短时集火、机甲控距、岛矿防守和敌后空降。39 组探索性复测中，胜负未决从 14 / 15 / 10 变为 15 / 12 / 12，尚未证明稳定提升。
+
+### 上一版 0.2.5
+
+[下载 0.2.5](https://github.com/nirvanaxue/rusted-warfare-super-ai/releases/download/train-v0.2.5/RW1.15-CrimsonTide-v0.2.5.apk) · [实战测试与限制](reports/tide-v025.md) · [复核方法](neural/advance/CHANNEL.md)
 
 两档共用六个离线模型。新策略优先截断争夺矿点的施工和增援，给拆塔机群预留撤离路线。船厂可在只有一座矿时升二级，海军建造者可以从岸边拿矿。基地会为关键机枪塔和安全矿点升级留钱。试打版仍有失败和未决局。
 

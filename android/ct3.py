@@ -25,12 +25,14 @@ def assemble(root,source,core,java):
     if 'seaTutor' in manifest['arm']:expected.add('urban')
     if 'seaJudge' in manifest['arm']:expected.add('clash')
     if set(manifest['arm'].split('+')) & {'seaManeuver','seaFrontline','seaMeasured','seaTeamplay'}:expected.add('moves')
+    if manifest['choice']!=739:raise ValueError('Unexpected controller')
+    expected.update(('intent','roles','micro','adapt','budget','step','duel','push'))
     if set(manifest['models'])!=expected or {f.stem for f in folder.glob('*.bin')}!=expected:
         raise ValueError('Unexpected deployment manifest')
     policy=policy.replace('"@NAMES@"',','.join(json.dumps(k)for k in sorted(expected)))
     policy=policy.replace('0/*@COUNT@*/',str(len(expected)))
     policy=policy.replace('/*@RANK@*/','\n                    '.join(
-        'case "'+name+'" -> "@'+name+'@";' for name in ('urban','clash','moves') if name in expected))
+        'case "'+name+'" -> "@'+name+'@";' for name in sorted(expected-{'net0','seaM0','look0'})))
     for key,digest in manifest['models'].items():
         if hashlib.sha256((folder/(key+'.bin')).read_bytes()).hexdigest()!=digest:
             raise ValueError('Incorrect model '+key)
@@ -85,6 +87,8 @@ def assemble(root,source,core,java):
         if manifest['build'].startswith('town_'):
             from neural.town.wiring import install as city
             city(out,change,mobile=True)
+            from android.precise import install as install_decisions
+            install_decisions(out,change)
             change(out/'PlacementRanker.java','new java.io.FileInputStream(System.getProperty("field.net.urban"))',
                    'MobilePolicy.open("urban")')
             change(out/'ClashNet.java','new FileInputStream(System.getProperty("field.net.clash"))',
@@ -161,7 +165,7 @@ def assemble(root,source,core,java):
                 text=re.sub(r'Dispatch\.report\([^;]*\);','{}',text)
             text=re.sub(r'System\.out\.println\("(?:PULSE |SEA_E |SEA_PRED |SEA_TRIP |SEA_NEAR |SEA_STOP |SEA_INDUSTRY |SEA_STAGE |SEA_CAP |SEA_LOST |SEA_GAIN |SEA_PICK |SEA_WAVE |SEA_WAVE_END )[^;]*\);','{}',text)
             result[f.name]=text
-            if f.name in town_sources:
+            if f.name in town_sources or f.name in ('Coast.java','CrimsonEconomy.java','CrimsonForce.java'):
                 result[f.name]=re.sub(r'System\.out\.println\("(?:TOWN_|X_|R_|B_|LATE_CONTACT )[^;]*\);','{}',text)
         result['MobilePolicy.java']=policy
         return result

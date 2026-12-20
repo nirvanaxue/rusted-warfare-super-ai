@@ -32,6 +32,8 @@ final class Town {
     final OrePriority oreFirst;
     final Channel channel;
     final Coast coast;
+    final Sortie sortiePlan;
+    final Exchange exchange;
     final AirGuard airGuard;
     final FieldReserve field;
     final Endgame endgame;
@@ -100,6 +102,8 @@ final class Town {
         oreFirst=new OrePriority(this);
         channel=new Channel(this);
         coast=new Coast(this);
+        sortiePlan=new Sortie(this);
+        exchange=new Exchange(this);
         airGuard=new AirGuard(this);
         field=new FieldReserve(this);
         endgame=new Endgame(this);
@@ -199,6 +203,8 @@ final class Town {
         field.observe(own,seen);
         channel.observe(c,seen);
         coast.observe(own,seen);
+        sortiePlan.observe(own,seen);
+        exchange.update(seen);
         workshop.sample(own,seen);
         endgame.update(c,seen);
         cleanup.watch(c,own,seen);
@@ -224,6 +230,7 @@ final class Town {
         if(!p.sea.track || now<2100)return false;
         if(coast.buy(c,own,crew,free,seen))return true;
         if(airGuard.buy(c,crew,free,seen,economy))return true;
+        if(sortiePlan.buy(c,economy,crew,free,seen))return true;
         if(oreFirst.spend(c,seen))return true;
         if(workshop.buy(c,economy,crew,free,seen))return true;
         if(field.buy(c,economy,crew,free,seen))return true;
